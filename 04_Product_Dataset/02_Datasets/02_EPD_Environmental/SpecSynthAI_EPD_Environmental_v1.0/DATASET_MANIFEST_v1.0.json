@@ -1,0 +1,22 @@
+{
+  "dataset": "SpecSynth AI EPD Environmental Dataset",
+  "version": "1.0",
+  "partition": "verified_source_extraction",
+  "synthetic_records": 0,
+  "products": 7,
+  "environmental_impact_records": 63,
+  "indicator": "GWP-total",
+  "modules": [
+    "A1-A3",
+    "A4",
+    "A5",
+    "B1-B7",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "D"
+  ],
+  "status": "first_pass_extraction_pending_manual_pdf_QA",
+  "warning": "Raw impacts are not directly comparable across differing declared/functional units."
+}

@@ -1,0 +1,3408 @@
+{
+ "dataset_metadata": {
+  "dataset_name": "SpecSynth Global Academic Product and Wall Assembly Dataset",
+  "dataset_version": "1.5.0",
+  "schema_version": "1.5.0",
+  "file": "Actual_Manufacturer_Assemblies_v1.5.0.json",
+  "created_at": "2026-11-20",
+  "previous_version": "1.4.0",
+  "unit_system": "SI",
+  "null_policy": "Unknown/unreported values are null. Missing values are never replaced by zero or inferred.",
+  "compatibility": "Additive superset of v1.4.0 (itself a superset of v1.2.0). All v1.4.0 records are copied with every original key and value unchanged; v1.5.0 records add optional keys only.",
+  "record_count": 77,
+  "purpose": "Real, manufacturer-defined wall systems/elements kept SEPARATE from hypothetical generated combinations (brief §11)."
+ },
+ "assemblies": [
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 136,
+   "mass_kg_m2_approx": 62,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 56,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 7,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_AC",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI, ACLEAR spec",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Asahi Fiber Glass ACLEAR Stud Core Roll (high-performance glass wool)",
+    "density_kg_m3": 14,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 136,
+   "mass_kg_m2_approx": 62,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 56,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 8,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_S",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI-S (impact/household-noise spec)",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 137,
+   "mass_kg_m2_approx": 63,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 57,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 8,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI, reveal-joint spec",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 136,
+   "mass_kg_m2_approx": 62,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 56,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 8,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_SH",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI, batten-backed type",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 151,
+   "mass_kg_m2_approx": 64,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 55,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 9,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_SH_AC",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI batten type, ACLEAR spec",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Asahi Fiber Glass ACLEAR Stud Core Roll (high-performance glass wool)",
+    "density_kg_m3": 14,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 151,
+   "mass_kg_m2_approx": 63,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 55,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 10,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_SH_S",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI batten type, S spec",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 152,
+   "mass_kg_m2_approx": 64,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 56,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 10,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_SH_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI batten type, reveal-joint spec",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 151,
+   "mass_kg_m2_approx": 64,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 55,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 10,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_60",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI-60",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 2
+   },
+   "framing": {
+    "stud": "C-65x45 (see construction spec)",
+    "runner": null,
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered"
+   },
+   "total_thickness_mm": 161,
+   "mass_kg_m2_approx": 64,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 61,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.317,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 11,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WI_SH_60",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WI batten type-60",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 2
+   },
+   "framing": {
+    "stud": "C-65x45 (see construction spec)",
+    "runner": null,
+    "spacing_mm": 303,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 186,
+   "mass_kg_m2_approx": 67,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 60,
+   "sound_certification": "SOI-0261",
+   "U_value_W_m2K_indicative": 0.3,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 11,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_A_2000_WII",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A-2000 WII (double stud)",
+   "series": "A-2000・WⅠ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8 (2 rows)",
+    "runner": "C-65x30-40x0.4-0.8 (x2)",
+    "spacing_mm": 606,
+    "arrangement": "common, 2 rows"
+   },
+   "total_thickness_mm": 200,
+   "mass_kg_m2_approx": 64,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 61,
+   "sound_certification": "SOI-0261",
+   "U_value_W_m2K_indicative": 0.494,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 12,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_SWA_WII",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Super Wall A WII (double stud, no insulation)",
+   "series": "スーパーウォールA",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4-0.8 (2 rows)",
+    "runner": "C-65x30-40x0.4-0.8 (x2)",
+    "spacing_mm": 606,
+    "arrangement": "common, 2 rows"
+   },
+   "total_thickness_mm": 200,
+   "mass_kg_m2_approx": 62,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": 54,
+   "sound_certification": "SOI-0261",
+   "U_value_W_m2K_indicative": 1.415,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 12,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_SWA_T",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Super Wall A-T (no insulation)",
+   "series": "スーパーウォールA",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 136,
+   "mass_kg_m2_approx": 61,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": 51,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 1.415,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 13,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 125,
+   "mass_kg_m2_approx": 45,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 51,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 17,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_AC",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI, ACLEAR spec",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Asahi Fiber Glass ACLEAR Stud Core Roll (high-performance glass wool)",
+    "density_kg_m3": 14,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 125,
+   "mass_kg_m2_approx": 45,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 51,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 18,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_S",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI-S (household-noise spec)",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 126,
+   "mass_kg_m2_approx": 46,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 53,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 18,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI, reveal-joint spec",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 125,
+   "mass_kg_m2_approx": 45,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 50,
+   "sound_certification": "SOI-0185-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 18,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_SH",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI, batten-backed type",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 140,
+   "mass_kg_m2_approx": 47,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 50,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 19,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_SH_AC",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI batten type, ACLEAR spec",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Asahi Fiber Glass ACLEAR Stud Core Roll (high-performance glass wool)",
+    "density_kg_m3": 14,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 140,
+   "mass_kg_m2_approx": 46,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 51,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 20,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_SH_S",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI batten type, S spec",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 141,
+   "mass_kg_m2_approx": 47,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 53,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 20,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_WI_SH_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 WI batten type, reveal-joint spec",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 140,
+   "mass_kg_m2_approx": 47,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (2)",
+   "sound_insulation_TLD_dB": 50,
+   "sound_certification": "SOI-0185-1",
+   "U_value_W_m2K_indicative": 0.504,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 20,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_S12_T",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12-T (no insulation)",
+   "series": "S12",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 125,
+   "mass_kg_m2_approx": 44,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (1)",
+   "sound_insulation_TLD_dB": 44,
+   "sound_certification": "SOI-0173-1",
+   "U_value_W_m2K_indicative": 1.499,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 21,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 119,
+   "mass_kg_m2_approx": 45,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 52,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 23,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_AC",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI, ACLEAR spec",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Asahi Fiber Glass ACLEAR Stud Core Roll (high-performance glass wool)",
+    "density_kg_m3": 14,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 119,
+   "mass_kg_m2_approx": 45,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 52,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 24,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_S",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI-S (household-noise spec)",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 120,
+   "mass_kg_m2_approx": 46,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 54,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 24,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI, reveal-joint spec",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 119,
+   "mass_kg_m2_approx": 45,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 52,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 24,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_SH",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI, batten-backed type",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 134,
+   "mass_kg_m2_approx": 47,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 52,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 25,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_SH_AC",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI batten type, ACLEAR spec",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Asahi Fiber Glass ACLEAR Stud Core Roll (high-performance glass wool)",
+    "density_kg_m3": 14,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 134,
+   "mass_kg_m2_approx": 46,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 52,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 26,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_SH_S",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI batten type, S spec",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 135,
+   "mass_kg_m2_approx": 47,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 53,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 26,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_WI_SH_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z WI batten type, reveal-joint spec",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 24,
+    "thickness_mm": 50,
+    "layers": 1
+   },
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-65x30-40x0.4-0.8",
+    "spacing_mm": 303,
+    "arrangement": "common",
+    "batten": "Tiger Board 12.5 mm strips (敷目板)"
+   },
+   "total_thickness_mm": 134,
+   "mass_kg_m2_approx": 47,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 52,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 0.514,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 26,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_HZ_T",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z-T (no insulation)",
+   "series": "ハイパーウォールZ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4-0.8",
+    "runner": "C-75x30-40x0.4-0.8",
+    "spacing_mm": "303 (606 per side)",
+    "arrangement": "staggered",
+    "spacer": "Tiger Runner Spacer 10 mm"
+   },
+   "total_thickness_mm": 119,
+   "mass_kg_m2_approx": 44,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": 44,
+   "sound_certification": "SOI-0260",
+   "U_value_W_m2K_indicative": 1.588,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 27,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_DREAMY_65",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Tiger Dreamy 65",
+   "series": "タイガードリーミィ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 32,
+    "thickness_mm": 50,
+    "layers": 2
+   },
+   "framing": {
+    "stud": "C-100x45x0.4-0.8",
+    "runner": "C-100x30-40x0.4-0.8",
+    "spacing_mm": 455,
+    "arrangement": "common, 2 rows"
+   },
+   "total_thickness_mm": 271,
+   "mass_kg_m2_approx": 67,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 64,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 0.273,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 31,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_DREAMY_75",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Tiger Dreamy 75 (Dreamy 65 + floating lining one side)",
+   "series": "タイガードリーミィ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "note": "plus 1 additional 9.5 TSH + 21 TBZ lining face(s) on independent stud rows"
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 32,
+    "thickness_mm": 50,
+    "layers": 3
+   },
+   "framing": {
+    "stud": "C-100x45x0.4-0.8",
+    "runner": "C-100x30-40x0.4-0.8",
+    "spacing_mm": 455,
+    "arrangement": "common, 3 rows"
+   },
+   "total_thickness_mm": 411.5,
+   "mass_kg_m2_approx": 101,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 76,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 0.186,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 31,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_DREAMY_80",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Tiger Dreamy 80 (Dreamy 65 + floating linings both sides)",
+   "series": "タイガードリーミィ",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "note": "plus 2 additional 9.5 TSH + 21 TBZ lining face(s) on independent stud rows"
+    }
+   ],
+   "insulation": {
+    "material": "Glass wool",
+    "density_kg_m3": 32,
+    "thickness_mm": 50,
+    "layers": 4
+   },
+   "framing": {
+    "stud": "C-100x45x0.4-0.8",
+    "runner": "C-100x30-40x0.4-0.8",
+    "spacing_mm": 455,
+    "arrangement": "common, 4 rows"
+   },
+   "total_thickness_mm": 552,
+   "mass_kg_m2_approx": 136,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (2)",
+   "sound_insulation_TLD_dB": 80,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 0.141,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 32,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_SWALL_ONE",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S Wall One (shaft wall, one-sided)",
+   "series": "Sウォール",
+   "wall_type": "one-sided shaft wall (boards on one face only), light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 107,
+   "mass_kg_m2_approx": 37,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0497",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": null,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 33,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_SWALL_90",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S Wall 90 (shaft wall, one-sided)",
+   "series": "Sウォール",
+   "wall_type": "one-sided shaft wall (boards on one face only), light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-90x45x0.4+",
+    "runner": "C-90x35-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 132,
+   "mass_kg_m2_approx": 37,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0516",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": null,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 35,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_S12",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 fire wall",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 115,
+   "mass_kg_m2_approx": 43,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.499,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 38,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_S12_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "S12 fire wall, reveal-joint spec",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 115,
+   "mass_kg_m2_approx": 43,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.499,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 38,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_HZ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z fire wall",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 109,
+   "mass_kg_m2_approx": 43,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.588,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 39,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_HZ_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Hyper Wall Z fire wall, reveal-joint spec",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_THHC_9_5MM",
+     "material": "Tiger Hyper Hard C (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 109,
+   "mass_kg_m2_approx": 43,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.588,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 39,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_SWA",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Super Wall A fire wall",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 126,
+   "mass_kg_m2_approx": 60,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.415,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 40,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_SWA_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "Super Wall A fire wall, reveal-joint spec",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TSH_9_5MM",
+     "material": "Tiger Super Hard (hard gypsum board)",
+     "thickness_mm": 9.5
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 126,
+   "mass_kg_m2_approx": 60,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0473-1 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.415,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 40,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_B15",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "B15 fire wall",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 125,
+   "mass_kg_m2_approx": 51,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.403,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 41,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_B15_RJ",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "B15 fire wall, reveal-joint spec",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TBZ_15MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 15
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 125,
+   "mass_kg_m2_approx": 51,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0483 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.403,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 41,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_GR1",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "GR-1 fire wall (Glass Rock finish)",
+   "series": "耐火壁",
+   "wall_type": "double-sided drywall partition, light-gauge steel stud",
+   "layers": [
+    {
+     "position": "face_1_outer",
+     "variant_id": "YOSHINO_TGR_8MM",
+     "material": "Tiger Glass Rock",
+     "thickness_mm": 8
+    },
+    {
+     "position": "face_1_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_inner",
+     "variant_id": "YOSHINO_TBZ_12_5MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 12.5
+    },
+    {
+     "position": "face_2_outer",
+     "variant_id": "YOSHINO_TGR_8MM",
+     "material": "Tiger Glass Rock",
+     "thickness_mm": 8
+    }
+   ],
+   "insulation": null,
+   "framing": {
+    "stud": "C-65x45x0.4+",
+    "runner": "C-65x30-75x0.4+",
+    "spacing_mm": 455,
+    "arrangement": "common"
+   },
+   "total_thickness_mm": 106,
+   "mass_kg_m2_approx": 37,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0509 (1)",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.619,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 42,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_YG_FW_A60",
+   "assembly_class": "ACTUAL_MANUFACTURER_SYSTEM",
+   "manufacturer": "Yoshino Gypsum Co., Ltd.",
+   "system_name": "A60 non-stud fire wall",
+   "series": "耐火壁",
+   "wall_type": "non-stud solid gypsum wall (3 × 21 mm TBZ), one-side installable",
+   "layers": [
+    {
+     "position": "layer_1",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "layer_2",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    },
+    {
+     "position": "layer_3",
+     "variant_id": "YOSHINO_TBZ_21MM",
+     "material": "Tiger Board Type Z (fire-rated gypsum board)",
+     "thickness_mm": 21
+    }
+   ],
+   "insulation": null,
+   "framing": null,
+   "total_thickness_mm": 63,
+   "mass_kg_m2_approx": 50,
+   "fire_resistance": "1 hour (耐火構造)",
+   "fire_certification": "FP060NP-0258-1",
+   "sound_insulation_TLD_dB": null,
+   "sound_certification": null,
+   "U_value_W_m2K_indicative": 1.83,
+   "U_value_status": "ESTIMATED by dataset author (assumed generic λ, no stud bridging) – not manufacturer-published",
+   "source_ids": [
+    "SRC_YOSHINO_GYPSUM_CO__A87E374D"
+   ],
+   "catalog_page": 42,
+   "data_status": "PARTIALLY_VERIFIED",
+   "data_status_basis": "System build-up, fire and sound certification numbers from the manufacturer catalogue as transcribed in yoshino_gypsum_walls.json; U-value is an estimate."
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PUR_35MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PUR_35MM",
+     "thickness_mm": 35
+    }
+   ],
+   "total_thickness_mm": 35,
+   "mass_kg_m2_approx": 9.08,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.62,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PUR_40MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PUR_40MM",
+     "thickness_mm": 40
+    }
+   ],
+   "total_thickness_mm": 40,
+   "mass_kg_m2_approx": 9.28,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.54,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PUR_50MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PUR_50MM",
+     "thickness_mm": 50
+    }
+   ],
+   "total_thickness_mm": 50,
+   "mass_kg_m2_approx": 9.67,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.43,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PUR_60MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PUR_60MM",
+     "thickness_mm": 60
+    }
+   ],
+   "total_thickness_mm": 60,
+   "mass_kg_m2_approx": 10.06,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.35,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PUR_80MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PUR_80MM",
+     "thickness_mm": 80
+    }
+   ],
+   "total_thickness_mm": 80,
+   "mass_kg_m2_approx": 10.84,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.26,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PUR_100MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PUR_100MM",
+     "thickness_mm": 100
+    }
+   ],
+   "total_thickness_mm": 100,
+   "mass_kg_m2_approx": 11.62,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.21,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PIR_35MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PIR_35MM",
+     "thickness_mm": 35
+    }
+   ],
+   "total_thickness_mm": 35,
+   "mass_kg_m2_approx": 9.08,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.62,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PIR_40MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PIR_40MM",
+     "thickness_mm": 40
+    }
+   ],
+   "total_thickness_mm": 40,
+   "mass_kg_m2_approx": 9.28,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.54,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PIR_50MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PIR_50MM",
+     "thickness_mm": 50
+    }
+   ],
+   "total_thickness_mm": 50,
+   "mass_kg_m2_approx": 9.67,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.43,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PIR_60MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PIR_60MM",
+     "thickness_mm": 60
+    }
+   ],
+   "total_thickness_mm": 60,
+   "mass_kg_m2_approx": 10.06,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.35,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PIR_80MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PIR_80MM",
+     "thickness_mm": 80
+    }
+   ],
+   "total_thickness_mm": 80,
+   "mass_kg_m2_approx": 10.84,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.26,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_F_PIR_100MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-F sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_F_PIR_100MM",
+     "thickness_mm": 100
+    }
+   ],
+   "total_thickness_mm": 100,
+   "mass_kg_m2_approx": 11.62,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.21,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_MODUL_PUR_35MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Modul sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_MODUL_PUR_35MM",
+     "thickness_mm": 35
+    }
+   ],
+   "total_thickness_mm": 35,
+   "mass_kg_m2_approx": 8.96,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.66,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_MODUL_PUR_40MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Modul sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_MODUL_PUR_40MM",
+     "thickness_mm": 40
+    }
+   ],
+   "total_thickness_mm": 40,
+   "mass_kg_m2_approx": 9.16,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.57,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_MODUL_PUR_50MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Modul sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_MODUL_PUR_50MM",
+     "thickness_mm": 50
+    }
+   ],
+   "total_thickness_mm": 50,
+   "mass_kg_m2_approx": 9.55,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.45,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_MODUL_PIR_35MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Modul sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_MODUL_PIR_35MM",
+     "thickness_mm": 35
+    }
+   ],
+   "total_thickness_mm": 35,
+   "mass_kg_m2_approx": 8.96,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.66,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_MODUL_PIR_40MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Modul sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_MODUL_PIR_40MM",
+     "thickness_mm": 40
+    }
+   ],
+   "total_thickness_mm": 40,
+   "mass_kg_m2_approx": 9.16,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.57,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_MODUL_PIR_50MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Modul sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_MODUL_PIR_50MM",
+     "thickness_mm": 50
+    }
+   ],
+   "total_thickness_mm": 50,
+   "mass_kg_m2_approx": 9.55,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.45,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PUR_60MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PUR_60MM",
+     "thickness_mm": 60
+    }
+   ],
+   "total_thickness_mm": 60,
+   "mass_kg_m2_approx": 9.94,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.36,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PUR_80MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PUR_80MM",
+     "thickness_mm": 80
+    }
+   ],
+   "total_thickness_mm": 80,
+   "mass_kg_m2_approx": 10.72,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.27,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PUR_100MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PUR_100MM",
+     "thickness_mm": 100
+    }
+   ],
+   "total_thickness_mm": 100,
+   "mass_kg_m2_approx": 11.5,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.21,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PUR_120MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PUR_120MM",
+     "thickness_mm": 120
+    }
+   ],
+   "total_thickness_mm": 120,
+   "mass_kg_m2_approx": 12.28,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.18,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PUR_150MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PUR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PUR_150MM",
+     "thickness_mm": 150
+    }
+   ],
+   "total_thickness_mm": 150,
+   "mass_kg_m2_approx": 13.45,
+   "fire_resistance": null,
+   "reaction_to_fire": "C-s3,d0",
+   "U_value_W_m2K_indicative": 0.14,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PIR_60MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PIR_60MM",
+     "thickness_mm": 60
+    }
+   ],
+   "total_thickness_mm": 60,
+   "mass_kg_m2_approx": 9.94,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.36,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PIR_80MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PIR_80MM",
+     "thickness_mm": 80
+    }
+   ],
+   "total_thickness_mm": 80,
+   "mass_kg_m2_approx": 10.72,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.27,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PIR_100MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PIR_100MM",
+     "thickness_mm": 100
+    }
+   ],
+   "total_thickness_mm": 100,
+   "mass_kg_m2_approx": 11.5,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.21,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PIR_120MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PIR_120MM",
+     "thickness_mm": 120
+    }
+   ],
+   "total_thickness_mm": 120,
+   "mass_kg_m2_approx": 12.28,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.18,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_FRIGO_PIR_150MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Frigo sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_FRIGO_PIR_150MM",
+     "thickness_mm": 150
+    }
+   ],
+   "total_thickness_mm": 150,
+   "mass_kg_m2_approx": 13.45,
+   "fire_resistance": null,
+   "reaction_to_fire": "B-s1,d0",
+   "U_value_W_m2K_indicative": 0.14,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_BASIC_PIR_50MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Basic sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_BASIC_PIR_50MM",
+     "thickness_mm": 50
+    }
+   ],
+   "total_thickness_mm": 50,
+   "mass_kg_m2_approx": null,
+   "fire_resistance": null,
+   "reaction_to_fire": "F",
+   "U_value_W_m2K_indicative": 0.43,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_BASIC_PIR_80MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Basic sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_BASIC_PIR_80MM",
+     "thickness_mm": 80
+    }
+   ],
+   "total_thickness_mm": 80,
+   "mass_kg_m2_approx": null,
+   "fire_resistance": null,
+   "reaction_to_fire": "F",
+   "U_value_W_m2K_indicative": 0.27,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "assembly_id": "ACT_V15_MAGON_MASTERPANEL_MASTER_BASIC_PIR_100MM",
+   "assembly_class": "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL",
+   "manufacturer": "Master Panel S.L. (Magon group)",
+   "system_name": "Master-Basic sandwich panel, PIR core",
+   "layers": [
+    {
+     "position": "single_element",
+     "variant_id": "MAGON_MASTERPANEL_MASTER_BASIC_PIR_100MM",
+     "thickness_mm": 100
+    }
+   ],
+   "total_thickness_mm": 100,
+   "mass_kg_m2_approx": null,
+   "fire_resistance": null,
+   "reaction_to_fire": "F",
+   "U_value_W_m2K_indicative": 0.22,
+   "U_value_status": "MANUFACTURER_DECLARED (EN 14509 calc., catalogue)",
+   "source_ids": [
+    "SRC_MASTER_PANEL_S_L_FFB170C0"
+   ],
+   "data_status": "PARTIALLY_VERIFIED"
+  }
+ ]
+}

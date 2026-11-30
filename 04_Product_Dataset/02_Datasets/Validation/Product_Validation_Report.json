@@ -1,0 +1,31 @@
+{
+  "dataset_version": "1.2.0",
+  "validation_date": "2026-11-16",
+  "products": {
+    "count": 19,
+    "unique_ids": true,
+    "all_have_sources_or_inherited_sources": true
+  },
+  "variants": {
+    "count": 107,
+    "unique_ids": true,
+    "all_product_ids_resolve": true
+  },
+  "sources": {
+    "count": 22,
+    "unique_ids": true
+  },
+  "assemblies": {
+    "count": 10,
+    "unique_ids": true,
+    "calculation_ready": 8,
+    "not_ready": 2,
+    "all_numeric_U_values_positive": true
+  },
+  "warnings": [
+    "This release is source-traceable but not an exhaustive 30-product catalogue. The earlier 30-product target was a planning target, not evidence-backed data.",
+    "Inherited v1.1.0 product claims retain their original evidence and caveats.",
+    "Some products have no numeric conductivity or no usable thickness-specific variant; these are retained for broader product verification but excluded from numeric layer calculations.",
+    "Assemblies are simplified academic comparisons, not certified construction systems."
+  ]
+}

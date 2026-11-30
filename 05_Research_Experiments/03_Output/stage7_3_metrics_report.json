@@ -1,0 +1,13 @@
+{
+  "stage": "Group 3 Stage 7.3 \u2014 Cross-source comparison against ThermalEngine baseline",
+  "model": "Random Forest B Shared",
+  "evaluation_records": 77,
+  "evaluation_groups": 7,
+  "metrics": {
+    "MAE": 0.04973638581594337,
+    "RMSE": 0.05924531210950508,
+    "R2": 0.7081153907971658
+  },
+  "scope_note": "This validates the shared-feature Random Forest comparator, not the XGBoost A Compact surrogate in Stage 7.2.",
+  "interpretation": "ThermalEngine is a deterministic calculation reference, not measured real-world data."
+}

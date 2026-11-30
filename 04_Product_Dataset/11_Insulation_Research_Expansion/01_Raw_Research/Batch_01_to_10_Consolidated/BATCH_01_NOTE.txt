@@ -1,0 +1,1 @@
+Batch 01 has 17 rows in the consolidated 01–10 research register. A separate standalone Batch 01 raw CSV/XLSX was not present in the working files at package assembly. The consolidated rows are retained without reconstructing a false raw source file.

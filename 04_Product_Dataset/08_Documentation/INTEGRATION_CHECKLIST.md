@@ -1,0 +1,11 @@
+# Integration checklist
+- [ ] Copy package into `04_Product_Dataset/08_Assembly_ML_Pipeline/` (or use standalone).
+- [ ] Review source URLs and manufacturer intended applications.
+- [ ] Confirm wall template suitability with full system documentation.
+- [ ] Map queue DTO to existing C# ThermalEngine input DTO.
+- [ ] Export result records with exact `assembly_id` values.
+- [ ] Import and inspect eligible record count.
+- [ ] Build multiple independent template groups before ML training.
+- [ ] Keep a held-out group/test set untouched until final evaluation.
+- [ ] Compare ML vs ThermalEngine; report MAE/RMSE and limitations.
+- [ ] Never use ML predictions as regulatory compliance evidence.

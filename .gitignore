@@ -12,3 +12,36 @@
 # Revit and build artifacts
 *.pdb
 *.userprefs
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python environment variables
+.env
+.env.*
+!.env.example

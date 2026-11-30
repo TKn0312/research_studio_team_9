@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../../06_AI_Performance_Engine/01_Thermal_Engine/ThermalEngine.csproj" />
+  <Project Path="../../06_AI_Performance_Engine/ThermalEngine.UI/ThermalEngine.UI.csproj" />
+  <Project Path="SpecSynthAI/SpecSynthAI.csproj" />
+</Solution>

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SpecSynth MultiObjective Product Record",
+  "type": "object",
+  "required": [
+    "product_id",
+    "manufacturer",
+    "product_name",
+    "material_family",
+    "data_class",
+    "synthetic_record"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "manufacturer": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "material_family": {
+      "type": "string"
+    },
+    "thermal_conductivity_WmK": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "density_kgm3": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "gwp_a1_a3_kgco2e_per_m2_100mm": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "price_eur_m2_100mm": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "data_class": {
+      "enum": [
+        "SOURCE_CATALOGUE_V1.2.0",
+        "EPD_REGISTRY_VERIFIED_CANDIDATE",
+        "SYNTHETIC_SCENARIO_ONLY"
+      ]
+    },
+    "synthetic_record": {
+      "type": "boolean"
+    },
+    "verification_status": {
+      "type": "string"
+    }
+  }
+}

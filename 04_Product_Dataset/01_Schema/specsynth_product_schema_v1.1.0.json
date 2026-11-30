@@ -1,0 +1,546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specsynth.ai/schemas/unified-product-dataset-1.1.0.json",
+  "title": "SpecSynth Unified Product Dataset",
+  "description": "Canonical product-family and product-variant dataset. Product properties retain units, status, conditions and evidence references.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_metadata",
+    "products"
+  ],
+  "properties": {
+    "dataset_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_name",
+        "schema_version",
+        "unit_system",
+        "created_for"
+      ],
+      "properties": {
+        "dataset_name": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string",
+          "const": "1.1.0"
+        },
+        "dataset_version": {
+          "type": "string",
+          "description": "Dataset release identifier; independent of schema version."
+        },
+        "created_for": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "last_updated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "unit_system": {
+          "type": "string",
+          "const": "SI"
+        },
+        "default_currency": {
+          "type": "string",
+          "default": "EUR"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dataset_type": {
+          "type": "string",
+          "enum": [
+            "development_seed",
+            "production",
+            "validation"
+          ],
+          "default": "production"
+        },
+        "source_dataset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "change_log": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    }
+  },
+  "$defs": {
+    "nullableNumber": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "verification_status"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "manufacturer_datasheet",
+            "manufacturer_webpage",
+            "declaration_of_performance",
+            "epd",
+            "third_party_database",
+            "project_test",
+            "calculated",
+            "estimated",
+            "unknown"
+          ]
+        },
+        "source_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "source_page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "verified_from_source",
+            "source_identified_value_not_extracted",
+            "pending_review",
+            "not_provided",
+            "estimated",
+            "calculated"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "propertyValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "manufacturer_declared",
+            "independently_verified",
+            "calculated",
+            "estimated",
+            "not_provided",
+            "not_applicable",
+            "pending_variant_confirmation"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identification",
+        "classification",
+        "properties",
+        "documentation",
+        "verification",
+        "bim_mapping",
+        "dataset_role"
+      ],
+      "properties": {
+        "identification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "product_id",
+            "manufacturer",
+            "product_name"
+          ],
+          "properties": {
+            "product_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "manufacturer": {
+              "type": "string"
+            },
+            "product_name": {
+              "type": "string"
+            },
+            "product_code": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "variant": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "description": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "country_of_manufacture": {
+              "$ref": "#/$defs/nullableString"
+            }
+          }
+        },
+        "classification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "material_family": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "material_type": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "applications": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "intended_use_standard": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "un_classification": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "compatible_substrates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "known_incompatibilities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "physical": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "thermal": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "moisture": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "acoustic": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "fire": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "mechanical": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "environmental": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "economic": {
+              "$ref": "#/$defs/propertyGroup"
+            },
+            "durability": {
+              "$ref": "#/$defs/propertyGroup"
+            }
+          },
+          "description": "Each property value should carry its own value, unit, status, evidence_ids, method and conditions."
+        },
+        "available_variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "variant_id"
+            ],
+            "properties": {
+              "variant_id": {
+                "type": "string"
+              },
+              "thickness_mm": {
+                "$ref": "#/$defs/nullableNumber"
+              },
+              "declared_thermal_resistance_m2K_W": {
+                "$ref": "#/$defs/nullableNumber"
+              },
+              "product_code": {
+                "$ref": "#/$defs/nullableString"
+              },
+              "notes": {
+                "$ref": "#/$defs/nullableString"
+              }
+            }
+          },
+          "description": "Lightweight variant options declared by a family. For detailed variant-specific properties, create separate product records with record_type product_variant and family_id linking to the family."
+        },
+        "documentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primary_product_url": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "technical_datasheet_url": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "declaration_of_performance_url": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "epd_url": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "epd_registration_number": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "epd_valid_until": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "documents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "record_status",
+            "evidence"
+          ],
+          "properties": {
+            "record_status": {
+              "type": "string",
+              "enum": [
+                "verified_product_identity",
+                "partially_verified",
+                "pending_variant_confirmation",
+                "illustrative_demo_data",
+                "test_data",
+                "rejected"
+              ],
+              "description": "Preserve source status exactly. Product identity verification is not equivalent to technical-property verification or Revit import approval."
+            },
+            "eligible_for_training": {
+              "type": "boolean"
+            },
+            "eligible_for_optimisation": {
+              "type": "boolean"
+            },
+            "last_reviewed": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "evidence_id",
+                  "source_type",
+                  "verification_status"
+                ],
+                "properties": {
+                  "evidence_id": {
+                    "type": "string"
+                  },
+                  "source_type": {
+                    "type": "string"
+                  },
+                  "source_title": {
+                    "$ref": "#/$defs/nullableString"
+                  },
+                  "source_url": {
+                    "$ref": "#/$defs/nullableString"
+                  },
+                  "source_page": {
+                    "$ref": "#/$defs/nullableString"
+                  },
+                  "verification_status": {
+                    "type": "string"
+                  },
+                  "supports_properties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Property paths supported by this evidence, e.g. properties.thermal.thermal_conductivity_W_mK."
+                  },
+                  "notes": {
+                    "$ref": "#/$defs/nullableString"
+                  }
+                }
+              }
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "bim_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "revit_material_name": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "revit_material_id": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "ifc_material_name": {
+              "$ref": "#/$defs/nullableString"
+            },
+            "ifc_material_classification": {
+              "$ref": "#/$defs/nullableString"
+            }
+          }
+        },
+        "dataset_role": {
+          "type": "string",
+          "enum": [
+            "manufacturer_product",
+            "product_family_reference",
+            "demo",
+            "test"
+          ],
+          "description": "Dataset curation role (e.g. manufacturer_candidate, reference_candidate, demo, test). Not a verification status."
+        },
+        "record_type": {
+          "type": "string",
+          "enum": [
+            "product_family",
+            "product_variant",
+            "standalone_product"
+          ],
+          "default": "standalone_product",
+          "description": "Declares whether this record represents a family, a specific variant, or a standalone product."
+        },
+        "family_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "parent_product_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "variant_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of child variant records. Use on family records where variants are stored as separate product records."
+        }
+      }
+    },
+    "propertyGroup": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/propertyValue"
+      }
+    }
+  }
+}

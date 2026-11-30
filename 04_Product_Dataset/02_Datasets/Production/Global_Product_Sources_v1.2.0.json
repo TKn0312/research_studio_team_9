@@ -1,0 +1,336 @@
+{
+  "dataset_metadata": {
+    "dataset_version": "1.2.0",
+    "record_count": 22
+  },
+  "sources": [
+    {
+      "source_id": "SRC_UNILIN_TDS",
+      "publisher": "UNILIN Insulation",
+      "document": "UTHERM Wall A technical data sheet",
+      "url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+      "source_type": "manufacturer_datasheet",
+      "supports": [
+        "lambda",
+        "density",
+        "compressive_strength",
+        "tensile_strength",
+        "water_absorption",
+        "reaction_to_fire"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_UNILIN_DOP",
+      "publisher": "UNILIN Insulation",
+      "document": "UTHERM WALL A Declaration of Performance v4",
+      "url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/dops%20all/2020-wall/doc_rb_utherm_wall_a_dop_v4.ashx",
+      "source_type": "manufacturer_declaration_of_performance",
+      "supports": [
+        "declared_lambda",
+        "thermal_resistance_by_thickness",
+        "reaction_to_fire",
+        "compressive_strength"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_UNILIN_PRODUCT",
+      "publisher": "UNILIN Insulation",
+      "document": "UTHERM Wall A official product page",
+      "url": "https://www.unilininsulation.com/en/all-products-lister/Utherm-Wall-A_MSP0000058266",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "product_identity",
+        "material_family",
+        "application",
+        "variant_selector"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_BAUMIT_PROTHERM",
+      "publisher": "Baumit",
+      "document": "Baumit ProTherm official product page",
+      "url": "https://baumit.es/products/sistema-sate/baumit-prosystem/baumit-protherm",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "product_identity",
+        "EPS_classification",
+        "lambda_approx",
+        "density_approx",
+        "reaction_to_fire",
+        "thickness_options",
+        "CS10_classification"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_ROCKWOOL_DUROCK",
+      "publisher": "ROCKWOOL España",
+      "document": "Durock Energy SP official product page",
+      "url": "https://www.rockwool.com/es/productos/durock-energy-sp/",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "lambda",
+        "density_description",
+        "reaction_to_fire",
+        "compressive_strength",
+        "point_load"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_PLACO_BA13_TDS",
+      "publisher": "Saint-Gobain Placo Ibérica",
+      "document": "PLACO BA 13 1200 technical data sheet",
+      "url": "https://www.placo.es/documents/array/ft-placo-ba-13-1200-es.pdf",
+      "source_type": "manufacturer_datasheet",
+      "supports": [
+        "thickness",
+        "surface_mass",
+        "lambda",
+        "vapour_diffusion_factor",
+        "reaction_to_fire",
+        "flexural_strength"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_PLACO_BA13_PRODUCT",
+      "publisher": "Saint-Gobain Placo Ibérica",
+      "document": "PLACO BA 13 1200 official product page",
+      "url": "https://www.placo.es/Producto/placo-ba-13-1200",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "product_identity",
+        "application"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_DANOSA_DANOPOL",
+      "publisher": "Danosa",
+      "document": "DANOPOL 250 Barrera de Vapor official product page",
+      "url": "https://www.danosa.com/es-es/producto/danopol-250-barrera-de-vapor/",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "thickness",
+        "surface_mass",
+        "density",
+        "sd_value",
+        "recycled_content",
+        "application"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_AGTECNO3_TECNOARCILLA24",
+      "publisher": "AG Tecno-3",
+      "document": "Tecnoarcilla 24",
+      "url": "https://www.ladrillostecno3.com/productos/ladrillo-bloque-ceramico-tecno-arcilla-24/",
+      "source_type": "official product technical page",
+      "supports": [
+        "dimensions 300x190x240mm",
+        "equivalent wall conductivity 0.221 W/mK",
+        "wall resistance 1.070 m²K/W",
+        "normalised compressive strength 10 MPa",
+        "Euroclass A1",
+        "density value reported as acoustic density D1 770 kg/m³"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_SIKA_MW040",
+      "publisher": "Sika",
+      "document": "Sikatherm MW 040 F MD Perimeter",
+      "url": "https://esp.sika.com/es/construccion/acabados/soluciones-para-fachadas/sistema-de-aislamientotermicoporelexteriorsate/paneles-aislamientotermico/sikatherm-mw-040fmdperimeter.html",
+      "source_type": "official product page / technical data",
+      "supports": [
+        "lambda 0.037 W/mK",
+        "20mm R0.50; 30mm R0.80",
+        "compressive >=40kPa",
+        "TR >=15kPa",
+        "mu 1",
+        "Euroclass A1",
+        "declared system component list"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_K5_ACERMI",
+      "publisher": "ACERMI",
+      "document": "Certificate 10/089/605/11 — Kooltherm K5 FR",
+      "url": "https://www.acermi.com/en/certified-insulation-products/certificate/10-089-605-11/",
+      "source_type": "certification_certificate",
+      "supports": [
+        "lambda by thickness",
+        "R by thickness",
+        "compressive strength",
+        "reaction to fire"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_SOPRA_TDS",
+      "publisher": "SOPREMA",
+      "document": "SOPRA XPS 500 technical datasheet",
+      "url": "https://www.aisal.es/wp-content/uploads/2023/06/TDS_INSES0103.h.ES_SOPRA-XPS-500.pdf",
+      "source_type": "manufacturer_datasheet",
+      "supports": [
+        "lambda by thickness",
+        "compressive strength",
+        "R by thickness"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_RECTICEL_GP",
+      "publisher": "Recticel Insulation",
+      "document": "Eurothane GP technical datasheet and product page",
+      "url": "https://www.recticelinsulation.com/en-gb/product/eurothane-gp",
+      "source_type": "manufacturer_product_page_and_datasheet",
+      "supports": [
+        "lambda",
+        "compressive strength",
+        "fire class",
+        "R by thickness"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_IKO_ALU",
+      "publisher": "IKO",
+      "document": "IKO enertherm ALU official product page",
+      "url": "https://eu.iko.com/en/product/insulation/iko-enertherm-alu/",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "lambda",
+        "density",
+        "compressive strength",
+        "vapour resistance",
+        "fire class",
+        "applications"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_KNAUF_FKD",
+      "publisher": "Knauf",
+      "document": "FKD-S Thermal technical datasheet (February 2024)",
+      "url": "https://s7g10.scene7.com/is/content/knauf/fkd-sthermal-en-202402pdf",
+      "source_type": "manufacturer_datasheet",
+      "supports": [
+        "lambda",
+        "fire class",
+        "compressive strength",
+        "tensile strength",
+        "thickness and R table"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_ROCKWOOL_FRONTROCK",
+      "publisher": "ROCKWOOL",
+      "document": "Frontrock S technical datasheet",
+      "url": "https://d-cdn.rockwool.com/syssiteassets/rw-sk/dokumenty/technicke-listy/frontrock-s.pdf?f=20250610081729",
+      "source_type": "manufacturer_datasheet",
+      "supports": [
+        "lambda by thickness",
+        "fire class",
+        "compressive strength",
+        "tensile strength",
+        "vapour resistance"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_HH_CELCON",
+      "publisher": "H+H",
+      "document": "Celcon Blocks official product page",
+      "url": "https://www.hhcelcon.co.uk/products-applications/products/celcon-blocks",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "grade-specific lambda",
+        "density",
+        "compressive strength",
+        "fire class",
+        "applications"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_KNAUF_DIAMANT",
+      "publisher": "Knauf",
+      "document": "Diamant technical datasheet",
+      "url": "https://knauf.com/api/download-center/v1/assets/cbd1dc29-b8c1-4621-bb70-f5be79a3c91b?country=es&download=true",
+      "source_type": "manufacturer_datasheet",
+      "supports": [
+        "lambda",
+        "density",
+        "vapour resistance",
+        "fire class",
+        "thickness"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_PROMAT_MASTERBOARD",
+      "publisher": "Promat",
+      "document": "MASTERBOARD official product page",
+      "url": "https://www.promat.com/en-gb/construction/products-systems/products/renovation-retrofit/promat-masterboard/",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "lambda",
+        "fire class",
+        "mechanical properties",
+        "applications"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_JACKON_PLUS300",
+      "publisher": "JACKON Insulation",
+      "document": "JACKODUR Plus 300 Standard SF official product page",
+      "url": "https://www.jackon-insulation.com/products/detail/jackodur-plus-300-standard-sf",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "lambda",
+        "compressive strength",
+        "thickness range",
+        "applications"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_PROCLIMA_INTELLO",
+      "publisher": "pro clima",
+      "document": "INTELLO technical specifications",
+      "url": "https://www.proclima.com/products/internal-sealing/intello/technical-specs",
+      "source_type": "manufacturer_technical_specs",
+      "supports": [
+        "thickness",
+        "surface mass",
+        "sd value",
+        "reaction to fire",
+        "applications"
+      ],
+      "accessed": "2026-11-16"
+    },
+    {
+      "source_id": "SRC_PROMAT_LS",
+      "publisher": "Promat",
+      "document": "PROMATECT-LS official product page",
+      "url": "https://www.promat.com/en-gb/construction/products-systems/products/renovation-retrofit/promatect-ls/",
+      "source_type": "manufacturer_product_page",
+      "supports": [
+        "lambda",
+        "density",
+        "vapour resistance",
+        "fire class",
+        "compressive strength"
+      ],
+      "accessed": "2026-11-16"
+    }
+  ]
+}

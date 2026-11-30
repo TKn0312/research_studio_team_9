@@ -1,0 +1,65 @@
+{
+  "dataset_version": "1.2.0",
+  "assemblies": [
+    {
+      "assembly_id": "ASM_A01",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.17089847182600554,
+      "notes": "Simplified 1D academic assembly; product use and fixings must be checked. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A02",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.24945895138768975,
+      "notes": "Simplified 1D academic assembly; EPS product suitability depends on system. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A03",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.24020470968924001,
+      "notes": "ETICS board; assembly is conceptual and system compatibility is not certified. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A04",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.23545204662163605,
+      "notes": "Use 100mm variant; XPS application suitability for this wall build-up must be checked. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A05",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.17089847182600554,
+      "notes": "K5 FR is certified for mechanically fixed facade use; this is a simplified thermal stack only. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A06",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.17089847182600554,
+      "notes": "Product page lists framed walls; detailed build-up and fixing are not validated. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A07",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.17089847182600554,
+      "notes": "Product is declared for wall applications; assembly system is not certified. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A08",
+      "status": "calculated_1d_simplified",
+      "U_value_W_m2K": 0.24020470968924001,
+      "notes": "Use thickness-range lambda 0.035; ETICS board system compatibility not validated. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A09",
+      "status": "not_ready_for_1d_calculation",
+      "U_value_W_m2K": null,
+      "notes": "Air cavity needs an appropriate standardised resistance model and membrane conductivity is unreported; no invented values."
+    },
+    {
+      "assembly_id": "ASM_A10",
+      "status": "not_ready_for_1d_calculation",
+      "U_value_W_m2K": null,
+      "notes": "Membrane is not a thermal insulation layer; full assembly context and placement are not defined."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "objectives": [
+    {
+      "name": "UValue_Wm2K",
+      "direction": "minimize",
+      "unit": "W/(m2 K)",
+      "status": "available_for_77_current_records",
+      "label_origin": "ThermalEngine deterministic calculation"
+    },
+    {
+      "name": "GWP_A1_A3_kgCO2e",
+      "direction": "minimize",
+      "unit": "kg CO2e per declared unit",
+      "status": "pending_product_specific_EPD_extraction",
+      "must_record": [
+        "EPD registration",
+        "declared unit",
+        "modules",
+        "geography",
+        "validity",
+        "product scope"
+      ]
+    },
+    {
+      "name": "Cost_EUR",
+      "direction": "minimize",
+      "unit": "EUR per declared unit",
+      "status": "pending_supplier_quote_or_catalogue_price",
+      "must_record": [
+        "price date",
+        "country",
+        "currency",
+        "tax status",
+        "unit",
+        "supplier"
+      ]
+    },
+    {
+      "name": "AssemblyThicknessMm",
+      "direction": "minimize_or_constrain",
+      "unit": "mm",
+      "status": "available_for_current_assemblies"
+    },
+    {
+      "name": "CompressiveStrength",
+      "direction": "constraint_or_secondary_objective",
+      "unit": "kPa or MPa",
+      "status": "product_dependent; retain native unit and test condition"
+    },
+    {
+      "name": "ReactionToFire",
+      "direction": "constraint",
+      "unit": "classification",
+      "status": "categorical; not a numeric objective"
+    },
+    {
+      "name": "WaterAbsorption",
+      "direction": "constraint",
+      "unit": "percent or declared class",
+      "status": "product_dependent"
+    },
+    {
+      "name": "AcousticRw",
+      "direction": "maximize_or_constraint",
+      "unit": "dB",
+      "status": "assembly-level evidence required; not inferred from single product"
+    },
+    {
+      "name": "FireResistanceMinutes",
+      "direction": "constraint",
+      "unit": "minutes",
+      "status": "assembly/system test evidence required; never infer from reaction-to-fire"
+    }
+  ],
+  "rules": [
+    "Feasibility filtering precedes Pareto ranking.",
+    "Do not calculate carbon from generic material factors when product-specific EPD data is required.",
+    "Do not combine EPD declared units without conversion based on verified density, thickness, coverage and scope.",
+    "Do not treat product reaction-to-fire classification as assembly fire resistance.",
+    "Unknown values remain null; a candidate with missing required objective data is not Pareto-ranked."
+  ]
+}

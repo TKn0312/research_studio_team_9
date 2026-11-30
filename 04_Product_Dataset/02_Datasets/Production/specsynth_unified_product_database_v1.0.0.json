@@ -1,0 +1,1288 @@
+{
+  "dataset_metadata": {
+    "dataset_name": "SpecSynth Unified Product Database",
+    "schema_version": "1.1.0",
+    "dataset_version": "production-1.0.0",
+    "created_for": "M01 Product Intelligence and M03 Building Performance / assembly generation",
+    "created_at": "2026-11-15",
+    "last_updated": "2026-11-15",
+    "unit_system": "SI",
+    "default_currency": "EUR",
+    "dataset_type": "production",
+    "source_dataset": "specsynth_verified_open_products_v1.1.0",
+    "change_log": [
+      "Initial controlled promotion of seven product records from the verified open product catalogue.",
+      "Manufacturer-declared and calculated values retain their distinct status and evidence references.",
+      "Thickness options are retained as family variants and are not independent ML training samples.",
+      "No product was marked eligible for ML training or optimisation; assembly compatibility remains unverified."
+    ],
+    "notes": [
+      "Null means unknown or not supplied, never zero.",
+      "Product-level properties are separate from assembly-level outcomes such as wall U-value.",
+      "Source verification is not independent laboratory testing.",
+      "Calculated values retain their method and source provenance.",
+      "Family-level records and thickness variants are catalogue inputs, not supervised ML examples."
+    ]
+  },
+  "products": [
+    {
+      "identification": {
+        "product_id": "UNILIN_UTHERM_WALL_A",
+        "manufacturer": "UNILIN Insulation",
+        "product_name": "UTHERM Wall A",
+        "product_code": null,
+        "variant": null,
+        "description": "Product and listed thickness variants are supported by manufacturer-published data.",
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "PIR insulation board",
+        "material_family": "PIR",
+        "material_type": "PIR",
+        "applications": [
+          "cavity_walls",
+          "ventilated_facades"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "density_kg_m3": {
+            "value": 32,
+            "unit": "kg/m³",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_UNILIN_TDS"
+            ],
+            "method": null,
+            "conditions": "±3 kg/m³"
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.022,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_UNILIN_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "moisture": {
+          "water_absorption_long_term_percent": {
+            "value": 2,
+            "unit": "% maximum",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_UNILIN_TDS"
+            ],
+            "method": null,
+            "conditions": "WL(T)2 < 2%"
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "D-s2,d0",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_UNILIN_DOP"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 150,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_UNILIN_TDS"
+            ],
+            "method": null,
+            "conditions": "CS(10/Y)150"
+          },
+          "tensile_strength_perpendicular_kPa": {
+            "value": 80,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_UNILIN_TDS"
+            ],
+            "method": null,
+            "conditions": "TR80"
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_40MM",
+          "thickness_mm": 40,
+          "declared_thermal_resistance_m2K_W": 1.8,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_50MM",
+          "thickness_mm": 50,
+          "declared_thermal_resistance_m2K_W": 2.25,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_60MM",
+          "thickness_mm": 60,
+          "declared_thermal_resistance_m2K_W": 2.7,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_70MM",
+          "thickness_mm": 70,
+          "declared_thermal_resistance_m2K_W": 3.15,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_80MM",
+          "thickness_mm": 80,
+          "declared_thermal_resistance_m2K_W": 3.6,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_90MM",
+          "thickness_mm": 90,
+          "declared_thermal_resistance_m2K_W": 4.05,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_100MM",
+          "thickness_mm": 100,
+          "declared_thermal_resistance_m2K_W": 4.5,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_110MM",
+          "thickness_mm": 110,
+          "declared_thermal_resistance_m2K_W": 5.0,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_120MM",
+          "thickness_mm": 120,
+          "declared_thermal_resistance_m2K_W": 5.45,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_140MM",
+          "thickness_mm": 140,
+          "declared_thermal_resistance_m2K_W": 6.35,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "UNILIN_UTHERM_WALL_A_160MM",
+          "thickness_mm": 160,
+          "declared_thermal_resistance_m2K_W": 7.25,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://www.unilininsulation.com/en/all-products-lister/Utherm-Wall-A_MSP0000058266",
+        "technical_datasheet_url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+        "declaration_of_performance_url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/dops%20all/2020-wall/doc_rb_utherm_wall_a_dop_v4.ashx",
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+          "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/dops%20all/2020-wall/doc_rb_utherm_wall_a_dop_v4.ashx",
+          "https://www.unilininsulation.com/en/all-products-lister/Utherm-Wall-A_MSP0000058266"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_UNILIN_TDS",
+            "source_type": "manufacturer_datasheet",
+            "source_title": "UTHERM Wall A technical data sheet",
+            "source_url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "lambda",
+              "density",
+              "compressive_strength",
+              "tensile_strength",
+              "water_absorption",
+              "reaction_to_fire"
+            ],
+            "notes": null
+          },
+          {
+            "evidence_id": "SRC_UNILIN_DOP",
+            "source_type": "declaration_of_performance",
+            "source_title": "UTHERM WALL A Declaration of Performance v4",
+            "source_url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/dops%20all/2020-wall/doc_rb_utherm_wall_a_dop_v4.ashx",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "declared_lambda",
+              "thermal_resistance_by_thickness",
+              "reaction_to_fire",
+              "compressive_strength"
+            ],
+            "notes": null
+          },
+          {
+            "evidence_id": "SRC_UNILIN_PRODUCT",
+            "source_type": "manufacturer_webpage",
+            "source_title": "UTHERM Wall A official product page",
+            "source_url": "https://www.unilininsulation.com/en/all-products-lister/Utherm-Wall-A_MSP0000058266",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "product_identity",
+              "material_family",
+              "application",
+              "variant_selector"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "product_family",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": [
+        "UNILIN_UTHERM_WALL_A_40MM",
+        "UNILIN_UTHERM_WALL_A_50MM",
+        "UNILIN_UTHERM_WALL_A_60MM",
+        "UNILIN_UTHERM_WALL_A_70MM",
+        "UNILIN_UTHERM_WALL_A_80MM",
+        "UNILIN_UTHERM_WALL_A_90MM",
+        "UNILIN_UTHERM_WALL_A_100MM",
+        "UNILIN_UTHERM_WALL_A_110MM",
+        "UNILIN_UTHERM_WALL_A_120MM",
+        "UNILIN_UTHERM_WALL_A_140MM",
+        "UNILIN_UTHERM_WALL_A_160MM"
+      ]
+    },
+    {
+      "identification": {
+        "product_id": "BAUMIT_PROTHERM_EPS",
+        "manufacturer": "Baumit",
+        "product_name": "Baumit ProTherm",
+        "product_code": null,
+        "variant": null,
+        "description": "Thickness options and approximate product properties are listed on the official product page. R-values are calculated as thickness/lambda and are not manufacturer-declared.",
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "EPS facade insulation board",
+        "material_family": "EPS",
+        "material_type": "EPS",
+        "applications": [
+          "facade_ETICS"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "density_kg_m3": {
+            "value": 16,
+            "unit": "kg/m³",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_BAUMIT_PROTHERM"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_approximate."
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.037,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_BAUMIT_PROTHERM"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_approximate."
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "E",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_BAUMIT_PROTHERM"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 70,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_BAUMIT_PROTHERM"
+            ],
+            "method": null,
+            "conditions": "CS(10)70 in the published designation; Source status: manufacturer_declared_classification."
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_20MM",
+          "thickness_mm": 20,
+          "declared_thermal_resistance_m2K_W": 0.541,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_40MM",
+          "thickness_mm": 40,
+          "declared_thermal_resistance_m2K_W": 1.081,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_60MM",
+          "thickness_mm": 60,
+          "declared_thermal_resistance_m2K_W": 1.622,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_80MM",
+          "thickness_mm": 80,
+          "declared_thermal_resistance_m2K_W": 2.162,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_100MM",
+          "thickness_mm": 100,
+          "declared_thermal_resistance_m2K_W": 2.703,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_120MM",
+          "thickness_mm": 120,
+          "declared_thermal_resistance_m2K_W": 3.243,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_140MM",
+          "thickness_mm": 140,
+          "declared_thermal_resistance_m2K_W": 3.784,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_160MM",
+          "thickness_mm": 160,
+          "declared_thermal_resistance_m2K_W": 4.324,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_180MM",
+          "thickness_mm": 180,
+          "declared_thermal_resistance_m2K_W": 4.865,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        },
+        {
+          "variant_id": "BAUMIT_PROTHERM_EPS_200MM",
+          "thickness_mm": 200,
+          "declared_thermal_resistance_m2K_W": 5.405,
+          "product_code": null,
+          "notes": "R-value calculated from manufacturer-declared conductivity; not manufacturer-declared."
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://baumit.es/products/sistema-sate/baumit-prosystem/baumit-protherm",
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://baumit.es/products/sistema-sate/baumit-prosystem/baumit-protherm"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_BAUMIT_PROTHERM",
+            "source_type": "manufacturer_webpage",
+            "source_title": "Baumit ProTherm official product page",
+            "source_url": "https://baumit.es/products/sistema-sate/baumit-prosystem/baumit-protherm",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "product_identity",
+              "EPS_classification",
+              "lambda_approx",
+              "density_approx",
+              "reaction_to_fire",
+              "thickness_options",
+              "CS10_classification"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "product_family",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": [
+        "BAUMIT_PROTHERM_EPS_20MM",
+        "BAUMIT_PROTHERM_EPS_40MM",
+        "BAUMIT_PROTHERM_EPS_60MM",
+        "BAUMIT_PROTHERM_EPS_80MM",
+        "BAUMIT_PROTHERM_EPS_100MM",
+        "BAUMIT_PROTHERM_EPS_120MM",
+        "BAUMIT_PROTHERM_EPS_140MM",
+        "BAUMIT_PROTHERM_EPS_160MM",
+        "BAUMIT_PROTHERM_EPS_180MM",
+        "BAUMIT_PROTHERM_EPS_200MM"
+      ]
+    },
+    {
+      "identification": {
+        "product_id": "ROCKWOOL_DUROCK_ENERGY_SP",
+        "manufacturer": "ROCKWOOL",
+        "product_name": "Durock Energy SP",
+        "product_code": null,
+        "variant": null,
+        "description": "Manufacturer product page publishes declared properties. Variant thickness table was not captured in this dataset, so it is not yet used by the variant-level ranker.",
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Dual-density stone wool facade insulation board",
+        "material_family": "Stone wool",
+        "material_type": "Stone wool",
+        "applications": [
+          "facade_insulation"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "density_kg_m3": {
+            "value": null,
+            "unit": "kg/m³",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_ROCKWOOL_DUROCK"
+            ],
+            "method": null,
+            "conditions": "180–100 kg/m³ dual density; retain as a range/layer description, not a single density.; Source status: manufacturer_declared_range_not_normalised."
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.037,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_ROCKWOOL_DUROCK"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "A1",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_ROCKWOOL_DUROCK"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 30,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_ROCKWOOL_DUROCK"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "point_load_N": {
+            "value": 450,
+            "unit": "N",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_ROCKWOOL_DUROCK"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [],
+      "documentation": {
+        "primary_product_url": "https://www.rockwool.com/es/productos/durock-energy-sp/",
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://www.rockwool.com/es/productos/durock-energy-sp/"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_ROCKWOOL_DUROCK",
+            "source_type": "manufacturer_webpage",
+            "source_title": "Durock Energy SP official product page",
+            "source_url": "https://www.rockwool.com/es/productos/durock-energy-sp/",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "lambda",
+              "density_description",
+              "reaction_to_fire",
+              "compressive_strength",
+              "point_load"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests.",
+          "No thickness variants captured; do not use in variant-level ranking until variant data are added."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "standalone_product",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": []
+    },
+    {
+      "identification": {
+        "product_id": "PLACO_BA13_1200",
+        "manufacturer": "Saint-Gobain Placo Ibérica",
+        "product_name": "PLACO BA 13 1200",
+        "product_code": null,
+        "variant": null,
+        "description": "Interior lining product. Not treated as an exterior weather-facing layer.",
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Gypsum plasterboard",
+        "material_family": "Gypsum board",
+        "material_type": "Gypsum board",
+        "applications": [
+          "interior_lining",
+          "drywall_partitions",
+          "ceilings"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "thickness_mm": {
+            "value": 12.5,
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "surface_mass_kg_m2": {
+            "value": 8.1,
+            "unit": "kg/m²",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.25,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "moisture": {
+          "water_vapour_diffusion_factor_mu": {
+            "value": 10,
+            "unit": "-",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "A2-s1,d0",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "flexural_strength_longitudinal_N": {
+            "value": 550,
+            "unit": "N minimum",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "flexural_strength_transverse_N": {
+            "value": 210,
+            "unit": "N minimum",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_PLACO_BA13_TDS"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "PLACO_BA13_1200_12_5MM",
+          "thickness_mm": 12.5,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://www.placo.es/Producto/placo-ba-13-1200",
+        "technical_datasheet_url": "https://www.placo.es/documents/array/ft-placo-ba-13-1200-es.pdf",
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://www.placo.es/documents/array/ft-placo-ba-13-1200-es.pdf",
+          "https://www.placo.es/Producto/placo-ba-13-1200"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_PLACO_BA13_TDS",
+            "source_type": "manufacturer_datasheet",
+            "source_title": "PLACO BA 13 1200 technical data sheet",
+            "source_url": "https://www.placo.es/documents/array/ft-placo-ba-13-1200-es.pdf",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "thickness",
+              "surface_mass",
+              "lambda",
+              "vapour_diffusion_factor",
+              "reaction_to_fire",
+              "flexural_strength"
+            ],
+            "notes": null
+          },
+          {
+            "evidence_id": "SRC_PLACO_BA13_PRODUCT",
+            "source_type": "manufacturer_webpage",
+            "source_title": "PLACO BA 13 1200 official product page",
+            "source_url": "https://www.placo.es/Producto/placo-ba-13-1200",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "product_identity",
+              "application"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "product_family",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": [
+        "PLACO_BA13_1200_12_5MM"
+      ]
+    },
+    {
+      "identification": {
+        "product_id": "DANOSA_DANOPOL_250_VAPOUR_BARRIER",
+        "manufacturer": "Danosa",
+        "product_name": "DANOPOL 250 Barrera de Vapor",
+        "product_code": null,
+        "variant": null,
+        "description": "Manufacturer states this is primarily used as a vapour barrier, especially in roofing; verify wall-system suitability before assigning it to a wall assembly.",
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "LDPE vapour-control membrane",
+        "material_family": "Polyethylene membrane",
+        "material_type": "Polyethylene membrane",
+        "applications": [
+          "vapour_control",
+          "building_envelope"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "thickness_mm": {
+            "value": 0.25,
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_DANOSA_DANOPOL"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "surface_mass_kg_m2": {
+            "value": 0.23,
+            "unit": "kg/m²",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_DANOSA_DANOPOL"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "density_kg_m3": {
+            "value": 900,
+            "unit": "kg/m³",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_DANOSA_DANOPOL"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "moisture": {
+          "sd_value_m": {
+            "value": 100,
+            "unit": "m",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_DANOSA_DANOPOL"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "recycled_content_percent": {
+            "value": 10,
+            "unit": "%",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_DANOSA_DANOPOL"
+            ],
+            "method": null,
+            "conditions": "Pre-consumer recycled content"
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "DANOSA_DANOPOL_250_0_25MM",
+          "thickness_mm": 0.25,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": "210070",
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://www.danosa.com/es-es/producto/danopol-250-barrera-de-vapor/",
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://www.danosa.com/es-es/producto/danopol-250-barrera-de-vapor/"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_DANOSA_DANOPOL",
+            "source_type": "manufacturer_webpage",
+            "source_title": "DANOPOL 250 Barrera de Vapor official product page",
+            "source_url": "https://www.danosa.com/es-es/producto/danopol-250-barrera-de-vapor/",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "thickness",
+              "surface_mass",
+              "density",
+              "sd_value",
+              "recycled_content",
+              "application"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests.",
+          "Manufacturer-declared primary use is roofing vapour barrier; wall-system suitability must be reviewed before assembly assignment."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "product_family",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": [
+        "DANOSA_DANOPOL_250_0_25MM"
+      ]
+    },
+    {
+      "identification": {
+        "product_id": "AGTECNO3_TECNOARCILLA_24",
+        "manufacturer": "AG Tecno-3",
+        "product_name": "Tecnoarcilla 24",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Vertically perforated fired-clay masonry block",
+        "material_family": "fired_clay_masonry",
+        "material_type": "fired_clay_masonry",
+        "applications": [
+          "protected_masonry",
+          "external_wall_substrate"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "density_kg_m3": {
+            "value": 770,
+            "unit": "kg/m³",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_AGTECNO3_TECNOARCILLA24"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_acoustic_density_D1."
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.221,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_AGTECNO3_TECNOARCILLA24"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_equivalent_wall_value."
+          },
+          "thermal_resistance_m2K_W": {
+            "value": 1.07,
+            "unit": "m²K/W",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_AGTECNO3_TECNOARCILLA24"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_wall_value."
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "A1",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_AGTECNO3_TECNOARCILLA24"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_MPa": {
+            "value": 10,
+            "unit": "MPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_AGTECNO3_TECNOARCILLA24"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_normalised_compressive_strength."
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "AGTECNO3_TECNOARCILLA_24_240MM",
+          "thickness_mm": 240,
+          "declared_thermal_resistance_m2K_W": 1.07,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://www.ladrillostecno3.com/productos/ladrillo-bloque-ceramico-tecno-arcilla-24/",
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://www.ladrillostecno3.com/productos/ladrillo-bloque-ceramico-tecno-arcilla-24/"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_AGTECNO3_TECNOARCILLA24",
+            "source_type": "manufacturer_webpage",
+            "source_title": "Tecnoarcilla 24",
+            "source_url": "https://www.ladrillostecno3.com/productos/ladrillo-bloque-ceramico-tecno-arcilla-24/",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "dimensions 300x190x240mm",
+              "equivalent wall conductivity 0.221 W/mK",
+              "wall resistance 1.070 m²K/W",
+              "normalised compressive strength 10 MPa",
+              "Euroclass A1",
+              "density value reported as acoustic density D1 770 kg/m³"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests.",
+          "Thermal conductivity and resistance refer to equivalent wall values; do not treat as a homogeneous material lambda without checking manufacturer method."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "product_family",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": [
+        "AGTECNO3_TECNOARCILLA_24_240MM"
+      ]
+    },
+    {
+      "identification": {
+        "product_id": "SIKA_SIKATHERM_MW_040_F_MD",
+        "manufacturer": "Sika",
+        "product_name": "Sikatherm MW 040 F MD Perimeter",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Mineral wool ETICS insulation board",
+        "material_family": "stone_wool",
+        "material_type": "stone_wool",
+        "applications": [
+          "ETICS_facade_insulation"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "density_kg_m3": {
+            "value": null,
+            "unit": "kg/m³",
+            "status": "not_provided",
+            "evidence_ids": [
+              "SRC_SIKA_MW040"
+            ],
+            "method": null,
+            "conditions": "Source status: not_reported_as_single_value."
+          },
+          "vapour_diffusion_factor_mu": {
+            "value": 1,
+            "unit": "-",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_SIKA_MW040"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.037,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_SIKA_MW040"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "A1",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_SIKA_MW040"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 40,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_SIKA_MW040"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_sigma10."
+          },
+          "tensile_strength_perpendicular_kPa": {
+            "value": 15,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "SRC_SIKA_MW040"
+            ],
+            "method": null,
+            "conditions": "Source status: manufacturer_declared_TR."
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "SIKA_MW040_20MM",
+          "thickness_mm": 20,
+          "declared_thermal_resistance_m2K_W": 0.5,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "SIKA_MW040_30MM",
+          "thickness_mm": 30,
+          "declared_thermal_resistance_m2K_W": 0.8,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://esp.sika.com/es/construccion/acabados/soluciones-para-fachadas/sistema-de-aislamientotermicoporelexteriorsate/paneles-aislamientotermico/sikatherm-mw-040fmdperimeter.html",
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": [
+          "https://esp.sika.com/es/construccion/acabados/soluciones-para-fachadas/sistema-de-aislamientotermicoporelexteriorsate/paneles-aislamientotermico/sikatherm-mw-040fmdperimeter.html"
+        ]
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "SRC_SIKA_MW040",
+            "source_type": "manufacturer_webpage",
+            "source_title": "Sikatherm MW 040 F MD Perimeter",
+            "source_url": "https://esp.sika.com/es/construccion/acabados/soluciones-para-fachadas/sistema-de-aislamientotermicoporelexteriorsate/paneles-aislamientotermico/sikatherm-mw-040fmdperimeter.html",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "lambda 0.037 W/mK",
+              "20mm R0.50; 30mm R0.80",
+              "compressive >=40kPa",
+              "TR >=15kPa",
+              "mu 1",
+              "Euroclass A1",
+              "declared system component list"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-source verification does not constitute independent laboratory testing.",
+          "Assembly compatibility and complete wall-system performance have not been verified.",
+          "Not an ML training record; assembly-level labels must come from validated simulation or measured tests."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product",
+      "record_type": "product_family",
+      "family_id": null,
+      "parent_product_id": null,
+      "variant_ids": [
+        "SIKA_MW040_20MM",
+        "SIKA_MW040_30MM"
+      ]
+    }
+  ]
+}

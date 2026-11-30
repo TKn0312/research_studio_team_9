@@ -1,0 +1,128 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://specsynth.local/schemas/Global_Products.schema.json",
+ "title": "SpecSynth Global_Products v1.5.0",
+ "type": "object",
+ "required": [
+  "dataset_metadata",
+  "products"
+ ],
+ "properties": {
+  "dataset_metadata": {
+   "type": "object",
+   "required": [
+    "dataset_version",
+    "schema_version"
+   ],
+   "properties": {
+    "dataset_version": {
+     "const": "1.5.0"
+    },
+    "schema_version": {
+     "const": "1.5.0"
+    }
+   }
+  },
+  "products": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "product_id",
+     "manufacturer",
+     "product_name",
+     "material_family",
+     "properties",
+     "source_ids",
+     "data_status"
+    ],
+    "properties": {
+     "product_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_.]+$"
+     },
+     "manufacturer": {
+      "type": "string",
+      "minLength": 1
+     },
+     "product_name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "material_family": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "properties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "value",
+        "unit",
+        "status",
+        "evidence_id"
+       ],
+       "properties": {
+        "status": {
+         "type": "string"
+        },
+        "evidence_id": {
+         "type": "string"
+        },
+        "conditions": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "source_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "data_status": {
+      "enum": [
+       "VERIFIED",
+       "PARTIALLY_VERIFIED",
+       "PRELIMINARY",
+       "COMPUTED"
+      ]
+     },
+     "trade_names": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "record_origin": {
+      "enum": [
+       "legacy_v1.2.0",
+       "new_v1.4.0",
+       "new_v1.5.0"
+      ]
+     },
+     "dataset_version_added": {
+      "type": "string"
+     },
+     "material_category_group": {
+      "enum": [
+       "A_thermal_insulation",
+       "B_masonry",
+       "C_concrete",
+       "D_timber_biobased",
+       "E_boards",
+       "F_envelope",
+       "G_glazing",
+       "H_other"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

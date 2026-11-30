@@ -1,0 +1,1 @@
+EPD-specific validation outputs are written here. A successful structural validation does not mean that EPDs are comparable or that extracted values are correct; it only checks required traceability fields and numeric formatting.

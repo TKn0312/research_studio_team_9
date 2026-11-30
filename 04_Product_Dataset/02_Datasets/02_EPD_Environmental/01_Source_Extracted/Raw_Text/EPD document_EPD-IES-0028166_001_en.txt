@@ -1,0 +1,2542 @@
+\n\n===== PDF PAGE 1 =====\n1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Environmental Product Declaration 
+ 
+of multiple products, based on a representative product, 
+in accordance with ISO 14025:2006 and EN 15804:2012+A2:2019/AC:2021 for: 
+ 
+Core Solutions Products 
+Low density range from Caparroso, ES  
+from 
+ROCKWOOL  A/S 
+ 
+Programme: 
+The International EPD® System, www.environdec.com 
+Programme operator: 
+EPD International AB 
+EPD registration number: 
+IES-0028166:001 
+Version date: 
+2026-05-07 
+Valid until: 
+2031-05-07 
+ 
+An EPD may be updated or depublished if conditions change. To find the latest version of the 
+EPD and to confirm its validity, see www.environdec.com 
+\n\n===== PDF PAGE 2 =====\n 
+2 
+ 
+General information 
+ 
+Programme information  
+Programme: 
+The International EPD® System 
+Address: 
+EPD International AB  
+Box 210 60  
+SE-100 31 Stockholm 
+Sweden 
+Website: 
+www.environdec.com 
+E-mail: 
+support@environdec.com 
+ 
+ 
+Accountabilities for PCR, LCA and independent third-party verification 
+Product Category Rules (PCR) 
+CEN standard EN 15804 serves as the Core Product Category Rules (PCR) 
+Product Category Rules (PCR):  
+Construction products, PCR 2019:14, Version 2.0.1, UN CPC 37990 
+c-PCR-005 Thermal insulation products (EN 16783: 2024) Version: 1.0.0, 2025-04-08 
+PCR review was conducted by: The Technical Committee of the International EPD@ System  
+ 
+Life Cycle Assessment (LCA) 
+LCA practitioners:  
+Alberto Oñoro, ROCKWOOL A/S (alberto.onoro@rockwool.com) 
+Martyna Nowacka, ROCKWOOL A/S (martyna.nowacka@rockwool.com) 
+Paulina Klein, ROCKWOOL A/S (paulina.klein@rockwool.com) 
+ 
+Third-party verification 
+Independent third-party verification of the declaration and data, according to ISO 14025:2006 via: 
+EPD verification by EPD Process Certification* without a pre-verified LCA/EPD tool 
+ 
+Internal auditor: Valentina Bisinella, ROCKWOOL A/S (valentina.bisinella@rockwool.com) 
+ 
+ Third-party verifier:  Bureau Veritas Italia S.p.A is an approved certification body accountable for 
+third-party verification, accreditation number: VV n° 0009 by Accredia. 
+ 
+ 
+*For EPD Process Certification, an accredited certification body certifies and reviews the 
+management process and verifies EPDs published on a regular basis. For details about third-party 
+verification procedure of the EPDs, see GPI. 
+Procedure for follow-up of data during EPD validity involves third party verifier: 
+☒ Yes ☐ No 
+ 
+ 
+ 
+\n\n===== PDF PAGE 3 =====\n 
+3 
+ 
+The EPD owner has the sole ownership, liability, and responsibility for the EPD.  
+ 
+EPDs within the same product category but registered in different EPD programmes, or not 
+compliant with EN 15804, may not be comparable. For two EPDs to be comparable, they shall: 
+• 
+be based on the same PCR (including the same version number) or fully aligned PCRs 
+or versions of PCRs; 
+• 
+cover products with identical functions, technical performances, and use (e.g. identical 
+declared/functional units);  
+• 
+have identical scope in terms of included life-cycle stages (unless the excluded life-cycle 
+stage is demonstrated to be insignificant);  
+• 
+apply identical impact assessment methods (including the same version of characterisation 
+factors); and  
+• 
+be valid at the time of comparison.  
+ 
+For further information about comparability, see EN 15804 and ISO 14025. 
+ 
+Information about EPD owner 
+Owner of the EPD 
+ROCKWOOL A/S 
+Hovedgaden 584C 
+DK-2640 Hedehusene 
+Denmark 
+ 
+Contact 
+Anna Manyes, ROCKWOOL Peninsular S.A.U.  
+Ctra. Zaragoza, Km. 53,5 N121.   
+31380 Caparroso, Navarra, Spain  
+asistencia.tecnica@rockwool.com 
+ 
+Core Solutions contact 
+Gaïma Ngalebaye 
+gaima.ngalebaye@rockwool.com  
+  
+Description of the organisation 
+ROCKWOOL A/S is the holding company representing the ROCKWOOL Group. With approx. 12,000 
+colleagues in 40 countries and sales in more than 120, we are the world leader in stone wool 
+products, from building insulation to acoustic ceilings, external cladding systems to horticultural 
+solutions, engineered fibres for industrial use to insulation for the process industry and marine & 
+offshore.  
+At the ROCKWOOL Group, we are committed to enriching the lives of everyone who experiences 
+our products and services, and to helping customers and communities tackle many of today’s biggest 
+sustainability and development challenges including energy consumption, noise pollution, fire 
+resilience, water scarcity, urban flooding and more. Our product range reflects the diversity of the 
+world’s needs, while supporting our stakeholders in reducing their own carbon footprint. 
+ 
+Product-related or management system-related certifications 
+ISO 14001, ISO 9001, ISO 50001, all referred to the production site. 
+\n\n===== PDF PAGE 4 =====\n 
+4 
+ 
+Product information 
+Product name 
+This EPD covers a range of ROCKWOOL products, destined to the European market. The products 
+are factory made thermal insulation products as defined in EN 16783:2024. This includes areas of 
+application such as ceiling, roof, floor, wall, and perimeter.  
+For this EPD the reference product is “Acurock 231” board, and the EPD includes products with 
+densities ranging from 30 to 75 kg/m3. The Functional Unit is 1 m2 of  Acurock 231 with a thickness of 
+34 mm  and a density of 70 kg/m3 for an RD = 1 m2·K/W.  
+ 
+ 
+Product Name 
+Weight (kg/m2, R=1m2K/W) 
+Acurock 231 
+2,38 
+702K2  
+2,59 
+Acurock 208 
+1,08 
+Acurock 220 
+1,8 
+Acurock 221 
+1,98 
+Fabrock Duo 210  
+2,205 
+PAN ACOU 261 
+1,739 
+PAN MECA 231 
+2,38 
+PCF 231.060  
+2,04 
+Rockcomp 220 
+1,8 
+Rockcomp 223  
+2,1 
+Rockener 231 
+2,38 
+Rockroad 223 Kraft  
+2,1 
+Rockroad 231 
+2,38 
+Spanrock 400 
+2,85 
+ 
+Product identification 
+The product standards that apply are: 
+• 
+EN 13162:2012+A1:2015 Thermal insulation products for buildings – Factory made mineral 
+wool (MW) products – Specification; 
+• 
+EN 14303:2009+A1:2013: Thermal insulation products for building equipment and industrial 
+installations. Factory made mineral wool products.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n\n===== PDF PAGE 5 =====\n 
+5 
+ 
+Product description 
+ROCKWOOL stone wool thermal insulation is a durable and firesafe 
+insulation material that can be used to insulate against heat, cold, 
+fire, vibrations, and noise. ROCKWOOL stone wool is made 
+primarily from abundantly available volcanic rock, an increasing 
+proportion of recycled ROCKWOOL stone wool material and a 
+cured resin binder. Other materials utilised in the production of 
+ROCKWOOL stone wool are wastes, by-products from other 
+industries.  
+ 
+Stone wool is available with different densities and thermal conductivities, and it is used in many 
+applications of everyday life, ranging from roofs, loft, walls, floors, to fire prevention solutions and 
+HVAC systems. The products covered by this declaration are boards designed to provide a non-
+combustible core material for sandwich panels (SWP) and other multi-layer systems. The synthetic 
+resin-bonded stone wool materials described in this declaration are produced in the form of boards 
+for use in building applications in the density range from 30 (included) up to 75 kg/m³. 
+ 
+ROCKWOOL stone wool is a non-combustible material that does not react to fire. Stone wool’s built-
+in fire protection is natural and not dependent on flame retardants. Stone wool withstands 
+temperatures exceeding 1000 degrees Celsius, and retains its fire performance throughout its 
+lifetime. 
+The insulation properties of stone wool are primarily achieved by the immobile air within in the open 
+structure of the product. Therefore, the declared insulation property will remain constant for the 
+declared lifetime of the product. This also allows the product to absorb noise and sound and 
+contribute to a better indoor acoustic climate. 
+ 
+ROCKWOOL stone wool fibres are proven to be safe to manufacture, install and live with. Health and 
+safety installation instructions shall always be followed. ROCKWOOL stone wool fibres comply with 
+the European REACH regulation and do not have any health-related classifications. ROCKWOOL 
+insulation products do not contain flame retardants and blowing agents, and are proven not to have 
+a negative impact on the indoor environment. 
+ 
+Specific characteristics and additional functionalities shall be taken into account when applying the 
+EPDs in the building context: 
+ 
+• 
+Most ROCKWOOL stone wool material is classified as non-combustible (Euroclass A1), the 
+best reaction to fire class according to EN13501-1. 
+• 
+ROCKWOOL stone wool products are often applied because of their acoustic properties. For 
+example, a well-constructed wall using ROCKWOOL stone wool insulation can help comply 
+with acoustic regulation requirements in average building typologies. 
+• 
+ROCKWOOL stone wool products are durable without any ageing of the thermal 
+performance. They are dimensional stable and both water repellent and moisture resistant.  
+ 
+More specific product information can be found on www.rockwool.com or through the local 
+ROCKWOOL sales organizations. Guidance on safe and effective installation could be provided 
+through the local organization. 
+ 
+ROCKWOOL stone wool is endlessly recyclable, meaning that it can be recycled again and again 
+without degrading its quality. 
+\n\n===== PDF PAGE 6 =====\n 
+6 
+ 
+ 
+ROCKWOOL stone wool waste is classified as non-hazardous. ROCKWOOL insulation waste is 
+covered by the non-hazardous entry (17 06 04) in the List of Wastes of the European Waste 
+Catalogue. 
+ 
+Name and location of production site 
+ROCKWOOL Peninsular S.A.U., Carretera Zaragoza, Km. 53, 5 N-121, 31380 Caparroso, Navarra, 
+Spain 
+ 
+UN CPC code 
+37990 Non-metallic mineral products n.e.c. (including mineral wool, expanded mineral materials, 
+worked mica, articles of mica, non-electrical articles of graphite or other carbon and articles of peat). 
+ 
+ 
+\n\n===== PDF PAGE 7 =====\n 
+7 
+ 
+Content declaration 
+The weight of the reference product Acurock 231 is 2,38 kg/m2, with RD =1 m2K/W (see Functional 
+Unit). The materials in the table below represent the quantities needed to produce the Functional 
+Unit. The percentage of binder in the final ROCKWOOL products is on average 0-6%.  
+ 
+Product 
+components 
+Weight % 
+Pre-
+consumer 
+material 
+Weight % 
+Post-
+consumer 
+material 
+Weight % 
+Biogenic 
+material, 
+mass-% of 
+product 
+Biogenic 
+material, kg 
+C/product or 
+declared unit 
+Stones 
+32 
+0 
+0 
+0  
+0 
+Briquettes 
+54 
+43 
+0,2 
+0  
+0 
+Recovered 
+metallurgical 
+slags 
+7,7 
+7,7 
+0 
+0  
+0 
+Binder 
+5,7 
+0 
+0 
+1,3 
+1,20E-02 
+Mineral oil 
+<1 
+0 
+0 
+0 
+0 
+Total 
+100 
+50,7 
+0 
+1,3 
+1,20E-02 
+ 
+ 
+The mass and the content of packaging is:  
+ 
+Packaging 
+materials 
+Weight 
+(kg/kg 
+declared 
+unit) 
+Weight % 
+(versus the 
+product) 
+Pre-consumer 
+material 
+Weight % 
+Biogenic 
+material, 
+mass-% of 
+product 
+Biogenic 
+material, kg 
+C/product or 
+declared unit 
+Wooden 
+pallet 
+5,8E-02 
+90 
+0 
+5,8  
+6,15E-02 
+Cardboard/ 
+paper 
+2,4E-04 
+<1 
+0 
+<1  
+2,41E-04 
+Plastic film 
+6,2E-03 
+10 
+0 
+0  
+0 
+Total 
+6,5E-02 
+100 
+0 
+5,8  
+6,17E-02 
+  
+ 
+ 
+ 
+\n\n===== PDF PAGE 8 =====\n 
+8 
+ 
+ 
+LCA information 
+Functional unit  
+1m2 of ROCKWOOL stone wool 
+insulation with a thermal resistance (R-value) 
+equal to 1 m2K/W  
+Density of reference product 
+70 kg/m3 
+Thickness of reference product 
+34 mm 
+Scope 
+Cradle to Grave and Module D (A + B + C + D) 
+Reference service life 
+≥ 65 years 
+ 
+The intended use of the EPD is to communicate quantified environmental impacts of construction 
+products for application in the assessment of the environmental performance of buildings.  
+The packaging is included in the assessment. 
+ 
+Geographical scope 
+This EPD is intended to be available to the customers of the ROCKWOOL Peninsular S.A.U that 
+receive products produced in the factory of Caparroso, Spain, and utilize these products in the 
+European market. For modules A1 and A2 European data was considered, specific to the 
+geographical location when possible. For the manufacturing module A3 specific data from Spain was 
+used. For the rest of the modules, after the manufacturing stage, European data was considered. 
+ 
+Functional unit  
+This EPD documents the potential environmental impacts of 1m2 of ROCKWOOL® stone wool 
+insulation with a thermal resistance (R-value) equal to 1 m2K/W during its Reference Service Life (RSL). 
+A product of 70 kg/m3 density and a nominal thickness of 34 mm fulfils the declared unit specification 
+and provides a base dataset from which product specific data can be calculated. 
+ 
+Reference service life 
+ROCKWOOL stone wool thermal insulation products are extremely durable and provide effective 
+performance for the lifetime of a building or host structure, with no need to be replaced. The thermal, 
+fire-resistance, and acoustic performance of ROCKWOOL stone wool products, when correctly 
+installed, remain the same at least for a 65 years reference service life or as long as the insulation is 
+part of the building. The RSL is at least 65 years, or as long as the lifetime of the building. 
+ 
+Description of the production process 
+Raw material, mainly volcanic rocks, are melted at around 1500 °C. The molten rock is channelled 
+onto high-speed spinners, injecting air to create the fibres.  
+A binder is added to hold the wool strands together, along with a water-repellent oil. 
+The fibres are then collected and layered on large conveyor belt-type machinery, where the layers 
+are compressed and sent onward to where the wool and binder are cured and later cooled, before 
+being sent to cutting and packaging and then shipping to customers. 
+ 
+\n\n===== PDF PAGE 9 =====\n 
+9 
+ 
+ 
+ 
+EPD system boundary 
+The EPD is “cradle to grave and module D” (A + B + C + D). 
+ 
+Description of system boundary 
+The LCA is performed as a “cradle-to-grave” study, addressing all life cycle stages identified in the 
+EN 15804+A2. All major raw materials, energy, electricity use, and waste are included for all life cycle 
+modules. Use stage B1-7 modules are considered but are not relevant, as there are no activities and 
+no significant environmental impact in the use stage.  
+ 
+The product stage A1-A3 includes:  
+• 
+Provision of preliminary products and energy and relevant upstream processes; 
+• 
+Transporting the raw materials and preliminary materials to the plant; 
+• 
+Production process in the plant including energy inputs and emissions; 
+• 
+Electricity consumption; 
+• 
+Waste processing up to the end-of-waste state or disposal of waste residues, during the 
+production stage; 
+• 
+Production of packaging; 
+• 
+Manufacturing of products and co-product. 
+ 
+In the product system under assessment, the slags, alumina, and ashes are considered by-products 
+from the steel and coal fired electricity production respectively with the application of economic 
+allocation, so their environmental impact is accounted for. 
+Recycled stone wool comes free of environmental burden, as it enters the product system as waste. 
+Recycled fuels also come free of environmental burden, but their transport to the factory is 
+accounted for.  
+During the melting of raw materials pig iron is created in the cupola furnace. Pig iron is a co-product, 
+which is subsequently sold to the market and economic allocation is applied. 
+ 
+\n\n===== PDF PAGE 10 =====\n 
+10 
+ 
+The climate impact (in kg CO2-eq/kWh using the GWP-GHG indicator) of electricity or biogas 
+purchased in the manufacturing process in A3 are 0,039 kg CO2-eq/kWh for the Biomass Renewable 
+Energy Certificates and 0,014 kg CO2-eq/kWh for the Wind Power Renewable Energy Certificates. 
+ 
+Modules A1, A2 and A3 are be declared as an aggregated Module A1-3 
+ 
+The Construction Stage A4-A5 includes: 
+• 
+A4 transport to the building site  
+• 
+A5 installation to the building 
+ 
+The transport in A4 is modelled by volume, as the most conservative approach. The default vehicle 
+is the truck, and all the values are based on annual average delivery data. 
+ 
+Parameter 
+Value 
+Average transport distance 
+495 km 
+Type of vehicle used for transport 
+Truck Euro 6 (20-26 t / 17,3 t payload) 
+Truck capacity utilisation  
+(including 30% empty returns) 
+0,64 
+ 
+In A5 the default installation is assumed to be manual, therefore, no energy consumption or ancillary 
+equipment is needed.  
+The product waste from installation is assumed to be 2% and according to the modularity principle 
+of EN 15804 its impacts are fully allocated to A5. The A5 stage includes also waste processing up to 
+the end-of-waste state or disposal of final residues during the construction process stage and impacts 
+and aspects related to product losses during installation.  
+The waste management scenario for packaging materials has been adjusted to represent waste 
+management shares for recycling and incineration, specific to the European market (EUROSTAT 
+2020). 
+Finally, the A5 module also includes the corresponding end-of-life considerations for packaging. The 
+credits from heat and electricity recovery from incineration, or material recycling from module A5 are 
+attributed to module D. 
+ 
+Parameter 
+Value 
+Auxiliaries 
+0 
+Water consumption 
+0 
+Electricity consumption 
+0 
+Other energy carriers 
+0 
+Material loss 
+2% 
+Cardboard and paper packaging 
+83% recycling, 9%  incineration, 9% landfill 
+Plastic Packaging 
+40% recycling, 37% incineration, 23% landfill 
+Wood packaging 
+32% recycling, 30%  incineration, 38% landfill 
+ 
+ 
+In the use-stage B1-B7, ROCKWOOL stone wool insulation products do not require maintenance 
+(B2), repair (B3), replacement (B4), or refurbishment (B5) during use in standard conditions. They do 
+not use energy (B6) or water (B7) during use of the building related to the building fabric. 
+ 
+ 
+\n\n===== PDF PAGE 11 =====\n 
+11 
+ 
+The End-of-life stage C1-C4 includes:  
+• 
+C1 de-construction, demolition; 
+• 
+C2 transport to waste processing  
+• 
+C3 waste processing for reuse, recovery and/or recycling 
+• 
+C4 disposal  
+ 
+These stages also include provision and all transport, provision of all materials, products and related 
+energy and water use. Manual deconstruction is assumed for C1, therefore no impacts are assigned. 
+The scenario applied for module C2 can be seen in the table below.  
+ 
+Parameter 
+Value 
+Average transport distance to landfill 
+50 km 
+Type of vehicle used for transport 
+Truck Euro 6 (20-26 t / 17,3 t payload) 
+Truck capacity utilisation 
+(including 30% empty returns) 
+0,5 
+ 
+We provide three End-of-Life scenarios: 
+• 
+Baseline, with 3% recycling and 97% landfill; 
+• 
+100% recycling; 
+• 
+100% landfill. 
+ 
+The data used to model the End-of-Life scenarios is provided in the table below, based on PCR 
+2019:14, version 2.0.1. 
+ 
+Process in C1 
+Energy carrier 
+Quantity (kWh/tonne) 
+Demolition/deconstruction of steel, 
+wood, and other materials 
+Diesel 
+1,1 
+Process in C3 
+Energy carrier 
+Quantity (kWh/tonne) 
+Loading and unloading at sorting facility 
+Diesel 
+1,8 
+Mechanical sorting 
+Electricity 
+2,2 
+Crushing, cutting, shredding 
+Diesel 
+1,5 
+Treatment of materials 
+Diesel 
+0,8 
+Process in C4 
+Energy carrier 
+Quantity (kWh/tonne) 
+Compacting of inert construction waste 
+for landfills (including backfilling) 
+Diesel 
+1,6 
+ 
+Module D includes reuse, recovery and/or recycling potentials expressed as net impacts and 
+benefits. Here the credits for the packaging disposal in A5 and the recycling potential of ROCKWOOL 
+material in C are considered.  
+ 
+Time representativeness 
+Plant production data for the complete year 2023 (average over 12 months).  
+The products considered in this EPD are produced in one single manufacturing plant; therefore, 
+variations issue for sites is not relevant.  
+ 
+Database and LCA software used 
+The LCA model, the data aggregation and environmental impacts are calculated with the software 
+LCA for Expert (GaBi) 10.9.0.20 and its content version 2023.2. 
+The impact assessment models and characterization factors used are those indicated in EN 
+15804:2012+A2:2019. 
+ 
+\n\n===== PDF PAGE 12 =====\n 
+12 
+ 
+ 
+Modelling of infrastructure/capital goods 
+Infrastructure and capital goods are in principle not included in the scope of this EPD. Infrastructure 
+and capital goods already present in the background data used for the LCA calculations, and 
+infrastructure involved in the generation of electricity under the control of the EPD owner are 
+included. 
+ 
+Allocation 
+The allocation is made in accordance with the provisions of EN 15804+A2.  
+Production activities, electricity and energy consumption and waste generation are allocated equally 
+among all products from the production site through mass allocation. The environmental impact of 
+co-products coming for example from the steel and electricity plants (e.g. slags, alumina and ashes 
+entering the system as inputs to the manufacturing) is accounted for and economic allocation is 
+applied. Besides stone wool, pig iron is produced during the melting process of raw materials and 
+sold. The iron is considered to be a co-product. Iron as a co-product is allocated by economic value. 
+This is in line with EN15804+A2. 
+ 
+Cut-off criteria 
+All major raw materials and all the essential energy are included. All hazardous materials and 
+substances are considered in the inventory. Data sets within the system boundary are complete and 
+fulfil criteria for the exclusion of inputs and output criteria. All data, materials and energy 
+consumptions have been specified according to the production data and have been considered 
+within the inventory analysis. 
+ 
+ 
+ 
+ 
+\n\n===== PDF PAGE 13 =====\n 
+13 
+ 
+ 
+Process flow diagram 
+ 
+ 
+ 
+Data quality assessment 
+The quality of the data of this specific EPD is assessed as very good and appropriate.  
+Primary data are collected consistently from production site in Caparroso, in the reference year 2023 
+and represents stabilized production over 12 months. 
+Generic data is from LCA FE (GaBi) version 10.9.0.20, database content 2023.2  
+ 
+\n\n===== PDF PAGE 14 =====\n 
+14 
+ 
+ 
+The total share of primary data contributing to the declared GWP-GHG results of modules A1-A3 is 
+provided in the table below. The share for modules A1-A3 is 97,5% of the total A1-A3; primary data, 
+specific from the EPD owner, and secondary data (e.g. based on assumptions or other sources) 
+contribution to the A1-A3 can be found below: 
+ 
+Process 
+Source type 
+Source 
+Reference 
+year 
+Data 
+category 
+Share of 
+primary 
+data, of 
+GWP-GHG 
+results for 
+A1-A3 
+Generation of 
+electricity used in 
+manufacturing of 
+product 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data 
+1,3% 
+Thermal Energy 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data 
+50% 
+Emissions Specific 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data 
+16% 
+Production of Binder 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data, 
+secondary 
+data 
+8% 
+Mining of Stones and 
+Production/extraction 
+of melting Materials 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data, 
+secondary 
+data 
+9% 
+Production of energy 
+Materials for thermal 
+Energy 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data, 
+secondary 
+data 
+11% 
+Transport of Raw 
+Materials 
+Collected 
+Data, 
+Database 
+EPD Owner, 
+Sphera. 
+2023 
+Primary data, 
+secondary 
+data 
+1,7% 
+Total share of primary data, of GWP-GHG results for A1-A3 
+97,5% 
+ 
+The share of primary data is calculated based on GWP-GHG results. It is a simplified indicator for 
+data quality that supports the use of more primary data, to increase the representativeness of and 
+comparability between EPDs. Note that the indicator does not capture all relevant aspects of data 
+quality and is not comparable across product categories 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n\n===== PDF PAGE 15 =====\n 
+15 
+ 
+ 
+Raw material supply 
+Transport 
+Manufacturing 
+Transport 
+Construction installation 
+Use 
+Maintenance 
+Repair 
+Replacement 
+Refurbishment 
+Operational energy use 
+Operational water use 
+De-construction demolition 
+Transport 
+Waste processing 
+Disposal 
+Reuse-Recovery-Recycling potential 
+Module 
+A1 
+A2 
+A3 
+A4 
+A5 
+B1 
+B2 
+B3 
+B4 
+B5 
+B6 
+B7 
+C1 
+C2 
+C3 
+C4 
+D 
+Modules 
+declared 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+X 
+Geography EU 
+ES 
+ES 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+EU 
+Share of 
+primary data 
+>90% 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Variation – 
+products 
+>10% 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Variation – 
+sites 
+0% 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+\n\n===== PDF PAGE 16 =====\n 
+16 
+ 
+Results of the environmental 
+performance indicators 
+The results are calculated for the Functional Unit of 1m2 of Acurock 231 with density of 70 kg/m3 and 
+thickness 39 mm for R=1 m2K/W.  
+Scaling factors can be used to calculate results for other products included in this EPD, by multiplying 
+the scaling factor with the respective results per impact category and module. 
+ 
+Core Environmental Impact indicators according to EN 15804 
+ 
+ 
+ 
+Results per declared unit 
+Indicator 
+Unit 
+A1-A3 
+A4 
+A5 
+B1–B7 
+C1 
+C2 
+C3 
+C4 
+D 
+GWP-total 
+kg CO2 eq. 
+2,14E+00 
+1,24E-01 
+3,05E-01 
+0,00E+00 
+6,75E-05 
+7,57E-03 
+5,87E-05 
+7,89E-02 
+-1,16E-01 
+GWP-fossil 
+kg CO2 eq. 
+2,41E+00 
+1,23E-01 
+7,64E-02 
+0,00E+00 
+1,06E-04 
+7,50E-03 
+6,25E-05 
+3,45E-02 
+-4,21E-02 
+GWP-biogenic 
+kg CO2 eq. 
+-2,72E-01 
+0,00E+00 
+2,28E-01 
+0,00E+00 
+4,54E-05 
+0,00E+00 
+1,36E-03 
+4,41E-02 
+-7,43E-02 
+GWP-LULUC 
+kg CO2 eq. 
+1,32E-03 
+1,14E-03 
+6,02E-05 
+0,00E+00 
+7,06E-06 
+6,95E-05 
+7,95E-07 
+1,12E-04 
+-4,55E-05 
+ODP 
+kg CFC 11 eq. 
+4,04E-09 
+1,08E-14 
+1,70E-10 
+0,00E+00 
+6,67E-17 
+6,58E-16 
+9,43E-16 
+2,00E-16 
+-6,14E-14 
+AP 
+mol H+ eq. 
+1,06E-02 
+1,51E-04 
+2,62E-04 
+0,00E+00 
+4,82E-07 
+9,45E-06 
+1,62E-07 
+2,50E-04 
+-1,41E-04 
+EP-freshwater 
+kg P eq. 
+2,38E-05 
+4,47E-07 
+7,10E-07 
+0,00E+00 
+2,78E-09 
+2,73E-08 
+5,00E-10 
+6,13E-08 
+-2,62E-07 
+EP-marine 
+kg N eq. 
+1,57E-03 
+5,16E-05 
+7,38E-05 
+0,00E+00 
+9,92E-08 
+3,28E-06 
+3,70E-08 
+6,45E-05 
+-4,71E-05 
+EP-terrestrial 
+mol N eq. 
+1,40E-02 
+6,24E-04 
+4,71E-04 
+0,00E+00 
+1,33E-06 
+3,95E-05 
+4,19E-07 
+7,10E-04 
+-4,88E-04 
+POCP 
+kg NMVOC eq. 
+4,07E-03 
+1,30E-04 
+1,60E-04 
+0,00E+00 
+3,72E-07 
+8,15E-06 
+1,11E-07 
+1,96E-04 
+-1,38E-04 
+ADP-
+minerals&metals* 
+kg Sb eq. 
+5,48E-07 
+7,97E-09 
+8,61E-09 
+0,00E+00 
+4,95E-11 
+4,88E-10 
+1,34E-11 
+3,35E-09 
+-5,52E-09 
+ADP-fossil* 
+MJ 
+2,12E+01 
+1,67E+00 
+5,84E-01 
+0,00E+00 
+1,04E-02 
+1,02E-01 
+2,23E-03 
+4,74E-01 
+-8,73E-01 
+WDP* 
+m3 
+2,32E-01 
+1,42E-03 
+1,47E-02 
+0,00E+00 
+8,78E-06 
+8,65E-05 
+1,23E-05 
+3,75E-03 
+-1,37E-02 
+Acronyms 
+GWP-fossil = Global Warming Potential fossil fuels; GWP-biogenic = Global Warming Potential biogenic; GWP-luluc = 
+Global Warming Potential land use and land use change; ODP = Depletion potential of the stratospheric ozone layer; AP 
+= Acidification potential, Accumulated Exceedance; EP-freshwater = Eutrophication potential, fraction of nutrients 
+reaching freshwater end compartment; EP-marine = Eutrophication potential, fraction of nutrients reaching marine end 
+compartment; EP-terrestrial = Eutrophication potential, Accumulated Exceedance; POCP = Formation potential of 
+tropospheric ozone; ADP-minerals&metals = Abiotic depletion potential for non-fossil resources; ADP-fossil = Abiotic 
+depletion for fossil resources potential; WDP = Water (user) deprivation potential, deprivation-weighted water 
+consumption 
+ 
+*Disclaimer: The results of this environmental impact indicator shall be used with care as the uncertainties of these results are 
+high or as there is limited experience with the indicator. The estimated impact results are only relative statements, which do not 
+indicate the endpoints of the impact categories, exceeding threshold values, safety margins and/or risks. The results of the end-
+of-life stage (modules C1-C4) should be considered when using the results of the product stage (modules A1-A3). 
+ 
+ 
+Additional mandatory and voluntary impact category indicators 
+ 
+ 
+ 
+Results per declared unit 
+Indicator 
+Unit 
+A1-A3 
+A4 
+A5 
+B1–B7 
+C1 
+C2 
+C3 
+C4 
+D 
+GWP- GHG1 
+kg CO2 eq. 
+2,41E+00 
+1,24E-01 
+7,65E-02 
+0,00E+00 
+1,13E-04 
+7,57E-03 
+6,33E-05 
+3,47E-02 
+-4,22E-02 
+ 
+1This indicator accounts for all greenhouse gases except biogenic carbon dioxide uptake and emissions and biogenic carbon 
+stored in the product. As such, the indicator is identical to GWP-total except that the CF for biogenic CO2 is set to zero. 
+ 
+\n\n===== PDF PAGE 17 =====\n 
+17 
+ 
+Resource use indicators 
+ 
+ 
+ 
+Results per declared unit 
+Indicator 
+Unit 
+A1-A3 
+A4 
+A5 
+B1–B7 
+C1 
+C2 
+C3 
+C4 
+D 
+PERE 
+MJ 
+6,48E+00 
+1,18E-01 
+8,23E-01 
+0,00E+00 
+7,33E-04 
+7,23E-03 
+7,19E-04 
+6,30E-02 
+-1,25E+00 
+PERM 
+MJ 
+3,01E+00 
+0,00E+00 
+-6,70E-01 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+PERT 
+MJ 
+9,49E+00 
+1,18E-01 
+1,53E-01 
+0,00E+00 
+7,33E-04 
+7,23E-03 
+7,19E-04 
+6,30E-02 
+-1,25E+00 
+PENRE 
+MJ 
+2,00E+01 
+1,68E+00 
+7,72E-01 
+0,00E+00 
+1,04E-02 
+1,02E-01 
+2,23E-03 
+4,74E-01 
+-1,25E+00 
+PENRM 
+MJ 
+1,21E+00 
+0,00E+00 
+-2,12E-01 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+PENRT 
+MJ 
+2,12E+01 
+1,68E+00 
+5,60E-01 
+0,00E+00 
+1,04E-02 
+1,02E-01 
+2,23E-03 
+4,74E-01 
+-1,25E+00 
+SM 
+kg 
+5,24E-01 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+-6,43E-02 
+RSF 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+NRSF 
+MJ 
+2,14E+00 
+0,00E+00 
+4,28E-02 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+FW 
+m3 
+7,63E-03 
+1,30E-04 
+3,96E-04 
+0,00E+00 
+8,08E-07 
+7,95E-06 
+6,05E-07 
+1,15E-04 
+-3,02E-04 
+Acronyms 
+PERE = Use of renewable primary energy excluding renewable primary energy resources used as raw materials; PERM = 
+Use of renewable primary energy resources used as raw materials; PERT = Total use of renewable primary energy 
+resources; PENRE = Use of non-renewable primary energy excluding non-renewable primary energy resources used as 
+raw materials; PENRM = Use of non-renewable primary energy resources used as raw materials; PENRT = Total use of 
+non-renewable primary energy re-sources; SM = Use of secondary material; RSF = Use of renewable secondary fuels; 
+NRSF = Use of non-renewable secondary fuels; FW = Use of net fresh water 
+ 
+Note: Option C, accordingly to EN 15804, was used to separate the use of primary energy into energy used as raw material 
+and energy used as energy carrier. 
+ 
+Waste indicators 
+ 
+ 
+Results per declared unit 
+Indicator 
+Unit 
+A1-A3 
+A4 
+A5 
+B1–B7 
+C1 
+C2 
+C3 
+C4 
+D 
+Hazardous waste 
+disposed 
+kg 
+6,26E-07 
+6,19E-12 
+1,25E-08 
+0,00E+00 
+3,84E-14 
+3,78E-13 
+-7,92E-14 
+4,92E-11 
+-3,38E-11 
+Non-hazardous 
+waste disposed 
+kg 
+1,93E-01 
+2,40E-04 
+8,57E-02 
+0,00E+00 
+1,50E-06 
+1,48E-05 
+9,49E-07 
+2,31E+00 
+-6,88E-03 
+Radioactive waste 
+disposed 
+kg 
+1,60E-04 
+2,17E-06 
+9,01E-06 
+0,00E+00 
+1,34E-08 
+1,32E-07 
+1,71E-07 
+4,86E-06 
+-1,17E-05 
+ 
+ 
+Output flow indicators 
+ 
+ 
+Results per declared unit 
+Indicator 
+Unit 
+A1-A3 
+A4 
+A5 
+B1–B7 
+C1 
+C2 
+C3 
+C4 
+D 
+Components for 
+re-use 
+kg 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Material for 
+recycling 
+kg 
+0,00E+00 
+0,00E+00 
+5,08E-02 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+6,43E-02 
+0,00E+00 
+0,00E+00 
+Materials for 
+energy recovery 
+kg 
+0,00E+00 
+0,00E+00 
+4,70E-02 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Exported energy, 
+electricity 
+MJ 
+0,00E+00 
+0,00E+00 
+1,49E-01 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Exported energy, 
+thermal 
+MJ 
+0,00E+00 
+0,00E+00 
+3,14E-01 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+ 
+\n\n===== PDF PAGE 18 =====\n 
+18 
+ 
+Additional impact categories and indicators 
+ 
+ 
+ 
+Results per declared unit 
+Indicator 
+Unit 
+A1-A3 
+A4 
+A5 
+B1–B7 
+C1 
+C2 
+C3 
+C4 
+D 
+PM 
+Disease 
+incidence 
+1,03E-07 
+1,02E-09 
+2,50E-09 
+0,00E+00 
+3,45E-12 
+6,40E-11 
+9,11E-13 
+3,10E-09 
+-1,06E-08 
+IRP 
+kBq U235 
+eq. 
+2,94E-02 
+3,12E-04 
+1,32E-03 
+0,00E+00 
+1,94E-06 
+1,91E-05 
+2,82E-05 
+5,12E-04 
+-2,01E-03 
+ETP - fw 
+CTUe 
+4,35E+00 
+1,18E+00 
+2,44E-01 
+0,00E+00 
+7,30E-03 
+7,18E-02 
+2,96E-04 
+2,70E-01 
+-8,11E-02 
+HTP - c 
+CTUh 
+1,26E-09 
+2,37E-11 
+3,05E-11 
+0,00E+00 
+1,47E-13 
+1,45E-12 
+1,57E-14 
+3,92E-11 
+-1,64E-11 
+HTP - nc 
+CTUh 
+1,02E-08 
+1,05E-09 
+7,27E-10 
+0,00E+00 
+6,50E-12 
+6,40E-11 
+2,50E-13 
+4,14E-09 
+-3,37E-10 
+SQP 
+- 
+6,59E+01 
+6,97E-01 
+1,35E+00 
+0,00E+00 
+4,32E-03 
+4,25E-02 
+4,18E-04 
+9,77E-02 
+-1,44E+01 
+Acronyms 
+PM= Particulate matter emissions; IRP= Ionising radiation, human health; ETP-fw= Ecotoxicity (freshwater); ETP-c= Human 
+toxicity, cancer effects; HTP-nc= Human toxicity, non-cancer effects; SQP= Land use related impacts / soil quality 
+ 
+ 
+ 
+ 
+ 
+\n\n===== PDF PAGE 19 =====\n 
+19 
+ 
+Additional LCA results 
+In addition to the most probable scenario, results from the corresponding 100% scenarios are 
+added in this section. 
+ 
+The results are calculated for the Functional Unit of 1m2 of Acurock 231 with density of 70 kg/m3 
+and thickness 34 mm for R=1 m2K/W.  
+Scaling factors can be used to calculate results for other products included in this EPD, by 
+multiplying the scaling factor with the respective results per impact category and module. 
+100% scenarios 
+ 
+Core Environmental Impact indicators according to EN 15804 
+Results per declared unit 
+ 
+100% RECYCLING 
+100% LANDFILL 
+Indicator 
+Unit 
+C1 
+C2.1 
+C3.1 
+C4.1 
+D.1 
+C2.2 
+C3.2 
+C4.2 
+D.2 
+GWP-total 
+kg CO2 eq. 6,75E-05 
+1,95E-02 
+1,96E-03 
+0,00E+00 
+-1,30E-01 
+7,21E-03 
+0,00E+00 
+8,13E-02 
+-1,16E-01 
+GWP-fossil 
+kg CO2 eq. 1,06E-04 
+1,93E-02 
+2,08E-03 
+0,00E+00 
+-5,52E-02 
+7,14E-03 
+0,00E+00 
+3,56E-02 
+-4,19E-02 
+GWP-biogenic kg CO2 eq. 4,54E-05 
+0,00E+00 
+4,54E-02 
+0,00E+00 
+-7,43E-02 
+0,00E+00 
+0,00E+00 
+4,55E-02 
+-7,43E-02 
+GWP-LULUC 
+kg CO2 eq. 7,06E-06 
+1,79E-04 
+2,65E-05 
+0,00E+00 
+-9,76E-05 
+6,62E-05 
+0,00E+00 
+1,16E-04 
+-4,40E-05 
+ODP 
+kg CFC 11 
+eq. 
+6,67E-17 
+1,69E-15 
+3,14E-14 
+0,00E+00 
+-7,88E-14 
+6,26E-16 
+0,00E+00 
+2,06E-16 
+-6,90E-14 
+AP 
+mol H+ eq. 
+4,82E-07 
+2,43E-05 
+5,41E-06 
+0,00E+00 
+-2,50E-04 
+9,00E-06 
+0,00E+00 
+2,58E-04 
+-1,39E-04 
+EP-freshwater 
+kg P eq. 
+2,78E-09 
+7,04E-08 
+1,67E-08 
+0,00E+00 
+-3,74E-07 
+2,59E-08 
+0,00E+00 
+6,32E-08 
+-2,59E-07 
+EP-marine 
+kg N eq. 
+9,92E-08 
+8,40E-06 
+1,23E-06 
+0,00E+00 
+-9,23E-05 
+3,12E-06 
+0,00E+00 
+6,65E-05 
+-4,57E-05 
+EP-terrestrial 
+mol N eq. 
+1,33E-06 
+1,01E-04 
+1,40E-05 
+0,00E+00 
+-1,00E-03 
+3,76E-05 
+0,00E+00 
+7,32E-04 
+-4,74E-04 
+POCP 
+kg NMVOC 
+eq. 
+3,72E-07 
+2,09E-05 
+3,69E-06 
+0,00E+00 
+-2,67E-04 
+7,76E-06 
+0,00E+00 
+2,02E-04 
+-1,34E-04 
+ADP-
+minerals&metals* kg Sb eq. 
+4,95E-11 
+1,25E-09 
+4,46E-10 
+0,00E+00 
+-8,14E-09 
+4,64E-10 
+0,00E+00 
+3,45E-09 
+-5,45E-09 
+ADP-fossil* 
+MJ 
+1,04E-02 
+2,62E-01 
+7,42E-02 
+0,00E+00 
+-1,02E+00 
+9,71E-02 
+0,00E+00 
+4,89E-01 
+-8,69E-01 
+WDP* 
+m3 
+8,78E-06 
+2,22E-04 
+4,09E-04 
+0,00E+00 
+-1,31E-02 
+8,23E-05 
+0,00E+00 
+3,86E-03 
+-1,29E-02 
+Acronyms 
+GWP-fossil = Global Warming Potential fossil fuels; GWP-biogenic = Global Warming Potential biogenic; GWP-luluc = 
+Global Warming Potential land use and land use change; ODP = Depletion potential of the stratospheric ozone layer; AP = 
+Acidification potential, Accumulated Exceedance; EP-freshwater = Eutrophication potential, fraction of nutrients reaching 
+freshwater end compartment; EP-marine = Eutrophication potential, fraction of nutrients reaching marine end 
+compartment; EP-terrestrial = Eutrophication potential, Accumulated Exceedance; POCP = Formation potential of 
+tropospheric ozone; ADP-minerals&metals = Abiotic depletion potential for non-fossil resources; ADP-fossil = Abiotic 
+depletion for fossil resources potential; WDP = Water (user) deprivation potential, deprivation-weighted water 
+consumption 
+ 
+*Disclaimer: The results of this environmental impact indicator shall be used with care as the uncertainties of these results are 
+high or as there is limited experience with the indicator. The estimated impact results are only relative statements, which do not 
+indicate the endpoints of the impact categories, exceeding threshold values, safety margins and/or risks. The results of the end-
+of-life stage (modules C1-C4) should be considered when using the results of the product stage (modules A1-A3). 
+ 
+ 
+\n\n===== PDF PAGE 20 =====\n 
+20 
+ 
+Resource use indicators 
+Results per declared unit 
+ 
+100 % RECYCLING 
+100% LANDFILL 
+Indicator 
+Unit 
+C1 
+C2.1 
+C3.1 
+C4.1 
+D.1 
+C2.2 
+C3.2 
+C4.2 
+D.2 
+PERE 
+MJ 
+7,33E-04 
+1,86E-02 
+2,40E-02 
+0,00E+00 
+-1,27E+00 
+6,88E-03 
+0,00E+00 
+6,50E-02 
+-1,25E+00 
+PERM 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+PERT 
+MJ 
+7,33E-04 
+1,86E-02 
+2,40E-02 
+0,00E+00 
+-1,27E+00 
+6,88E-03 
+0,00E+00 
+6,50E-02 
+-1,25E+00 
+PENRE 
+MJ 
+1,04E-02 
+2,62E-01 
+7,43E-02 
+0,00E+00 
+-1,02E+00 
+9,73E-02 
+0,00E+00 
+4,89E-01 
+-8,69E-01 
+PENRM 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+PENRT 
+MJ 
+1,04E-02 
+2,62E-01 
+7,43E-02 
+0,00E+00 
+-1,02E+00 
+9,73E-02 
+0,00E+00 
+4,89E-01 
+-8,69E-01 
+SM 
+kg 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+-2,19E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+RSF 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+NRSF 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+FW 
+m3 
+8,08E-07 
+2,04E-05 
+2,02E-05 
+0,00E+00 
+-3,12E-04 
+7,57E-06 
+0,00E+00 
+1,19E-04 
+-2,98E-04 
+Acronyms 
+PERE = Use of renewable primary energy excluding renewable primary energy resources used as raw materials; PERM = 
+Use of renewable primary energy resources used as raw materials; PERT = Total use of renewable primary energy 
+resources; PENRE = Use of non-renewable primary energy excluding non-renewable primary energy resources used as raw 
+materials; PENRM = Use of non-renewable primary energy resources used as raw materials; PENRT = Total use of non-
+renewable primary energy re-sources; SM = Use of secondary material; RSF = Use of renewable secondary fuels; NRSF = 
+Use of non-renewable secondary fuels; FW = Use of net fresh water 
+ 
+Note: Option C, accordingly to EN 15804, was used to separate the use of primary energy into energy used as raw material 
+and energy used as energy carrier. 
+ 
+Waste indicators 
+Results per declared unit 
+ 
+100% RECYCLING 
+100% LANDFIL 
+Indicator 
+Unit 
+C1 
+C2.1 
+C3.1 
+C4.1 
+D.1 
+C2.2 
+C3.2 
+C4.2 
+D.2 
+Hazardous waste 
+disposed 
+kg 
+3,84E-14 
+9,73E-13 
+-2,64E-12 
+0,00E+00 
+-5,69E-09 
+3,59E-13 
+0,00E+00 
+5,07E-11 
+1,36E-10 
+Non-hazardous 
+waste disposed 
+kg 
+1,50E-06 
+3,78E-05 
+3,16E-05 
+0,00E+00 
+-2,25E-01 
+1,40E-05 
+0,00E+00 
+2,38E+00 
+-2,88E-04 
+Radioactive waste 
+disposed 
+kg 
+1,34E-08 
+3,40E-07 
+5,70E-06 
+0,00E+00 
+-1,07E-05 
+1,26E-07 
+0,00E+00 
+5,01E-06 
+-1,23E-05 
+ 
+Output flow indicators 
+Results per declared unit 
+ 
+100% RECYCLING 
+100% LANDFILL 
+Indicator 
+Unit 
+C1 
+C2.1 
+C3.1 
+C4.1 
+D.1 
+C2.2 
+C3.2 
+C4.2 
+D.2 
+Components for re-
+use 
+kg 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Material for 
+recycling 
+kg 
+0,00E+00 
+0,00E+00 
+2,14E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Materials for energy 
+recovery 
+kg 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Exported energy, 
+electricity 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+Exported energy, 
+thermal 
+MJ 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+0,00E+00 
+\n\n===== PDF PAGE 21 =====\n 
+21 
+ 
+ 
+Additional impact categories and indicators 
+Results per declared unit 
+ 
+100% RECYCLING 
+100% LANDFILL 
+Indicator 
+Unit 
+C1 
+C2.1 
+C3.1 
+C4.1 
+D.1 
+C2.2 
+C3.2 
+C4.2 
+D.2 
+PM 
+Disease 
+incidence 
+3,45E-12 
+1,64E-10 
+3,04E-11 
+0,00E+00 
+-1,26E-08 
+6,09E-11 
+0,00E+00 
+3,19E-09 
+-1,05E-08 
+IRP 
+kBq U235 eq. 
+1,94E-06 
+4,90E-05 
+9,41E-04 
+0,00E+00 
+-1,33E-03 
+1,82E-05 
+0,00E+00 
+5,28E-04 
+-2,03E-03 
+ETP - fw 
+CTUe 
+7,30E-03 
+1,85E-01 
+9,88E-03 
+0,00E+00 
+-1,80E-01 
+6,83E-02 
+0,00E+00 
+2,79E-01 
+-7,81E-02 
+HTP - c 
+CTUh 
+1,47E-13 
+3,71E-12 
+5,23E-13 
+0,00E+00 
+-2,14E-11 
+1,38E-12 
+0,00E+00 
+4,04E-11 
+-1,63E-11 
+HTP - nc 
+CTUh 
+6,50E-12 
+1,64E-10 
+8,34E-12 
+0,00E+00 
+-7,64E-10 
+6,09E-11 
+0,00E+00 
+4,27E-09 
+-3,24E-10 
+SQP 
+- 
+4,32E-03 
+1,09E-01 
+1,39E-02 
+0,00E+00 
+-1,45E+01 
+4,05E-02 
+0,00E+00 
+1,01E-01 
+-1,44E+01 
+Acronyms 
+PM= Particulate matter emissions; IRP= Ionising radiation, human health; ETP-fw= Ecotoxicity (freshwater); ETP-
+c= Human toxicity, cancer effects; HTP-nc= Human toxicity, non-cancer effects; SQP= Land use related impacts / 
+soil quality 
+ 
+ 
+ 
+\n\n===== PDF PAGE 22 =====\n 
+22 
+ 
+ 
+Additional environmental information 
+Circularity of ROCKWOOL stone wool 
+ROCKWOOL stone wool is based on stone, one of the most abundant raw materials on the planet1. 
+Although stone is plentiful, it is still important to minimise the use of natural resources. This is 
+especially true in the construction sector, which produces one-third of all waste globally2, much of 
+which ends up in landfill. 
+The vast majority of ROCKWOOL products can be easily removed when a building is renovated or 
+demolished and recycled back into new products – without losing performance.  
+By recycling stone wool, the consumption of primary materials is reduced and replaced by recycled 
+wool, and the waste going to landfill is also reduced. 
+ROCKWOOL Peninsular is progressively implementing the Rockcycle® service to take back and 
+recycle stone wool cuts and reuse wood pallets. For more information, please visit 
+https://www.rockwool.com/es/documentacion-y-herramientas/servicios/rockcycle/
+ 
+Durability of ROCKWOOL stone wool 
+ROCKWOOL stone wool is durable, and it keeps its shape and thermal performance during the 
+lifecycle of the building and is resistant to both corrosion and mould. Its performance is unaffected 
+by weather, humidity, or temperature changes – and needs no technical supervision or maintenance 
+throughout the building’s lifetime. 
+The thermal, fire-resistance, and acoustic performance of ROCKWOOL stone wool products, when 
+correctly installed, remains the same during the life time of the building.3 
+ 
+ 
+1 TW Dahl, et al. (2011), International Geology Review (Volume 53 Numbers 7–8, June–July 2011) ‘The human impact on 
+natural rock reserves using basalt, anorthosite, and carbonates as raw materials in insulation products’, p. 901 
+2 https://www.bbc.com/future/article/20211215-the-buildings-made-from-rubbish 
+3 FIW, Durability Project Mineral Wool(2016), p.29, Chapter 7 “Conclusions and Outlook” + EN 13162 “Thermal insulation 
+products for buildings - Factory made mineral wool (MW) products -Specification “, paragraph 4.2.7 “Durability characteristics” 
+\n\n===== PDF PAGE 23 =====\n 
+23 
+ 
+Tests from old construction sites show that ROCKWOOL stone wool insulation products have 
+retained their insulation characteristics and properties for more than 65 years.1 
+Disassemblability of ROCKWOOL stone wool 
+ROCKWOOL stone wool products are engineered for easy disassembly, facilitating their removal and 
+re-use or recycling at the end of a building's life.  
+The key aspects of the disassembly process are: 
+• 
+Modular design: ROCKWOOL stone wool is produced in modular formats, such as slabs, 
+panels, or rolls. This modularity means that each piece can be easily removed without the 
+need for extensive demolition work. 
+• 
+Durability: The durability of ROCKWOOL stone wool ensures that it maintains its shape and 
+structural properties, even after long-term use, aiding in the disassembly process. 
+• 
+Accessible placement: stone wool is usually placed in accessible locations within building 
+structures, such as between studs in walls, above ceilings, or under floors. This accessibility 
+means that the insulation can be reached and removed without major structural alterations. 
+The removal of stone wool products can be made using different techniques, depending on the type 
+of installation: 
+• 
+Mechanical Fasteners: Insulation secured with screws, clips, or other mechanical fasteners 
+can be easily unfastened.  
+• 
+Friction Fittings: Insulation that relies on friction to stay in place can be pulled out by hand 
+or with the aid of simple tools. 
+• 
+Sectional Removal: Modular stone wool slabs or panels can be removed section by section. 
+This method minimizes damage to the insulation, preserving its integrity for potential reuse. 
+To guarantee the complete recyclability of stone wool, separation from other materials must be 
+ensured by: 
+• 
+Material Segregation: During the disassembly, insulation is separated from other building 
+materials, such as wood, metal, or drywall.  
+• 
+Contaminant Removal: Any contaminants, such as debris, or residual adhesives, are 
+cleaned off to ensure the stone wool is in a suitable condition for recycling. 
+By designing products that are easy to disassemble, ROCKWOOL not only facilitates the recycling 
+and reuse of insulation materials but also contributes to the broader goals of reducing construction 
+waste and promoting circular economy principles.  
+The disassembly process can ensure that the benefits of ROCKWOOL stone wool extend well beyond 
+the building reference service life. 
+Safety of ROCKWOOL stone wool and information regarding its disposal 
+ROCKWOOL stone wool fibres are proven to be safe to manufacture, install and live with. They 
+comply with the European REACH regulation and do not have any health-related classifications.  
+ROCKWOOL insulation products do not contain flame retardants and blowing agents, and are 
+proven not to have a negative impact on the indoor environment. 
+ 
+ 
+1 Recent studies (Testing done at Danish Technical Institute (DTI) in 2023; FIW, Durability Project Mineral Wool (2016), Chapter 
+4.3 “Roof insulation” Gentofte (Denmark), p. 14) have shown that if we compare the thermal property (lambda value) of our 
+products after more than 65 years of service, the value is still the same. ROCKWOOL products have no aging effect and deliver 
+a constant performance without suffering degradation. 
+\n\n===== PDF PAGE 24 =====\n 
+24 
+ 
+ROCKWOOL stone wool does not contain SVHC or CMR substances (Carcinogen, Mutagen, 
+Reprotoxic) under REACH >0,1%. The products do not contain CLP classified substances >0,1%. 
+The non-hazardous nature of ROCKWOOL stone wool products leads, as regards their disposal, 
+to the attribution of the European Waste Catalog code (EWC) 17 06 04. Compliance with Note Q 
+is guaranteed through the Euceb certificate. 
+ 
+Scaling factors and variability of results 
+ 
+The scaling factors presented in the table below  can be used to estimate the environmental 
+performance indicators for each product in the product group from the LCA results obtained for 
+the representative product.  Some of the products included in this EPD can be delivered with 
+optional facing. For additional information regarding facings, contact 
+asistencia.tecnica@rockwool.com. 
+ 
+ 
+ 
+The variability of results between products included in  this EPD, as reflected by scaling factors, can 
+reach up to 1,45 times the Functional Unit of the reference product, equivalent to 62%. 
+ 
+Product Name 
+Weight 
+(kg/m2, 
+R=1m2K/W) 
+Scaling 
+factor 
+Variability of the 
+results compared to 
+the Functional Unit 
+Acurock 231 
+2,38 
+1 
+ 
+702K2  
+2,59 
+1,09 
+9% 
+Acurock 208 
+1,08 
+0,45 
+-55% 
+Acurock 220 
+1,80 
+0,76 
+-24% 
+Acurock 221 
+1,98 
+0,83 
+-17% 
+Fabrock Duo 210  
+2,21 
+0,93 
+-7% 
+PAN ACOU 261 
+1,74 
+0,73 
+-27% 
+PAN MECA 231 
+2,38 
+1,00 
+0% 
+PCF 231.060  
+2,04 
+0,86 
+-14% 
+Rockcomp 220 
+1,80 
+0,76 
+-24% 
+Rockcomp 223  
+2,10 
+0,88 
+-12% 
+Rockener 231 
+2,38 
+1,00 
+0% 
+Rockroad 223 Kraft  
+2,10 
+0,88 
+-12% 
+Rockroad 231 
+2,38 
+1,00 
+0% 
+Spanrock 400 
+2,85 
+1,20 
+20% 
+ 
+ 
+\n\n===== PDF PAGE 25 =====\n 
+25 
+ 
+ 
+Version history 
+Original version of the EPD published: 2026-05-07 
+ 
+Abbreviations 
+Abbreviation 
+Definition 
+General Abbreviations 
+CEN 
+European Committee for Standardization 
+Ecoinvent 
+Background LCA database referenced (Ecoinvent v3.10) 
+EN 
+European Norm (Standard) 
+EPD 
+Environmental Product Declaration 
+GaBi 
+LCA software (LCA for Expert (GaBi) version referenced 
+GPI 
+General Programme Instructions 
+ISO 
+International Organization for Standardization 
+LCA 
+Life Cycle Assessment 
+LCA FE 
+LCA For Experts (software/database name) 
+PCR 
+Product Category Rules 
+Environmental Impact Indicators (EN 15804) 
+ADP-fossil 
+Abiotic depletion for fossil resources potential 
+ADP-minerals&metals 
+Abiotic depletion potential for non-fossil resources 
+AP 
+Acidification potential, Accumulated Exceedance 
+EP-freshwater 
+Eutrophication potential, fraction of nutrients reaching freshwater end 
+compartment 
+EP-marine 
+Eutrophication potential, fraction of nutrients reaching marine end 
+compartment 
+EP-terrestrial 
+Eutrophication potential, Accumulated Exceedance 
+ETP-c 
+Human toxicity, cancer effects 
+ETP-fw 
+Ecotoxicity (freshwater) 
+FW 
+Use of net fresh water 
+GWP-biogenic 
+Global Warming Potential biogenic 
+GWP-fossil 
+Global Warming Potential fossil fuels 
+GWP-GHG 
+Global Warming Potential – Greenhouse gas 
+GWP-luluc 
+Global Warming Potential land use and land use change 
+HTP-c 
+Human toxicity, cancer effects 
+HTP-nc 
+Human toxicity, non-cancer effects 
+IRP 
+Ionising radiation, human health 
+ODP 
+Depletion potential of the stratospheric ozone layer 
+PM 
+Particulate matter emissions 
+POCP 
+Formation potential of tropospheric ozone 
+SQP 
+Land use related impacts / soil quality 
+WDP 
+Water (user) deprivation potential, deprivation-weighted water consumption 
+\n\n===== PDF PAGE 26 =====\n 
+26 
+ 
+Abbreviation 
+Definition 
+Resource Use Indicators 
+NRSF 
+Use of non-renewable secondary fuels 
+PENRE 
+Use of non-renewable primary energy excluding non-renewable primary energy 
+resources used as raw materials 
+PENRM 
+Use of non-renewable primary energy resources used as raw materials 
+PENRT 
+Total use of non-renewable primary energy re-sources 
+PERE 
+Use of renewable primary energy excluding renewable primary energy 
+resources used as raw materials 
+PERM 
+Use of renewable primary energy resources used as raw materials 
+PERT 
+Total use of renewable primary energy resources 
+RSF 
+Use of renewable secondary fuels 
+SM 
+Use of secondary material 
+Lifecycle Stages / Modules 
+A1 
+Raw material supply 
+A2 
+Transport 
+A3 
+Manufacturing 
+A4 
+Transport to site 
+A5 
+Construction / Installation 
+B1 
+Use 
+B2 
+Maintenance 
+B3 
+Repair 
+B4 
+Replacement 
+B5 
+Refurbishment 
+B6 
+Operational energy use 
+B7 
+Operational water use 
+C1 
+Deconstruction / Demolition 
+C2 
+Transport to waste processing 
+C3 
+Waste processing 
+C4 
+Disposal 
+D 
+Reuse-Recovery-Recycling potential 
+Other Relevant Terms 
+CLP 
+Classification, Labelling and Packaging Regulation 
+CMR 
+Carcinogen, Mutagen, Reprotoxic 
+CTUe 
+Comparative Toxic Unit for ecosystems 
+CTUh 
+Comparative Toxic Unit for humans 
+EU / ES 
+Geographical region codes 
+EUROSTAT 
+Data source used for packaging waste shares 
+EWC 
+European Waste Catalogue 
+FAV 
+Artificial Glass Fibres 
+HVAC 
+Heating, Ventilation and Air Conditioning 
+kBq U235 eq. 
+kilobecquerel Uranium-235 equivalent 
+kg 
+Kilogram 
+\n\n===== PDF PAGE 27 =====\n 
+27 
+ 
+Abbreviation 
+Definition 
+kg C 
+kilogram of Carbon 
+kg CFC 11 eq. 
+kilogram CFC-11 equivalent 
+kg CO2 eq. 
+kilogram Carbon Dioxide equivalent 
+kg N eq. 
+kilogram Nitrogen equivalent 
+kg NMVOC eq. 
+kilogram Non-Methane Volatile Organic Compounds equivalent 
+kg P eq. 
+kilogram Phosphorus equivalent 
+kg Sb eq. 
+kilogram Antimony equivalent 
+kWh 
+Kilowat-hour 
+m2 
+Square meter 
+m3 
+Cubic meter 
+m2K/W 
+Meter Squared Kelvin per Watt 
+MJ 
+Mega Joules 
+MW 
+Mineral wool 
+n.e.c. 
+not elsewhere classified 
+Note Q 
+Regulatory note referenced regarding EWC classification 
+RD 
+Thermal resistance (R-value) 
+REACH 
+Registration, Evaluation, Authorisation and Restriction of Chemicals 
+RSL 
+Reference Service Life 
+SVHC 
+Substances of Very High Concern 
+ 
+ 
+ 
+ 
+ 
+ 
+\n\n===== PDF PAGE 28 =====\n 
+28 
+ 
+References 
+International EPD® System 
+General Programme Instructions of the International EPD® System. Version 5.0.1 
+PCR 2019:14, Version 2.0.1, UN CPC 37990 
+c-PCR-005 Thermal insulation products (EN 16783: 2024) Version 1.0.0, 2025-04-08 
+ 
+LCA FE 
+LCA For Experts: Sphera Solutions GmbH: LCA FE, Version 10.9.0.20, life cycle inventory data 
+documentation content version 2023.2  
+ 
+EN 16783  
+EN 16783:2024. Thermal insulation products - Product category rules (PCR) for factory made and in-
+situ formed products for preparing environmental product declarations. 
+ 
+ISO 21930  
+ISO 21930:2017. Sustainability in buildings and civil engineering works — Core rules for 
+environmental product declarations of construction products and services  
+ 
+ISO 14021  
+ISO 14021:2016. Environmental labels and declarations — Self-declared environmental claims (Type 
+II environmental labelling)  
+ 
+ISO 14025  
+DIN EN ISO 14025:2011. Environmental labels and declarations — Type III environmental declarations 
+— Principles and procedures  
+ 
+EN 15804  
+EN 15804:2012+A2 2019/AC:2021 Sustainability of construction works — Environmental Product 
+Declarations — Core rules for the product category of construction products. 
+ 
+\n\n===== PDF PAGE 29 =====\n 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ROCKWOOL A/S  
+Hovedgaden 584 
+DK-2640 Hedehusene 
+Denmark 
+ 
+ 

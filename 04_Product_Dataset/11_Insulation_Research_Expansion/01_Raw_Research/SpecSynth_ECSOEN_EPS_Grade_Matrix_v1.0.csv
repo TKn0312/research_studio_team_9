@@ -1,0 +1,7 @@
+ECSOEN grade,Average density kg/m3,Declared lambda max W/mK,Compressive stress CS(10) kPa,Bending strength kPa,Reaction to fire
+EPS 50,10.8,0.043,50,75,E
+EPS 70,14.0,0.039,70,115,E
+EPS 80,16.3,0.037,80,125,E
+EPS 100,18.5,0.035,100,150,E
+EPS 150,23.4,0.034,150,200,E
+EPS 200,27.5,0.033,200,250,E

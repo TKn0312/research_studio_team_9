@@ -1,0 +1,1 @@
+Before merging into product/variant master registers, compare all 15 candidates against batches 01–10 and existing master v1.5.0. Kooltherm K5 FR is known to have an existing master-history record and is included for evidence cross-check only; do not automatically create a new product. Review all semantic overlaps before assigning production IDs.

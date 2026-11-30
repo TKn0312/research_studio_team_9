@@ -1,0 +1,27 @@
+{
+  "stage": "Stage 6 controlled optimisation prototype",
+  "algorithm": "NSGA-II-style non-dominated sorting and crowding-distance evolutionary search",
+  "population": 80,
+  "generations": 60,
+  "seed": 42,
+  "pareto_solutions": 80,
+  "feasible_solutions": 80,
+  "objectives": [
+    "minimise U-value",
+    "minimise illustrative embodied carbon",
+    "minimise illustrative cost"
+  ],
+  "decision_variables": [
+    "insulation material archetype",
+    "insulation thickness"
+  ],
+  "constraints": [
+    "wall thickness <= 300 mm",
+    "insulation thickness 40-240 mm in 10 mm increments"
+  ],
+  "critical_limitations": [
+    "Catalogue carbon/cost data is synthetic and illustrative.",
+    "Thermal evaluator is simplified and is NOT the production ThermalEngine.",
+    "Do not use for real product selection, compliance, or design decisions."
+  ]
+}

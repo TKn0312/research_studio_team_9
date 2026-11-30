@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://specsynth.local/schemas/Synthetic_Product_Variants.schema.json",
+ "title": "SpecSynth Synthetic_Product_Variants v1.5.0",
+ "type": "object",
+ "required": [
+  "dataset_metadata",
+  "synthetic_variants"
+ ],
+ "properties": {
+  "dataset_metadata": {
+   "type": "object",
+   "required": [
+    "dataset_version",
+    "schema_version"
+   ],
+   "properties": {
+    "dataset_version": {
+     "const": "1.5.0"
+    },
+    "schema_version": {
+     "const": "1.5.0"
+    }
+   }
+  },
+  "synthetic_variants": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "synthetic_variant_id",
+     "archetype_id",
+     "data_status",
+     "synthetic_record",
+     "generation_method"
+    ],
+    "properties": {
+     "synthetic_variant_id": {
+      "type": "string",
+      "pattern": "^SYN_"
+     },
+     "data_status": {
+      "const": "SYNTHETIC"
+     },
+     "synthetic_record": {
+      "const": true
+     }
+    }
+   }
+  }
+ }
+}

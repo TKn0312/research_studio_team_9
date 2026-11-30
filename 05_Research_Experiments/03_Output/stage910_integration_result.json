@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": null,
+  "status": "failed",
+  "message": "[Errno 2] No such file or directory: '..\\\\02_Pipeline\\\\request_27c1b3340ad8436aa98b4251f267c325.json'",
+  "summary": {
+    "candidate_count": 0,
+    "pareto_solution_count": 0
+  },
+  "solutions": [],
+  "provenance": {
+    "engine_invoked": false
+  }
+}

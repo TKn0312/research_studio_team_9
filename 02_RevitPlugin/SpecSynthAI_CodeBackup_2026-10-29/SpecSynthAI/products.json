@@ -1,0 +1,30 @@
+{
+  "products": [
+    {
+      "product_id": "MAGON_MASTER_BASIC_PIR_100",
+      "manufacturer": "Magon",
+      "product_name": "MASTER-BASIC",
+      "category": "PIR insulation board",
+      "thickness_mm": 100,
+      "thermal_conductivity_W_mK": 0.02,
+      "compressive_strength_kPa": 250,
+      "compressive_strength_tolerance_kPa": 50,
+      "reaction_to_fire": "F",
+      "source_url": "https://magon.es/en/products/insulation-boards/",
+      "verification_status": "pending_document_review"
+    },
+    {
+      "product_id": "DEMO_INSULATION_BOARD_100",
+      "manufacturer": "Demo Manufacturer",
+      "product_name": "Demo Insulation Board",
+      "category": "Insulation board",
+      "thickness_mm": 100,
+      "thermal_conductivity_W_mK": 0.028,
+      "compressive_strength_kPa": 150,
+      "compressive_strength_tolerance_kPa": 20,
+      "reaction_to_fire": "Not verified",
+      "source_url": "",
+      "verification_status": "illustrative_demo_data"
+    }
+  ]
+}

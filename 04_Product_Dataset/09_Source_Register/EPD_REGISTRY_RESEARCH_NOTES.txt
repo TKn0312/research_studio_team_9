@@ -1,0 +1,26 @@
+EPD REGISTRY REFERENCES REVIEWED 2026-11-17
+1) ROCKWOOL Core Solutions Products - Low density range from Caparroso, EPD-IES-0028166:001
+   https://www.environdec.com/library/epd28166
+   Registry listing reports valid status, version date 2026-05-07, validity 2031-05-07, Spain/Europe scope.
+2) Knauf Insulation Basic, EPD-IES-0009719:002
+   https://www.environdec.com/library/epd9719
+   Registry listing reports declared unit 1m2 at 120mm, R=3.53 m2K/W, lambda 0.034 W/mK.
+3) Knauf Insulation Board G4.5, EPD-IES-0032779:002
+   https://www.environdec.com/library/epd32779
+   Registry listing identifies valid EPD, version date 2026-08-13, validity 2031-07-27.
+4) Knauf Insulation Mineral Plus ADP-030, EPD-IES-0030972:003
+   https://ps.prod.environdec.com/library/epd30972
+   Registry listing identifies valid EPD, version date 2026-11-10, validity 2031-04-07.
+5) Knauf Insulation TPKD 432, EPD-IES-0015838:002
+   https://www.environdec.com/library/epd15838
+   Registry listing reports declared unit 1m2 at 100mm, R=3.20m2K/W, lambda 0.031W/mK.
+6) Knauf Insulation Offsite Roll 35, EPD-IES-0008857:002
+   https://ps.prod.environdec.com/library/epd8857
+   Registry listing identifies valid EPD, version date 2026-11-10, validity 2031-04-02.
+7) ROCKWOOL Fixrock 035, EPD-IES-0033002:002
+   https://www.environdec.com/library/epd33002
+   Registry listing identifies valid EPD and includes Fixrock 035 in the covered products.
+8) Knauf Insulation EPD hub / product-family directory
+   https://www.knaufinsulation.com/knowledge-centre/environmental-product-declarations-epd
+
+Important: this register captures public registry metadata only. GWP numerical results have intentionally not been populated because the declarations' PDF tables, modules, and declared units must be extracted and harmonised before comparison.

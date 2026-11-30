@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assembly_schema_v1.2.0.json",
+  "title": "SpecSynth Assembly Schema",
+  "type": "object",
+  "required": [
+    "assembly_id",
+    "assembly_name",
+    "layers",
+    "calculation_status"
+  ],
+  "properties": {
+    "assembly_id": {
+      "type": "string"
+    },
+    "assembly_name": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "layer_name",
+          "thickness_mm",
+          "thermal_conductivity_W_mK",
+          "layer_role"
+        ],
+        "properties": {
+          "layer_name": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thickness_mm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "thermal_conductivity_W_mK": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer_role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "calculation_status": {
+      "type": "string"
+    },
+    "calculated_U_value_W_m2K": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

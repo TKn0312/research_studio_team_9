@@ -1,0 +1,50 @@
+{
+  "input_file": "assembly_ml_dataset_v1(1).csv",
+  "rows": 77,
+  "columns": 29,
+  "unique_assembly_families": 7,
+  "unique_insulation_products": 7,
+  "unique_insulation_variants": 77,
+  "duplicate_record_ids": 0,
+  "valid_thermal_calculations": 77,
+  "valid_uvalue_targets": 77,
+  "layer1_conductivity_null_rows": 77,
+  "total_resistance_target_leakage_check": {
+    "relationship": "UValue_Wm2K = 1 / TotalResistanceM2K_W",
+    "max_absolute_error": 2.220446049250313e-16,
+    "decision": "Exclude TotalResistanceM2K_W from predictors."
+  },
+  "family_counts": {
+    "AGTECNO3_TECNOARCILLA_24|KINGSPAN_KOOLTHERM_K5_FR|PLACO_BA13_1200": 24,
+    "AGTECNO3_TECNOARCILLA_24|RECTICEL_EUROTHANE_GP|PLACO_BA13_1200": 16,
+    "AGTECNO3_TECNOARCILLA_24|KNAUF_FKD_S_THERMAL|PLACO_BA13_1200": 13,
+    "AGTECNO3_TECNOARCILLA_24|UNILIN_UTHERM_WALL_A|PLACO_BA13_1200": 11,
+    "AGTECNO3_TECNOARCILLA_24|BAUMIT_PROTHERM_EPS|PLACO_BA13_1200": 10,
+    "AGTECNO3_TECNOARCILLA_24|SIKA_SIKATHERM_MW_040_F_MD|PLACO_BA13_1200": 2,
+    "AGTECNO3_TECNOARCILLA_24|ROCKWOOL_FRONTROCK_S|PLACO_BA13_1200": 1
+  },
+  "insulation_product_counts": {
+    "KINGSPAN_KOOLTHERM_K5_FR": 24,
+    "RECTICEL_EUROTHANE_GP": 16,
+    "KNAUF_FKD_S_THERMAL": 13,
+    "UNILIN_UTHERM_WALL_A": 11,
+    "BAUMIT_PROTHERM_EPS": 10,
+    "SIKA_SIKATHERM_MW_040_F_MD": 2,
+    "ROCKWOOL_FRONTROCK_S": 1
+  },
+  "constant_numeric_columns": [
+    "NumberOfLayers",
+    "MaxConductivityWmK",
+    "Layer1ThicknessMm",
+    "Layer1ConductivityWmK",
+    "Layer3ThicknessMm",
+    "Layer3ConductivityWmK",
+    "QualityWarnings"
+  ],
+  "columns_all_null": [
+    "Layer1ConductivityWmK",
+    "QualityWarnings"
+  ],
+  "target_origin": "ThermalEngine deterministic calculation; not measured building performance",
+  "modeling_readiness": "Exploratory surrogate only. Not a real-world prediction dataset."
+}

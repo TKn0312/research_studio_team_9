@@ -1,0 +1,256 @@
+{
+  "stage": "Group 3 Stage 4 \u2014 ML Model Benchmarking",
+  "seed": 42,
+  "experiment_A": {
+    "method": "5-fold GroupKFold by assembly_group; all preprocessing inside fold pipelines.",
+    "training_data": "Synthetic scenarios only.",
+    "models_tested": [
+      "CatBoost",
+      "MLP",
+      "RandomForest",
+      "XGBoost"
+    ],
+    "feature_sets": {
+      "A_full": [
+        "substrate_resistance_m2k_w",
+        "substrate_thickness_mm",
+        "insulation_thickness_mm",
+        "insulation_lambda_w_mk",
+        "lining_thickness_mm",
+        "lining_lambda_w_mk",
+        "total_thickness_mm"
+      ],
+      "A_compact": [
+        "substrate_resistance_m2k_w",
+        "insulation_thickness_mm",
+        "insulation_lambda_w_mk",
+        "lining_thickness_mm",
+        "lining_lambda_w_mk"
+      ]
+    },
+    "results": [
+      {
+        "experiment": "A_full",
+        "model": "RandomForest",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.009184970638888868,
+        "RMSE": 0.01911811592577145,
+        "R2": 0.9837596384596557,
+        "mean_fold_MAE": 0.00918497063888887,
+        "std_fold_MAE": 0.004997477150551587,
+        "mean_fold_RMSE": 0.016016150261078256
+      },
+      {
+        "experiment": "A_full",
+        "model": "MLP",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.016490410083488675,
+        "RMSE": 0.04065094822312034,
+        "R2": 0.9265745067597793,
+        "mean_fold_MAE": 0.016490410083488675,
+        "std_fold_MAE": 0.014765643120102714,
+        "mean_fold_RMSE": 0.029955114350126814
+      },
+      {
+        "experiment": "A_full",
+        "model": "XGBoost",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.00740633963386284,
+        "RMSE": 0.014515419325947652,
+        "R2": 0.990638085196505,
+        "mean_fold_MAE": 0.00740633963386284,
+        "std_fold_MAE": 0.0033290981541931317,
+        "mean_fold_RMSE": 0.01253312758769185
+      },
+      {
+        "experiment": "A_full",
+        "model": "CatBoost",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.00923152045227685,
+        "RMSE": 0.026110669221868738,
+        "R2": 0.9697070534988638,
+        "mean_fold_MAE": 0.009231520452276851,
+        "std_fold_MAE": 0.009054912211114437,
+        "mean_fold_RMSE": 0.016768968024469328
+      },
+      {
+        "experiment": "A_compact",
+        "model": "RandomForest",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.010358319298611092,
+        "RMSE": 0.019994817257629815,
+        "R2": 0.9822360153044254,
+        "mean_fold_MAE": 0.010358319298611092,
+        "std_fold_MAE": 0.005317719284262851,
+        "mean_fold_RMSE": 0.017091984729531263
+      },
+      {
+        "experiment": "A_compact",
+        "model": "MLP",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.02527867454018259,
+        "RMSE": 0.07867692381385731,
+        "R2": 0.7249572168038525,
+        "mean_fold_MAE": 0.025278674540182594,
+        "std_fold_MAE": 0.03249362901182074,
+        "mean_fold_RMSE": 0.048932381599659555
+      },
+      {
+        "experiment": "A_compact",
+        "model": "XGBoost",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.006997556872654625,
+        "RMSE": 0.015043395570960762,
+        "R2": 0.9899446483531383,
+        "mean_fold_MAE": 0.006997556872654624,
+        "std_fold_MAE": 0.0036956590943172827,
+        "mean_fold_RMSE": 0.01263341075248316
+      },
+      {
+        "experiment": "A_compact",
+        "model": "CatBoost",
+        "records": 720,
+        "assembly_groups": 80,
+        "MAE": 0.010320508715058277,
+        "RMSE": 0.026230690809293907,
+        "R2": 0.9694279213355469,
+        "mean_fold_MAE": 0.010320508715058277,
+        "std_fold_MAE": 0.00888027787399008,
+        "mean_fold_RMSE": 0.018221405862441194
+      }
+    ],
+    "group_leakage_check": "Each fold checks that train and test assembly groups do not overlap."
+  },
+  "experiment_B": {
+    "method": "Fit on all synthetic training records; evaluate separately on ThermalEngine records.",
+    "shared_features": [
+      "insulation_thickness_mm",
+      "total_thickness_mm"
+    ],
+    "ablation_features": [
+      "insulation_thickness_mm"
+    ],
+    "results": [
+      {
+        "experiment": "B_cross_source_shared",
+        "model": "RandomForest",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.049739151492209914,
+        "RMSE": 0.05924553487340454,
+        "R2": 0.7081131958057424,
+        "fit_seconds": 0.3136914999995497,
+        "predict_seconds": 0.03910060000089288
+      },
+      {
+        "experiment": "B_cross_source_shared",
+        "model": "MLP",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.054930618988438054,
+        "RMSE": 0.06510862646419704,
+        "R2": 0.647482826478389,
+        "fit_seconds": 0.27448030000050494,
+        "predict_seconds": 0.0011954000001423992
+      },
+      {
+        "experiment": "B_cross_source_shared",
+        "model": "XGBoost",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.04963398884243125,
+        "RMSE": 0.05889473840016584,
+        "R2": 0.7115595221654962,
+        "fit_seconds": 0.04465100000015809,
+        "predict_seconds": 0.0032298000005539507
+      },
+      {
+        "experiment": "B_cross_source_shared",
+        "model": "CatBoost",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.050243345359446114,
+        "RMSE": 0.060192021243808715,
+        "R2": 0.6987125327853105,
+        "fit_seconds": 0.16109839999990072,
+        "predict_seconds": 0.0009568000004946953
+      },
+      {
+        "experiment": "B_cross_source_insulation_only",
+        "model": "RandomForest",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.11376470983219951,
+        "RMSE": 0.13275242013635144,
+        "R2": -0.4655077067744533,
+        "fit_seconds": 0.323947799999587,
+        "predict_seconds": 0.03708419999929902
+      },
+      {
+        "experiment": "B_cross_source_insulation_only",
+        "model": "MLP",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.12162192859943172,
+        "RMSE": 0.13696268136728726,
+        "R2": -0.5599393438600742,
+        "fit_seconds": 0.26983260000088194,
+        "predict_seconds": 0.0011243999997532228
+      },
+      {
+        "experiment": "B_cross_source_insulation_only",
+        "model": "XGBoost",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.11815183974922026,
+        "RMSE": 0.13858638236560972,
+        "R2": -0.597144935036594,
+        "fit_seconds": 0.03672330000154034,
+        "predict_seconds": 0.0018016999983956339
+      },
+      {
+        "experiment": "B_cross_source_insulation_only",
+        "model": "CatBoost",
+        "train_records": 720,
+        "train_groups": 80,
+        "evaluation_records": 77,
+        "evaluation_groups": 7,
+        "MAE": 0.11365838423466805,
+        "RMSE": 0.13268577896650388,
+        "R2": -0.4640367183789109,
+        "fit_seconds": 0.1241052999994281,
+        "predict_seconds": 0.0007333000012295088
+      }
+    ],
+    "interpretation": "Cross-source transfer to deterministic ThermalEngine calculations; not measured real-world validation."
+  },
+  "optional_model_status": {},
+  "limitations": [
+    "Synthetic labels are simulation outputs; strong scores do not establish real-world building performance.",
+    "Experiment B has 77 evaluation records across only seven ThermalEngine groups; interpret metrics cautiously.",
+    "Experiment B uses only two shared inputs (and one in ablation), so it is a deliberately constrained transfer test.",
+    "MLP convergence and stochasticity can affect results; review warnings and repeat with additional seeds if needed.",
+    "Model metrics are only comparable within the same experiment and feature set."
+  ]
+}

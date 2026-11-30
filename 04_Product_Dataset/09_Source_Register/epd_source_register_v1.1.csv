@@ -1,0 +1,8 @@
+source_id,source_type,title,publisher,registration,local_source_text,pdf_page,source_status,synthetic
+KNAUF_BASIC,Environmental Product Declaration,Basic / Rock Mineral Wool Basic,Knauf Insulation,S-P-09719,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False
+KNAUF_TPKD432,Environmental Product Declaration,TPKD 432,Knauf Insulation,EPD-IES-0015838,EPD document_EPD-IES-0015838_002_en.txt,10,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False
+KNAUF_BOARD_G45,Environmental Product Declaration,Board G4.5,Knauf Insulation,EPD-IES-0032779,EPD document_EPD-IES-0032779_002_en.txt,10,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False
+KNAUF_MINERAL_PLUS_ADP030,Environmental Product Declaration,Mineral Plus ADP-030,Knauf Insulation,EPD-IES-0030972,EPD document_EPD-IES-0030972_003_en.txt,10,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False
+KNAUF_OFFSITE_ROLL35,Environmental Product Declaration,Offsite Roll 35,Knauf Insulation,EPD-IES-0008857,EPD document_EPD-IES-0008857_002_en.txt,10,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False
+ROCKWOOL_CORE_SOLUTIONS,Environmental Product Declaration,Core Solutions Products – Low density range from Caparroso,ROCKWOOL A/S,IES-0028166:001,EPD document_EPD-IES-0028166_001_en.txt,16,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False
+ROCKWOOL_FIXROCK035,Environmental Product Declaration,Fixrock 035,ROCKWOOL A/S,EPD-IES-0033002:002,EPD document_EPD-IES-0033002_002_en.txt,15,SUPPLIED_TEXT_EXTRACTED; ORIGINAL_PDF_VISUAL_QA_PENDING,False

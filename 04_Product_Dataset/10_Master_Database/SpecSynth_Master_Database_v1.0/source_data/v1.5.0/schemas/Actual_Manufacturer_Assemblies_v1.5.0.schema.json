@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "SpecSynth Actual_Manufacturer_Assemblies v1.5.0",
+ "type": "object",
+ "required": [
+  "dataset_metadata",
+  "assemblies"
+ ],
+ "properties": {
+  "dataset_metadata": {
+   "type": "object",
+   "required": [
+    "dataset_version"
+   ],
+   "properties": {
+    "dataset_version": {
+     "const": "1.5.0"
+    }
+   }
+  },
+  "assemblies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "assembly_id",
+     "assembly_class",
+     "manufacturer",
+     "layers",
+     "source_ids",
+     "data_status"
+    ],
+    "properties": {
+     "assembly_id": {
+      "type": "string",
+      "pattern": "^ACT_V15_[A-Z0-9_.]+$"
+     },
+     "assembly_class": {
+      "enum": [
+       "ACTUAL_MANUFACTURER_SYSTEM",
+       "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL"
+      ]
+     },
+     "source_ids": {
+      "type": "array",
+      "minItems": 1
+     },
+     "data_status": {
+      "enum": [
+       "VERIFIED",
+       "PARTIALLY_VERIFIED",
+       "PRELIMINARY"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+  "package": "SpecSynth Master Database",
+  "version": "1.0",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "database_exists",
+      "passed": true,
+      "detail": "/mnt/data/SpecSynth_Master_Database_Integration_v1.1/SpecSynth_Master_Database_v1.0/database/SpecSynth_Master_v1.0.sqlite"
+    },
+    {
+      "check": "foreign_keys",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "count_products",
+      "passed": true,
+      "detail": {
+        "actual": 182,
+        "expected": 182
+      }
+    },
+    {
+      "check": "count_product_variants",
+      "passed": true,
+      "detail": {
+        "actual": 1941,
+        "expected": 1941
+      }
+    },
+    {
+      "check": "count_sources",
+      "passed": true,
+      "detail": {
+        "actual": 150,
+        "expected": 150
+      }
+    },
+    {
+      "check": "count_manufacturer_assemblies",
+      "passed": true,
+      "detail": {
+        "actual": 77,
+        "expected": 77
+      }
+    },
+    {
+      "check": "count_thermal_baseline",
+      "passed": true,
+      "detail": {
+        "actual": 4753,
+        "expected": 4753
+      }
+    },
+    {
+      "check": "count_synthetic_archetypes",
+      "passed": true,
+      "detail": {
+        "actual": 18,
+        "expected": 18
+      }
+    },
+    {
+      "check": "count_synthetic_variants",
+      "passed": true,
+      "detail": {
+        "actual": 216,
+        "expected": 216
+      }
+    },
+    {
+      "check": "count_epd_products",
+      "passed": true,
+      "detail": {
+        "actual": 7,
+        "expected": 7
+      }
+    },
+    {
+      "check": "count_epd_gwp_modules",
+      "passed": true,
+      "detail": {
+        "actual": 63,
+        "expected": 63
+      }
+    },
+    {
+      "check": "count_epd_mapping",
+      "passed": true,
+      "detail": {
+        "actual": 7,
+        "expected": 7
+      }
+    },
+    {
+      "check": "variant_product_references",
+      "passed": true,
+      "detail": {
+        "orphan_variants": 0
+      }
+    },
+    {
+      "check": "epd_partition_separation",
+      "passed": true,
+      "detail": {
+        "accidental_identity_overlap": 0
+      }
+    },
+    {
+      "check": "epd_records_not_auto_promoted",
+      "passed": true,
+      "detail": {
+        "pending_epd_records": 7
+      }
+    }
+  ],
+  "limitations": [
+    "Structural checks only; does not independently verify manufacturer claims or EPD PDF content.",
+    "Thermal baseline is retained as supplied reference data and is not asserted to be recalculated by the production ThermalEngine.",
+    "ML records are copied from the supplied v1.5.0 ML export; retraining and independent model evaluation are not performed by this package."
+  ]
+}

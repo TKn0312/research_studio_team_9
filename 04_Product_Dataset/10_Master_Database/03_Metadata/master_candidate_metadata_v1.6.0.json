@@ -1,0 +1,9 @@
+{
+  "release": "SpecSynth Master v1.6.0 Candidate",
+  "status": "CANDIDATE_NOT_PRODUCTION_RELEASE",
+  "base_master": "SpecSynth_Master_v1.0(2).sqlite (canonical catalogue v1.5.0 lineage)",
+  "research_candidates": "75",
+  "research_candidate_policy": "All 75 research records are isolated in research_candidate_staging_v1_6_0. None promoted to products or product_variants because all approvals remain PENDING.",
+  "production_tables_modified": "NO",
+  "created_utc": "2026-11-22T23:57:37.777224+00:00"
+}

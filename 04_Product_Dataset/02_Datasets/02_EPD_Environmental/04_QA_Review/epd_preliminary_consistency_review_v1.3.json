@@ -1,0 +1,57 @@
+{
+  "title": "SpecSynth AI EPD Preliminary Consistency Review v1.3",
+  "review_date": "2026-11-17",
+  "scope": "Cross-check of the seven extracted EPD text files and the seven registered reference records. This is a lightweight anomaly review, not page-image verification.",
+  "summary": {
+    "products": 7,
+    "gwp_total_module_records": 63,
+    "reference_variants": 7,
+    "synthetic_records": 0,
+    "obvious_widespread_numeric_abnormalities": "None identified from the available extracted text.",
+    "flagged_records": 2
+  },
+  "findings": [
+    {
+      "product_id": "KNAUF_BASIC",
+      "status": "NO_OBVIOUS_ANOMALY",
+      "detail": "Registration is S-P-09719 (not an EPD-IES identifier). 120 mm and R=3.53 recorded."
+    },
+    {
+      "product_id": "KNAUF_TPKD432",
+      "status": "NO_OBVIOUS_ANOMALY",
+      "detail": "100 mm, R=3.20 and lambda 0.031 W/mK are mutually plausible."
+    },
+    {
+      "product_id": "KNAUF_BOARD_G45",
+      "status": "HOLD_SCALING",
+      "detail": "36 mm reference; conversion table 40 mm=0.90 and 44 mm=1.00 conflicts with prose target/36 mm. Do not apply scaling."
+    },
+    {
+      "product_id": "KNAUF_MINERAL_PLUS_ADP030",
+      "status": "NO_OBVIOUS_ANOMALY_TEXT_RULE",
+      "detail": "100 mm, R=3.30 and stated target/100 mm thickness scaling appear internally consistent."
+    },
+    {
+      "product_id": "KNAUF_OFFSITE_ROLL35",
+      "status": "NO_OBVIOUS_ANOMALY_TEXT_RULE",
+      "detail": "120 mm, R=3.40 and lambda 0.035 W/mK are mutually plausible; stated target/120 mm scaling retained as preliminary."
+    },
+    {
+      "product_id": "ROCKWOOL_CORE_SOLUTIONS",
+      "status": "HOLD_REFERENCE_CONFLICT",
+      "detail": "Acurock 231 reference thickness is 34 mm on EPD pp.4 and 8, but 39 mm on p.16 environmental-results table. Keep both statements visible; no silent reconciliation."
+    },
+    {
+      "product_id": "ROCKWOOL_FIXROCK035",
+      "status": "NO_OBVIOUS_ANOMALY",
+      "detail": "34 mm, density 43 kg/m3 and R=1 m2K/W are mutually consistent in extracted text."
+    }
+  ],
+  "limitations": [
+    "GWP values were not re-transcribed and independently checked row-by-row against rendered PDF page images in this pass.",
+    "PDF page images were not visually signed off; QA status remains PRELIMINARY_REVIEW_ONLY.",
+    "EPD comparability across products is not established: declared units, PCR versions, product scopes and geographies differ.",
+    "Module D must remain separate from A-C totals.",
+    "No dataset release or ML integration approval is granted by this report."
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "dataset_version": "1.2.0",
+  "purpose": "Academic product features and simplified wall-assembly thermal calculations.",
+  "warning": "Performance labels are deterministic outputs from a simplified 1D model, not measured labels. Do not train a predictive model as if these were measured outcomes. Use grouped splits by assembly family and augment with validated simulation or measured data."
+}

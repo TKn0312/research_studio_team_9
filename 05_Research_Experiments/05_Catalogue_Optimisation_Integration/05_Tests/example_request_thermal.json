@@ -1,0 +1,41 @@
+{
+  "request_id": "SSAI-CATALOGUE-THERMAL-DEMO",
+  "execution": {
+    "mode": "catalogue_discrete_variants_v1"
+  },
+  "baseline_assembly": {
+    "assembly_id": "DEMO-REVIT-WALL",
+    "assembly_name": "Demo external wall",
+    "replaceable_layer_order": 2,
+    "layers": [
+      {
+        "layer_order": 1,
+        "material_name": "External brick",
+        "thickness_mm": 100,
+        "thermal_conductivity_w_mk": 0.77
+      },
+      {
+        "layer_order": 2,
+        "material_name": "Existing insulation",
+        "thickness_mm": 100,
+        "thermal_conductivity_w_mk": 0.04
+      },
+      {
+        "layer_order": 3,
+        "material_name": "Internal board",
+        "thickness_mm": 15,
+        "thermal_conductivity_w_mk": 0.25
+      }
+    ]
+  },
+  "optimisation": {
+    "objectives": [
+      "minimise_u_value"
+    ],
+    "constraints": {
+      "maximum_wall_thickness_mm": 500,
+      "minimum_insulation_thickness_mm": 1,
+      "maximum_insulation_thickness_mm": 300
+    }
+  }
+}

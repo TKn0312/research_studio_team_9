@@ -1,0 +1,64 @@
+epd_product_id,indicator,indicator_unit,lifecycle_module,declared_value,value_status,source_file,source_pdf_page,declared_unit,normalised_per_kg,normalisation_status
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,10.9,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.837,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,A5,0.608,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,C1,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.0312,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,C3,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.105,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_BASIC,GWP-total,kg CO2 eq. per declared/functional unit,D,0.0329,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt,9,1 m2 insulation,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,2.44,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.486,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,A5,0.674,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,C1,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.0134,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,C3,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.531,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_TPKD432,GWP-total,kg CO2 eq. per declared/functional unit,D,-0.218,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0015838_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,0.806,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.198,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,A5,0.304,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,C1,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.0118,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,C3,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.384,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_BOARD_G45,GWP-total,kg CO2 eq. per declared/functional unit,D,-0.0648,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0032779_002_en.txt,10,1 m2 glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,3.3,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.806,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,A5,1.23,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,C1,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.0448,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,C3,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.799,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_MINERAL_PLUS_ADP030,GWP-total,kg CO2 eq. per declared/functional unit,D,-0.259,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0030972_003_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,1.5,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.0913,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,A5,0.189,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,C1,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.0155,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,C3,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.229,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+KNAUF_OFFSITE_ROLL35,GWP-total,kg CO2 eq. per declared/functional unit,D,-0.0433,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0008857_002_en.txt,10,1 m2 unfaced glass mineral wool,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,2.14,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.124,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,A5,0.305,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,C1,6.75e-05,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.00757,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,C3,5.87e-05,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.0789,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_CORE_SOLUTIONS,GWP-total,kg CO2 eq. per declared/functional unit,D,-0.116,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0028166_001_en.txt,16,1 m2 stone wool insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,A1-A3,0.748,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,A4,0.111,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,A5,0.174,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,B1-B7,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,C1,4.15e-05,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,C2,0.0047,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,C3,0.0,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,C4,0.0483,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED
+ROCKWOOL_FIXROCK035,GWP-total,kg CO2 eq. per declared/functional unit,D,-0.0697,EPD_TABLE_EXTRACTED,EPD document_EPD-IES-0033002_002_en.txt,15,1 m2 insulation at R = 1 m2K/W,False,NOT_NORMALISED

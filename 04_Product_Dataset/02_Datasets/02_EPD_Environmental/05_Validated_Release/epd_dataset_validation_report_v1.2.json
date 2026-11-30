@@ -1,0 +1,15 @@
+{
+  "dataset": "SpecSynth AI EPD Environmental Source Dataset",
+  "status": "PASS_WITH_WARNINGS",
+  "products": 7,
+  "gwp_total_records": 63,
+  "reference_variants": 7,
+  "synthetic_records": 0,
+  "exact_main_catalogue_matches": 0,
+  "errors": [],
+  "warnings": [
+    "At least one GWP value has not completed page-by-page visual sign-off.",
+    "One or more EPD products remain outside the main catalogue pending exact identity evidence."
+  ],
+  "important": "Structural validation is not proof of transcription correctness, product equivalence, or EPD comparability. Do not release to production/ML until PDF QA, mapping, and normalisation approvals are complete."
+}

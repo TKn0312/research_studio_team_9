@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://specsynth.local/schemas/Global_Sources.schema.json",
+ "title": "SpecSynth Global_Sources v1.5.0",
+ "type": "object",
+ "required": [
+  "dataset_metadata",
+  "sources"
+ ],
+ "properties": {
+  "dataset_metadata": {
+   "type": "object",
+   "required": [
+    "dataset_version",
+    "schema_version"
+   ],
+   "properties": {
+    "dataset_version": {
+     "const": "1.5.0"
+    },
+    "schema_version": {
+     "const": "1.5.0"
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "source_id",
+     "publisher",
+     "document",
+     "url",
+     "source_type",
+     "accessed",
+     "evidence_role"
+    ],
+    "properties": {
+     "source_id": {
+      "type": "string",
+      "pattern": "^SRC_[A-Z0-9_]+$"
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "accessed": {
+      "type": "string",
+      "format": "date"
+     },
+     "evidence_role": {
+      "enum": [
+       "evidence",
+       "discovery_only_not_evidence"
+      ]
+     },
+     "provenance_channel": {
+      "enum": [
+       "web_extraction_this_session",
+       "user_supplied_dataset"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

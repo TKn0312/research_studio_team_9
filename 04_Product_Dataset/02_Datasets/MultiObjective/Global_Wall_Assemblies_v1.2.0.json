@@ -1,0 +1,425 @@
+{
+  "dataset_metadata": {
+    "dataset_version": "1.2.0",
+    "assembly_count": 10,
+    "calculation_method": "steady-state 1D layer resistance; Rsi 0.13 and Rse 0.04 m²K/W"
+  },
+  "assemblies": [
+    {
+      "assembly_id": "ASM_A01",
+      "assembly_name": "Tecnoarcilla + PIR 100 + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "UTHERM Wall A",
+          "product_id": "UNILIN_UTHERM_WALL_A",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.022,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 5.851427396133278,
+      "calculated_U_value_W_m2K": 0.17089847182600554,
+      "limitations": "Simplified 1D academic assembly; product use and fixings must be checked. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A02",
+      "assembly_name": "Tecnoarcilla + EPS 100 + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "Baumit ProTherm EPS",
+          "product_id": "BAUMIT_PROTHERM_EPS",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.037,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 4.008675553381436,
+      "calculated_U_value_W_m2K": 0.24945895138768975,
+      "limitations": "Simplified 1D academic assembly; EPS product suitability depends on system. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A03",
+      "assembly_name": "Tecnoarcilla + mineral wool 100 + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "FKD-S Thermal",
+          "product_id": "KNAUF_FKD_S_THERMAL",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.035,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 4.16311570782159,
+      "calculated_U_value_W_m2K": 0.24020470968924001,
+      "limitations": "ETICS board; assembly is conceptual and system compatibility is not certified. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A04",
+      "assembly_name": "Tecnoarcilla + XPS 100 + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "SOPRA XPS 500",
+          "product_id": "SOPREMA_SOPRAXPS_500",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.034,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 4.247149321266968,
+      "calculated_U_value_W_m2K": 0.23545204662163605,
+      "limitations": "Use 100mm variant; XPS application suitability for this wall build-up must be checked. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A05",
+      "assembly_name": "Tecnoarcilla + phenolic 100 + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "Kooltherm K5 FR",
+          "product_id": "KINGSPAN_KOOLTHERM_K5_FR",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.022,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 5.851427396133278,
+      "calculated_U_value_W_m2K": 0.17089847182600554,
+      "limitations": "K5 FR is certified for mechanically fixed facade use; this is a simplified thermal stack only. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A06",
+      "assembly_name": "Tecnoarcilla + PIR 100 (Recticel) + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "Eurothane GP",
+          "product_id": "RECTICEL_EUROTHANE_GP",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.022,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 5.851427396133278,
+      "calculated_U_value_W_m2K": 0.17089847182600554,
+      "limitations": "Product page lists framed walls; detailed build-up and fixing are not validated. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A07",
+      "assembly_name": "Tecnoarcilla + PIR 100 (IKO) + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "IKO enertherm ALU",
+          "product_id": "IKO_ENERTHERM_ALU",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.022,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 5.851427396133278,
+      "calculated_U_value_W_m2K": 0.17089847182600554,
+      "limitations": "Product is declared for wall applications; assembly system is not certified. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A08",
+      "assembly_name": "Tecnoarcilla + stone wool 100 (Frontrock S) + gypsum lining",
+      "assembly_type": "conceptual_external_wall_1d",
+      "market_scope": "global_academic",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "Frontrock S",
+          "product_id": "ROCKWOOL_FRONTROCK_S",
+          "thickness_mm": 100,
+          "thermal_conductivity_W_mK": 0.035,
+          "layer_role": "insulation",
+          "notes": null
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "surface_resistances_m2K_W": {
+        "Rsi": 0.13,
+        "Rse": 0.04,
+        "status": "standard_assumption_for_horizontal_heat_flow"
+      },
+      "calculation_status": "calculated_1d_simplified",
+      "calculation_method": "R_total = Rsi + sum(d/lambda) + Rse; U = 1/R_total",
+      "calculated_R_total_m2K_W": 4.16311570782159,
+      "calculated_U_value_W_m2K": 0.24020470968924001,
+      "limitations": "Use thickness-range lambda 0.035; ETICS board system compatibility not validated. Excludes thermal bridges, fixings, air gaps, moisture, dynamic climate, surface finishes not listed, and system approvals. Not a regulatory U-value or certified system performance."
+    },
+    {
+      "assembly_id": "ASM_A09",
+      "assembly_name": "Cavity wall with uncharacterised air cavity and vapour membrane",
+      "assembly_type": "conceptual_external_wall",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "Uncharacterised air cavity",
+          "product_id": null,
+          "thickness_mm": 40,
+          "thermal_conductivity_W_mK": null,
+          "layer_role": "air_cavity",
+          "notes": "No air-space thermal resistance assigned."
+        },
+        {
+          "layer_name": "DANOPOL 250 vapour barrier",
+          "product_id": "DANOSA_DANOPOL_250_VAPOUR_BARRIER",
+          "thickness_mm": 0.25,
+          "thermal_conductivity_W_mK": null,
+          "layer_role": "membrane",
+          "notes": "No thermal conductivity supplied; membrane use must be checked."
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "calculation_status": "not_ready_for_1d_calculation",
+      "calculation_method": null,
+      "calculated_R_total_m2K_W": null,
+      "calculated_U_value_W_m2K": null,
+      "limitations": "Air cavity needs an appropriate standardised resistance model and membrane conductivity is unreported; no invented values."
+    },
+    {
+      "assembly_id": "ASM_A10",
+      "assembly_name": "Tecnoarcilla + INTELLO membrane + gypsum lining",
+      "assembly_type": "conceptual_internal_wall_layer_sequence",
+      "layers": [
+        {
+          "layer_name": "Tecnoarcilla 24 equivalent masonry",
+          "product_id": "AGTECNO3_TECNOARCILLA_24",
+          "thickness_mm": 240,
+          "thermal_conductivity_W_mK": 0.221,
+          "layer_role": "masonry",
+          "notes": "Manufacturer equivalent-wall conductivity; do not substitute for unit material conductivity."
+        },
+        {
+          "layer_name": "INTELLO vapour control membrane",
+          "product_id": "PROCLIMA_INTELLO",
+          "thickness_mm": 0.25,
+          "thermal_conductivity_W_mK": null,
+          "layer_role": "membrane",
+          "notes": "Vapour control membrane, not a thermal insulation layer; lambda not used."
+        },
+        {
+          "layer_name": "Placo BA13 gypsum board",
+          "product_id": "PLACO_BA13_1200",
+          "thickness_mm": 12.5,
+          "thermal_conductivity_W_mK": 0.25,
+          "layer_role": "internal_lining",
+          "notes": null
+        }
+      ],
+      "calculation_status": "not_ready_for_1d_calculation",
+      "calculation_method": null,
+      "calculated_R_total_m2K_W": null,
+      "calculated_U_value_W_m2K": null,
+      "limitations": "Membrane is not a thermal insulation layer; full assembly context and placement are not defined."
+    }
+  ]
+}

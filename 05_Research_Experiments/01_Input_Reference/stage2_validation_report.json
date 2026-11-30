@@ -1,0 +1,115 @@
+{
+  "stage": "Group 3 Stage 2 \u2014 Feature Engineering & Dataset Validation",
+  "input_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\05_Research_Experiments\\01_Input_Reference\\uvalue_training_candidates.csv",
+  "row_count": 797,
+  "assembly_group_count": 87,
+  "data_class_counts": {
+    "SYNTHETIC_SCENARIO_SIMULATION": 720,
+    "thermalengine_baseline": 77
+  },
+  "source_dataset_counts": {
+    "synthetic_multiobjective_assembly_scenarios_v1.0": 720,
+    "thermal_surrogate_baseline_v2": 77
+  },
+  "target_u_value_w_m2k": {
+    "count": 797,
+    "mean": 0.2829185201699418,
+    "std": 0.1473963503554435,
+    "min": 0.090954,
+    "q25": 0.177023,
+    "median": 0.24020470968924,
+    "q75": 0.34856,
+    "max": 1.046699
+  },
+  "feature_audit": [
+    {
+      "feature": "substrate_resistance_m2k_w",
+      "non_missing": 720,
+      "missing": 77,
+      "missing_pct": 9.661229611041405,
+      "unique_non_missing": 4,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "substrate_thickness_mm",
+      "non_missing": 720,
+      "missing": 77,
+      "missing_pct": 9.661229611041405,
+      "unique_non_missing": 3,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "insulation_thickness_mm",
+      "non_missing": 797,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique_non_missing": 26,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "insulation_lambda_w_mk",
+      "non_missing": 720,
+      "missing": 77,
+      "missing_pct": 9.661229611041405,
+      "unique_non_missing": 10,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "lining_thickness_mm",
+      "non_missing": 720,
+      "missing": 77,
+      "missing_pct": 9.661229611041405,
+      "unique_non_missing": 2,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "lining_lambda_w_mk",
+      "non_missing": 720,
+      "missing": 77,
+      "missing_pct": 9.661229611041405,
+      "unique_non_missing": 2,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "total_thickness_mm",
+      "non_missing": 797,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique_non_missing": 51,
+      "constant_or_all_missing": false
+    },
+    {
+      "feature": "number_of_layers",
+      "non_missing": 797,
+      "missing": 0,
+      "missing_pct": 0.0,
+      "unique_non_missing": 1,
+      "constant_or_all_missing": true
+    }
+  ],
+  "integrity_checks": {
+    "row_count": 797,
+    "target_missing": 0,
+    "target_non_positive": 0,
+    "missing_group": 0,
+    "duplicate_record_id": 0,
+    "total_resistance_feature_present": false,
+    "target_leakage_flag_all_true": true,
+    "features_all_missing": [],
+    "features_constant_or_all_missing": [
+      "number_of_layers"
+    ],
+    "rows_with_all_features_missing": 0
+  },
+  "interpretation_notes": [
+    "The 77-record ThermalEngine baseline has no values for several of the detailed layer features in this unified schema; this is expected from the source table and is not filled here.",
+    "Synthetic scenario records contain detailed substrate, insulation and lining features; source classes must remain distinguishable.",
+    "Correlations are descriptive and do not establish causation.",
+    "A pooled correlation can be dominated by the 720 synthetic records; inspect per-source results before modelling.",
+    "Features with 100% missingness cannot be used by a standard estimator without a deliberate feature redesign or removal.",
+    "Do not use total thermal resistance as an input when predicting U-value.",
+    "Use group-aware validation and keep preprocessing/imputation inside each training fold.",
+    "This dataset's labels are computational/synthetic, not measured in-situ building performance."
+  ],
+  "recommended_next_action": "Define a modelling feature set based on non-missing features, then run source-aware grouped baseline experiments. Do not train on all features blindly."
+}

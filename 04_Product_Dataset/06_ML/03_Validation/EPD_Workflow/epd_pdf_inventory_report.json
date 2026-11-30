@@ -1,0 +1,60 @@
+{
+  "generated_utc": "2026-11-17T18:11:55.819639+00:00",
+  "pdf_count": 7,
+  "pdfs": [
+    {
+      "pdf_filename": "EPD document_EPD-IES-0008857_002_en.pdf",
+      "pages": 19,
+      "registration_numbers_found": [],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0008857_002_en.txt",
+      "manual_pdf_identity_check_required": true
+    },
+    {
+      "pdf_filename": "EPD document_EPD-IES-0009719_002 (S-P-09719)_en.pdf",
+      "pages": 17,
+      "registration_numbers_found": [],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0009719_002 (S-P-09719)_en.txt",
+      "manual_pdf_identity_check_required": true
+    },
+    {
+      "pdf_filename": "EPD document_EPD-IES-0015838_002_en.pdf",
+      "pages": 18,
+      "registration_numbers_found": [],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0015838_002_en.txt",
+      "manual_pdf_identity_check_required": true
+    },
+    {
+      "pdf_filename": "EPD document_EPD-IES-0028166_001_en.pdf",
+      "pages": 29,
+      "registration_numbers_found": [],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0028166_001_en.txt",
+      "manual_pdf_identity_check_required": true
+    },
+    {
+      "pdf_filename": "EPD document_EPD-IES-0030972_003_en.pdf",
+      "pages": 19,
+      "registration_numbers_found": [],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0030972_003_en.txt",
+      "manual_pdf_identity_check_required": true
+    },
+    {
+      "pdf_filename": "EPD document_EPD-IES-0032779_002_en.pdf",
+      "pages": 20,
+      "registration_numbers_found": [],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0032779_002_en.txt",
+      "manual_pdf_identity_check_required": true
+    },
+    {
+      "pdf_filename": "EPD document_EPD-IES-0033002_002_en.pdf",
+      "pages": 26,
+      "registration_numbers_found": [
+        "EPD-IES-0033002:002"
+      ],
+      "text_file": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\03_Raw_Text_Extraction\\EPD document_EPD-IES-0033002_002_en.txt",
+      "manual_pdf_identity_check_required": true
+    }
+  ],
+  "notice": "Raw text extraction only. Tables and values require manual PDF-page verification.",
+  "candidate_count": 7,
+  "review_template": "D:\\02_LEARNING\\02_Masters_IAAC_AI_Architecture\\10-Term_01\\03-Research Studio\\SpecSynth_AI\\04_Product_Dataset\\02_Datasets\\02_EPD_Environmental\\04_Reviewed_Environmental_Data\\epd_extraction_review_template.csv"
+}

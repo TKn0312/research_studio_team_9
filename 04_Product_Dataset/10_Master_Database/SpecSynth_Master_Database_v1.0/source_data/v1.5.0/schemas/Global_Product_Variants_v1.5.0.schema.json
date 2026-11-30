@@ -1,0 +1,199 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://specsynth.local/schemas/Global_Product_Variants.schema.json",
+ "title": "SpecSynth Global_Product_Variants v1.5.0",
+ "type": "object",
+ "required": [
+  "dataset_metadata",
+  "variants"
+ ],
+ "properties": {
+  "dataset_metadata": {
+   "type": "object",
+   "required": [
+    "dataset_version",
+    "schema_version"
+   ],
+   "properties": {
+    "dataset_version": {
+     "const": "1.5.0"
+    },
+    "schema_version": {
+     "const": "1.5.0"
+    }
+   }
+  },
+  "variants": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "variant_id",
+     "product_id",
+     "thickness_mm",
+     "thermal_resistance_m2K_W",
+     "thermal_conductivity_W_mK",
+     "source_ids",
+     "data_status"
+    ],
+    "properties": {
+     "variant_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_.]+$"
+     },
+     "product_id": {
+      "type": "string"
+     },
+     "thickness_mm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 1000
+     },
+     "thermal_resistance_m2K_W": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 20
+     },
+     "thermal_conductivity_W_mK": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 5
+     },
+     "compressive_strength_kPa": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "exclusiveMinimum": 0
+     },
+     "source_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     },
+     "data_status": {
+      "enum": [
+       "VERIFIED",
+       "PARTIALLY_VERIFIED",
+       "PRELIMINARY",
+       "COMPUTED"
+      ]
+     },
+     "qa_flags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "density_kg_m3": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 3000
+     },
+     "mass_per_area_kg_m2": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 1500
+     },
+     "record_origin": {
+      "enum": [
+       "legacy_v1.2.0",
+       "new_v1.4.0",
+       "new_v1.5.0"
+      ]
+     },
+     "environmental": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "gwp_a1_a3_kgco2e_per_m2": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "declared_unit_original": {
+        "type": "string"
+       },
+       "evidence_id": {
+        "type": "string"
+       },
+       "per_m2_status": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "declared_unit_original",
+       "evidence_id"
+      ]
+     },
+     "economic": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "price_type": {
+        "enum": [
+         "market_merchant_list_price",
+         "manufacturer_price"
+        ]
+       },
+       "currency": {
+        "type": "string"
+       },
+       "price_per_m2": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "price_date": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "evidence_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "price_type",
+       "currency",
+       "evidence_id"
+      ]
+     },
+     "property_provenance": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "status"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "SPECSYNTH_EXTERNAL_WALL_ASSEMBLIES_DEV",
+  "description": "Development dataset. Add assemblies only when their layers reference real product variants.",
+  "assemblies": []
+}

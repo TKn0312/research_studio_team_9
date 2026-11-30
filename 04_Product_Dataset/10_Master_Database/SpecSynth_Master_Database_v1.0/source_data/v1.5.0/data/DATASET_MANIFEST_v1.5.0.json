@@ -1,0 +1,117 @@
+{
+ "dataset_metadata": {
+  "dataset_name": "SpecSynth Global Academic Product and Wall Assembly Dataset",
+  "dataset_version": "1.5.0",
+  "schema_version": "1.5.0",
+  "created_at": "2026-11-20",
+  "previous_version": "1.4.0"
+ },
+ "record_counts": {
+  "products": 182,
+  "variants": 1941,
+  "sources": 150,
+  "baseline": 4753,
+  "scenarios": 1560,
+  "actual_assemblies": 77,
+  "synthetic_archetypes": 18,
+  "synthetic_variants": 216
+ },
+ "new_in_v1_5_0": {
+  "products": 122,
+  "distinct_new_families": 118,
+  "variants": 517,
+  "variants_by_status": {
+   "VERIFIED": 299,
+   "PARTIALLY_VERIFIED": 211,
+   "PRELIMINARY": 7
+  },
+  "products_by_status": {
+   "PARTIALLY_VERIFIED": 93,
+   "VERIFIED": 29
+  },
+  "products_by_category": {
+   "A_thermal_insulation": 23,
+   "D_timber_biobased": 2,
+   "B_masonry": 8,
+   "E_boards": 29,
+   "C_concrete": 11,
+   "G_glazing": 42,
+   "F_envelope": 7
+  },
+  "variants_by_category": {
+   "A_thermal_insulation": 309,
+   "D_timber_biobased": 35,
+   "B_masonry": 19,
+   "E_boards": 46,
+   "C_concrete": 11,
+   "G_glazing": 66,
+   "F_envelope": 31
+  },
+  "evidence_sources": 81,
+  "manufacturers": 27,
+  "baseline_records": 2029,
+  "scenario_rows": 600,
+  "actual_assemblies": 77
+ },
+ "target": {
+  "required_additional_real_variants": 1000,
+  "achieved_additional_real_variants": 517,
+  "met": false,
+  "reason": "Bulk EPD databases were not reachable from the workspace, so extraction was page by page. No rows were padded or invented."
+ },
+ "validation": {
+  "checks_total": 53,
+  "checks_passed": 52,
+  "errors": 0
+ },
+ "licence": {
+  "real_records": "Facts extracted from public manufacturer documents, EPDs and ACERMI certificate pages; original publishers' terms apply to the source documents. v1.2.0/v1.4.0 records keep their original terms.",
+  "computed_synthetic": "Academic research use."
+ },
+ "files_sha256": {
+  "README.md": "95e33d275847a553ad43804c1e88536ebb36406794c1dfb8d2d9c83258d2de04",
+  "INTEGRATION_GUIDE.md": "2e68bc9a946bc421df6cd7404ecd6915fa537bfdeebc1cd67d6c87246b6ba0c5",
+  "VALIDATION_RESULTS_v1.5.0.json": "392b22764611c66599d28e3b5e3cca50f7e0d624081b721f7187ca7dfbf9a4a5",
+  "csharp/SpecSynthV15Loader.cs": "c6856a07721bc2b4819c46be897a85f1c31db9ddac96152297dace4ad720b4a1",
+  "csharp/SpecSynthV14Tests.cs": "83b25a981165164d5a15f5f9b95362dd0b77fda7a3c024360b95e9fac6e1e426",
+  "csharp/SpecSynthV14Loader.cs": "6c1a8fb94bcc9f3df0c23995ed1c932ef288f4fe575696a35d1c245feb80692b",
+  "csharp/SpecSynthV15Models.cs": "7238de87698ce0954b6284bf80870cd8e08506547ddb2165614ae053c7308ac5",
+  "csharp/SpecSynthV14Models.cs": "3302f318899319cfc6e6dc26e9f53b7d05c6d8d81da44e7eb91ac384670ab249",
+  "csharp/SpecSynthV15Tests.cs": "9677acbcefee2847a1f094f03c38dfb7a4267216922abb67776c10b6cd44f92d",
+  "schemas/Global_Sources_v1.5.0.schema.json": "e53532c0281f1d0cbebb940dc49ff51b90914bc461c6e228190c4712d1d2f0cd",
+  "schemas/Actual_Manufacturer_Assemblies_v1.5.0.schema.json": "15a289d65aef98c4655c6eb33c545c797c0338d36e5d54f8c547978c9322adab",
+  "schemas/multiobjective_product_v1.5.0.schema.json": "c3c68116f062dec9ee867de05d683f21046f47ea796a14225bc47f5498b29d0e",
+  "schemas/Synthetic_Product_Archetypes_v1.5.0.schema.json": "2e6dfae509d56eb043335661187c1f37f831b6cf31606ab1b8d2779ad6a58c49",
+  "schemas/Global_Products_v1.5.0.schema.json": "f312e1d3a0c79d8e6216678c390ce5ea4d3303ff94b6081f384b33a05e22490d",
+  "schemas/Global_Product_Variants_v1.5.0.schema.json": "faf2b84ad3aa7dab17f7ba2e3af5205808a21cbae76566070a9771efeae91368",
+  "schemas/MultiObjective_Scenarios_v1.5.0.schema.json": "0d54533dcc76b4cc77b5e0c5a7b62674f6c6ec51d26e61ad9f7848c6f66d8693",
+  "schemas/Synthetic_Product_Variants_v1.5.0.schema.json": "6c03b617dffdfb23725fe8a87c1cde14da1cbdf67e7eceb34c8437903003adc2",
+  "schemas/ThermalEngine_Baseline_v1.5.0.schema.json": "a2c1e259de962ac124ad57ffff60769de75db562641f1ca6e0562e544e9c8d6a",
+  "extract/batch_web1.py": "2a16e23ddd60e2be79a0e5a386b432885de550688538cb78d0b46c2fe3ef718d",
+  "extract/batch_ursa_epd.py": "e2f3a34e00372ddeb909601df4e686852cee8a19913e98ba353ef02a4427972a",
+  "extract/batch_gypsum.py": "83e934dac057c03d05b38ec90cd1145f079c34cdd28e2f4e1e98880ceb31343b",
+  "extract/batch_acermi_loosefill.py": "35b667ddaa457cb3770f96d0f3d3637b7493841b8dd23428fb9484bc61fbcbf7",
+  "extract/batch_glass.py": "d661242c1f0e3003ff68811a82b2db4b16fe9ed490ab9bdeb082f5206ec6b3f1",
+  "scripts/stage3_v15.py": "941157ae533743603df213e5bb4071b3c6e8051180533f51ad8da8a3d6c8cb7f",
+  "scripts/build_v15.py": "ab72ab8a1244184e3df6a5ad17b092ea3b8ed7cc63c0334489e78d66285eff17",
+  "scripts/report_v15.py": "1745ea858d28f62b749d28eb4267cf6062bb4d4a9d486fd1ea185163a3fb924a",
+  "scripts/stage2_v15.py": "82aed7bff9abdeaca26ad752d1094a52f76bd11ecf861086c7d84533bcfad75c",
+  "scripts/validate_v15.py": "72ddee819058e10471d33e049c67355f7d1ee5bccc02fe32facc41f2d36d1de5",
+  "data/Actual_Manufacturer_Assemblies_v1.5.0.json": "de351df81572872beda8238649debc979875a5585ba1c6e380cbb4ff9d3f09be",
+  "data/DATA_QUALITY_REPORT_v1.5.0.json": "cd539272f022158be888189bb3d799cdb1259ccf309f1f3d440217cc3a831c98",
+  "data/MultiObjective_Scenarios_v1.5.0.json": "3d44a6512a584d79f422f8642afe121f2692690aff63ec7dff2d3a3b1f4d93b3",
+  "data/Synthetic_Product_Archetypes_v1.5.0.json": "419be468d145c36270a5a95a13026548145b83ea36ee026987488596049877df",
+  "data/ThermalEngine_Baseline_v1.5.0.json": "f7460fd77759a94525b1a78351c5de4fe49b923fe2842c11ad44c222970a483a",
+  "data/Global_Sources_v1.5.0.json": "e8b73a9c2591115aa7635590aa94171924149d5ff562944ba968ca4f440d2101",
+  "data/Global_Product_Variants_v1.5.0.json": "684ec3625f91916718847ce8fcfa9d0a1b17c5815cdd452e15fdfa4f99d9f252",
+  "data/Global_Products_v1.5.0.json": "943a186d5ec817abd2ded50da53c29a4bddc85d4fe04a9f13fe00e008675eca6",
+  "data/Synthetic_Product_Variants_v1.5.0.json": "9afc04889daa24fa491b542816e25974d0237a43b2bdaf403f0f49d86a9a592e",
+  "csv/source_register_v1.5.0.csv": "dbf704d84a7284dd3b296bced108dee85580da70e71a3fecea835384f0106091",
+  "csv/products_summary_v1.5.0.csv": "14cc26e028deb6555054e6858040e1fde9b681cccfb78114819a91e698d72c59",
+  "csv/variants_summary_v1.5.0.csv": "1cf487804cc7332bbfa1f0545b42d3a8c559a8a523f8c98e041575d65f9c1591",
+  "ml/SPLIT_AND_TARGETS_v1.5.0.json": "0e34ed8a3028c16bb3271e6697dce7c4a8738c4e6e9d2b063cc7db31a2f3049e",
+  "ml/SpecSynth_ML_variants_v1.5.0.csv": "f87f2ab0b712a82ec223a1318564032f0a537bd6800fae5900a8e6ce4b65a5e2",
+  "ml/SpecSynth_ML_variants_v1.5.0.parquet": "fcd9cf846270c8815bf45e6a459ba859b798daa7951a9d2c88594866e78d599e",
+  "ml/SpecSynth_ML_assemblies_reference_U_v1.5.0.csv": "9ab493427b4fa71292e3af3e821ae80401eaddcb1ba1459ff3741a24a4a67ce8"
+ }
+}

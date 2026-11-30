@@ -1,0 +1,28 @@
+{
+ "method": "Group-wise deterministic split on split_group_id (ACERMI certificate number, else product_id; certificates flagged as carrying identical certified values share one group). SHA-256(group) mod 100: <70 train, <85 validation, else test.",
+ "counts_rows": {
+  "train": 1621,
+  "validation": 186,
+  "test": 134
+ },
+ "counts_groups": {
+  "test": 21,
+  "train": 135,
+  "validation": 21
+ },
+ "synthetic_records_in_any_split": 0,
+ "leakage_check_groups_in_multiple_splits": 0,
+ "target_row_counts": {
+  "target_thermal_conductivity_W_mK": 1781,
+  "target_density_kg_m3": 292,
+  "target_specific_heat_J_kgK": 122,
+  "target_gwp_a1_a3_kgco2e_m2": 126,
+  "target_price_per_m2": 10
+ },
+ "notes": [
+  "Synthetic records are not in this file (see Synthetic_* files).",
+  "Assembly U labels are reference-engine computations kept in a separate file.",
+  "Targets are null where no real value exists; nothing is imputed.",
+  "For GWP models, train within one declared-unit family (per m\u00b2 of a stated thickness) or normalise to per kg using the provided derived columns, and never mix GWP-total with GWP-fossil."
+ ]
+}

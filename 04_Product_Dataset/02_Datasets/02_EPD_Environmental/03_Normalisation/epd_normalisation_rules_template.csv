@@ -1,0 +1,8 @@
+epd_product_id,reference_thickness_mm,reference_R_m2K_W,scaling_rule,scaling_rule_source_pdf_page,target_thickness_mm,approved_scaling_factor,normalised_GWP_value,normalisation_status,rule_note
+KNAUF_BASIC,120,3.53,NOT_EXTRACTED,,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.
+KNAUF_TPKD432,100,3.2,NOT_EXTRACTED,,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.
+KNAUF_BOARD_G45,36,1.15,AMBIGUOUS_TEXT_RULE_REQUIRES_PDF_REVIEW,9.0,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.
+KNAUF_MINERAL_PLUS_ADP030,100,3.3,LINEAR_THICKNESS_RULE_STATED_IN_EPD,9.0,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.
+KNAUF_OFFSITE_ROLL35,120,3.4,LINEAR_THICKNESS_RULE_STATED_IN_EPD,9.0,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.
+ROCKWOOL_CORE_SOLUTIONS,39,1.0,PRODUCT_SPECIFIC_SCALING_FACTORS_REQUIRED,16.0,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.
+ROCKWOOL_FIXROCK035,34,1.0,PRODUCT_SPECIFIC_SCALING_FACTORS_REQUIRED,15.0,,,,BLOCKED_PENDING_REVIEW,No normalisation is performed until target thickness/performance and EPD rule are approved.

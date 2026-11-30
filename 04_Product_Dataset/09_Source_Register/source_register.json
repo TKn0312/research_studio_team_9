@@ -1,0 +1,147 @@
+[
+  {
+    "source_id": "SRC_UNILIN_TDS",
+    "publisher": "UNILIN Insulation",
+    "document": "UTHERM Wall A technical data sheet",
+    "url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+    "source_type": "manufacturer_datasheet",
+    "supports": [
+      "lambda",
+      "density",
+      "compressive_strength",
+      "tensile_strength",
+      "water_absorption",
+      "reaction_to_fire"
+    ]
+  },
+  {
+    "source_id": "SRC_UNILIN_DOP",
+    "publisher": "UNILIN Insulation",
+    "document": "UTHERM WALL A Declaration of Performance v4",
+    "url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/dops%20all/2020-wall/doc_rb_utherm_wall_a_dop_v4.ashx",
+    "source_type": "manufacturer_declaration_of_performance",
+    "supports": [
+      "declared_lambda",
+      "thermal_resistance_by_thickness",
+      "reaction_to_fire",
+      "compressive_strength"
+    ]
+  },
+  {
+    "source_id": "SRC_UNILIN_PRODUCT",
+    "publisher": "UNILIN Insulation",
+    "document": "UTHERM Wall A official product page",
+    "url": "https://www.unilininsulation.com/en/all-products-lister/Utherm-Wall-A_MSP0000058266",
+    "source_type": "manufacturer_product_page",
+    "supports": [
+      "product_identity",
+      "material_family",
+      "application",
+      "variant_selector"
+    ]
+  },
+  {
+    "source_id": "SRC_BAUMIT_PROTHERM",
+    "publisher": "Baumit",
+    "document": "Baumit ProTherm official product page",
+    "url": "https://baumit.es/products/sistema-sate/baumit-prosystem/baumit-protherm",
+    "source_type": "manufacturer_product_page",
+    "supports": [
+      "product_identity",
+      "EPS_classification",
+      "lambda_approx",
+      "density_approx",
+      "reaction_to_fire",
+      "thickness_options",
+      "CS10_classification"
+    ]
+  },
+  {
+    "source_id": "SRC_ROCKWOOL_DUROCK",
+    "publisher": "ROCKWOOL España",
+    "document": "Durock Energy SP official product page",
+    "url": "https://www.rockwool.com/es/productos/durock-energy-sp/",
+    "source_type": "manufacturer_product_page",
+    "supports": [
+      "lambda",
+      "density_description",
+      "reaction_to_fire",
+      "compressive_strength",
+      "point_load"
+    ]
+  },
+  {
+    "source_id": "SRC_PLACO_BA13_TDS",
+    "publisher": "Saint-Gobain Placo Ibérica",
+    "document": "PLACO BA 13 1200 technical data sheet",
+    "url": "https://www.placo.es/documents/array/ft-placo-ba-13-1200-es.pdf",
+    "source_type": "manufacturer_datasheet",
+    "supports": [
+      "thickness",
+      "surface_mass",
+      "lambda",
+      "vapour_diffusion_factor",
+      "reaction_to_fire",
+      "flexural_strength"
+    ]
+  },
+  {
+    "source_id": "SRC_PLACO_BA13_PRODUCT",
+    "publisher": "Saint-Gobain Placo Ibérica",
+    "document": "PLACO BA 13 1200 official product page",
+    "url": "https://www.placo.es/Producto/placo-ba-13-1200",
+    "source_type": "manufacturer_product_page",
+    "supports": [
+      "product_identity",
+      "application"
+    ]
+  },
+  {
+    "source_id": "SRC_DANOSA_DANOPOL",
+    "publisher": "Danosa",
+    "document": "DANOPOL 250 Barrera de Vapor official product page",
+    "url": "https://www.danosa.com/es-es/producto/danopol-250-barrera-de-vapor/",
+    "source_type": "manufacturer_product_page",
+    "supports": [
+      "thickness",
+      "surface_mass",
+      "density",
+      "sd_value",
+      "recycled_content",
+      "application"
+    ]
+  },
+  {
+    "evidence_id": "SRC_AGTECNO3_TECNOARCILLA24",
+    "manufacturer": "AG Tecno-3",
+    "document_type": "official product technical page",
+    "title": "Tecnoarcilla 24",
+    "url": "https://www.ladrillostecno3.com/productos/ladrillo-bloque-ceramico-tecno-arcilla-24/",
+    "accessed": "2026-11-12",
+    "properties_supported": [
+      "dimensions 300x190x240mm",
+      "equivalent wall conductivity 0.221 W/mK",
+      "wall resistance 1.070 m²K/W",
+      "normalised compressive strength 10 MPa",
+      "Euroclass A1",
+      "density value reported as acoustic density D1 770 kg/m³"
+    ]
+  },
+  {
+    "evidence_id": "SRC_SIKA_MW040",
+    "manufacturer": "Sika",
+    "document_type": "official product page / technical data",
+    "title": "Sikatherm MW 040 F MD Perimeter",
+    "url": "https://esp.sika.com/es/construccion/acabados/soluciones-para-fachadas/sistema-de-aislamientotermicoporelexteriorsate/paneles-aislamientotermico/sikatherm-mw-040fmdperimeter.html",
+    "accessed": "2026-11-12",
+    "properties_supported": [
+      "lambda 0.037 W/mK",
+      "20mm R0.50; 30mm R0.80",
+      "compressive >=40kPa",
+      "TR >=15kPa",
+      "mu 1",
+      "Euroclass A1",
+      "declared system component list"
+    ]
+  }
+]
