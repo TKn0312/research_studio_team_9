@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 
 using SpecSynthAI.Events;
 using SpecSynthAI.Services;
@@ -101,7 +101,8 @@ namespace SpecSynthAI.UI
         public ProjectPerformancePane()
         {
             MinWidth = 320;
-            Background = BrushFromHex("#F4F6F8");
+            Background = SpecSynthTheme.BgCanvas;
+            FontFamily = SpecSynthTheme.UiFont;
 
             // Initialise services
             _viewModel = new DashboardViewModel();
@@ -122,55 +123,25 @@ namespace SpecSynthAI.UI
                 Header = "PROJECT MODEL OVERVIEW",
                 IsExpanded = false,
                 Content = _projectOverviewView,
-                Background = Brushes.White,
-                Foreground = BrushFromHex("#172B4D"),
+                Background = SpecSynthTheme.BgSurface,
+                Foreground = SpecSynthTheme.TextPrimary,
                 Margin = new Thickness(0, 0, 0, 14)
             };
 
             var root = new DockPanel
             {
                 LastChildFill = true,
-                Background = BrushFromHex("#F4F6F8")
+                Background = SpecSynthTheme.BgCanvas
             };
 
             // =====================================
             // HEADER
             // =====================================
 
-            var header = new Border
-            {
-                Background = BrushFromHex("#172B4D"),
-                Padding = new Thickness(18, 20, 18, 20)
-            };
-
-            var headerStack = new StackPanel();
-
-            headerStack.Children.Add(new TextBlock
-            {
-                Text = "SPECSYNTH AI",
-                FontSize = 19,
-                FontWeight = FontWeights.Bold,
-                Foreground = Brushes.White
-            });
-
-            headerStack.Children.Add(new TextBlock
-            {
-                Text = "THERMAL PERFORMANCE",
-                FontSize = 11,
-                FontWeight = FontWeights.SemiBold,
-                Foreground = BrushFromHex("#70E1C1"),
-                Margin = new Thickness(0, 6, 0, 0)
-            });
-
-            headerStack.Children.Add(new TextBlock
-            {
-                Text = "Building Performance Intelligence",
-                FontSize = 11,
-                Foreground = BrushFromHex("#D6DFEA"),
-                Margin = new Thickness(0, 8, 0, 0)
-            });
-
-            header.Child = headerStack;
+            var header = SpecSynthTheme.CreateBrandHeader(
+                sectionTitle: "PERFORMANCE",
+                subtitle: "Building Performance Intelligence"
+            );
 
             DockPanel.SetDock(header, Dock.Top);
             root.Children.Add(header);
@@ -184,14 +155,7 @@ namespace SpecSynthAI.UI
                 Margin = new Thickness(16)
             };
 
-            body.Children.Add(new TextBlock
-            {
-                Text = "PROJECT PERFORMANCE",
-                FontSize = 13,
-                FontWeight = FontWeights.Bold,
-                Foreground = BrushFromHex("#172B4D"),
-                Margin = new Thickness(0, 0, 0, 14)
-            });
+            body.Children.Add(SpecSynthTheme.CreateEyebrow("02 · PROJECT PERFORMANCE"));
 
             // PROJECT OVERVIEW
             body.Children.Add(_projectOverviewExpander);
@@ -204,7 +168,7 @@ namespace SpecSynthAI.UI
                 "TOTAL WALLS",
                 "—",
                 "Walls in active project",
-                "#172B4D",
+                "#F9FAFB",
                 out _totalWallsValue
             ));
 
@@ -255,9 +219,9 @@ namespace SpecSynthAI.UI
 
             var distributionCard = new Border
             {
-                Background = Brushes.White,
+                Background = SpecSynthTheme.BgSurface,
                 CornerRadius = new CornerRadius(8),
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(14)
             };
@@ -376,9 +340,9 @@ namespace SpecSynthAI.UI
 
             var selectedWallCard = new Border
             {
-                Background = Brushes.White,
+                Background = SpecSynthTheme.BgSurface,
                 CornerRadius = new CornerRadius(8),
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(14),
                 Margin = new Thickness(0, 0, 0, 10)
@@ -442,7 +406,7 @@ namespace SpecSynthAI.UI
             var analysisTabs = new TabControl
             {
                 Margin = new Thickness(0, 8, 0, 0),
-                Background = Brushes.White,
+                Background = SpecSynthTheme.BgSurface,
                 BorderThickness = new Thickness(0)
             };
 
@@ -491,8 +455,8 @@ namespace SpecSynthAI.UI
             // User-defined optimisation objectives.
             var objectiveSelectionCard = new Border
             {
-                Background = Brushes.White,
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                Background = SpecSynthTheme.BgSurface,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(6),
                 Padding = new Thickness(12),
@@ -590,8 +554,8 @@ namespace SpecSynthAI.UI
             _runHistoryList = new ListBox
             {
                 Height = 170,
-                Background = Brushes.White,
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                Background = SpecSynthTheme.BgSurface,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 FontSize = 10,
                 DisplayMemberPath = nameof(OptimisationRunHistoryItem.DisplayLabel),
@@ -1131,8 +1095,8 @@ namespace SpecSynthAI.UI
 
             _runComparisonHost.Children.Add(new Border
             {
-                Background = Brushes.White,
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                Background = SpecSynthTheme.BgSurface,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(10),
                 Child = summary
@@ -1179,7 +1143,7 @@ namespace SpecSynthAI.UI
 
                     _runComparisonHost.Children.Add(new Border
                     {
-                        Background = Brushes.White,
+                        Background = SpecSynthTheme.BgSurface,
                         BorderBrush = BrushFromHex("#E4E7EC"),
                         BorderThickness = new Thickness(1),
                         Padding = new Thickness(8),
@@ -2042,7 +2006,7 @@ namespace SpecSynthAI.UI
                 string colour = layer.RequiresReview ? "#D99A32" : "#239B75";
                 var card = new Border
                 {
-                    Background = Brushes.White,
+                    Background = SpecSynthTheme.BgSurface,
                     BorderBrush = BrushFromHex("#E4E9EF"),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(5),
@@ -2108,9 +2072,9 @@ namespace SpecSynthAI.UI
         {
             var card = new Border
             {
-                Background = Brushes.White,
+                Background = SpecSynthTheme.BgSurface,
                 CornerRadius = new CornerRadius(8),
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(14),
                 Margin = new Thickness(0, 0, 0, 10)
@@ -2121,9 +2085,10 @@ namespace SpecSynthAI.UI
             layout.Children.Add(new TextBlock
             {
                 Text = title,
-                FontSize = 11,
+                FontFamily = SpecSynthTheme.MonoFont,
+                FontSize = 10,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = BrushFromHex("#667085")
+                Foreground = SpecSynthTheme.TextEyebrow
             });
 
             valueText = new TextBlock
@@ -2240,9 +2205,9 @@ namespace SpecSynthAI.UI
         {
             var card = new Border
             {
-                Background = Brushes.White,
+                Background = SpecSynthTheme.BgSurface,
                 CornerRadius = new CornerRadius(8),
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 Padding = new Thickness(14),
                 Margin = new Thickness(0, 0, 0, 10)

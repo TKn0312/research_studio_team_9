@@ -26,18 +26,11 @@ namespace SpecSynthAI.UI
 
             var root = new StackPanel
             {
-                Background = Brushes.White,
+                Background = SpecSynthTheme.BgCanvas,
                 Margin = new Thickness(0, 8, 0, 8)
             };
 
-            root.Children.Add(new TextBlock
-            {
-                Text = "PARETO OPTIMISATION RESULTS",
-                FontSize = 13,
-                FontWeight = FontWeights.Bold,
-                Foreground = BrushFromHex("#172B4D"),
-                Margin = new Thickness(0, 0, 0, 8)
-            });
+            root.Children.Add(SpecSynthTheme.CreateEyebrow("03 · PARETO OPTIMISATION RESULTS"));
 
             root.Children.Add(new TextBlock
             {
@@ -46,8 +39,9 @@ namespace SpecSynthAI.UI
                        $"Pareto solutions: {result.Summary.ParetoSolutionCount}\n" +
                        $"Exhaustive reference Pareto count: {result.Summary.ExhaustiveReferenceParetoCount}\n" +
                        $"Matches exhaustive reference: {(result.Summary.MatchesExhaustiveReference ? "YES" : "NO / NOT CONFIRMED")}",
-                FontSize = 11,
-                Foreground = BrushFromHex("#2685A6"),
+                FontSize = 11.5,
+                FontFamily = SpecSynthTheme.MonoFont,
+                Foreground = SpecSynthTheme.AccentPeriwinkle,
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 0, 0, 10)
             });
@@ -61,8 +55,8 @@ namespace SpecSynthAI.UI
                        $"Carbon/cost data: {provenance?.CarbonCostDataStatus ?? "Not specified"}\n" +
                        $"Execution mode: {provenance?.ExecutionMode ?? "Not specified"}\n" +
                        $"Python engine invoked: {(provenance?.EngineInvoked == true ? "YES" : "NOT CONFIRMED")}",
-                FontSize = 10,
-                Foreground = BrushFromHex("#667085"),
+                FontSize = 10.5,
+                Foreground = SpecSynthTheme.TextSecondary,
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 0, 0, 12)
             });
@@ -80,10 +74,11 @@ namespace SpecSynthAI.UI
                 SelectionUnit = DataGridSelectionUnit.FullRow,
                 HeadersVisibility = DataGridHeadersVisibility.Column,
                 GridLinesVisibility = DataGridGridLinesVisibility.Horizontal,
-                Background = Brushes.White,
-                RowBackground = Brushes.White,
-                AlternatingRowBackground = BrushFromHex("#F4F6F8"),
-                BorderBrush = BrushFromHex("#DCE3EA"),
+                Background = SpecSynthTheme.BgSurface,
+                Foreground = SpecSynthTheme.TextPrimary,
+                RowBackground = SpecSynthTheme.BgSurface,
+                AlternatingRowBackground = SpecSynthTheme.BgSurfaceElevated,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
                 BorderThickness = new Thickness(1),
                 MaxHeight = 420,
                 MinHeight = 180
@@ -119,9 +114,9 @@ namespace SpecSynthAI.UI
             {
                 Text = warningText,
                 TextWrapping = TextWrapping.Wrap,
-                FontSize = 10,
-                Foreground = BrushFromHex(outOfDomain.Count > 0 ? "#9A5B13" : "#26734D"),
-                Background = BrushFromHex(outOfDomain.Count > 0 ? "#FFF4E5" : "#EAF7F0"),
+                FontSize = 10.5,
+                Foreground = outOfDomain.Count > 0 ? SpecSynthTheme.CvText : SpecSynthTheme.PassText,
+                Background = outOfDomain.Count > 0 ? SpecSynthTheme.CvBg : SpecSynthTheme.PassBg,
                 Padding = new Thickness(10),
                 Margin = new Thickness(0, 12, 0, 0)
             });
@@ -130,9 +125,9 @@ namespace SpecSynthAI.UI
             {
                 Text = "RESEARCH LIMITATIONS: The optimisation uses a controlled Stage 7.2 demonstration request, not the currently selected Revit wall assembly. The model training data is synthetic. Carbon and cost values are illustrative. Out-of-domain predictions require additional verification. These results are decision-support outputs, not verified product recommendations.",
                 TextWrapping = TextWrapping.Wrap,
-                FontSize = 10,
-                Foreground = BrushFromHex("#9A5B13"),
-                Background = BrushFromHex("#FFF4E5"),
+                FontSize = 10.5,
+                Foreground = SpecSynthTheme.CvText,
+                Background = SpecSynthTheme.CvBg,
                 Padding = new Thickness(10),
                 Margin = new Thickness(0, 8, 0, 0)
             });

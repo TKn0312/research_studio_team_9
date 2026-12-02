@@ -21,19 +21,17 @@ namespace SpecSynthAI.UI
         private readonly TextBlock _selectionInfo;
         private readonly TextBlock _inspectionInfo;
 
-        private static readonly Brush BackgroundBrush =
-            BrushFromHex("#F4F6F8");
+        private static readonly Brush BackgroundBrush = SpecSynthTheme.BgCanvas;
 
-        private static readonly Brush NavyBrush =
-            BrushFromHex("#172B4D");
+        private static readonly Brush NavyBrush = SpecSynthTheme.TextPrimary;
 
-        private static readonly Brush MutedBrush =
-            BrushFromHex("#667085");
+        private static readonly Brush MutedBrush = SpecSynthTheme.TextSecondary;
 
         public ComplianceModePane()
         {
             MinWidth = 260;
             Background = BackgroundBrush;
+            FontFamily = SpecSynthTheme.UiFont;
 
             var root = new DockPanel
             {
@@ -47,28 +45,54 @@ namespace SpecSynthAI.UI
 
             var header = new Border
             {
-                Background = NavyBrush,
-                Padding = new Thickness(16, 18, 16, 18)
+                Background = SpecSynthTheme.BgSurface,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
+                BorderThickness = new Thickness(0, 0, 0, 1),
+                Padding = new Thickness(16, 16, 16, 16)
             };
 
             var headerStack = new StackPanel();
 
-            headerStack.Children.Add(new TextBlock
+            var brandRow = new StackPanel { Orientation = Orientation.Horizontal };
+            brandRow.Children.Add(SpecSynthTheme.CreateHexagonLogo(24));
+            brandRow.Children.Add(new TextBlock
             {
-                Text = "SPECSYNTH AI",
-                Foreground = Brushes.White,
-                FontSize = 17,
-                FontWeight = FontWeights.Bold
+                Text = "SpecSynth.AI",
+                Foreground = SpecSynthTheme.TextPrimary,
+                FontSize = 15,
+                FontWeight = FontWeights.Bold,
+                Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center
             });
+            brandRow.Children.Add(new Border
+            {
+                Background = SpecSynthTheme.BgSurfaceElevated,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(5, 1, 5, 1),
+                Margin = new Thickness(7, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock
+                {
+                    Text = "COMPLIANCE",
+                    Foreground = SpecSynthTheme.AccentPeriwinkle,
+                    FontFamily = SpecSynthTheme.MonoFont,
+                    FontSize = 9.5,
+                    FontWeight = FontWeights.SemiBold
+                }
+            });
+            headerStack.Children.Add(brandRow);
 
             // COMPLIANCE MODE STATUS
             _modeStatus = new TextBlock
             {
                 Text = "COMPLIANCE MODE INACTIVE",
-                Foreground = BrushFromHex("#B8C2CC"),
-                FontSize = 11,
+                Foreground = SpecSynthTheme.TextEyebrow,
+                FontFamily = SpecSynthTheme.MonoFont,
+                FontSize = 10.5,
                 FontWeight = FontWeights.Bold,
-                Margin = new Thickness(0, 6, 0, 0)
+                Margin = new Thickness(0, 8, 0, 0)
             };
 
             headerStack.Children.Add(_modeStatus);
@@ -77,10 +101,11 @@ namespace SpecSynthAI.UI
             _recoveryStatus = new TextBlock
             {
                 Text = "NO ACTIVE RECOVERY",
-                Foreground = BrushFromHex("#B8C2CC"),
+                Foreground = SpecSynthTheme.TextEyebrow,
+                FontFamily = SpecSynthTheme.MonoFont,
                 FontSize = 10,
                 FontWeight = FontWeights.SemiBold,
-                Margin = new Thickness(0, 5, 0, 0)
+                Margin = new Thickness(0, 4, 0, 0)
             };
 
             headerStack.Children.Add(_recoveryStatus);
@@ -89,9 +114,9 @@ namespace SpecSynthAI.UI
             _viewName = new TextBlock
             {
                 Text = "No heatmap applied",
-                Foreground = BrushFromHex("#D6DFEA"),
+                Foreground = SpecSynthTheme.TextSecondary,
                 FontSize = 11,
-                Margin = new Thickness(0, 8, 0, 0)
+                Margin = new Thickness(0, 6, 0, 0)
             };
 
             headerStack.Children.Add(_viewName);
@@ -662,7 +687,7 @@ namespace SpecSynthAI.UI
             return new Border
             {
                 Height = 1,
-                Background = BrushFromHex("#D9E0E7"),
+                Background = SpecSynthTheme.BorderSubtle,
                 Margin = new Thickness(0, 16, 0, 14)
             };
         }
@@ -673,13 +698,7 @@ namespace SpecSynthAI.UI
 
         private static TextBlock SectionTitle(string text)
         {
-            return new TextBlock
-            {
-                Text = text,
-                Foreground = NavyBrush,
-                FontSize = 11,
-                FontWeight = FontWeights.Bold
-            };
+            return SpecSynthTheme.CreateEyebrow(text);
         }
 
         // ==========================================
