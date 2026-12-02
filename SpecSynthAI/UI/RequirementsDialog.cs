@@ -18,17 +18,17 @@ namespace SpecSynthAI.UI
         private readonly TextBlock _statusText;
         private readonly Border _statusIndicator;
 
-        private static readonly Brush Navy = BrushFromHex("#142B45");
-        private static readonly Brush Teal = BrushFromHex("#087E8B");
-        private static readonly Brush PageBackground = BrushFromHex("#F3F6FA");
-        private static readonly Brush MainText = BrushFromHex("#243447");
-        private static readonly Brush MutedText = BrushFromHex("#68788A");
-        private static readonly Brush BorderColor = BrushFromHex("#DCE4ED");
-        private static readonly Brush ErrorRed = BrushFromHex("#C0392B");
+        private static readonly Brush Navy = SpecSynthTheme.BgSurface;
+        private static readonly Brush Teal = SpecSynthTheme.AccentCobaltHover;
+        private static readonly Brush PageBackground = SpecSynthTheme.BgCanvas;
+        private static readonly Brush MainText = SpecSynthTheme.TextPrimary;
+        private static readonly Brush MutedText = SpecSynthTheme.TextSecondary;
+        private static readonly Brush BorderColor = SpecSynthTheme.BorderSubtle;
+        private static readonly Brush ErrorRed = SpecSynthTheme.FailText;
 
         public RequirementsDialog()
         {
-            Title = "SpecSynth AI | Project Requirements";
+            Title = "SpecSynth.AI | Project Requirements";
             Width = 720;
             Height = 760;
             MinWidth = 650;
@@ -39,7 +39,8 @@ namespace SpecSynthAI.UI
             ShowInTaskbar = false;
 
             Background = PageBackground;
-            FontFamily = new FontFamily("Segoe UI");
+            Foreground = MainText;
+            FontFamily = SpecSynthTheme.UiFont;
             FontSize = 13;
 
             // Load existing saved requirements.
@@ -75,19 +76,27 @@ namespace SpecSynthAI.UI
             // HEADER
             var header = new Border
             {
-                Background = Navy,
+                Background = SpecSynthTheme.BgSurface,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
+                BorderThickness = new Thickness(0, 0, 0, 1),
                 Padding = new Thickness(28, 22, 28, 22)
             };
 
             var headerStack = new StackPanel();
 
-            headerStack.Children.Add(new TextBlock
+            var brandRow = new StackPanel { Orientation = Orientation.Horizontal };
+            brandRow.Children.Add(SpecSynthTheme.CreateHexagonLogo(24));
+            brandRow.Children.Add(new TextBlock
             {
-                Text = "SPECSYNTH AI",
+                Text = "SPECSYNTH.AI  /  REQUIREMENTS",
+                FontFamily = SpecSynthTheme.MonoFont,
                 FontSize = 11,
                 FontWeight = FontWeights.Bold,
-                Foreground = BrushFromHex("#8ED3D6")
+                Foreground = SpecSynthTheme.AccentPeriwinkle,
+                Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center
             });
+            headerStack.Children.Add(brandRow);
 
             headerStack.Children.Add(new TextBlock
             {

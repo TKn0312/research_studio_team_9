@@ -39,40 +39,44 @@ namespace SpecSynthAI.UI
 
         public MaterialImporterWindow()
         {
-            Title = "SpecSynth AI | Material Library";
+            Title = "SpecSynth.AI | Material Library";
             Width = 1380;
             Height = 850;
             MinWidth = 1050;
             MinHeight = 650;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
-            Background = new SolidColorBrush(Color.FromRgb(245, 247, 250));
+            Background = SpecSynthTheme.BgCanvas;
+            Foreground = SpecSynthTheme.TextPrimary;
+            FontFamily = SpecSynthTheme.UiFont;
             BuildUi();
             LoadDefault();
         }
 
         private void BuildUi()
         {
-            var root = new Grid { Margin = new Thickness(16) };
+            var root = new Grid { Margin = new Thickness(16), Background = SpecSynthTheme.BgCanvas };
             root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
             var header = new StackPanel();
-            header.Children.Add(new TextBlock
+            var brandRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 4) };
+            brandRow.Children.Add(SpecSynthTheme.CreateHexagonLogo(28));
+            brandRow.Children.Add(new TextBlock
             {
-                Text = "Material Library", FontSize = 25, FontWeight = FontWeights.Bold,
-                Foreground = new SolidColorBrush(Color.FromRgb(35, 48, 66))
+                Text = "SpecSynth.AI · Material Library", FontSize = 22, FontWeight = FontWeights.Bold,
+                Foreground = SpecSynthTheme.TextPrimary,
+                Margin = new Thickness(10, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center
             });
+            header.Children.Add(brandRow);
             header.Children.Add(new TextBlock
             {
                 Text = "Unified product records, variants, evidence, completeness and Revit import eligibility.",
-                Margin = new Thickness(0, 4, 0, 10), Foreground = Brushes.DimGray
+                Margin = new Thickness(0, 2, 0, 10), Foreground = SpecSynthTheme.TextSecondary
             });
-            var browse = new Button
-            {
-                Content = "Open product dataset…", Padding = new Thickness(12, 7, 12, 7),
-                HorizontalAlignment = HorizontalAlignment.Left
-            };
+            var browse = SpecSynthTheme.CreateSecondaryButton("Open product dataset…");
+            browse.HorizontalAlignment = HorizontalAlignment.Left;
             browse.Click += (_, _) => Browse();
             header.Children.Add(browse);
             header.Children.Add(_dataset);
@@ -80,6 +84,7 @@ namespace SpecSynthAI.UI
 
             _summary.Margin = new Thickness(0, 12, 0, 12);
             _summary.FontWeight = FontWeights.SemiBold;
+            _summary.Foreground = SpecSynthTheme.AccentPeriwinkle;
             Grid.SetRow(_summary, 1);
             root.Children.Add(_summary);
 
@@ -87,26 +92,30 @@ namespace SpecSynthAI.UI
             body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.8, GridUnitType.Star) });
             body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.2, GridUnitType.Star) });
 
-            var left = new DockPanel { Margin = new Thickness(0, 0, 8, 0), Background = Brushes.White };
-            var label = new TextBlock { Text = "PRODUCT RECORDS", FontWeight = FontWeights.Bold, Margin = new Thickness(10) };
+            var left = new DockPanel { Margin = new Thickness(0, 0, 8, 0), Background = SpecSynthTheme.BgSurface };
+            var label = new TextBlock { Text = "PRODUCT RECORDS", FontFamily = SpecSynthTheme.MonoFont, FontSize = 11, FontWeight = FontWeights.Bold, Foreground = SpecSynthTheme.TextEyebrow, Margin = new Thickness(10) };
             DockPanel.SetDock(label, Dock.Top);
             left.Children.Add(label);
             _records.Margin = new Thickness(8);
+            _records.Background = SpecSynthTheme.BgInput;
+            _records.Foreground = SpecSynthTheme.TextPrimary;
             _records.DisplayMemberPath = nameof(MaterialLibraryRecord.ProductName);
             _records.SelectionChanged += Selected;
             left.Children.Add(_records);
             Grid.SetColumn(left, 0);
             body.Children.Add(left);
 
-            var right = new DockPanel { Margin = new Thickness(8, 0, 0, 0), Background = Brushes.White };
+            var right = new DockPanel { Margin = new Thickness(8, 0, 0, 0), Background = SpecSynthTheme.BgSurface };
             var top = new StackPanel { Margin = new Thickness(10) };
-            top.Children.Add(new TextBlock { Text = "PRODUCT DETAILS", FontWeight = FontWeights.Bold });
+            top.Children.Add(new TextBlock { Text = "PRODUCT DETAILS", FontFamily = SpecSynthTheme.MonoFont, FontSize = 11, FontWeight = FontWeights.Bold, Foreground = SpecSynthTheme.TextEyebrow });
             _recordSummary.Margin = new Thickness(0, 8, 0, 8);
+            _recordSummary.Foreground = SpecSynthTheme.TextSecondary;
             _recordSummary.TextWrapping = TextWrapping.Wrap;
             top.Children.Add(_recordSummary);
             top.Children.Add(new TextBlock
             {
-                Text = "SELECT PRODUCT THICKNESS / VARIANT", FontWeight = FontWeights.Bold,
+                Text = "SELECT PRODUCT THICKNESS / VARIANT", FontFamily = SpecSynthTheme.MonoFont, FontSize = 11, FontWeight = FontWeights.Bold,
+                Foreground = SpecSynthTheme.TextEyebrow,
                 Margin = new Thickness(0, 8, 0, 4)
             });
             _variants.SelectionChanged += VariantSelected;

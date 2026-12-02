@@ -45,3 +45,9 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# SpecSynthAI_Backend generated vector stores & staging DB
+SpecSynthAI_Backend/chroma_db_v3/
+SpecSynthAI_Backend/chroma_db_staging/
+SpecSynthAI_Backend/staging_extractions.db
+SpecSynthAI_Backend/extracted_swatches/

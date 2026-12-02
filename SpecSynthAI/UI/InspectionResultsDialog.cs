@@ -34,15 +34,15 @@ namespace SpecSynthAI.UI
     /// </summary>
     public class InspectionResultsDialog : Window
     {
-        private static readonly Brush Navy = BrushHex("#142B45");
-        private static readonly Brush Teal = BrushHex("#087E8B");
-        private static readonly Brush Page = BrushHex("#F3F6FA");
-        private static readonly Brush Ink = BrushHex("#243447");
-        private static readonly Brush Muted = BrushHex("#68788A");
-        private static readonly Brush Line = BrushHex("#DCE4ED");
-        private static readonly Brush Green = BrushHex("#168451");
-        private static readonly Brush Red = BrushHex("#C43D4D");
-        private static readonly Brush Amber = BrushHex("#A96B0A");
+        private static readonly Brush Navy = SpecSynthTheme.BgSurface;
+        private static readonly Brush Teal = SpecSynthTheme.AccentCobaltHover;
+        private static readonly Brush Page = SpecSynthTheme.BgCanvas;
+        private static readonly Brush Ink = SpecSynthTheme.TextPrimary;
+        private static readonly Brush Muted = SpecSynthTheme.TextSecondary;
+        private static readonly Brush Line = SpecSynthTheme.BorderSubtle;
+        private static readonly Brush Green = SpecSynthTheme.PassText;
+        private static readonly Brush Red = SpecSynthTheme.FailText;
+        private static readonly Brush Amber = SpecSynthTheme.CvText;
 
         public InspectionResultsDialog(
             string wallTypeName,
@@ -50,14 +50,15 @@ namespace SpecSynthAI.UI
             double maximumThermalConductivity,
             IList<InspectionLayerResult> results)
         {
-            Title = "SpecSynth AI | Insulation Inspection";
+            Title = "SpecSynth.AI | Insulation Inspection";
             Width = 900;
             Height = 760;
             MinWidth = 720;
             MinHeight = 560;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             Background = Page;
-            FontFamily = new FontFamily("Segoe UI");
+            Foreground = Ink;
+            FontFamily = SpecSynthTheme.UiFont;
             FontSize = 13;
             ShowInTaskbar = false;
 
@@ -70,18 +71,26 @@ namespace SpecSynthAI.UI
             // Header
             var header = new Border
             {
-                Background = Navy,
+                Background = SpecSynthTheme.BgSurface,
+                BorderBrush = SpecSynthTheme.BorderSubtle,
+                BorderThickness = new Thickness(0, 0, 0, 1),
                 Padding = new Thickness(26, 20, 26, 20)
             };
 
             var headerStack = new StackPanel();
-            headerStack.Children.Add(new TextBlock
+            var brandRow = new StackPanel { Orientation = Orientation.Horizontal };
+            brandRow.Children.Add(SpecSynthTheme.CreateHexagonLogo(24));
+            brandRow.Children.Add(new TextBlock
             {
-                Text = "SPECSYNTH AI  /  INSPECTION",
-                Foreground = BrushHex("#8ED3D6"),
+                Text = "SPECSYNTH.AI  /  INSPECTION",
+                Foreground = SpecSynthTheme.AccentPeriwinkle,
+                FontFamily = SpecSynthTheme.MonoFont,
                 FontSize = 11,
-                FontWeight = FontWeights.Bold
+                FontWeight = FontWeights.Bold,
+                Margin = new Thickness(8, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center
             });
+            headerStack.Children.Add(brandRow);
             headerStack.Children.Add(new TextBlock
             {
                 Text = "Insulation Inspection",

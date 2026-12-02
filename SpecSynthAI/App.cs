@@ -41,6 +41,13 @@ namespace SpecSynthAI
                 new ComplianceModePaneProvider()
             );
 
+            // Register AI Spec Assistant dockable pane.
+            application.RegisterDockablePane(
+                AiAssistantPaneProvider.PaneId,
+                "SpecSynth AI Assistant",
+                new AiAssistantPaneProvider()
+            );
+
             // Create ribbon panel.
             RibbonPanel panel = application.CreateRibbonPanel(
                 tabName,
@@ -254,6 +261,25 @@ namespace SpecSynthAI
                 );
 
             panel.AddItem(optimisationTestButtonData);
+
+            // ========================================================
+            // 13. AI SPEC ASSISTANT (NL QUERY & PDF EXTRACTION)
+            // ========================================================
+
+            PushButtonData aiAssistantButtonData =
+                new PushButtonData(
+                    "OpenAiAssistant",
+                    "AI Spec\nAssistant",
+                    assemblyPath,
+                    "SpecSynthAI.Commands.OpenAiAssistantCommand"
+                );
+
+            AddButton(
+                panel,
+                aiAssistantButtonData,
+                iconDirectory,
+                "AiAssistant.png"
+            );
 
             return Result.Succeeded;
         }
