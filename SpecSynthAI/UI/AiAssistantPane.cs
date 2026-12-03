@@ -87,7 +87,15 @@ namespace SpecSynthAI.UI
             startBtn.Padding = new Thickness(9, 4, 9, 4);
             startBtn.Click += async (_, _) =>
             {
-                AiBackendClient.TryLaunchLocalBackend(out string msg);
+                bool launched = AiBackendClient.TryLaunchLocalBackend(out string msg);
+                if (!launched)
+                {
+                    _liveStatusText.Text = "○ Launch Failed";
+                    _liveStatusText.Foreground = SpecSynthTheme.FailText;
+                    _answerText.Text = msg;
+                    _answerText.Foreground = SpecSynthTheme.FailText;
+                    return;
+                }
                 _liveStatusText.Text = "● Starting...";
                 _liveStatusText.Foreground = SpecSynthTheme.CvText;
                 _answerText.Text = msg + " Waiting 3s...";
@@ -239,8 +247,10 @@ namespace SpecSynthAI.UI
             try
             {
                 var res = await AiBackendClient.QueryAsync(q, _apiKeyBox.Password);
-                _answerText.Text = $"[{res.Route.ToUpper()}] {res.Answer}";
-                _answerText.Foreground = SpecSynthTheme.TextPrimary;
+                _answerText.Text = $"[{res.Route.ToUpper()}] ({res.Count} result(s))\n{res.Answer}";
+                _answerText.Foreground = (res.Route == "unsupported_category" || res.Route == "no_match")
+                    ? SpecSynthTheme.CvText
+                    : SpecSynthTheme.TextPrimary;
 
                 foreach (var item in res.Assemblies)
                 {
@@ -263,7 +273,8 @@ namespace SpecSynthAI.UI
                     topRow.Children.Add(titleTb);
 
                     string statusKind = item.DataStatus.Contains("VERIFIED", StringComparison.OrdinalIgnoreCase) &&
-                                        !item.DataStatus.Contains("PARTIALLY", StringComparison.OrdinalIgnoreCase)
+                                        !item.DataStatus.Contains("PARTIALLY", StringComparison.OrdinalIgnoreCase) &&
+                                        !item.DataStatus.Contains("STAGING", StringComparison.OrdinalIgnoreCase)
                         ? "PASS"
                         : "CV";
                     var pill = SpecSynthTheme.CreateStatusPill(
@@ -285,6 +296,9 @@ namespace SpecSynthAI.UI
 
                     if (!string.IsNullOrWhiteSpace(item.ClusterLabel))
                     {
+                        string badgeTxt = item.ClusterId.HasValue
+                            ? $"C{item.ClusterId.Value} · {item.ClusterLabel}"
+                            : item.ClusterLabel;
                         sp.Children.Add(new Border
                         {
                             Background = SpecSynthTheme.BgSurfaceElevated,
@@ -296,7 +310,7 @@ namespace SpecSynthAI.UI
                             HorizontalAlignment = HorizontalAlignment.Left,
                             Child = new TextBlock
                             {
-                                Text = $"C{item.ClusterId ?? 0} · {item.ClusterLabel}",
+                                Text = badgeTxt,
                                 FontFamily = SpecSynthTheme.MonoFont,
                                 FontSize = 9.5,
                                 Foreground = SpecSynthTheme.AccentPeriwinkle
@@ -304,62 +318,70 @@ namespace SpecSynthAI.UI
                         });
                     }
 
+                    bool isAssembly = item.AssemblyClass != "PRODUCT" && !item.AssemblyClass.StartsWith("STAGED_");
                     string thk = item.TotalThicknessMm.HasValue ? $"{item.TotalThicknessMm:0.#} mm" : "N/A";
-                    string uval = item.UValue.HasValue ? $"U={item.UValue:0.###}" : "U=N/A";
+                    string uval = item.UValue.HasValue
+                        ? (item.AssemblyClass == "PRODUCT" ? $"λ={item.UValue:0.###}" : $"U={item.UValue:0.###}")
+                        : (item.AssemblyClass == "PRODUCT" ? "λ=N/A" : "U=N/A");
                     string tld = item.SoundTldDb.HasValue ? $"TLD={item.SoundTldDb:0.#} dB" : "";
                     string fire = string.IsNullOrWhiteSpace(item.FireResistance) ? "" : item.FireResistance;
                     sp.Children.Add(new TextBlock
                     {
-                        Text = $"{thk}  |  {uval}" + (tld != "" ? $"  |  {tld}" : "") + (fire != "" ? $"  |  {fire}" : ""),
+                        Text = isAssembly
+                            ? $"{thk}  |  {uval}" + (tld != "" ? $"  |  {tld}" : "") + (fire != "" ? $"  |  {fire}" : "")
+                            : $"{uval}  |  Class: {item.AssemblyClass}",
                         FontFamily = SpecSynthTheme.MonoFont,
                         FontSize = 11,
                         Foreground = SpecSynthTheme.AccentPeriwinkle,
                         TextWrapping = TextWrapping.Wrap
                     });
 
-                    var layersDetail = new TextBlock
+                    if (isAssembly)
                     {
-                        Visibility = Visibility.Collapsed,
-                        FontFamily = SpecSynthTheme.MonoFont,
-                        FontSize = 10.5,
-                        Foreground = SpecSynthTheme.TextSecondary,
-                        Margin = new Thickness(0, 8, 0, 0),
-                        TextWrapping = TextWrapping.Wrap
-                    };
-                    var viewLayersBtn = SpecSynthTheme.CreateSecondaryButton("View Layers");
-                    viewLayersBtn.FontSize = 10.5;
-                    viewLayersBtn.Padding = new Thickness(8, 3, 8, 3);
-                    viewLayersBtn.Margin = new Thickness(0, 8, 0, 0);
-                    viewLayersBtn.HorizontalAlignment = HorizontalAlignment.Left;
+                        var layersDetail = new TextBlock
+                        {
+                            Visibility = Visibility.Collapsed,
+                            FontFamily = SpecSynthTheme.MonoFont,
+                            FontSize = 10.5,
+                            Foreground = SpecSynthTheme.TextSecondary,
+                            Margin = new Thickness(0, 8, 0, 0),
+                            TextWrapping = TextWrapping.Wrap
+                        };
+                        var viewLayersBtn = SpecSynthTheme.CreateSecondaryButton("View Layers");
+                        viewLayersBtn.FontSize = 10.5;
+                        viewLayersBtn.Padding = new Thickness(8, 3, 8, 3);
+                        viewLayersBtn.Margin = new Thickness(0, 8, 0, 0);
+                        viewLayersBtn.HorizontalAlignment = HorizontalAlignment.Left;
 
-                    string capturedId = item.AssemblyId;
-                    viewLayersBtn.Click += async (_, _) =>
-                    {
-                        if (layersDetail.Visibility == Visibility.Visible)
+                        string capturedId = item.AssemblyId;
+                        viewLayersBtn.Click += async (_, _) =>
                         {
-                            layersDetail.Visibility = Visibility.Collapsed;
-                            viewLayersBtn.Content = "View Layers";
-                            return;
-                        }
-                        viewLayersBtn.IsEnabled = false;
-                        try
-                        {
-                            layersDetail.Text = await AiBackendClient.GetAssemblyDetailSummaryAsync(capturedId);
-                            layersDetail.Visibility = Visibility.Visible;
-                            viewLayersBtn.Content = "Hide Layers";
-                        }
-                        catch (Exception ex)
-                        {
-                            layersDetail.Text = "Failed to load layers: " + ex.Message;
-                            layersDetail.Visibility = Visibility.Visible;
-                        }
-                        finally
-                        {
-                            viewLayersBtn.IsEnabled = true;
-                        }
-                    };
-                    sp.Children.Add(viewLayersBtn);
-                    sp.Children.Add(layersDetail);
+                            if (layersDetail.Visibility == Visibility.Visible)
+                            {
+                                layersDetail.Visibility = Visibility.Collapsed;
+                                viewLayersBtn.Content = "View Layers";
+                                return;
+                            }
+                            viewLayersBtn.IsEnabled = false;
+                            try
+                            {
+                                layersDetail.Text = await AiBackendClient.GetAssemblyDetailSummaryAsync(capturedId);
+                                layersDetail.Visibility = Visibility.Visible;
+                                viewLayersBtn.Content = "Hide Layers";
+                            }
+                            catch (Exception ex)
+                            {
+                                layersDetail.Text = "Failed to load layers: " + ex.Message;
+                                layersDetail.Visibility = Visibility.Visible;
+                            }
+                            finally
+                            {
+                                viewLayersBtn.IsEnabled = true;
+                            }
+                        };
+                        sp.Children.Add(viewLayersBtn);
+                        sp.Children.Add(layersDetail);
+                    }
 
                     _resultsPanel.Children.Add(SpecSynthTheme.CreateCard(sp));
                 }
@@ -387,7 +409,7 @@ namespace SpecSynthAI.UI
 
             var dlg = new OpenFileDialog
             {
-                Title = "Select Architectural Wall Cutsheet (PDF)",
+                Title = "Select Construction Product Cutsheet (PDF)",
                 Filter = "PDF Files (*.pdf)|*.pdf"
             };
             if (dlg.ShowDialog() != true) return;
@@ -400,9 +422,10 @@ namespace SpecSynthAI.UI
             {
                 var res = await AiBackendClient.IngestPdfAsync(dlg.FileName, apiKey);
                 _answerText.Foreground = SpecSynthTheme.PassText;
-                _answerText.Text = $"Extracted [{res.AssemblyId}]: {res.Name} ({res.Manufacturer})\n" +
-                                   $"Thickness: {res.ThicknessMm?.ToString() ?? "N/A"} mm | Fire: {res.FireResistance}\n\n" +
-                                   res.RawSummary;
+                _answerText.Text = $"Staged [{res.StagedId}] · {res.VerificationStatus}\n" +
+                                   $"Category: {res.Category} ({res.ProductType})\n" +
+                                   $"Product: {res.ProductName} | Manufacturer: {res.Manufacturer} | Model: {res.ModelNumber}\n\n" +
+                                   res.AttributesJson;
             }
             catch (Exception ex)
             {

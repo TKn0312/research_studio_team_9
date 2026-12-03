@@ -9,21 +9,27 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from v3_engine import V3CatalogueEngine
-from storage import StorageManager
+from staging_store import StagingStore
 from indexer import SpecIndexer
 
 
 BASE_DIR = Path(__file__).resolve().parent
-v3_engine = V3CatalogueEngine()
-staging_storage = StorageManager(
+MAX_PDF_BYTES = 25 * 1024 * 1024  # 25 MB upload limit
+
+staging_storage = StagingStore(
     db_path=str(BASE_DIR / "staging_extractions.db"),
     chroma_path=str(BASE_DIR / "chroma_db_staging"),
 )
 staging_indexer = SpecIndexer(storage=staging_storage)
+v3_engine = V3CatalogueEngine(staging_store=staging_storage)
 
 
 async def health(request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "v3_stats": v3_engine.get_stats()})
+
+
+async def list_clusters(request: Request) -> JSONResponse:
+    return JSONResponse({"clusters": v3_engine.get_clusters()})
 
 
 async def query_v3(request: Request) -> JSONResponse:
@@ -37,13 +43,9 @@ async def query_v3(request: Request) -> JSONResponse:
         return JSONResponse({"error": "Missing 'query' field."}, status_code=400)
 
     api_key = (body.get("api_key") or "").strip() or os.environ.get("GEMINI_API_KEY")
-    top_k = int(body.get("top_k") or 12)
+    top_k = max(1, min(50, int(body.get("top_k") or 12)))
     result = v3_engine.query(user_q, api_key=api_key, top_k=top_k)
     return JSONResponse(result)
-
-
-async def list_clusters(request: Request) -> JSONResponse:
-    return JSONResponse({"clusters": v3_engine.get_clusters()})
 
 
 async def get_assembly(request: Request) -> JSONResponse:
@@ -60,7 +62,7 @@ async def ingest_pdf_endpoint(request: Request) -> JSONResponse:
     except Exception:
         return JSONResponse({"error": "Invalid JSON body."}, status_code=400)
 
-    filename = (body.get("filename") or "cutsheet.pdf").strip()
+    filename = Path((body.get("filename") or "cutsheet.pdf").strip()).name
     b64_data = body.get("pdf_base64") or ""
     api_key = (body.get("api_key") or "").strip() or os.environ.get("GEMINI_API_KEY")
     extract_images = bool(body.get("extract_images", False))
@@ -71,7 +73,17 @@ async def ingest_pdf_endpoint(request: Request) -> JSONResponse:
         return JSONResponse({"error": "Google AI Studio API Key is required for PDF extraction."}, status_code=400)
 
     try:
-        pdf_bytes = base64.b64decode(b64_data)
+        pdf_bytes = base64.b64decode(b64_data, validate=True)
+    except Exception:
+        return JSONResponse({"error": "Invalid base64 PDF payload."}, status_code=400)
+
+    if len(pdf_bytes) > MAX_PDF_BYTES:
+        return JSONResponse(
+            {"error": f"PDF exceeds maximum allowed size ({MAX_PDF_BYTES // (1024 * 1024)} MB)."},
+            status_code=413,
+        )
+
+    try:
         res = staging_indexer.ingest_pdf(
             pdf_source=pdf_bytes,
             source_name=filename,
@@ -95,8 +107,8 @@ app = Starlette(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
+    allow_origins=["http://127.0.0.1", "http://localhost"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
