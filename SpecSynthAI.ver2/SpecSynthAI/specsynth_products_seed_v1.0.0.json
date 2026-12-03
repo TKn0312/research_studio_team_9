@@ -1,0 +1,1125 @@
+{
+  "dataset_metadata": {
+    "dataset_name": "SpecSynth Unified Product Dataset",
+    "schema_version": "1.0.0",
+    "dataset_version": "seed-2026-11-12",
+    "created_for": "M01 Product Intelligence; downstream M03 Building Performance and M04 Assembly Intelligence",
+    "created_at": "2026-11-12",
+    "last_updated": "2026-11-12",
+    "unit_system": "SI",
+    "default_currency": "EUR",
+    "notes": [
+      "Seed dataset assembled from open manufacturer product pages, technical datasheets and EPD registry records.",
+      "Null means not extracted or not supplied; it never means zero.",
+      "Product-level properties are separate from assembly-level outcomes such as U-value, Rw and fire resistance in minutes.",
+      "Records with family-level EPD evidence are reference candidates, not procurement-ready SKUs.",
+      "Do not use this seed dataset as an ML training set until property-level review, unit harmonisation and adequate sample coverage are complete.",
+      "The previous products.json records should be migrated and reconciled in a separate controlled step; this seed file does not silently overwrite them."
+    ]
+  },
+  "products": [
+    {
+      "identification": {
+        "product_id": "MAGON_MASTER_BASIC_PIR_100",
+        "manufacturer": "Magon",
+        "product_name": "MASTER-BASIC",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "PIR insulation board",
+        "material_family": "PIR",
+        "material_type": "PIR",
+        "applications": [
+          "walls",
+          "roofs",
+          "ceilings"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "thickness_mm": {
+            "value": 100,
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "available_thicknesses_mm": {
+            "value": [
+              50,
+              80,
+              100
+            ],
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.02,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "thermal_resistance_m2K_W": {
+            "value": 4.65,
+            "unit": "m²·K/W",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": "100 mm product thickness"
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 250,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": null
+          },
+          "compressive_strength_tolerance_kPa": {
+            "value": 50,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "F",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-MAGON-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          },
+          "recycled_content_percent": {
+            "value": null,
+            "unit": "%",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "economic": {
+          "material_cost": {
+            "value": null,
+            "unit": "EUR/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "MAGON_MASTER_BASIC_PIR_100_50MM",
+          "thickness_mm": 50,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "MAGON_MASTER_BASIC_PIR_100_80MM",
+          "thickness_mm": 80,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "MAGON_MASTER_BASIC_PIR_100_100MM",
+          "thickness_mm": 100,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": "https://magon.es/en/products/insulation-boards/",
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": true,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-MAGON-01",
+            "source_type": "manufacturer_webpage",
+            "source_title": "MASTER-BASIC technical specifications",
+            "source_url": "https://magon.es/en/products/insulation-boards/",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "thickness_mm",
+              "available_thicknesses_mm",
+              "thermal_conductivity_W_mK",
+              "thermal_resistance_m2K_W",
+              "compressive_strength_kPa",
+              "compressive_strength_tolerance_kPa",
+              "reaction_to_fire"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Fire class F is the declared product reaction-to-fire value on the manufacturer page; suitability must be checked against project requirements and applicable system conditions.",
+          "No EPD/GWP or price value captured."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": "SSAI_PIR_Insulation",
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    },
+    {
+      "identification": {
+        "product_id": "UNILIN_UTHERM_WALL_A",
+        "manufacturer": "Unilin Insulation",
+        "product_name": "Utherm Wall A",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "PIR external wall insulation board",
+        "material_family": "PIR",
+        "material_type": "PIR",
+        "applications": [
+          "external_walls"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "density_kg_m3": {
+            "value": 32,
+            "unit": "kg/m³",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-UNILIN-01"
+            ],
+            "method": null,
+            "conditions": "PIR foam density reported as 32 ± 3 kg/m³"
+          },
+          "available_thicknesses_mm": {
+            "value": null,
+            "unit": "mm",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.022,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-UNILIN-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 150,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-UNILIN-01"
+            ],
+            "method": null,
+            "conditions": "CS(10/Y)150; at 10% deformation"
+          },
+          "tensile_strength_perpendicular_kPa": {
+            "value": 80,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-UNILIN-01"
+            ],
+            "method": null,
+            "conditions": "TR80 ≥ 80 kPa"
+          }
+        },
+        "moisture": {
+          "long_term_water_absorption_percent": {
+            "value": 2,
+            "unit": "% max",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-UNILIN-01"
+            ],
+            "method": null,
+            "conditions": "WL(T)2 < 2%"
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "D-s2,d0",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-UNILIN-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [],
+      "documentation": {
+        "primary_product_url": "https://www.unilininsulation.com/en/all-products-lister/Utherm-Wall-A_MSP0000058266",
+        "technical_datasheet_url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "verified_product_identity",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": true,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-UNILIN-01",
+            "source_type": "manufacturer_datasheet",
+            "source_title": "Utherm Wall A technical data sheet",
+            "source_url": "https://cdn.unilininsulation.com/-/media/sites/insulation/downloads/usdownloads/technical%20data%20sheets/utherm%20wall/utherm_wall%20a.ashx?hash=F2575A5BFD585263C61CBBC4D001918C&mode=inline&rev=33143412bc524477b53ee1ea77e208f4",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "thermal_conductivity_W_mK",
+              "density_kg_m3",
+              "compressive_strength_kPa",
+              "tensile_strength_perpendicular_kPa",
+              "long_term_water_absorption_percent",
+              "reaction_to_fire"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "EPD is referenced by the datasheet (B-EPD n° 21-0009-003-00-00-EN), but numerical GWP values have not been extracted.",
+          "Do not infer product-specific acoustic or fire-resistance-in-minutes performance."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    },
+    {
+      "identification": {
+        "product_id": "KNAUF_SMART_WALL_FKD_S_THERMAL",
+        "manufacturer": "Knauf Insulation",
+        "product_name": "Smart Wall FKD-S Thermal",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Stone wool external wall insulation board",
+        "material_family": "Stone wool",
+        "material_type": "Stone wool",
+        "applications": [
+          "external_walls",
+          "ETICS"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "available_thicknesses_mm": {
+            "value": [
+              40,
+              50,
+              60,
+              80,
+              100,
+              120,
+              140
+            ],
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-KNAUF-SMART-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.035,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-KNAUF-SMART-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 30,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-KNAUF-SMART-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "A1",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-KNAUF-SMART-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_40MM",
+          "thickness_mm": 40,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_50MM",
+          "thickness_mm": 50,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_60MM",
+          "thickness_mm": 60,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_80MM",
+          "thickness_mm": 80,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_100MM",
+          "thickness_mm": 100,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_120MM",
+          "thickness_mm": 120,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "KNAUF_SMART_WALL_FKD_S_THERMAL_140MM",
+          "thickness_mm": 140,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": null,
+        "technical_datasheet_url": "https://pim.knaufinsulation.com/files/download/ft_smartwall_fkd-s_thermal_may2023.pdf",
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "partially_verified",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": true,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-KNAUF-SMART-01",
+            "source_type": "manufacturer_datasheet",
+            "source_title": "Smart Wall FKD-S Thermal technical datasheet",
+            "source_url": "https://pim.knaufinsulation.com/files/download/ft_smartwall_fkd-s_thermal_may2023.pdf",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "available_thicknesses_mm",
+              "thermal_conductivity_W_mK",
+              "compressive_strength_kPa",
+              "reaction_to_fire"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Product-specific variant, intended-use conditions and current datasheet revision should be rechecked before procurement.",
+          "Existing Revit mapping is not yet assigned."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    },
+    {
+      "identification": {
+        "product_id": "ROCKWOOL_ROCKSATE_MD_PLUS",
+        "manufacturer": "ROCKWOOL",
+        "product_name": "Rocksate MD Plus",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Stone wool external wall insulation board",
+        "material_family": "Stone wool",
+        "material_type": "Stone wool",
+        "applications": [
+          "external_walls",
+          "ETICS"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "physical": {
+          "available_thicknesses_mm": {
+            "value": [
+              50,
+              60,
+              80,
+              100,
+              120,
+              130,
+              140,
+              160
+            ],
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-ROCKWOOL-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": 0.036,
+            "unit": "W/(m·K)",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-ROCKWOOL-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "mechanical": {
+          "compressive_strength_kPa": {
+            "value": 30,
+            "unit": "kPa",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-ROCKWOOL-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "fire": {
+          "reaction_to_fire": {
+            "value": "A1",
+            "unit": null,
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-ROCKWOOL-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_50MM",
+          "thickness_mm": 50,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_60MM",
+          "thickness_mm": 60,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_80MM",
+          "thickness_mm": 80,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_100MM",
+          "thickness_mm": 100,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_120MM",
+          "thickness_mm": 120,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_130MM",
+          "thickness_mm": 130,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_140MM",
+          "thickness_mm": 140,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "ROCKWOOL_ROCKSATE_MD_PLUS_160MM",
+          "thickness_mm": 160,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": null,
+        "technical_datasheet_url": "https://www.rockwool.com/syssiteassets/rw-es/herramientas/fichas-tecnicas/gama-rocksate---sistema-redart/ft_rocksate-md-plus_in.pdf",
+        "declaration_of_performance_url": null,
+        "epd_url": null,
+        "epd_registration_number": null,
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "partially_verified",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": true,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-ROCKWOOL-01",
+            "source_type": "manufacturer_datasheet",
+            "source_title": "Rocksate MD Plus technical data sheet",
+            "source_url": "https://www.rockwool.com/syssiteassets/rw-es/herramientas/fichas-tecnicas/gama-rocksate---sistema-redart/ft_rocksate-md-plus_in.pdf",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "available_thicknesses_mm",
+              "thermal_conductivity_W_mK",
+              "compressive_strength_kPa",
+              "reaction_to_fire"
+            ],
+            "notes": null
+          }
+        ],
+        "limitations": [
+          "Existing record indicated datasheet reviewed but Revit mapping pending; recheck exact current product variant and datasheet revision."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    },
+    {
+      "identification": {
+        "product_id": "URSA_TECTONIC_FP_EPD_REFERENCE",
+        "manufacturer": "URSA Insulation",
+        "product_name": "TECTONIC FP / FP Basic / FP Advance",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "Ridget mineral wool board product family",
+        "material_family": "Mineral wool",
+        "material_type": "Mineral wool",
+        "applications": [
+          "ETICS",
+          "interior_walls"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "thermal": {
+          "thermal_resistance_m2K_W": {
+            "value": 2.85,
+            "unit": "m²·K/W",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-URSA-EPD-01"
+            ],
+            "method": null,
+            "conditions": "EPD representative product: TECTONIC FP Basic, 100 mm"
+          }
+        },
+        "physical": {
+          "thickness_mm": {
+            "value": 100,
+            "unit": "mm",
+            "status": "manufacturer_declared",
+            "evidence_ids": [
+              "EV-URSA-EPD-01"
+            ],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/m²",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_40MM",
+          "thickness_mm": 40,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_50MM",
+          "thickness_mm": 50,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_60MM",
+          "thickness_mm": 60,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_80MM",
+          "thickness_mm": 80,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_100MM",
+          "thickness_mm": 100,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_120MM",
+          "thickness_mm": 120,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_140MM",
+          "thickness_mm": 140,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_150MM",
+          "thickness_mm": 150,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_160MM",
+          "thickness_mm": 160,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_180MM",
+          "thickness_mm": 180,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        },
+        {
+          "variant_id": "URSA_TECTONIC_FP_EPD_REFERENCE_200MM",
+          "thickness_mm": 200,
+          "declared_thermal_resistance_m2K_W": null,
+          "product_code": null,
+          "notes": null
+        }
+      ],
+      "documentation": {
+        "primary_product_url": null,
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": "https://www.environdec.com/library/epd22920",
+        "epd_registration_number": "EPD-IES-0022920:001",
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "partially_verified",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-URSA-EPD-01",
+            "source_type": "epd",
+            "source_title": "EPD-IES-0022920:001 URSA TECTONIC FP family",
+            "source_url": "https://www.environdec.com/library/epd22920",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "product_family",
+              "thickness_mm",
+              "thermal_resistance_m2K_W"
+            ],
+            "notes": "EPD page identifies representative product and covered thickness range; numerical GWP table not extracted."
+          }
+        ],
+        "limitations": [
+          "Family-level EPD record, not a fully resolved product SKU. Obtain technical datasheet and extract product-specific lambda, density and mechanical values.",
+          "EPD page states coverage from 40 to 200 mm; representative 100 mm product has R=2.85 m²K/W."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    },
+    {
+      "identification": {
+        "product_id": "ISOVER_FASADBOARD_33_EPD_REFERENCE",
+        "manufacturer": "Saint-Gobain Sweden AB",
+        "product_name": "Isover Fasadboard 33",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "High-density rigid glass mineral wool board",
+        "material_family": "Glass mineral wool",
+        "material_type": "Glass mineral wool",
+        "applications": [
+          "external_thermal_insulation",
+          "thermal_bridge_breaker",
+          "wind_barrier"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": null,
+            "unit": "W/(m·K)",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [],
+      "documentation": {
+        "primary_product_url": null,
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": "https://www.environdec.com/library/epd29017",
+        "epd_registration_number": "EPD-IES-0029017:003",
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "partially_verified",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-ISOVER-EPD-01",
+            "source_type": "epd",
+            "source_title": "EPD-IES-0029017:003 Isover high density board",
+            "source_url": "https://www.environdec.com/library/epd29017",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "product_identity",
+              "product_application"
+            ],
+            "notes": "EPD record identifies Isover Fasadboard 33 among products; product-specific technical properties and GWP values not extracted."
+          }
+        ],
+        "limitations": [
+          "Nordic geographical scope in EPD record; confirm market applicability for the intended project location.",
+          "Do not assume the '33' designation is a complete declared conductivity value without the product datasheet."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    },
+    {
+      "identification": {
+        "product_id": "SOPRAPIR_PRODUCT_FAMILY_EPD_REFERENCE",
+        "manufacturer": "Soprema srl",
+        "product_name": "SOPRAPIR product family",
+        "product_code": null,
+        "variant": null,
+        "description": null,
+        "country_of_manufacture": null
+      },
+      "classification": {
+        "category": "PIR thermal insulation board family",
+        "material_family": "PIR",
+        "material_type": "PIR",
+        "applications": [
+          "internal_walls",
+          "external_walls",
+          "roofs",
+          "floors"
+        ],
+        "intended_use_standard": null,
+        "un_classification": null,
+        "compatible_substrates": [],
+        "known_incompatibilities": []
+      },
+      "properties": {
+        "thermal": {
+          "thermal_conductivity_W_mK": {
+            "value": null,
+            "unit": "W/(m·K)",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        },
+        "environmental": {
+          "gwp_total_kgCO2e": {
+            "value": null,
+            "unit": "kgCO₂e/declared unit",
+            "status": "not_provided",
+            "evidence_ids": [],
+            "method": null,
+            "conditions": null
+          }
+        }
+      },
+      "available_variants": [],
+      "documentation": {
+        "primary_product_url": null,
+        "technical_datasheet_url": null,
+        "declaration_of_performance_url": null,
+        "epd_url": "https://www.environdec.com/library/epd10269",
+        "epd_registration_number": "EPD-IES-0010269:001",
+        "epd_valid_until": null,
+        "documents": []
+      },
+      "verification": {
+        "record_status": "partially_verified",
+        "eligible_for_training": false,
+        "eligible_for_optimisation": false,
+        "last_reviewed": "2026-11-12",
+        "evidence": [
+          {
+            "evidence_id": "EV-SOPRA-EPD-01",
+            "source_type": "epd",
+            "source_title": "EPD-IES-0010269:001 PIR Thermal Insulation Boards – SOPRAPIR",
+            "source_url": "https://www.environdec.com/library/epd10269",
+            "source_page": null,
+            "verification_status": "verified_from_source",
+            "supports_properties": [
+              "product_family",
+              "applications"
+            ],
+            "notes": "EPD lists several SOPRAPIR products; numerical GWP and product-specific technical values not extracted."
+          }
+        ],
+        "limitations": [
+          "Product family record; select a specific SKU and obtain its current technical datasheet before quantitative optimisation."
+        ]
+      },
+      "bim_mapping": {
+        "revit_material_name": null,
+        "revit_material_id": null,
+        "ifc_material_name": null,
+        "ifc_material_classification": null
+      },
+      "dataset_role": "manufacturer_product"
+    }
+  ]
+}

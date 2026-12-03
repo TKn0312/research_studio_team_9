@@ -1,0 +1,13 @@
+﻿doc_id,title,version,pages,source_url,file,sha256,n_clauses,n_paragraphs,n_tables_figures
+CTE-P1,CTE Parte I – Disposiciones generales y exigencias básicas,2022-06-14,27,https://www.codigotecnico.org/pdf/Documentos/Parte1/Parte_I_jun2022.pdf,Parte_I_jun2022.pdf,eaed39b98fbe715e9db817ab9bde93a5031c3d2c07440dd6a8653572b053a07f,67,66,0
+DB-SE,Seguridad estructural (bases),2019-12-20,45,https://www.codigotecnico.org/pdf/Documentos/SE/DBSE.pdf,DBSE.pdf,ec1fbfc51b28c4d62667aec480585b76fe31727ccf1615015a5d2d2677763f8f,111,232,10
+DB-SE-AE,Seguridad estructural – Acciones en la edificación,2009-04,46,https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-AE.pdf,DBSE-AE.pdf,26116e5088955f0c6963a6187270cad282e1e7bf5a53a90f695c8fa50b4e4487,40,110,33
+DB-SE-C,Seguridad estructural – Cimientos,2019-12-20,165,https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-C.pdf,DBSE-C.pdf,a71133f4b0dca253e45ea3071c70f2a512354bcc5cd841bf89b1a502f567ac5e,320,1054,118
+DB-SE-A,Seguridad estructural – Acero,2008-01-25 (texto RD 1371/2007 + corr. errores),168,https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-A.pdf,DBSE-A.pdf,9ed9ea694aabfbda3bfbbef40dfe9223fde05d13c35bc2ba9751e5a96a22a64f,201,525,97
+DB-SE-F,Seguridad estructural – Fábrica,2019-12-20,70,https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-F.pdf,DBSE-F.pdf,e3e0805c3b4c307519c26dc34c3fdbf143d842edd013c91b0f52d2c73403d91c,112,315,54
+DB-SE-M,Seguridad estructural – Madera,2019-12-20,132,https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-M.pdf,DBSE-M.pdf,26b5819839ebfda78b0b119c5e76a0a37773b0d763c05688541870075df93718,197,361,100
+DB-SI,Seguridad en caso de incendio,2025-03-04,92,https://www.codigotecnico.org/pdf/Documentos/SI/DBSI.pdf,DBSI.pdf,0a2e78cd62471d9cc5cfe2efbc6aa39fdbad73c124aea7b039f9de96c141e105,101,248,51
+DB-SUA,Seguridad de utilización y accesibilidad,2022-06-14,47,https://www.codigotecnico.org/pdf/Documentos/SUA/DBSUA.pdf,DBSUA.pdf,3cfb5bbb135e8f02faebd8b844e03e8947994c18d4c9e675a7d2aa37d1cd5958,98,178,35
+DB-HE,Ahorro de energía,2022-06-14,56,https://www.codigotecnico.org/pdf/Documentos/HE/DBHE.pdf,DBHE.pdf,7f890bd495552e979f83f72c5f5c7b642e745911a8e343a7b5b73023ce0e1f05,104,186,16
+DB-HR,Protección frente al ruido,2019-12-20,80,https://www.codigotecnico.org/pdf/Documentos/HR/DBHR.pdf,DBHR.pdf,a67baeca5138bb1f121f797d23a79a4557bd9ac4abacd954024893e05411eeab,101,226,26
+DB-HS,Salubridad,2022-06-14,184,https://www.codigotecnico.org/pdf/Documentos/HS/DBHS.pdf,DBHS.pdf,68df3caacc95f71aee2ec1ba7b2c65ae66155c21e3a8785521b8fdd4fd640d3b,431,981,81

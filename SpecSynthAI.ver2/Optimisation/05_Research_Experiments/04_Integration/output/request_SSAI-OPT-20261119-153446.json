@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SSAI-OPT-20261119-153446",
+  "project": {
+    "project_id": "SSAI-STAGE7-2-DEMO",
+    "project_name": "SpecSynth AI Optimisation Demo"
+  },
+  "baseline_assembly": null,
+  "optimisation": {
+    "objectives": [
+      "minimise_u_value",
+      "minimise_carbon",
+      "minimise_cost"
+    ],
+    "constraints": {
+      "maximum_wall_thickness_mm": 300,
+      "minimum_insulation_thickness_mm": 40,
+      "maximum_insulation_thickness_mm": 200,
+      "thickness_step_mm": 10
+    },
+    "algorithm": {
+      "name": "NSGA-II",
+      "population_size": 40,
+      "generations": 60,
+      "random_seed": 42
+    }
+  },
+  "execution": {
+    "mode": "controlled_stage7_2",
+    "timeout_seconds": 600
+  }
+}

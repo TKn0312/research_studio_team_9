@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PlatformTarget>x64</PlatformTarget>
+
+		<!-- ver2 gets its own DLL name so it can be installed next to the original SpecSynth AI. -->
+		<AssemblyName>SpecSynthAI.ver2</AssemblyName>
+
+		<!-- Copy NuGet dependencies (ClosedXML etc.) next to SpecSynthAI.dll so Revit can load them. -->
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+		<!-- Change this if Revit 2027 is installed somewhere else. -->
+		<RevitInstallDir Condition="'$(RevitInstallDir)' == ''">C:\Program Files\Autodesk\Revit 2027</RevitInstallDir>
+	</PropertyGroup>
+
+	<!-- Data and icon files shipped next to the add-in DLL -->
+	<ItemGroup>
+		<None Remove="*.png;*.json" />
+		<Content Include="ExportThermalSchedule.png;InspectElement.png;products.json;project_requirements.json;specsynth_settings.json;specsynth_products_seed_v1.0.0.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- SpecSynth Unified Master Catalogue (master-1.0) Revit export, opened by default in the Material Importer -->
+	<ItemGroup>
+		<Content Include="..\ProductCatalogue\master-1.0\*.json" Link="ProductCatalogue\master-1.0\%(Filename)%(Extension)">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="ClosedXML" Version="0.105.1" />
+		<!-- WebView2 for the Companion pane: compile-time only, Revit 2027 supplies it at runtime (same as ver4). -->
+		<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2478.35" ExcludeAssets="runtime;native;build" PrivateAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="RevitAPI">
+			<HintPath>$(RevitInstallDir)\RevitAPI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+		<Reference Include="RevitAPIUI">
+			<HintPath>$(RevitInstallDir)\RevitAPIUI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+
+	<!-- SpecSynth Thermal Performance Engine -->
+	<ItemGroup>
+		<ProjectReference Include="..\01_Thermal_Engine\ThermalEngine.csproj" />
+		<ProjectReference Include="..\ThermalEngine.UI\ThermalEngine.UI.csproj" />
+	</ItemGroup>
+
+</Project>

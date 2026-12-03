@@ -1,0 +1,101 @@
+﻿# Builds "SpecSynth AI.ver2" and installs it into Revit 2027 for the current Windows user.
+# It installs next to the original SpecSynth AI add-in (separate folder, tab and DLL name).
+# Usage (best with Revit closed):   powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+$ErrorActionPreference = 'Stop'
+
+$revitYear  = '2027'
+$addinsDir  = Join-Path $env:APPDATA "Autodesk\Revit\Addins\$revitYear"
+$installDir = Join-Path $addinsDir 'SpecSynthAI_ver2'
+$manifest   = Join-Path $addinsDir 'SpecSynthAI_ver2.addin'
+$project    = Join-Path $PSScriptRoot 'SpecSynthAI\SpecSynthAI.csproj'
+
+if (Get-Process Revit -ErrorAction SilentlyContinue) {
+    Write-Warning 'Revit is running: changes take effect after you restart Revit (an update fails while ver2 is loaded).'
+}
+
+# Since 2026-12-03 ver2's engine is built as ThermalEngine.ver2.dll / ThermalEngine.UI.ver2.dll (the team add-in
+# ships ThermalEngine.dll and Revit loads only the first file of a name). Remove the old-named copies.
+foreach ($old in 'ThermalEngine.dll', 'ThermalEngine.pdb', 'ThermalEngine.UI.dll', 'ThermalEngine.UI.pdb',
+                 'ThermalEngine.UI.exe', 'ThermalEngine.UI.deps.json', 'ThermalEngine.UI.runtimeconfig.json') {
+    $f = Join-Path $installDir $old
+    if (Test-Path $f) { Remove-Item $f -Force -ErrorAction SilentlyContinue }
+}
+
+Write-Host "Building SpecSynth AI..."
+dotnet build $project -c Release -o $installDir
+if ($LASTEXITCODE -ne 0) { Write-Error 'Build failed. See the messages above.' }
+
+# ---- AI Spec Assistant backend (team feature from GitHub) ----
+# The backend code + its v3.0 catalogue come from the read-only GitHub clone (SpecSynthAI.ver1), so there is
+# one source copy. It is deployed next to the add-in (like the team add-in does), because the backend writes
+# its search index and staged PDF extractions into its own folder. Those runtime files are never overwritten.
+$teamBackend = Join-Path $PSScriptRoot '..\SpecSynthAI.ver1\SpecSynthAI_Backend'
+# Inside the team repo (SpecSynthAI.ver2\ is a folder of the repo) the backend is the repo's own SpecSynthAI_Backend.
+if (-not (Test-Path (Join-Path $teamBackend 'api.py'))) { $teamBackend = Join-Path $PSScriptRoot '..\SpecSynthAI_Backend' }
+$backendDir  = Join-Path $installDir 'SpecSynthAI_Backend'
+$teamVenv    = Join-Path $PSScriptRoot '..\Team9_AI_Backend\.venv'
+if (Test-Path (Join-Path $teamBackend 'api.py')) {
+    robocopy $teamBackend $backendDir /E /NFL /NDL /NJH /NJS /NP `
+        /XD __pycache__ .venv chroma_db chroma_db_v3 chroma_db_staging extracted_swatches `
+        /XF staging_extractions.db specsynth.db *.pyc | Out-Null
+    if ($LASTEXITCODE -ge 8) { Write-Error "Copying the AI backend failed (robocopy code $LASTEXITCODE)." }
+    $global:LASTEXITCODE = 0
+    # ver2 layer (AiBackend_ver2\api.py): the team api.py runs as team_api.py, and the ver2 api.py wraps it to
+    # return the limits the query understood + U-value / fire-rating labels. Team files stay unchanged.
+    $ver2Api = Join-Path $PSScriptRoot 'AiBackend_ver2\api.py'
+    if (Test-Path $ver2Api) {
+        Copy-Item (Join-Path $teamBackend 'api.py') (Join-Path $backendDir 'team_api.py') -Force
+        Copy-Item $ver2Api (Join-Path $backendDir 'api.py') -Force
+    }
+    # The pane's 'Start AI Backend' button looks for SpecSynthAI_Backend\.venv\Scripts\python.exe.
+    # Point it at the shared Python environment in Team9_AI_Backend (a link, not a copy).
+    $venvLink = Join-Path $backendDir '.venv'
+    if ((Test-Path $teamVenv) -and -not (Test-Path $venvLink)) {
+        New-Item -ItemType Junction -Path $venvLink -Target (Resolve-Path $teamVenv) | Out-Null
+    }
+    Write-Host "AI backend deployed to $backendDir"
+    if (-not (Test-Path (Join-Path $venvLink 'Scripts\python.exe'))) {
+        Write-Host "AI Assistant + Companion: run share_package\Setup-AI-Assistant.cmd once (downloads the AI's Python packages)." -ForegroundColor Yellow
+    }
+} else {
+    Write-Warning "AI backend not found at $teamBackend (run 'git pull' in SpecSynthAI.ver1). AI Assistant will stay offline."
+}
+
+# Keep an existing settings file (machine-specific paths) instead of resetting it.
+# (dotnet build only copies specsynth_settings.json when the source copy is newer.)
+# Only an EMPTY ResearchProjectRoot is filled in (fresh install, e.g. from the repo): this folder's Optimisation\.
+# The CTE tables are then found next to it (..\data\CTE_Dataset\data). Values already set are never changed.
+$settingsFile = Join-Path $installDir 'specsynth_settings.json'
+if (Test-Path $settingsFile) {
+    $text = Get-Content $settingsFile -Raw
+    $pattern = '"ResearchProjectRoot"\s*:\s*""'
+    if ($text -match $pattern) {
+        $opt = (Join-Path $PSScriptRoot 'Optimisation').Replace('\', '\\')
+        Set-Content -Path $settingsFile -Value ($text -replace $pattern, ('"ResearchProjectRoot": "' + $opt + '"')) -Encoding utf8 -NoNewline
+        Write-Host "Set ResearchProjectRoot in $settingsFile"
+    }
+}
+
+if (-not (Test-Path $manifest)) {
+    $guid = [guid]::NewGuid().ToString().ToUpper()
+    @"
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>SpecSynth AI.ver2</Name>
+    <Assembly>SpecSynthAI_ver2\SpecSynthAI.ver2.dll</Assembly>
+    <AddInId>$guid</AddInId>
+    <FullClassName>SpecSynthAI.App</FullClassName>
+    <VendorId>IAAC9</VendorId>
+    <VendorDescription>IAAC Research Studio Team 9</VendorDescription>
+  </AddIn>
+</RevitAddIns>
+"@ | Set-Content -Path $manifest -Encoding utf8
+    Write-Host "Created manifest: $manifest"
+}
+
+Write-Host ""
+Write-Host "Installed to $installDir"
+Write-Host "Start Revit $revitYear and open the 'SpecSynth AI.ver2' tab."
+Write-Host "Optional: set Python paths in $installDir\specsynth_settings.json"

@@ -1,0 +1,20 @@
+python.exe : test_all_solutions_respect_hard_constraints 
+(test_stage910_engine.EngineBehaviour.test_all_solutions_respect_hard_constraints) ... ok
+At line:1 char:405
++ ... periments"; & "%USERPROFILE%\AppData\Local\Python\bin\python.exe" -m ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_all_soluti...traints) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_single_objective_front (test_stage910_engine.EngineBehaviour.test_single_objective_front) ... ok
+test_u_value_matches_manual_layer_sum (test_stage910_engine.EngineBehaviour.test_u_value_matches_manual_layer_sum) ... 
+ok
+test_weights_do_not_change_pareto_set (test_stage910_engine.EngineBehaviour.test_weights_do_not_change_pareto_set) ... 
+ok
+test_fixtures_present (test_stage910_engine.ReplaySavedRuns.test_fixtures_present) ... ok
+test_replay_matches_saved_results (test_stage910_engine.ReplaySavedRuns.test_replay_matches_saved_results) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.401s
+
+OK

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "request_id": "SSAI-OPT-20261121-182231-828",
+  "status": "failed",
+  "message": "Infeasible wall-thickness constraint: fixed Revit layers total 227.51 mm + minimum insulation 40.00 mm = 267.51 mm, which exceeds maximum wall thickness 250.00 mm. Increase the maximum wall thickness to at least 267.51 mm or reduce the minimum insulation thickness.",
+  "summary": {
+    "candidate_count": 0,
+    "pareto_solution_count": 0
+  },
+  "solutions": [],
+  "provenance": {
+    "execution_mode": "stage9_10_revit_assembly_aware",
+    "engine_invoked": true
+  }
+}

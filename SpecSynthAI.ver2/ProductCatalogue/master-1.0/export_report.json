@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "dataset_version": "master-1.0",
+  "counts": {
+    "products": 182,
+    "variants": 1941,
+    "sources": 150
+  },
+  "files": [
+    "products.json",
+    "variants.json",
+    "sources.json"
+  ],
+  "notes": [
+    "Export preserves source raw_json fields and does not upgrade verification status.",
+    "Preliminary EPD records and synthetic partitions are not exported as verified product catalogue records.",
+    "The export is intended for the existing ProductDatabaseReader three-file overload."
+  ]
+}

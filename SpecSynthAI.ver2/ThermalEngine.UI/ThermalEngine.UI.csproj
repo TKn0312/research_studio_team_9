@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Own assembly name, see 01_Thermal_Engine/ThermalEngine.csproj (team add-in ships ThermalEngine.UI.dll). -->
+    <AssemblyName>ThermalEngine.UI.ver2</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\01_Thermal_Engine\ThermalEngine.csproj" />
+  </ItemGroup>
+
+</Project>

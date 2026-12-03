@@ -1,0 +1,10 @@
+{
+  // Machine-specific paths for SpecSynth AI. Leave empty if you do not use the optimisation features.
+  // Use double backslashes in Windows paths, e.g. "C:\\Users\\me\\Anaconda3\\envs\\arch_ai\\python.exe"
+
+  // Folder that contains 05_Research_Experiments\04_Integration\run_optimisation.py
+  "ResearchProjectRoot": "",
+
+  // Full path to the python.exe that runs the optimisation engine
+  "PythonExecutable": ""
+}

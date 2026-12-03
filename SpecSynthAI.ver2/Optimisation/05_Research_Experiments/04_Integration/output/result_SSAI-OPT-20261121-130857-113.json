@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SSAI-OPT-20261121-130857-113",
+  "status": "failed",
+  "message": "Insulation thickness constraints must be positive; maximum must be >= minimum.",
+  "summary": {
+    "candidate_count": 0,
+    "pareto_solution_count": 0
+  },
+  "solutions": [],
+  "provenance": {
+    "execution_mode": "stage9_10_revit_assembly_aware",
+    "engine_invoked": true
+  }
+}

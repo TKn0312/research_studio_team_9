@@ -1,0 +1,59 @@
+{
+  "stage": "Stage 9.10 \u2014 Revit assembly-aware NSGA-II",
+  "algorithm": "NSGA-II with rank/crowding tournament selection, elitist environmental selection and duplicate-free population",
+  "population": 40,
+  "requested_population": 40,
+  "generations": 60,
+  "seed": 42,
+  "decision_space_combinations": 60,
+  "feasible_decision_space_combinations": 60,
+  "final_population_unique": 40,
+  "nsga_pareto_unique_solutions": 30,
+  "exhaustive_reference_pareto_solutions": 30,
+  "nsga_front_coverage_of_exhaustive_reference": 1.0,
+  "nsga_front_matches_exhaustive_reference": true,
+  "returned_pareto_source": "exhaustive_reference_verified",
+  "priority_weights": {
+    "u_value_W_m2K": 0.625,
+    "carbon_kgCO2e_m2": 0.375
+  },
+  "constraint": "fixed Revit layers (167.500 mm) + candidate insulation <= 350 mm",
+  "selected_objectives": [
+    "minimise_u_value",
+    "minimise_carbon"
+  ],
+  "objectives_optimised": [
+    "minimise_u_value",
+    "minimise_carbon"
+  ],
+  "metrics_reported": [
+    "u_value_W_m2K",
+    "carbon_kgCO2e_m2",
+    "cost_eur_m2"
+  ],
+  "thermal_evaluator": "exact_layer_resistance_calculation",
+  "baseline_assembly_id": "123456",
+  "baseline_assembly_name": "Ext - Block + Mineral Wool 280",
+  "optimised_layer": "Mineral wool insulation",
+  "replaceable_layer_order": 3,
+  "fixed_layer_thickness_mm": 167.5,
+  "requested_max_insulation_thickness_mm": 200,
+  "effective_max_insulation_thickness_mm": 180,
+  "fixed_revit_layers": [
+    "Render",
+    "Concrete block",
+    "Gypsum plasterboard"
+  ],
+  "excluded_layers_r_zero": [],
+  "candidate_material_catalogue_status": "synthetic_illustrative",
+  "carbon_cost_data_status": "synthetic_illustrative",
+  "out_of_domain_candidate_count": 0,
+  "engine_build": "rebuilt_2026-11-30_from_stage6_1_and_saved_stage910_results",
+  "limitations": [
+    "Thermal U-values are calculated from 1-D layer resistances and default wall surface resistances (Rsi=0.13, Rse=0.04).",
+    "Carbon and cost values remain synthetic and illustrative; they are not verified EPD or market data.",
+    "Candidate insulation materials are synthetic illustrative catalogue archetypes, not verified products.",
+    "Only the architect-selected replaceable layer_order is replaced; all other Revit layers remain fixed.",
+    "Not for design decisions, compliance or procurement."
+  ]
+}
