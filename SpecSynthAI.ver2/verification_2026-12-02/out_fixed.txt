@@ -1,0 +1,538 @@
+## PROJECT REQUIREMENTS (read from %USERPROFILE%\AppData\Local\SpecSynthAI\project_requirements.json)
+lambda max  = 0.022 W/(m·K)
+ext U max   = 0.3
+int U max   = 0.6
+tolerance   = 10
+defaults    = lambda 0.022
+
+## COMPLIANCE CHECK + HEATMAP COLOUR (per product, at its thickness and at 100 mm)
+MAGON_MASTER_BASIC_PIR_100         thermal=PASS          thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Pass/PASS
+MAGON_CASE_TEST                    thermal=PASS          thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Pass/PASS
+DEMO_INSULATION_BOARD_100          thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=CANNOT VERIFY  heatmap=Warning/WARNING
+JABLITE_EWI_EPS_PENDING_VARIANT    thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=CANNOT VERIFY  heatmap=Warning/WARNING
+KNAUF_SMART_WALL_FKD_S_THERMAL     thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=EXACT MATCH    heatmap=Warning/WARNING
+ROCKWOOL_ROCKSATE_MD_PLUS          thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=EXACT MATCH    heatmap=Warning/WARNING
+KINGSPAN_KOOLTHERM_K5              thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=EXACT MATCH    heatmap=Warning/WARNING
+KNAUF_PANEL_EPS_1200_VARIANT_PENDING thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=EXACT MATCH    heatmap=Warning/WARNING
+UNILIN_UTHERM_WALL_A_FRA           thermal=CANNOT VERIFY thk=CANNOT VERIFY  thk100=EXACT MATCH    heatmap=Warning/WARNING
+THERMAL_BOUNDARY_PASS              thermal=PASS          thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Pass/PASS
+THERMAL_BOUNDARY_FAIL              thermal=FAIL          thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Fail/FAIL
+THERMAL_MISSING_DATA               thermal=CANNOT VERIFY thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Information/CANNOT VERIFY
+THERMAL_ZERO_TEST                  thermal=CANNOT VERIFY thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Information/CANNOT VERIFY
+THERMAL_NEGATIVE_TEST              thermal=CANNOT VERIFY thk=EXACT MATCH    thk100=EXACT MATCH    heatmap=Information/CANNOT VERIFY
+unmapped material -> CANNOT VERIFY
+
+## PERFORMANCE DASHBOARD (plaster 15 + product + brick 115; U-value and classification)
+MAGON_MASTER_BASIC_PIR_100_50mm          U=0.3514  target=0.3    status=Poor
+MAGON_MASTER_BASIC_PIR_100_80mm          U=0.2301  target=0.3    status=Good
+MAGON_MASTER_BASIC_PIR_100_100mm         U=0.1871  target=0.3    status=Good
+MAGON_CASE_TEST_50mm                     U=0.3514  target=0.3    status=Poor
+MAGON_CASE_TEST_80mm                     U=0.2301  target=0.3    status=Good
+MAGON_CASE_TEST_100mm                    U=0.1871  target=0.3    status=Good
+DEMO_INSULATION_BOARD_100_100mm          U=0.2553  target=0.3    status=Good
+KNAUF_SMART_WALL_FKD_S_THERMAL_40mm      U=0.6718  target=0.3    status=Poor
+KNAUF_SMART_WALL_FKD_S_THERMAL_50mm      U=0.5636  target=0.3    status=Poor
+KNAUF_SMART_WALL_FKD_S_THERMAL_60mm      U=0.4854  target=0.3    status=Poor
+KNAUF_SMART_WALL_FKD_S_THERMAL_80mm      U=0.38    target=0.3    status=Poor
+KNAUF_SMART_WALL_FKD_S_THERMAL_100mm     U=0.3122  target=0.3    status=Moderate
+KNAUF_SMART_WALL_FKD_S_THERMAL_120mm     U=0.265   target=0.3    status=Good
+KNAUF_SMART_WALL_FKD_S_THERMAL_140mm     U=0.2301  target=0.3    status=Good
+ROCKWOOL_ROCKSATE_MD_PLUS_50mm           U=0.5765  target=0.3    status=Poor
+ROCKWOOL_ROCKSATE_MD_PLUS_60mm           U=0.4969  target=0.3    status=Poor
+ROCKWOOL_ROCKSATE_MD_PLUS_80mm           U=0.3894  target=0.3    status=Poor
+ROCKWOOL_ROCKSATE_MD_PLUS_100mm          U=0.3202  target=0.3    status=Moderate
+ROCKWOOL_ROCKSATE_MD_PLUS_120mm          U=0.2718  target=0.3    status=Good
+ROCKWOOL_ROCKSATE_MD_PLUS_130mm          U=0.2527  target=0.3    status=Good
+ROCKWOOL_ROCKSATE_MD_PLUS_140mm          U=0.2362  target=0.3    status=Good
+ROCKWOOL_ROCKSATE_MD_PLUS_160mm          U=0.2088  target=0.3    status=Good
+UNILIN_UTHERM_WALL_A_FRA_60mm            U=0.3254  target=0.3    status=Moderate
+UNILIN_UTHERM_WALL_A_FRA_80mm            U=0.2511  target=0.3    status=Good
+UNILIN_UTHERM_WALL_A_FRA_90mm            U=0.2254  target=0.3    status=Good
+UNILIN_UTHERM_WALL_A_FRA_100mm           U=0.2045  target=0.3    status=Good
+UNILIN_UTHERM_WALL_A_FRA_120mm           U=0.1724  target=0.3    status=Good
+THERMAL_BOUNDARY_PASS_100mm              U=0.2045  target=0.3    status=Good
+THERMAL_BOUNDARY_FAIL_100mm              U=0.2053  target=0.3    status=Good
+good=17 moderate=3 poor=9
+
+## MATERIAL IMPORTER (load each dataset, diagnostics + validation per record)
+# SpecSynthAI/specsynth_products_seed_v1.0.0.json: SpecSynth Unified Product Dataset seed-2026-11-12 total=7 ready=0 incomplete=6 blocked=1
+  MAGON_MASTER_BASIC_PIR_100               lambda=0.02    CS=250    diag[BLOCKED:2] validation=READY errors=0 warnings=0
+  UNILIN_UTHERM_WALL_A                     lambda=0.022   CS=150    diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_SMART_WALL_FKD_S_THERMAL           lambda=0.035   CS=30     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  ROCKWOOL_ROCKSATE_MD_PLUS                lambda=0.036   CS=30     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  URSA_TECTONIC_FP_EPD_REFERENCE           lambda=null    CS=0      diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=4
+  ISOVER_FASADBOARD_33_EPD_REFERENCE       lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=5
+  SOPRAPIR_PRODUCT_FAMILY_EPD_REFERENCE    lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=5
+# revit_json/products.json: SpecSynth Unified Master Catalogue master-1.1 total=183 ready=0 incomplete=182 blocked=1
+  ACHERON_GR_READYMIX_C20_25               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ACHERON_GR_READYMIX_C25_30               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ACHERON_GR_READYMIX_C30_37               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_ENERGY_65_41                         lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_ENERGY_65_42S                        lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_ENERGY_70_37                         lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_ENERGY_72_38_AF                      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_ENERGY_72_38_T                       lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPASOL_BRIGHT_NEUTRAL                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPASOL_BRIGHT_WHITE                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_1_0                            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_1_0NT                          lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_1_0T                           lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_1_1                            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_1_1T                           lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_1_1_AF                         lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_IPLUS_LS                             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_PLANIBEL_A                           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_PLANIBEL_G_PLANIBEL_G_FAST           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_GREY_34_21T                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_NEUTRAL_50_27_T              lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_NEUTRAL_60_33_T              lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_SILVER_25_17                 lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_SILVER_44_27S                lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_SILVER_47_29                 lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_SMART_30_20                  lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_SMART_51_33                  lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_ULTRASELECT_51_23            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_ULTRASELECT_60_27            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_ULTRASELECT_60_28            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_ULTRASELECT_70_33_ON_CLEARVISION lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_VISION_40_21_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_VISION_52_27_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_VISION_62_33_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPRAY_VISION_70_35_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_CLASSIC_BRONZE               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_CLASSIC_CLEAR                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_CLASSIC_GREEN                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_CLASSIC_GREY                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_SUPERSILVER_CLEAR            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_SUPERSILVER_GREEN            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_STOPSOL_SUPERSILVER_GREY             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_SUNERGY_CLEAR                        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGC_SUNERGY_GREY                         lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  AGTECNO3_TECNOARCILLA_24                 lambda=0.221   CS=10000  diag[BLOCKED:5] validation=READY errors=0 warnings=0
+  AMORIM_ICB_EXPANDED_CORKBOARD            lambda=0.039   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  BAUMIT_PROTHERM_EPS                      lambda=0.037   CS=70     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  CAVAC_JETFIB_OUATE_ACERMI_14_D_130_929   lambda=0.041   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  CELENIT_ACERMI_15_176_1071               lambda=0.1     CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  DANOSA_DANOPOL_250_VAPOUR_BARRIER        lambda=null    CS=0      diag[BLOCKED:4] validation=INCOMPLETE errors=0 warnings=3
+  ETEX_MULTITHERM31_ACERMI_26_009_1867     lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  GUARDIAN_CLIMAGUARD_1_0_PLUS             lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  HH_UK_CELCON_BLOCK_HIGH_STRENGTH         lambda=0.18    CS=7300   diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  HH_UK_CELCON_BLOCK_SOLAR                 lambda=0.11    CS=2900   diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  HH_UK_CELCON_BLOCK_STANDARD              lambda=0.15    CS=3600   diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  HH_UK_CELCON_BLOCK_SUPER_STRENGTH        lambda=0.18    CS=8700   diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  HIRSCH_CELLOCEM_ULTRA_PRIMAIRE_ECA_ACERMI_24_081_1685 lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HIRSCH_CELLOMUR_ULTRA_ACERMI_12_081_795  lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HIRSCH_MAXISOL_ECA_ACERMI_24_081_1679    lambda=0.034   CS=150    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HIRSCH_STISOL_3000_ECA_ACERMI_24_081_1661 lambda=0.038   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  HPLUS_H_CELCON_BLOCKS                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  HUURRE_PANNEAUX_HI_F_FS_ACERMI_15_194_992 lambda=0.023   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HUURRE_PANNEAUX_HI_XT_ACERMI_16_194_1204 lambda=0.023   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HUURRE_PANNEAU_HI_PIR_ST_ACERMI_18_194_1370 lambda=0.023   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  IGLOO_FRANCE_CELLULOSE_ACERMI_12_D_157_784 lambda=0.04    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  IKO_ENERTHERM_ALU                        lambda=0.022   CS=155    diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=1
+  ISOHEMP_HEMP_BLOCK                       lambda=0.075   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_CH_ISOCOMPACT_ACERMI_16_206_1132  lambda=0.034   CS=20     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  ISOVER_CH_ISORIGID_ACERMI_23_206_1642    lambda=null    CS=50     diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_CH_PS_C_ACERMI_16_206_1138        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_GR_32_A_LANGUETTES_ACERMI_07_018_442 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_GR_32_NU_ACERMI_02_018_098        lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_GR_32_NU_LANAE_ACERMI_26_018_1784 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_GR_32_REVETU_KRAFT_ACERMI_02_018_100 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_ISOCONFORT_32_NU_ACERMI_08_018_540 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  JACKON_JACKODUR_PLUS_300                 lambda=0.027   CS=300    diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  KINGSPAN_KOOLTHERM_K5_FR                 lambda=0.022   CS=100    diag[BLOCKED:5] validation=READY errors=0 warnings=0
+  KINGSPAN_THERMA_TF70_SP_ACERMI_15_243_1052 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_AQUAPANEL_CEMENT_BOARD_OUTDOOR     lambda=0.35    CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_DANOGIPS_CLASSIC_BOARD             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DANOGIPS_CLIMA_BOARD               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DANOGIPS_HUMIDBOARD_2_0            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DANOGIPS_RENO_BOARD                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DANOGIPS_SECURA_BOARD              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DANOGIPS_SOLID_BOARD               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DANOGIPS_WEATHERBOARD_365          lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_DIAMANT                            lambda=0.27    CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_EXPERT_LRR_035_ACERMI_02_016_144   lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_FKD_S_THERMAL                      lambda=0.035   CS=30     diag[BLOCKED:5] validation=READY errors=0 warnings=0
+  KNAUF_TP_238_ACERMI_02_016_156           lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_TP_425_ACERMI_02_016_148           lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_ULTRACOUSTIC_ACERMI_02_016_142     lambda=0.037   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_ULTRACOUSTIC_PLUS_ACERMI_19_016_1442 lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  LE_RELAIS_METISSE_FLOCON_ACERMI_14_D_179_916 lambda=0.048   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  MAGON_MASTERPANEL_MASTER_BASIC_PIR       lambda=0.02    CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTERPANEL_MASTER_FRIGO_PIR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTERPANEL_MASTER_FRIGO_PUR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTERPANEL_MASTER_F_PIR           lambda=0.021   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTERPANEL_MASTER_F_PUR           lambda=0.021   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTERPANEL_MASTER_MODUL_PIR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTERPANEL_MASTER_MODUL_PUR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  MAGON_MASTER_BASIC_DEMO                  lambda=0.02    CS=250    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  PEG_ECOPEG_34_ACERMI_16_188_1069         lambda=0.034   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  PEG_ECOPEG_39_ACERMI_14_188_993          lambda=0.039   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  PLACO_BA13_1200                          lambda=0.25    CS=0      diag[BLOCKED:2] validation=INCOMPLETE errors=0 warnings=1
+  POLYFIBRE_ACERMI_14_150_905              lambda=0.07    CS=200    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  POLYPROD_POLYROC_ACERMI_17_150_1253      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  PROCLIMA_INTELLO                         lambda=null    CS=0      diag[BLOCKED:4] validation=INCOMPLETE errors=0 warnings=2
+  PROCTOR_SPACETHERM_SLENTEX_A2            lambda=0.019   CS=30     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  PROMAT_MASTERBOARD                       lambda=0.22    CS=9300   diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  PROMAT_PROMATECT_H                       lambda=0.17    CS=9300   diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  PROMAT_PROMATECT_LS                      lambda=0.087   CS=4500   diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=1
+  RECTICEL_EUROTHANE_GP                    lambda=0.022   CS=120    diag[BLOCKED:5] validation=READY errors=0 warnings=0
+  RECTICEL_EUROTHANE_MUR_F_ACERMI_14_003_945 lambda=0.022   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  RECTICEL_EUROTOIT_ACERMI_04_003_345      lambda=0.022   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ROCKWOOL_DUROCK_ENERGY_SP                lambda=0.037   CS=30     diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=1
+  ROCKWOOL_FRONTROCK_S                     lambda=0.035   CS=30     diag[BLOCKED:5] validation=READY errors=0 warnings=0
+  ROCKWOOL_ROCKBAY_ACERMI_19_015_1363      lambda=null    CS=30     diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=1
+  ROCKWOOL_ROCKFACADE_ACERMI_02_015_027    lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ROCKWOOL_ROCKMUR_KRAFT_ACERMI_02_015_025 lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ROCKWOOL_ROCKMUR_NU_ACERMI_02_015_021    lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  SGUK_GLASROC_F_FIRECASE                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GLASROC_F_MULTIBOARD                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GLASROC_H_TILEBACKER                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GLASROC_X_SHEATHING_BOARD           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_COREBOARD                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_DURALINE                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_FIRELINE                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_FIRELINE_MR                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_HABITO                       lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_PLANK                        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_SOUNDBLOC                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_SOUNDBLOC_MR                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_THERMALINE_PIR               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_WALLBOARD                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_GYPROC_WALLBOARD_TEN                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_ISOVER_ACOUSTIC_PARTITION_ROLL_APR_1200 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_ISOVER_ACOUSTIC_SLAB                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_ISOVER_CLADDING_ROLL_40             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_ISOVER_STEEL_FRAME_INFILL_BATT      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SGUK_RIGIDUR_H                           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SIKA_SIKATHERM_MW_040_F_MD               lambda=0.037   CS=40     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  SOPREMA_SOPRAXPS_300_MULTI_ACERMI_24_107_1707 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  SOPREMA_SOPRAXPS_370_DALLAGE_ACERMI_25_006_1783 lambda=0.033   CS=300    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  SOPREMA_SOPRAXPS_500                     lambda=null    CS=500    diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  SOPREMA_SOPRAXPS_AGRI_ACERMI_07_107_484  lambda=0.032   CS=300    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  SOPREMA_SOPRAXPS_METHAN_ACERMI_26_107_1869 lambda=0.032   CS=300    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  STEICO_PROTECT_L_DRY_037                 lambda=0.037   CS=50     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  STEICO_STEICOPROTECT_L_DRY_ACERMI_13_134_897 lambda=0.039   CS=50     diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  STEICO_STEICOSPECIAL_DRY_ACERMI_13_134_895 lambda=0.042   CS=100    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  STISOLITH_ACERMI_24_283_1717             lambda=0.07    CS=200    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  STORAENSO_CLT                            lambda=0.12    CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  STRABAG_RO_READYMIX_C12_15               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C16_20               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C20_25               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C25_30               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C30_37               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C35_45               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C40_50_TO_C50_60     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  STRABAG_RO_READYMIX_C8_10                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  TEKNOFIBRE_ACERMI_15_030_1085            lambda=0.1     CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  UNILIN_FLOOR_K_FRA_ACERMI_11_121_684     lambda=0.022   CS=150    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  UNILIN_ROOF_A_FRA_ACERMI_14_121_972      lambda=0.022   CS=150    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  UNILIN_SARKING_L_FRA_ACERMI_18_121_1384  lambda=0.022   CS=150    diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  UNILIN_UTHERM_WALL_A                     lambda=0.022   CS=150    diag[BLOCKED:5] validation=READY errors=0 warnings=0
+  URSA_E_URSA_FACADE_32_P_ACERMI_03_058_169 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  URSA_PUREONE_31_EPD_SP04756              lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  URSA_PUREONE_34_EPD_SP08686              lambda=0.034   CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  URSA_PUREONE_37_EPD_SP09147              lambda=0.037   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681    lambda=0.034   CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442 lambda=0.04    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  URSA_TERRA_MUR_P1203_EPD_SP07760         lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  URSA_TERRA_VENTO_P4252_EPD_SP07964       lambda=0.034   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  URSA_XPS_N_III_EPD_SP08389               lambda=null    CS=300    diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=1
+  URSA_XPS_N_W_E_EPD_SP09720               lambda=null    CS=250    diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=1
+  WIENERBERGER_UK_POROTHERM_PLS100         lambda=0.3     CS=10000  diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  WIENERBERGER_UK_POROTHERM_PLS140         lambda=0.2     CS=10000  diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  WIENERBERGER_UK_POROTHERM_PLS190         lambda=0.2     CS=10000  diag[BLOCKED:7] validation=READY errors=0 warnings=0
+  XELLA_YTONG_AAC_DE_EPD388                lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=4
+  YOSHINO_TBZ                              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  YOSHINO_TGR                              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  YOSHINO_THHC                             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  YOSHINO_TSH                              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+# 02_Catalogue_Data/products.json: SpecSynth Production Catalogue v3.0 3.0.0 total=255 ready=0 incomplete=254 blocked=1
+  ACHERON_GR_READYMIX_C20_25               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  ACHERON_GR_READYMIX_C25_30               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  ACHERON_GR_READYMIX_C30_37               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  AGC_ENERGY_65_41                         lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_ENERGY_65_42S                        lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_ENERGY_70_37                         lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_ENERGY_72_38_AF                      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_ENERGY_72_38_T                       lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPASOL_BRIGHT_NEUTRAL                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPASOL_BRIGHT_WHITE                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_1_0                            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_1_0NT                          lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_1_0T                           lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_1_1                            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_1_1T                           lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_1_1_AF                         lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_IPLUS_LS                             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_PLANIBEL_A                           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_PLANIBEL_G_PLANIBEL_G_FAST           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_GREY_34_21T                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_NEUTRAL_50_27_T              lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_NEUTRAL_60_33_T              lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_SILVER_25_17                 lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_SILVER_44_27S                lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_SILVER_47_29                 lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_SMART_30_20                  lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_SMART_51_33                  lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_ULTRASELECT_51_23            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_ULTRASELECT_60_27            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_ULTRASELECT_60_28            lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_ULTRASELECT_70_33_ON_CLEARVISION lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_VISION_40_21_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_VISION_52_27_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_VISION_62_33_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPRAY_VISION_70_35_T               lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_CLASSIC_BRONZE               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_CLASSIC_CLEAR                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_CLASSIC_GREEN                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_CLASSIC_GREY                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_SUPERSILVER_CLEAR            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_SUPERSILVER_GREEN            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_STOPSOL_SUPERSILVER_GREY             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_SUNERGY_CLEAR                        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGC_SUNERGY_GREY                         lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  AGTECNO3_TECNOARCILLA_24                 lambda=0.221   CS=10000  diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  AMORIM_ICB_EXPANDED_CORKBOARD            lambda=0.039   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  BAUMIT_PROTHERM_EPS                      lambda=0.037   CS=70     diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  CAVAC_JETFIB_OUATE_ACERMI_14_D_130_929   lambda=0.041   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  CELENIT_ACERMI_15_176_1071               lambda=0.1     CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  DANOSA_DANOPOL_250_VAPOUR_BARRIER        lambda=null    CS=0      diag[BLOCKED:4] validation=INCOMPLETE errors=0 warnings=4
+  ETEX_MULTITHERM31_ACERMI_26_009_1867     lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  GUARDIAN_CLIMAGUARD_1_0_PLUS             lambda=null    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=4
+  HH_UK_CELCON_BLOCK_HIGH_STRENGTH         lambda=0.18    CS=7300   diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HH_UK_CELCON_BLOCK_SOLAR                 lambda=0.11    CS=2900   diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HH_UK_CELCON_BLOCK_STANDARD              lambda=0.15    CS=3600   diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HH_UK_CELCON_BLOCK_SUPER_STRENGTH        lambda=0.18    CS=8700   diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  HIRSCH_CELLOCEM_ULTRA_PRIMAIRE_ECA_ACERMI_24_081_1685 lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  HIRSCH_CELLOMUR_ULTRA_ACERMI_12_081_795  lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  HIRSCH_MAXISOL_ECA_ACERMI_24_081_1679    lambda=0.034   CS=150    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  HIRSCH_STISOL_3000_ECA_ACERMI_24_081_1661 lambda=0.038   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  HPLUS_H_CELCON_BLOCKS                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  HUURRE_PANNEAUX_HI_F_FS_ACERMI_15_194_992 lambda=0.023   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  HUURRE_PANNEAUX_HI_XT_ACERMI_16_194_1204 lambda=0.023   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  HUURRE_PANNEAU_HI_PIR_ST_ACERMI_18_194_1370 lambda=0.023   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  IGLOO_FRANCE_CELLULOSE_ACERMI_12_D_157_784 lambda=0.04    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  IKO_ENERTHERM_ALU                        lambda=0.022   CS=155    diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=2
+  INS_AEROGEL_SPACELOFT_SL10               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_CELLULOSE_ISOFLOC_EU02               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_COTTON_DAGOVRAC                      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_COTTON_ISOCOTON_ALT                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_COTTON_ISOTEXTIL                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_COTTON_METISSE_FLOCON                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_EPS_DANOTHERM_EPS_PLUS_140           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PF_KINGSPAN_KOOLTHERM_K15_FR         lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PF_UNILIN_USAFE_LB                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PIR_PUREN_NE32                       lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PIR_UNILIN_UTHERM_ROOF_L_50          lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PIR_UNILIN_UTHERM_WALL_LE_100        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_POLYESTER_TEXBATT35                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PUR_CAPAROL_124                      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_PUR_PF_STO_RESOL                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_WOODFIBRE_STEICO_FLEX036             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_WOODWOOL_CELENIT_N                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_WOODWOOL_CELENIT_NC                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_WOODWOOL_COMPOSITE_KNAUF_TEKTALAN    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_XPS_DANOPREN_500_50                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_XPS_DANOPREN_PR_80                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_XPS_DANOPREN_TR                      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  INS_XPS_KORE_XPS_50                      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ISOHEMP_HEMP_BLOCK                       lambda=0.075   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_CH_ISOCOMPACT_ACERMI_16_206_1132  lambda=0.034   CS=20     diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  ISOVER_CH_ISORIGID_ACERMI_23_206_1642    lambda=null    CS=50     diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_CH_PS_C_ACERMI_16_206_1138        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  ISOVER_GR_32_A_LANGUETTES_ACERMI_07_018_442 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_GR_32_NU_ACERMI_02_018_098        lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_GR_32_NU_LANAE_ACERMI_26_018_1784 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_GR_32_REVETU_KRAFT_ACERMI_02_018_100 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ISOVER_ISOCONFORT_32_NU_ACERMI_08_018_540 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  JACKON_JACKODUR_PLUS_300                 lambda=0.027   CS=300    diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=2
+  KINGSPAN_KOOLTHERM_K5_FR                 lambda=0.022   CS=100    diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  KINGSPAN_THERMA_TF70_SP_ACERMI_15_243_1052 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  KNAUF_AQUAPANEL_CEMENT_BOARD_OUTDOOR     lambda=0.35    CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_DANOGIPS_CLASSIC_BOARD             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DANOGIPS_CLIMA_BOARD               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DANOGIPS_HUMIDBOARD_2_0            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DANOGIPS_RENO_BOARD                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DANOGIPS_SECURA_BOARD              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DANOGIPS_SOLID_BOARD               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DANOGIPS_WEATHERBOARD_365          lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  KNAUF_DIAMANT                            lambda=0.27    CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_EXPERT_LRR_035_ACERMI_02_016_144   lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_FKD_S_THERMAL                      lambda=0.035   CS=30     diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  KNAUF_TP_238_ACERMI_02_016_156           lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_TP_425_ACERMI_02_016_148           lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_ULTRACOUSTIC_ACERMI_02_016_142     lambda=0.037   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  KNAUF_ULTRACOUSTIC_PLUS_ACERMI_19_016_1442 lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  LE_RELAIS_METISSE_FLOCON_ACERMI_14_D_179_916 lambda=0.048   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  MAGON_MASTERPANEL_MASTER_BASIC_PIR       lambda=0.02    CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  MAGON_MASTERPANEL_MASTER_FRIGO_PIR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  MAGON_MASTERPANEL_MASTER_FRIGO_PUR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  MAGON_MASTERPANEL_MASTER_F_PIR           lambda=0.021   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  MAGON_MASTERPANEL_MASTER_F_PUR           lambda=0.021   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  MAGON_MASTERPANEL_MASTER_MODUL_PIR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  MAGON_MASTERPANEL_MASTER_MODUL_PUR       lambda=0.021   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  PEG_ECOPEG_34_ACERMI_16_188_1069         lambda=0.034   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  PEG_ECOPEG_39_ACERMI_14_188_993          lambda=0.039   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  PLACO_BA13_1200                          lambda=0.25    CS=0      diag[BLOCKED:2] validation=INCOMPLETE errors=0 warnings=2
+  PLACO_PERFILERIA_PYL                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  PLADUR_N                                 lambda=0.25    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  POLYFIBRE_ACERMI_14_150_905              lambda=0.07    CS=200    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  POLYPROD_POLYROC_ACERMI_17_150_1253      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  PROCLIMA_INTELLO                         lambda=null    CS=0      diag[BLOCKED:4] validation=INCOMPLETE errors=0 warnings=3
+  PROCTOR_SPACETHERM_SLENTEX_A2            lambda=0.019   CS=30     diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  PROMAT_MASTERBOARD                       lambda=0.22    CS=9300   diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  PROMAT_PROMATECT_H                       lambda=0.17    CS=9300   diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  PROMAT_PROMATECT_LS                      lambda=0.087   CS=4500   diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=2
+  R20_AEROGEL_AEROGELIT_A2                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_AEROGEL_SPACELOFT_SL5251             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_AEROGEL_THERMABLOK_A2                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_CELL_CLIMACELL                       lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CELL_ISOCELL_EVOLUTION               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_BOARD_S3                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_BOARD_T4PLUS             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_F_SLAB                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_READY_BOARD_T4PLUS       lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_S3_SLAB                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_T4PLUS_SLAB              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_CG_FOAMGLAS_TAPERED_S3               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_GW_KNAUF_SUPAFIL_CAVITY_033          lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_HEMPFLAX_BIOFIB_DUO                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_HEMP_BIOFIB_CHANVRE                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_HEMP_INDINATURE_INDITHERM            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_HEMP_RGJ_NATURAL_HEMP                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_HEMP_THERMOHANF_COMBI_JUTE           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_LVL_METSA_KERTO_L_PANEL              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_LVL_METSA_KERTO_QP_BEAM              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_LVL_METSA_KERTO_Q_PANEL              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_LVL_METSA_KERTO_S_BEAM               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_LVL_METSA_KERTO_T_STUD               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_PLANTFIBRE_BIOFIB_TRIO               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_SHEEPWOOL_ISOLENA_OPTIMAL            lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_SHEEPWOOL_THERMAFLEECE_COSYWOOL_ROLL lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_SHEEPWOOL_THERMAFLEECE_COSYWOOL_SLAB lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_SHEEPWOOL_THERMAFLEECE_ULTRAWOOL     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_SW_ISOVER_CZ_LAM70                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_SW_ROCKWOOL_UK_NYROCK_RS032          lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_SW_ROCKWOOL_UK_RW3                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_SW_ROCKWOOL_UK_RW4                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_VIP_KINGSPAN_OPTIM_R                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_WF_GUTEX_THERMOFLEX                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_WF_HUNTON_NATIVO_BLOWN               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_WF_ISOVER_ISONAT_FLEX_40             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_WF_STEICO_FLEX_038                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_WF_STEICO_INTERNAL                   lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_WF_STEICO_TIMBERFLOC                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  R20_XPS_BASF_STYRODUR_2800C              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_XPS_BASF_STYRODUR_3000CS             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_XPS_BASF_STYRODUR_3035CS             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_XPS_BASF_STYRODUR_4000CS             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  R20_XPS_BASF_STYRODUR_5000CS             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  RECTICEL_EUROTHANE_GP                    lambda=0.022   CS=120    diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  RECTICEL_EUROTHANE_MUR_F_ACERMI_14_003_945 lambda=0.022   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  RECTICEL_EUROTOIT_ACERMI_04_003_345      lambda=0.022   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ROCKWOOL_DUROCK_ENERGY_SP                lambda=0.037   CS=30     diag[BLOCKED:6] validation=INCOMPLETE errors=0 warnings=2
+  ROCKWOOL_FRONTROCK_S                     lambda=0.035   CS=30     diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  ROCKWOOL_FR_ALPHAROCK                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ROCKWOOL_FR_ROCKFACADE_PREMIUM           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ROCKWOOL_FR_ROCKPLUS_PREMIUM_KRAFT       lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ROCKWOOL_FR_ROCKPLUS_PREMIUM_NU          lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  ROCKWOOL_ROCKBAY_ACERMI_19_015_1363      lambda=null    CS=30     diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  ROCKWOOL_ROCKFACADE_ACERMI_02_015_027    lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  ROCKWOOL_ROCKMUR_KRAFT_ACERMI_02_015_025 lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=3
+  ROCKWOOL_ROCKMUR_NU_ACERMI_02_015_021    lambda=0.035   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  SGUK_GLASROC_F_FIRECASE                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GLASROC_F_MULTIBOARD                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GLASROC_H_TILEBACKER                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GLASROC_X_SHEATHING_BOARD           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_COREBOARD                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_DURALINE                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_FIRELINE                     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_FIRELINE_MR                  lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_HABITO                       lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_PLANK                        lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_SOUNDBLOC                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_SOUNDBLOC_MR                 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_THERMALINE_PIR               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_WALLBOARD                    lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_GYPROC_WALLBOARD_TEN                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_ISOVER_ACOUSTIC_PARTITION_ROLL_APR_1200 lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_ISOVER_ACOUSTIC_SLAB                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_ISOVER_CLADDING_ROLL_40             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_ISOVER_STEEL_FRAME_INFILL_BATT      lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SGUK_RIGIDUR_H                           lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  SIKA_SIKATHERM_MW_040_F_MD               lambda=0.037   CS=40     diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  SOPREMA_SOPRAXPS_300_MULTI_ACERMI_24_107_1707 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  SOPREMA_SOPRAXPS_370_DALLAGE_ACERMI_25_006_1783 lambda=0.033   CS=300    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  SOPREMA_SOPRAXPS_500                     lambda=null    CS=500    diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=3
+  SOPREMA_SOPRAXPS_AGRI_ACERMI_07_107_484  lambda=0.032   CS=300    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  SOPREMA_SOPRAXPS_METHAN_ACERMI_26_107_1869 lambda=0.032   CS=300    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  STEICO_PROTECT_L_DRY_037                 lambda=0.037   CS=50     diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  STEICO_STEICOPROTECT_L_DRY_ACERMI_13_134_897 lambda=0.039   CS=50     diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  STEICO_STEICOSPECIAL_DRY_ACERMI_13_134_895 lambda=0.042   CS=100    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  STISOLITH_ACERMI_24_283_1717             lambda=0.07    CS=200    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  STORAENSO_CLT                            lambda=0.12    CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=2
+  STRABAG_RO_READYMIX_C12_15               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C16_20               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C20_25               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C25_30               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C30_37               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C35_45               lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C40_50_TO_C50_60     lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  STRABAG_RO_READYMIX_C8_10                lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=5
+  TEKNOFIBRE_ACERMI_15_030_1085            lambda=0.1     CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  UNILIN_FLOOR_K_FRA_ACERMI_11_121_684     lambda=0.022   CS=150    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  UNILIN_ROOF_A_FRA_ACERMI_14_121_972      lambda=0.022   CS=150    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  UNILIN_SARKING_L_FRA_ACERMI_18_121_1384  lambda=0.022   CS=150    diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  UNILIN_UTHERM_WALL_A                     lambda=0.022   CS=150    diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=1
+  URSA_E_URSA_FACADE_32_P_ACERMI_03_058_169 lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  URSA_PUREONE_31_EPD_SP04756              lambda=0.031   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  URSA_PUREONE_34_EPD_SP08686              lambda=0.034   CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=2
+  URSA_PUREONE_37_EPD_SP09147              lambda=0.037   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681    lambda=0.034   CS=0      diag[BLOCKED:5] validation=INCOMPLETE errors=0 warnings=2
+  URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442 lambda=0.04    CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  URSA_TERRA_MUR_P1203_EPD_SP07760         lambda=0.032   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  URSA_TERRA_VENTO_P4252_EPD_SP07964       lambda=0.034   CS=0      diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=2
+  URSA_XPS_N_III_EPD_SP08389               lambda=null    CS=300    diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  URSA_XPS_N_W_E_EPD_SP09720               lambda=null    CS=250    diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=2
+  WIENERBERGER_UK_POROTHERM_PLS100         lambda=0.3     CS=10000  diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  WIENERBERGER_UK_POROTHERM_PLS140         lambda=0.2     CS=10000  diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  WIENERBERGER_UK_POROTHERM_PLS190         lambda=0.2     CS=10000  diag[BLOCKED:7] validation=INCOMPLETE errors=0 warnings=1
+  XELLA_YTONG_AAC_DE_EPD388                lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=5
+  YOSHINO_TBZ                              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  YOSHINO_TGR                              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  YOSHINO_THHC                             lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+  YOSHINO_TSH                              lambda=null    CS=0      diag[BLOCKED:9] validation=INCOMPLETE errors=0 warnings=4
+# live_products/products.json: SpecSynth Unified Master Catalogue Unknown total=15 ready=0 incomplete=15 blocked=0
+  MAGON_MASTER_BASIC_PIR_100               lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  MAGON_CASE_TEST                          lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  DEMO_INSULATION_BOARD_100                lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  JABLITE_EWI_EPS_PENDING_VARIANT          lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  KNAUF_SMART_WALL_FKD_S_THERMAL           lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  ROCKWOOL_ROCKSATE_MD_PLUS                lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  KINGSPAN_KOOLTHERM_K5                    lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  KNAUF_PANEL_EPS_1200_VARIANT_PENDING     lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  UNILIN_UTHERM_WALL_A_FRA                 lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  THERMAL_BOUNDARY_PASS                    lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  THERMAL_BOUNDARY_FAIL                    lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  THERMAL_MISSING_DATA                     lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  THERMAL_ZERO_TEST                        lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  THERMAL_NEGATIVE_TEST                    lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+  MAGON_MASTER_BASIC_DEMO                  lambda=null    CS=0      diag[BLOCKED:8] validation=INCOMPLETE errors=0 warnings=6
+
+## PRODUCT VALIDATION of products.json
+total=14 ready=5 incomplete=7 invalid=2
+  MAGON_MASTER_BASIC_PIR_100         READY        errors=[] warnings=[]
+  MAGON_CASE_TEST                    READY        errors=[] warnings=[]
+  DEMO_INSULATION_BOARD_100          INCOMPLETE   errors=[] warnings=[Product documentation source is missing.]
+  JABLITE_EWI_EPS_PENDING_VARIANT    INCOMPLETE   errors=[] warnings=[Product thickness information is missing. | Thermal conductivity is missing. | Compressive strength is missing or unverified.]
+  KNAUF_SMART_WALL_FKD_S_THERMAL     READY        errors=[] warnings=[]
+  ROCKWOOL_ROCKSATE_MD_PLUS          READY        errors=[] warnings=[]
+  KINGSPAN_KOOLTHERM_K5              INCOMPLETE   errors=[] warnings=[Thermal conductivity is missing. | Compressive strength is missing or unverified.]
+  KNAUF_PANEL_EPS_1200_VARIANT_PENDING INCOMPLETE   errors=[] warnings=[Thermal conductivity is missing. | Compressive strength is missing or unverified.]
+  UNILIN_UTHERM_WALL_A_FRA           READY        errors=[] warnings=[]
+  THERMAL_BOUNDARY_PASS              INCOMPLETE   errors=[] warnings=[Compressive strength is missing or unverified. | Reaction to fire classification is missing. | Product documentation source is missing.]
+  THERMAL_BOUNDARY_FAIL              INCOMPLETE   errors=[] warnings=[Compressive strength is missing or unverified. | Reaction to fire classification is missing. | Product documentation source is missing.]
+  THERMAL_MISSING_DATA               INCOMPLETE   errors=[] warnings=[Thermal conductivity is missing. | Compressive strength is missing or unverified. | Reaction to fire classification is missing. | Product documentation source is missing.]
+  THERMAL_ZERO_TEST                  INVALID      errors=[Thermal conductivity must be greater than zero.] warnings=[Compressive strength is missing or unverified. | Reaction to fire classification is missing. | Product documentation source is missing.]
+  THERMAL_NEGATIVE_TEST              INVALID      errors=[Thermal conductivity must be greater than zero.] warnings=[Compressive strength is missing or unverified. | Reaction to fire classification is missing. | Product documentation source is missing.]

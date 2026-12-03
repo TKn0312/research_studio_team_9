@@ -1,0 +1,10 @@
+# build output (rebuilt by install.ps1 / dotnet build)
+bin/
+obj/
+*.pdb
+.vs/
+*.user
+
+# Python caches
+__pycache__/
+*.pyc

@@ -1,0 +1,1004 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SSAI-CAT-20261203-133904-248",
+  "status": "success",
+  "message": "Catalogue-backed discrete variant evaluation completed using exact finite-set Pareto filtering. 20 of 52 evaluated variants improve on the existing wall U-value.",
+  "execution_mode": "catalogue_discrete_variants_v1",
+  "summary": {
+    "candidate_count": 55,
+    "evaluated_variant_count": 52,
+    "excluded_by_assembly_constraints": 3,
+    "pareto_solution_count": 13,
+    "baseline_u_value_w_m2k": 0.3110948346080397,
+    "baseline_u_value_source": "baseline_assembly.u_value_w_m2k",
+    "baseline_improving_variant_count": 20,
+    "baseline_comparison_available": true,
+    "selected_objectives": [
+      "minimise_u_value",
+      "minimise_carbon"
+    ],
+    "pareto_method": "exhaustive_exact_non_dominated_filter"
+  },
+  "catalogue": {
+    "dataset_name": "SpecSynth Unified Master Catalogue",
+    "dataset_version": "master-1.0",
+    "candidate_file": "carbon_candidates.json",
+    "eligibility_policy_version": "1.0.0"
+  },
+  "assembly": {
+    "assembly_id": "123456",
+    "assembly_name": "Ext - Block + Mineral Wool 280",
+    "replaceable_layer_order": 3,
+    "replaced_layer_material_name": "Mineral wool insulation",
+    "fixed_layer_resistance_m2k_w": 0.3417511832319135,
+    "fixed_layer_thickness_mm": 167.5,
+    "baseline_u_value_w_m2k": 0.3110948346080397,
+    "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+  },
+  "pareto_solutions": [
+    {
+      "candidate_id": "URSA_PUREONE_34_EPD_SP08686_180MM",
+      "product_id": "URSA_PUREONE_34_EPD_SP08686",
+      "variant_id": "URSA_PUREONE_34_EPD_SP08686_180MM",
+      "variant_name": "URSA PUREONE 34 (SF 34 / HRF 34) glass wool – 180mm",
+      "thickness_mm": 180.0,
+      "wall_thickness_mm": 347.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 5.25,
+      "total_resistance_m2k_w": 5.7617511832319135,
+      "u_value_w_m2k": 0.17355834505839846,
+      "gwp_a1_a3_kgco2e_per_m2": 2.9,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.17355834505839846,
+        "u_value_delta_w_m2k": -0.13753648954964126,
+        "u_value_improvement_percent": 44.21047032906501,
+        "improves_baseline_thermal_performance": true,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 2.9,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08686"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08686"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08686",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 1
+    },
+    {
+      "candidate_id": "URSA_PUREONE_34_EPD_SP08686_160MM",
+      "product_id": "URSA_PUREONE_34_EPD_SP08686",
+      "variant_id": "URSA_PUREONE_34_EPD_SP08686_160MM",
+      "variant_name": "URSA PUREONE 34 (SF 34 / HRF 34) glass wool – 160mm",
+      "thickness_mm": 160.0,
+      "wall_thickness_mm": 327.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 4.7,
+      "total_resistance_m2k_w": 5.211751183231914,
+      "u_value_w_m2k": 0.1918740870088659,
+      "gwp_a1_a3_kgco2e_per_m2": 2.71,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.1918740870088659,
+        "u_value_delta_w_m2k": -0.11922074759917381,
+        "u_value_improvement_percent": 38.32295954041943,
+        "improves_baseline_thermal_performance": true,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 2.71,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08686"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08686"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08686",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08686"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 2
+    },
+    {
+      "candidate_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_180MM",
+      "product_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442",
+      "variant_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_180MM",
+      "variant_name": "URSA TERRA Manta Papel MRK 40 / T1021 (paper-faced glass wool roll) – 180mm",
+      "thickness_mm": 180.0,
+      "wall_thickness_mm": 347.5,
+      "thermal_conductivity_w_mk": 0.04,
+      "candidate_thermal_resistance_m2k_w": 4.5,
+      "total_resistance_m2k_w": 5.0117511832319135,
+      "u_value_w_m2k": 0.1995310548029108,
+      "gwp_a1_a3_kgco2e_per_m2": 2.34,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.1995310548029108,
+        "u_value_delta_w_m2k": -0.11156377980512891,
+        "u_value_improvement_percent": 35.86166255241505,
+        "improves_baseline_thermal_performance": true,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 2.34,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP09442"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "PARTIALLY_VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP09442"
+        ],
+        "qa_flags": [
+          "C2_C4_column_mapping_to_verify",
+          "mass_includes_facing"
+        ],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP09442",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 3
+    },
+    {
+      "candidate_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_160MM",
+      "product_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442",
+      "variant_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_160MM",
+      "variant_name": "URSA TERRA Manta Papel MRK 40 / T1021 (paper-faced glass wool roll) – 160mm",
+      "thickness_mm": 160.0,
+      "wall_thickness_mm": 327.5,
+      "thermal_conductivity_w_mk": 0.04,
+      "candidate_thermal_resistance_m2k_w": 4.0,
+      "total_resistance_m2k_w": 4.5117511832319135,
+      "u_value_w_m2k": 0.22164342832480127,
+      "gwp_a1_a3_kgco2e_per_m2": 2.27,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.22164342832480127,
+        "u_value_delta_w_m2k": -0.08945140628323844,
+        "u_value_improvement_percent": 28.753742052947196,
+        "improves_baseline_thermal_performance": true,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 2.27,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP09442"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "PARTIALLY_VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP09442"
+        ],
+        "qa_flags": [
+          "C2_C4_column_mapping_to_verify",
+          "mass_includes_facing"
+        ],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP09442",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 4
+    },
+    {
+      "candidate_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_140MM",
+      "product_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442",
+      "variant_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_140MM",
+      "variant_name": "URSA TERRA Manta Papel MRK 40 / T1021 (paper-faced glass wool roll) – 140mm",
+      "thickness_mm": 140.0,
+      "wall_thickness_mm": 307.5,
+      "thermal_conductivity_w_mk": 0.04,
+      "candidate_thermal_resistance_m2k_w": 3.5,
+      "total_resistance_m2k_w": 4.0117511832319135,
+      "u_value_w_m2k": 0.24926770238885762,
+      "gwp_a1_a3_kgco2e_per_m2": 2.15,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.24926770238885762,
+        "u_value_delta_w_m2k": -0.061827132219182096,
+        "u_value_improvement_percent": 19.87404654181432,
+        "improves_baseline_thermal_performance": true,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 2.15,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP09442"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "PARTIALLY_VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP09442"
+        ],
+        "qa_flags": [
+          "C2_C4_column_mapping_to_verify",
+          "mass_includes_facing"
+        ],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP09442",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 5
+    },
+    {
+      "candidate_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_120MM",
+      "product_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442",
+      "variant_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_120MM",
+      "variant_name": "URSA TERRA Manta Papel MRK 40 / T1021 (paper-faced glass wool roll) – 120mm",
+      "thickness_mm": 120.0,
+      "wall_thickness_mm": 287.5,
+      "thermal_conductivity_w_mk": 0.04,
+      "candidate_thermal_resistance_m2k_w": 3.0,
+      "total_resistance_m2k_w": 3.5117511832319135,
+      "u_value_w_m2k": 0.28475821543816954,
+      "gwp_a1_a3_kgco2e_per_m2": 2.06,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.28475821543816954,
+        "u_value_delta_w_m2k": -0.02633661916987018,
+        "u_value_improvement_percent": 8.46578478329693,
+        "improves_baseline_thermal_performance": true,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 2.06,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP09442"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "PARTIALLY_VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP09442"
+        ],
+        "qa_flags": [
+          "C2_C4_column_mapping_to_verify",
+          "mass_includes_facing"
+        ],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP09442",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP09442"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 6
+    },
+    {
+      "candidate_id": "URSA_PUREONE_37_EPD_SP09147_100MM",
+      "product_id": "URSA_PUREONE_37_EPD_SP09147",
+      "variant_id": "URSA_PUREONE_37_EPD_SP09147_100MM",
+      "variant_name": "URSA PUREONE 37 / TWP 37 partition glass wool – 100mm",
+      "thickness_mm": 100.0,
+      "wall_thickness_mm": 267.5,
+      "thermal_conductivity_w_mk": 0.037,
+      "candidate_thermal_resistance_m2k_w": 2.7,
+      "total_resistance_m2k_w": 3.2117511832319137,
+      "u_value_w_m2k": 0.31135662227536637,
+      "gwp_a1_a3_kgco2e_per_m2": 1.91,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.31135662227536637,
+        "u_value_delta_w_m2k": 0.0002617876673266517,
+        "u_value_improvement_percent": -0.08415043845279141,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.91,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP09147"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "PARTIALLY_VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP09147"
+        ],
+        "qa_flags": [
+          "gwp_A1A3_80mm_below_75mm_as_published"
+        ],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP09147",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 7
+    },
+    {
+      "candidate_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_80MM",
+      "product_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681",
+      "variant_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_80MM",
+      "variant_name": "URSA PUREONE Pure Floc KD (blown glass wool) – 80mm",
+      "thickness_mm": 80.0,
+      "wall_thickness_mm": 247.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 2.4,
+      "total_resistance_m2k_w": 2.9117511832319134,
+      "u_value_w_m2k": 0.3434359383998068,
+      "gwp_a1_a3_kgco2e_per_m2": 1.83,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.3434359383998068,
+        "u_value_delta_w_m2k": 0.03234110379176708,
+        "u_value_improvement_percent": -10.395898675886043,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.83,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08681"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08681"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08681",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 8
+    },
+    {
+      "candidate_id": "URSA_PUREONE_37_EPD_SP09147_80MM",
+      "product_id": "URSA_PUREONE_37_EPD_SP09147",
+      "variant_id": "URSA_PUREONE_37_EPD_SP09147_80MM",
+      "variant_name": "URSA PUREONE 37 / TWP 37 partition glass wool – 80mm",
+      "thickness_mm": 80.0,
+      "wall_thickness_mm": 247.5,
+      "thermal_conductivity_w_mk": 0.037,
+      "candidate_thermal_resistance_m2k_w": 2.15,
+      "total_resistance_m2k_w": 2.6617511832319134,
+      "u_value_w_m2k": 0.37569251637780593,
+      "gwp_a1_a3_kgco2e_per_m2": 1.77,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.37569251637780593,
+        "u_value_delta_w_m2k": 0.06459768176976621,
+        "u_value_improvement_percent": -20.764626918719273,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.77,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP09147"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "PARTIALLY_VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP09147"
+        ],
+        "qa_flags": [
+          "gwp_A1A3_80mm_below_75mm_as_published"
+        ],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP09147",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP09147"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 9
+    },
+    {
+      "candidate_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_70MM",
+      "product_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681",
+      "variant_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_70MM",
+      "variant_name": "URSA PUREONE Pure Floc KD (blown glass wool) – 70mm",
+      "thickness_mm": 70.0,
+      "wall_thickness_mm": 237.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 2.1,
+      "total_resistance_m2k_w": 2.6117511832319136,
+      "u_value_w_m2k": 0.3828848653042627,
+      "gwp_a1_a3_kgco2e_per_m2": 1.71,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.3828848653042627,
+        "u_value_delta_w_m2k": 0.07179003069622297,
+        "u_value_improvement_percent": -23.07657431428393,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.71,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08681"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08681"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08681",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 10
+    },
+    {
+      "candidate_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_60MM",
+      "product_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681",
+      "variant_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_60MM",
+      "variant_name": "URSA PUREONE Pure Floc KD (blown glass wool) – 60mm",
+      "thickness_mm": 60.0,
+      "wall_thickness_mm": 227.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 1.8,
+      "total_resistance_m2k_w": 2.3117511832319138,
+      "u_value_w_m2k": 0.4325725048843548,
+      "gwp_a1_a3_kgco2e_per_m2": 1.58,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.4325725048843548,
+        "u_value_delta_w_m2k": 0.12147767027631506,
+        "u_value_improvement_percent": -39.0484369273985,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.58,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08681"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08681"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08681",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 11
+    },
+    {
+      "candidate_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_50MM",
+      "product_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681",
+      "variant_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_50MM",
+      "variant_name": "URSA PUREONE Pure Floc KD (blown glass wool) – 50mm",
+      "thickness_mm": 50.0,
+      "wall_thickness_mm": 217.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 1.5,
+      "total_resistance_m2k_w": 2.0117511832319135,
+      "u_value_w_m2k": 0.4970793646525822,
+      "gwp_a1_a3_kgco2e_per_m2": 1.45,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.4970793646525822,
+        "u_value_delta_w_m2k": 0.18598453004454246,
+        "u_value_improvement_percent": -59.783869532540294,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.45,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08681"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08681"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08681",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 12
+    },
+    {
+      "candidate_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_40MM",
+      "product_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681",
+      "variant_id": "URSA_PUREONE_PURE_FLOC_KD_EPD_SP08681_40MM",
+      "variant_name": "URSA PUREONE Pure Floc KD (blown glass wool) – 40mm",
+      "thickness_mm": 40.0,
+      "wall_thickness_mm": 207.5,
+      "thermal_conductivity_w_mk": 0.034,
+      "candidate_thermal_resistance_m2k_w": 1.2,
+      "total_resistance_m2k_w": 1.7117511832319134,
+      "u_value_w_m2k": 0.5841970549200531,
+      "gwp_a1_a3_kgco2e_per_m2": 1.31,
+      "price_per_m2": null,
+      "price_currency": null,
+      "baseline_comparison": {
+        "baseline_u_value_w_m2k": 0.3110948346080397,
+        "candidate_u_value_w_m2k": 0.5841970549200531,
+        "u_value_delta_w_m2k": 0.2731022203120134,
+        "u_value_improvement_percent": -87.78744933393232,
+        "improves_baseline_thermal_performance": false,
+        "baseline_u_value_source": "baseline_assembly.u_value_w_m2k"
+      },
+      "carbon": {
+        "gwp_a1_a3_kgco2e_per_m2": 1.31,
+        "declared_unit": "1 m²",
+        "evidence_id": "SRC_URSA_EPD_SP08681"
+      },
+      "cost": {
+        "price_per_m2": null,
+        "currency": null,
+        "price_type": null,
+        "price_date": null,
+        "market": null,
+        "evidence_id": null
+      },
+      "provenance": {
+        "data_status": "VERIFIED",
+        "variant_source_status": "manufacturer_or_certification_documented",
+        "source_ids": [
+          "SRC_URSA_EPD_SP08681"
+        ],
+        "qa_flags": [],
+        "property_provenance": {
+          "thickness_mm": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_resistance_m2K_W": {
+            "status": "epd_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "thermal_conductivity_W_mK": {
+            "status": "source_declared",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          },
+          "density_kg_m3": {
+            "status": "COMPUTED",
+            "evidence_id": "SRC_URSA_EPD_SP08681",
+            "basis": "COMPUTED mass_per_area / thickness"
+          },
+          "mass_per_area_kg_m2": {
+            "status": "source_declared_or_computed_from_coverage",
+            "basis": "product mass per m² from EPD component table (excl. packaging)",
+            "evidence_id": "SRC_URSA_EPD_SP08681"
+          }
+        },
+        "record_origin": "new_v1.5.0",
+        "dataset_version_added": "1.5.0"
+      },
+      "pareto_rank": 13
+    }
+  ],
+  "exclusion_sample": [
+    {
+      "variant_id": "URSA_PUREONE_31_EPD_SP04756_30MM",
+      "reason": "below_minimum_declared_thickness"
+    },
+    {
+      "variant_id": "URSA_TERRA_MANTA_PAPEL_MRK40_EPD_SP09442_200MM",
+      "reason": "maximum_wall_thickness_exceeded"
+    },
+    {
+      "variant_id": "URSA_TERRA_VENTO_P4252_EPD_SP07964_25MM",
+      "reason": "below_minimum_declared_thickness"
+    }
+  ],
+  "provenance": {
+    "thermal_evaluator": "1D layer resistance: Rsi + fixed Revit layers + declared variant R + Rse",
+    "surface_resistances_m2k_w": {
+      "internal": 0.13,
+      "external": 0.04
+    },
+    "catalogue_data_used": true,
+    "synthetic_carbon_or_cost_used": false,
+    "declared_variant_thickness_is_free_variable": false,
+    "candidate_thermal_performance_compared_with_existing_baseline": true
+  }
+}

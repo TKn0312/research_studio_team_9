@@ -1,0 +1,495 @@
+﻿<UserControl x:Class="ThermalEngine.UI.Views.ProjectOverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <!-- ================================= -->
+        <!-- OVERVIEW CARD STYLE -->
+        <!-- ================================= -->
+
+        <Style x:Key="OverviewCard"
+               TargetType="Border">
+
+            <Setter Property="Background" Value="#141519"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="8"/>
+
+        </Style>
+
+
+        <!-- ================================= -->
+        <!-- METRIC LABEL -->
+        <!-- ================================= -->
+
+        <Style x:Key="MetricLabel"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="#8892B0"/>
+            <!-- ver2: never split a word in a narrow pane (was Wrap: "CALCULATIO / NS") -->
+            <Setter Property="TextWrapping" Value="WrapWithOverflow"/>
+
+        </Style>
+
+
+        <!-- ================================= -->
+        <!-- METRIC VALUE -->
+        <!-- ================================= -->
+
+        <Style x:Key="MetricValue"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#F2F3F5"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+
+        </Style>
+
+
+        <!-- ================================= -->
+        <!-- DATAGRID HEADER -->
+        <!-- ================================= -->
+
+        <Style x:Key="ClassificationHeader"
+               TargetType="DataGridColumnHeader">
+
+            <Setter Property="Background" Value="#161B33"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+
+        </Style>
+
+
+        <!-- ================================= -->
+        <!-- DATAGRID CELL -->
+        <!-- ================================= -->
+
+        <Style x:Key="ClassificationCell"
+               TargetType="DataGridCell">
+
+            <Setter Property="Padding" Value="7,9"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="#D7DAE3"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#262830"/>
+
+        </Style>
+
+
+        <!-- ================================= -->
+        <!-- CLASSIFICATION STATUS BADGE -->
+        <!-- ================================= -->
+
+        <Style x:Key="StatusBadge"
+               TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="7,4"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#8892B0"/>
+            <Setter Property="Background" Value="#1C1E25"/>
+
+            <Style.Triggers>
+
+                <DataTrigger Binding="{Binding ThermalClassificationStatus}"
+                             Value="GOOD">
+
+                    <Setter Property="Foreground" Value="#2EC4B6"/>
+                    <Setter Property="Background" Value="#0F2A27"/>
+
+                </DataTrigger>
+
+
+                <DataTrigger Binding="{Binding ThermalClassificationStatus}"
+                             Value="MODERATE">
+
+                    <Setter Property="Foreground" Value="#FFB547"/>
+                    <Setter Property="Background" Value="#2A2112"/>
+
+                </DataTrigger>
+
+
+                <DataTrigger Binding="{Binding ThermalClassificationStatus}"
+                             Value="POOR">
+
+                    <Setter Property="Foreground" Value="#FF5A6E"/>
+                    <Setter Property="Background" Value="#2A1216"/>
+
+                </DataTrigger>
+
+
+                <DataTrigger Binding="{Binding ThermalClassificationStatus}"
+                             Value="NOT ANALYSED">
+
+                    <Setter Property="Foreground" Value="#8892B0"/>
+                    <Setter Property="Background" Value="#1C1E25"/>
+
+                </DataTrigger>
+
+
+                <DataTrigger Binding="{Binding ThermalClassificationStatus}"
+                             Value="UNSUPPORTED">
+
+                    <Setter Property="Foreground" Value="#A3ABC4"/>
+                    <Setter Property="Background" Value="#262830"/>
+
+                </DataTrigger>
+
+            </Style.Triggers>
+
+        </Style>
+
+    </UserControl.Resources>
+
+
+    <!-- ================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- No nested ScrollViewer -->
+    <!-- ================================= -->
+
+    <StackPanel>
+
+
+        <!-- ================================= -->
+        <!-- PROJECT INFORMATION -->
+        <!-- ================================= -->
+
+        <Border Style="{StaticResource OverviewCard}">
+
+            <StackPanel>
+
+                <TextBlock Text="PROJECT OVERVIEW"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="#8892B0"/>
+
+                <TextBlock Text="{Binding ProjectName}"
+                           FontSize="21"
+                           FontWeight="Bold"
+                           Foreground="#F2F3F5"
+                           Margin="0,8,0,4"/>
+
+                <TextBlock Text="{Binding ExportDate,
+                                  StringFormat=Last exported: {0:dd MMM yyyy, HH:mm}}"
+                           FontSize="11"
+                           Foreground="#8892B0"/>
+
+            </StackPanel>
+
+        </Border>
+
+
+        <!-- ================================= -->
+        <!-- MODEL STATISTICS -->
+        <!-- ================================= -->
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+
+            <!-- PLACED WALLS -->
+
+            <Border Grid.Column="0"
+                    Style="{StaticResource OverviewCard}">
+
+                <StackPanel>
+
+                    <TextBlock Text="PLACED WALLS"
+                               Style="{StaticResource MetricLabel}"/>
+
+                    <TextBlock Text="{Binding TotalPlacedWalls}"
+                               Style="{StaticResource MetricValue}"/>
+
+                    <TextBlock Text="Wall instances" TextWrapping="WrapWithOverflow"
+                               FontSize="10"
+                               Foreground="#8892B0"/>
+
+                </StackPanel>
+
+            </Border>
+
+
+            <!-- UNIQUE WALL TYPES -->
+
+            <Border Grid.Column="1"
+                    Style="{StaticResource OverviewCard}">
+
+                <StackPanel>
+
+                    <TextBlock Text="UNIQUE WALL TYPES"
+                               Style="{StaticResource MetricLabel}"/>
+
+                    <TextBlock Text="{Binding UniqueWallTypes}"
+                               Style="{StaticResource MetricValue}"/>
+
+                    <TextBlock Text="Distinct assemblies" TextWrapping="WrapWithOverflow"
+                               FontSize="10"
+                               Foreground="#8892B0"/>
+
+                </StackPanel>
+
+            </Border>
+
+
+            <!-- VALID CALCULATIONS -->
+
+            <Border Grid.Column="2"
+                    Style="{StaticResource OverviewCard}">
+
+                <StackPanel>
+
+                    <TextBlock Text="VALID U&#x2011;VALUES" ToolTip="Valid thermal calculations"
+                               Style="{StaticResource MetricLabel}"/>
+
+                    <TextBlock Text="{Binding ValidAssemblyCount}"
+                               Style="{StaticResource MetricValue}"
+                               Foreground="#2EC4B6"/>
+
+                    <TextBlock Text="Thermal assemblies" TextWrapping="WrapWithOverflow"
+                               FontSize="10"
+                               Foreground="#8892B0"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ================================= -->
+        <!-- DATA EXTRACTION AND QUALITY -->
+        <!-- ================================= -->
+
+        <Border Style="{StaticResource OverviewCard}">
+
+            <StackPanel>
+
+                <TextBlock Text="DATA EXTRACTION &amp; QUALITY"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="#F2F3F5"
+                           Margin="0,0,0,15"/>
+
+                <Grid>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+
+                    <!-- SUCCESSFUL EXTRACTIONS -->
+
+                    <StackPanel Grid.Column="0"
+                                Margin="0,0,12,0">
+
+                        <TextBlock Text="READ OK" ToolTip="Successful extractions: wall layers read from Revit"
+                                   Style="{StaticResource MetricLabel}"/>
+
+                        <TextBlock Text="{Binding SuccessfulExtractions}"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="#2EC4B6"
+                                   Margin="0,8"/>
+
+                    </StackPanel>
+
+
+                    <!-- FAILED EXTRACTIONS -->
+
+                    <StackPanel Grid.Column="1"
+                                Margin="0,0,12,0">
+
+                        <TextBlock Text="READ FAILED" ToolTip="Failed extractions: wall layers could not be read from Revit"
+                                   Style="{StaticResource MetricLabel}"/>
+
+                        <TextBlock Text="{Binding FailedExtractions}"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="#FF5A6E"
+                                   Margin="0,8"/>
+
+                    </StackPanel>
+
+
+                    <!-- INVALID CALCULATIONS -->
+
+                    <StackPanel Grid.Column="2"
+                                Margin="0,0,12,0">
+
+                        <TextBlock Text="NO VALID U" ToolTip="Invalid calculations: U-value cannot be calculated (missing or invalid layer data)"
+                                   Style="{StaticResource MetricLabel}"/>
+
+                        <TextBlock Text="{Binding InvalidAssemblyCount}"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="#FFB547"
+                                   Margin="0,8"/>
+
+                    </StackPanel>
+
+
+                    <!-- UNSUPPORTED WALLS -->
+
+                    <StackPanel Grid.Column="3">
+
+                        <TextBlock Text="UNSUPPORTED" ToolTip="Unsupported walls (e.g. curtain or stacked walls)"
+                                   Style="{StaticResource MetricLabel}"/>
+
+                        <TextBlock Text="{Binding UnsupportedAssemblyCount}"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="#8892B0"
+                                   Margin="0,8"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </StackPanel>
+
+        </Border>
+
+
+        <!-- ================================= -->
+        <!-- WALL THERMAL CLASSIFICATION -->
+        <!-- ================================= -->
+
+        <Border Style="{StaticResource OverviewCard}"
+                Padding="14">
+
+            <StackPanel>
+
+                <TextBlock Text="WALL THERMAL CLASSIFICATION"
+                           FontSize="13"
+                           FontWeight="Bold"
+                           Foreground="#F2F3F5"/>
+
+                <TextBlock Text="Project-level thermal performance by wall type"
+                           FontSize="10"
+                           Foreground="#8892B0"
+                           Margin="0,5,0,14"/>
+
+
+                <!-- CLASSIFICATION TABLE -->
+
+                <DataGrid ItemsSource="{Binding WallRecords}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserReorderColumns="True"
+                          CanUserResizeColumns="True"
+                          CanUserSortColumns="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="None"
+                          RowHeaderWidth="0"
+                          Background="#141519"
+                          BorderThickness="0"
+                          ColumnHeaderStyle="{StaticResource ClassificationHeader}"
+                          CellStyle="{StaticResource ClassificationCell}"
+                          MinHeight="180"
+                          MaxHeight="420"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.CanContentScroll="False">
+
+                    <DataGrid.Columns>
+
+
+                        <!-- WALL TYPE -->
+
+                        <DataGridTextColumn Header="WALL TYPE"
+                                            Binding="{Binding WallTypeName}"
+                                            Width="190"/>
+
+
+                        <!-- FUNCTION -->
+
+                        <DataGridTextColumn Header="FUNCTION"
+                                            Binding="{Binding WallFunctionDisplay}"
+                                            Width="90"/>
+
+
+                        <!-- INSTANCES -->
+
+                        <DataGridTextColumn Header="INSTANCES"
+                                            Binding="{Binding InstanceCountDisplay}"
+                                            Width="75"/>
+
+
+                        <!-- U-VALUE -->
+
+                        <DataGridTextColumn Header="U-VALUE"
+                                            Binding="{Binding UValueDisplay}"
+                                            Width="75"/>
+
+
+                        <!-- TARGET -->
+
+                        <DataGridTextColumn Header="TARGET"
+                                            Binding="{Binding TargetUValueDisplay}"
+                                            Width="75"/>
+
+
+                        <!-- STATUS -->
+
+                        <DataGridTemplateColumn Header="STATUS"
+                                                Width="115">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <TextBlock Text="{Binding ThermalClassificationStatus}"
+                                               Style="{StaticResource StatusBadge}"/>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+
+                        <!-- EXPLANATION -->
+
+                        <DataGridTextColumn Header="EXPLANATION"
+                                            Binding="{Binding ThermalClassificationExplanation}"
+                                            Width="260"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+
+                <!-- TABLE INFORMATION -->
+
+                <TextBlock Text="U-values are expressed in W/(m²·K). Targets are taken from the project requirements."
+                           FontSize="9"
+                           Foreground="#6B7390"
+                           TextWrapping="Wrap"
+                           Margin="0,12,0,0"/>
+
+            </StackPanel>
+
+        </Border>
+
+
+    </StackPanel>
+
+</UserControl>

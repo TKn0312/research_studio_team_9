@@ -157,6 +157,19 @@ src/SpecSynthAI/
 schedule-export functionality. The current demo uses
 `ExportThermalScheduleCommand.cs`.
 
+## SpecSynthAI.ver2 (final add-in, Revit 2027)
+
+`SpecSynthAI.ver2/` is the final, cleaned version of the add-in, with its own ribbon tab **"SpecSynth AI.ver2"**.
+It installs next to the team add-in above (own DLL name, tab and pane IDs), so both can be used.
+It adds the step-by-step AI Spec Assistant (Ask → Results → Assembly → Model → Optimise), requirements from the
+question, the project or the Spanish building code (CTE DB-HE, tables in `data/CTE_Dataset/`), the cluster map
+(PCA / UMAP / t-SNE) and a **Companion** button that opens the team's Streamlit companion app
+(`SpecSynthAI_Backend/companion_app.py`, unchanged). It reuses this repo's `SpecSynthAI_Backend/`.
+
+- Build + install (needs the .NET 10 SDK, Revit closed): `powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\install.ps1`
+- Teammate zip (no SDK needed): `powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\make_share_package.ps1`
+- Details, folder structure and test status: [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md); change log: `SpecSynthAI.ver2/CLEANUP_NOTES.md`.
+
 ## Requirements
 
 -   Autodesk Revit 2027

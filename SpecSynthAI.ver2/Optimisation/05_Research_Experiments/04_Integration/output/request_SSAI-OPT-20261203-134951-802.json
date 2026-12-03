@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SSAI-OPT-20261203-134951-802",
+  "project": {
+    "project_id": "REVIT-WALL-123456",
+    "project_name": "Revit Assembly Optimisation (ver2 Assistant)"
+  },
+  "baseline_assembly": {
+    "assembly_id": "123456",
+    "assembly_name": "Ext - Block \u002B Mineral Wool 280",
+    "u_value_w_m2k": 0.3110948346080397,
+    "total_thickness_mm": 267.5,
+    "replaceable_layer_order": 3,
+    "layers": [
+      {
+        "layer_order": 1,
+        "material_name": "Render",
+        "thickness_mm": 15,
+        "thermal_conductivity_w_mk": 0.87,
+        "conductivity_source": "RevitThermalAsset"
+      },
+      {
+        "layer_order": 2,
+        "material_name": "Concrete block",
+        "thickness_mm": 140,
+        "thermal_conductivity_w_mk": 0.51,
+        "conductivity_source": "RevitThermalAsset"
+      },
+      {
+        "layer_order": 3,
+        "material_name": "Mineral wool insulation",
+        "thickness_mm": 100,
+        "thermal_conductivity_w_mk": 0.037,
+        "conductivity_source": "RevitThermalAsset"
+      },
+      {
+        "layer_order": 5,
+        "material_name": "Gypsum plasterboard",
+        "thickness_mm": 12.5,
+        "thermal_conductivity_w_mk": 0.25,
+        "conductivity_source": "RevitThermalAsset"
+      }
+    ]
+  },
+  "optimisation": {
+    "objectives": [
+      "minimise_u_value",
+      "minimise_carbon"
+    ],
+    "priority_weights": {
+      "minimise_u_value": 0.625,
+      "minimise_carbon": 0.375
+    },
+    "constraints": {
+      "maximum_wall_thickness_mm": 350,
+      "minimum_insulation_thickness_mm": 40,
+      "maximum_insulation_thickness_mm": 200,
+      "thickness_step_mm": 10
+    },
+    "algorithm": {
+      "name": "NSGA-II",
+      "population_size": 40,
+      "generations": 60,
+      "random_seed": 42
+    }
+  },
+  "execution": {
+    "mode": "stage9_10_revit_assembly_aware",
+    "timeout_seconds": 600
+  }
+}

@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Own assembly name: the team add-in (SpecSynth AI tab) ships ThermalEngine.dll too, and Revit loads only the first
+         file with a given name, so ver2 would silently run the team engine. Namespaces are unchanged. -->
+    <AssemblyName>ThermalEngine.ver2</AssemblyName>
+  </PropertyGroup>
+
+</Project>

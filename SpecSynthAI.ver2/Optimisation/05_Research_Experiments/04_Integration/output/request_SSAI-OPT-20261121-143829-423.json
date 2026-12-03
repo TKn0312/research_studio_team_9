@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SSAI-OPT-20261121-143829-423",
+  "project": {
+    "project_id": "REVIT-WALL-1249639",
+    "project_name": "Revit Assembly Optimisation"
+  },
+  "baseline_assembly": {
+    "assembly_id": "1249639",
+    "assembly_name": "SSAI_ExternalWall_PIR_327.5mm",
+    "u_value_w_m2k": 0.17876364024308675,
+    "total_thickness_mm": 327.52109375,
+    "replaceable_layer_order": 3,
+    "layers": [
+      {
+        "layer_order": 1,
+        "material_name": "SSAI_External_Paint",
+        "thickness_mm": 14.98203125,
+        "thermal_conductivity_w_mk": 0.072,
+        "conductivity_source": "RevitThermalAsset"
+      },
+      {
+        "layer_order": 2,
+        "material_name": "SSAI_Structural_Blockwork",
+        "thickness_mm": 200.025,
+        "thermal_conductivity_w_mk": 1.046,
+        "conductivity_source": "RevitThermalAsset"
+      },
+      {
+        "layer_order": 3,
+        "material_name": "SSAI_PIR_Insulation",
+        "thickness_mm": 100.0125,
+        "thermal_conductivity_w_mk": 0.02,
+        "conductivity_source": "VerifiedManufacturerProduct"
+      },
+      {
+        "layer_order": 4,
+        "material_name": "SSAI_Internal_Plasterboard",
+        "thickness_mm": 12.5015625,
+        "thermal_conductivity_w_mk": 0.52,
+        "conductivity_source": "RevitThermalAsset"
+      }
+    ]
+  },
+  "optimisation": {
+    "objectives": [
+      "minimise_u_value",
+      "minimise_carbon",
+      "minimise_cost"
+    ],
+    "priority_weights": {
+      "minimise_u_value": 0.2,
+      "minimise_carbon": 0.3,
+      "minimise_cost": 0.5
+    },
+    "constraints": {
+      "maximum_wall_thickness_mm": 250,
+      "minimum_insulation_thickness_mm": 40,
+      "maximum_insulation_thickness_mm": 200,
+      "thickness_step_mm": 10
+    },
+    "algorithm": {
+      "name": "NSGA-II",
+      "population_size": 40,
+      "generations": 60,
+      "random_seed": 42
+    }
+  },
+  "execution": {
+    "mode": "stage9_10_revit_assembly_aware",
+    "timeout_seconds": 600
+  }
+}

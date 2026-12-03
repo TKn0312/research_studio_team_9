@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SSAI-OPT-20261203-132753-957",
+  "project": {
+    "project_id": "REVIT-WALL-1674143",
+    "project_name": "Revit Assembly Optimisation"
+  },
+  "baseline_assembly": {
+    "assembly_id": "1674143",
+    "assembly_name": "Generic - 150mm",
+    "u_value_w_m2k": 5.88235294117647,
+    "total_thickness_mm": 150,
+    "replaceable_layer_order": 1,
+    "layers": [
+      {
+        "layer_order": 1,
+        "material_name": "Unassigned Material - Layer 1",
+        "thickness_mm": 150,
+        "thermal_conductivity_w_mk": null,
+        "conductivity_source": "Unknown",
+        "thermal_resistance_excluded": true
+      }
+    ]
+  },
+  "optimisation": {
+    "objectives": [
+      "minimise_u_value",
+      "minimise_carbon",
+      "minimise_cost"
+    ],
+    "priority_weights": {
+      "minimise_u_value": 0.5,
+      "minimise_carbon": 0.3,
+      "minimise_cost": 0.2
+    },
+    "constraints": {
+      "maximum_wall_thickness_mm": 150,
+      "minimum_insulation_thickness_mm": 40,
+      "maximum_insulation_thickness_mm": 200,
+      "thickness_step_mm": 10
+    },
+    "algorithm": {
+      "name": "NSGA-II",
+      "population_size": 40,
+      "generations": 60,
+      "random_seed": 42
+    }
+  },
+  "execution": {
+    "mode": "stage9_10_revit_assembly_aware",
+    "timeout_seconds": 600
+  }
+}

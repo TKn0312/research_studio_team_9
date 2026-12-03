@@ -1,0 +1,569 @@
+﻿param_id,doc_id,section,clause,source_table,page,topic,element,parameter,symbol,condition,operator,value,value_max,unit,note
+CTE-P0001,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno α,≤,20,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0002,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno A,≤,25,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0003,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno B,≤,28,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0004,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno C,≤,32,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0005,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno D,≤,38,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0006,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno E,≤,43,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0007,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno α,≤,40,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0008,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno A,≤,50,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0009,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno B,≤,55,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0010,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno C,≤,65,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0011,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno D,≤,70,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0012,DB-HE,HE 0,3.1,Tabla 3.1.a-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno E,≤,80,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,25"
+CTE-P0013,DB-HE,HE 0,3.1,Tabla 3.1.b-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Uso distinto del residencial privado; zona climática de invierno α,≤,70 + 8·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0014,DB-HE,HE 0,3.1,Tabla 3.1.b-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Uso distinto del residencial privado; zona climática de invierno A,≤,55 + 8·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0015,DB-HE,HE 0,3.1,Tabla 3.1.b-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Uso distinto del residencial privado; zona climática de invierno B,≤,50 + 8·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0016,DB-HE,HE 0,3.1,Tabla 3.1.b-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Uso distinto del residencial privado; zona climática de invierno C,≤,35 + 8·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0017,DB-HE,HE 0,3.1,Tabla 3.1.b-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Uso distinto del residencial privado; zona climática de invierno D,≤,20 + 8·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0018,DB-HE,HE 0,3.1,Tabla 3.1.b-HE0,10,energía,edificio,Consumo de energía primaria no renovable límite,"Cep,nren,lim",Uso distinto del residencial privado; zona climática de invierno E,≤,10 + 8·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0019,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno α,≤,40,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0020,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno A,≤,50,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0021,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno B,≤,56,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0022,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno C,≤,64,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0023,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno D,≤,76,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0024,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; edificios nuevos y ampliaciones; zona climática de invierno E,≤,86,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0025,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno α,≤,55,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0026,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno A,≤,75,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0027,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno B,≤,80,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0028,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno C,≤,90,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0029,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno D,≤,105,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0030,DB-HE,HE 0,3.2,Tabla 3.2.a-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Residencial privado; cambios de uso a residencial privado y reformas; zona climática de invierno E,≤,115,,kWh/m²·año,"Territorio extrapeninsular: multiplicar por 1,15"
+CTE-P0031,DB-HE,HE 0,3.2,Tabla 3.2.b-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Uso distinto del residencial privado; zona climática de invierno α,≤,165 + 9·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0032,DB-HE,HE 0,3.2,Tabla 3.2.b-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Uso distinto del residencial privado; zona climática de invierno A,≤,155 + 9·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0033,DB-HE,HE 0,3.2,Tabla 3.2.b-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Uso distinto del residencial privado; zona climática de invierno B,≤,150 + 9·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0034,DB-HE,HE 0,3.2,Tabla 3.2.b-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Uso distinto del residencial privado; zona climática de invierno C,≤,140 + 9·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0035,DB-HE,HE 0,3.2,Tabla 3.2.b-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Uso distinto del residencial privado; zona climática de invierno D,≤,130 + 9·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0036,DB-HE,HE 0,3.2,Tabla 3.2.b-HE0,10,energía,edificio,Consumo de energía primaria total límite,"Cep,tot,lim",Uso distinto del residencial privado; zona climática de invierno E,≤,120 + 9·CFI,,kWh/m²·año,"CFI = carga interna media [W/m²]; extrapeninsular ×1,40"
+CTE-P0037,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,muro / suelo exterior,Transmitancia térmica límite,"Ulim (US, UM)",Muros y suelos en contacto con el aire exterior; zona climática de invierno α,≤,0.8,,W/m²K,
+CTE-P0038,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,muro / suelo exterior,Transmitancia térmica límite,"Ulim (US, UM)",Muros y suelos en contacto con el aire exterior; zona climática de invierno A,≤,0.7,,W/m²K,
+CTE-P0039,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,muro / suelo exterior,Transmitancia térmica límite,"Ulim (US, UM)",Muros y suelos en contacto con el aire exterior; zona climática de invierno B,≤,0.56,,W/m²K,
+CTE-P0040,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,muro / suelo exterior,Transmitancia térmica límite,"Ulim (US, UM)",Muros y suelos en contacto con el aire exterior; zona climática de invierno C,≤,0.49,,W/m²K,
+CTE-P0041,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,muro / suelo exterior,Transmitancia térmica límite,"Ulim (US, UM)",Muros y suelos en contacto con el aire exterior; zona climática de invierno D,≤,0.41,,W/m²K,
+CTE-P0042,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,muro / suelo exterior,Transmitancia térmica límite,"Ulim (US, UM)",Muros y suelos en contacto con el aire exterior; zona climática de invierno E,≤,0.37,,W/m²K,
+CTE-P0043,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,cubierta,Transmitancia térmica límite,Ulim (UC),Cubiertas en contacto con el aire exterior; zona climática de invierno α,≤,0.55,,W/m²K,
+CTE-P0044,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,cubierta,Transmitancia térmica límite,Ulim (UC),Cubiertas en contacto con el aire exterior; zona climática de invierno A,≤,0.5,,W/m²K,
+CTE-P0045,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,cubierta,Transmitancia térmica límite,Ulim (UC),Cubiertas en contacto con el aire exterior; zona climática de invierno B,≤,0.44,,W/m²K,
+CTE-P0046,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,cubierta,Transmitancia térmica límite,Ulim (UC),Cubiertas en contacto con el aire exterior; zona climática de invierno C,≤,0.4,,W/m²K,
+CTE-P0047,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,cubierta,Transmitancia térmica límite,Ulim (UC),Cubiertas en contacto con el aire exterior; zona climática de invierno D,≤,0.35,,W/m²K,
+CTE-P0048,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,cubierta,Transmitancia térmica límite,Ulim (UC),Cubiertas en contacto con el aire exterior; zona climática de invierno E,≤,0.33,,W/m²K,
+CTE-P0049,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,elemento en contacto con terreno / no habitable,Transmitancia térmica límite,Ulim (UT),"Muros, suelos y cubiertas en contacto con espacios no habitables o con el terreno; zona climática de invierno α",≤,0.9,,W/m²K,
+CTE-P0050,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,elemento en contacto con terreno / no habitable,Transmitancia térmica límite,Ulim (UT),"Muros, suelos y cubiertas en contacto con espacios no habitables o con el terreno; zona climática de invierno A",≤,0.8,,W/m²K,
+CTE-P0051,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,elemento en contacto con terreno / no habitable,Transmitancia térmica límite,Ulim (UT),"Muros, suelos y cubiertas en contacto con espacios no habitables o con el terreno; zona climática de invierno B",≤,0.75,,W/m²K,
+CTE-P0052,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,elemento en contacto con terreno / no habitable,Transmitancia térmica límite,Ulim (UT),"Muros, suelos y cubiertas en contacto con espacios no habitables o con el terreno; zona climática de invierno C",≤,0.7,,W/m²K,
+CTE-P0053,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,elemento en contacto con terreno / no habitable,Transmitancia térmica límite,Ulim (UT),"Muros, suelos y cubiertas en contacto con espacios no habitables o con el terreno; zona climática de invierno D",≤,0.65,,W/m²K,
+CTE-P0054,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,elemento en contacto con terreno / no habitable,Transmitancia térmica límite,Ulim (UT),"Muros, suelos y cubiertas en contacto con espacios no habitables o con el terreno; zona climática de invierno E",≤,0.59,,W/m²K,
+CTE-P0055,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,medianería / partición de la envolvente,Transmitancia térmica límite,Ulim (UMD),Medianerías o particiones interiores pertenecientes a la envolvente térmica; zona climática de invierno α,≤,0.9,,W/m²K,Celda compartida con UT en la tabla
+CTE-P0056,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,medianería / partición de la envolvente,Transmitancia térmica límite,Ulim (UMD),Medianerías o particiones interiores pertenecientes a la envolvente térmica; zona climática de invierno A,≤,0.8,,W/m²K,Celda compartida con UT en la tabla
+CTE-P0057,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,medianería / partición de la envolvente,Transmitancia térmica límite,Ulim (UMD),Medianerías o particiones interiores pertenecientes a la envolvente térmica; zona climática de invierno B,≤,0.75,,W/m²K,Celda compartida con UT en la tabla
+CTE-P0058,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,medianería / partición de la envolvente,Transmitancia térmica límite,Ulim (UMD),Medianerías o particiones interiores pertenecientes a la envolvente térmica; zona climática de invierno C,≤,0.7,,W/m²K,Celda compartida con UT en la tabla
+CTE-P0059,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,medianería / partición de la envolvente,Transmitancia térmica límite,Ulim (UMD),Medianerías o particiones interiores pertenecientes a la envolvente térmica; zona climática de invierno D,≤,0.65,,W/m²K,Celda compartida con UT en la tabla
+CTE-P0060,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,medianería / partición de la envolvente,Transmitancia térmica límite,Ulim (UMD),Medianerías o particiones interiores pertenecientes a la envolvente térmica; zona climática de invierno E,≤,0.59,,W/m²K,Celda compartida con UT en la tabla
+CTE-P0061,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,hueco (ventana),Transmitancia térmica límite,Ulim (UH),"Huecos (marco, vidrio y, en su caso, cajón de persiana); zona climática de invierno α",≤,3.2,,W/m²K,Huecos de escaparate en unidades comerciales pueden incrementar UH un 50%
+CTE-P0062,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,hueco (ventana),Transmitancia térmica límite,Ulim (UH),"Huecos (marco, vidrio y, en su caso, cajón de persiana); zona climática de invierno A",≤,2.7,,W/m²K,Huecos de escaparate en unidades comerciales pueden incrementar UH un 50%
+CTE-P0063,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,hueco (ventana),Transmitancia térmica límite,Ulim (UH),"Huecos (marco, vidrio y, en su caso, cajón de persiana); zona climática de invierno B",≤,2.3,,W/m²K,Huecos de escaparate en unidades comerciales pueden incrementar UH un 50%
+CTE-P0064,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,hueco (ventana),Transmitancia térmica límite,Ulim (UH),"Huecos (marco, vidrio y, en su caso, cajón de persiana); zona climática de invierno C",≤,2.1,,W/m²K,Huecos de escaparate en unidades comerciales pueden incrementar UH un 50%
+CTE-P0065,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,hueco (ventana),Transmitancia térmica límite,Ulim (UH),"Huecos (marco, vidrio y, en su caso, cajón de persiana); zona climática de invierno D",≤,1.8,,W/m²K,Huecos de escaparate en unidades comerciales pueden incrementar UH un 50%
+CTE-P0066,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,hueco (ventana),Transmitancia térmica límite,Ulim (UH),"Huecos (marco, vidrio y, en su caso, cajón de persiana); zona climática de invierno E",≤,1.8,,W/m²K,Huecos de escaparate en unidades comerciales pueden incrementar UH un 50%
+CTE-P0067,DB-HE,HE 1,3.1.1,Tabla 3.1.1.a-HE1,16,envolvente térmica,puerta,Transmitancia térmica límite,Ulim,Puertas con superficie semitransparente ≤ 50%; todas las zonas,≤,5.7,,W/m²K,
+CTE-P0068,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≤ 1; zona climática de invierno α,≤,0.67,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0069,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≤ 1; zona climática de invierno A,≤,0.6,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0070,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≤ 1; zona climática de invierno B,≤,0.58,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0071,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≤ 1; zona climática de invierno C,≤,0.53,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0072,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≤ 1; zona climática de invierno D,≤,0.48,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0073,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≤ 1; zona climática de invierno E,≤,0.43,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0074,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≥ 4; zona climática de invierno α,≤,0.86,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0075,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≥ 4; zona climática de invierno A,≤,0.8,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0076,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≥ 4; zona climática de invierno B,≤,0.77,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0077,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≥ 4; zona climática de invierno C,≤,0.72,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0078,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≥ 4; zona climática de invierno D,≤,0.67,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0079,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; edificios nuevos y ampliaciones; V/A ≥ 4; zona climática de invierno E,≤,0.62,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0080,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≤ 1; zona climática de invierno α,≤,1.0,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0081,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≤ 1; zona climática de invierno A,≤,0.87,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0082,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≤ 1; zona climática de invierno B,≤,0.83,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0083,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≤ 1; zona climática de invierno C,≤,0.73,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0084,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≤ 1; zona climática de invierno D,≤,0.63,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0085,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≤ 1; zona climática de invierno E,≤,0.54,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0086,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≥ 4; zona climática de invierno α,≤,1.07,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0087,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≥ 4; zona climática de invierno A,≤,0.94,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0088,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≥ 4; zona climática de invierno B,≤,0.9,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0089,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≥ 4; zona climática de invierno C,≤,0.81,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0090,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≥ 4; zona climática de invierno D,≤,0.7,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0091,DB-HE,HE 1,3.1.1,Tabla 3.1.1.b-HE1,16,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Residencial privado; cambios de uso y reformas >25% envolvente; V/A ≥ 4; zona climática de invierno E,≤,0.62,,W/m²K,Compacidades intermedias por interpolación
+CTE-P0092,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≤ 1; zona climática de invierno α,≤,0.96,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0093,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≤ 1; zona climática de invierno A,≤,0.81,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0094,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≤ 1; zona climática de invierno B,≤,0.76,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0095,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≤ 1; zona climática de invierno C,≤,0.65,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0096,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≤ 1; zona climática de invierno D,≤,0.54,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0097,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≤ 1; zona climática de invierno E,≤,0.43,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0098,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≥ 4; zona climática de invierno α,≤,1.12,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0099,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≥ 4; zona climática de invierno A,≤,0.98,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0100,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≥ 4; zona climática de invierno B,≤,0.92,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0101,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≥ 4; zona climática de invierno C,≤,0.82,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0102,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≥ 4; zona climática de invierno D,≤,0.7,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0103,DB-HE,HE 1,3.1.1,Tabla 3.1.1.c-HE1,17,envolvente térmica,envolvente (global),Coeficiente global de transmisión de calor límite,Klim,Uso distinto del residencial privado; V/A ≥ 4; zona climática de invierno E,≤,0.59,,W/m²K,Compacidades intermedias por interpolación; comercial con V/A>5 exento
+CTE-P0104,DB-HE,HE 1,3.1.2,Tabla 3.1.2-HE1,17,envolvente térmica,huecos (control solar),Parámetro de control solar límite,"qsol;jul,lim",Residencial privado,≤,2.0,,kWh/m²·mes,
+CTE-P0105,DB-HE,HE 1,3.1.2,Tabla 3.1.2-HE1,17,envolvente térmica,huecos (control solar),Parámetro de control solar límite,"qsol;jul,lim",Otros usos,≤,4.0,,kWh/m²·mes,
+CTE-P0106,DB-HE,HE 1,3.1.3,Tabla 3.1.3.a-HE1,17,estanqueidad,hueco (ventana),Permeabilidad al aire de huecos a 100 Pa,"Q100,lim",zona climática de invierno α,≤,27,,m³/h·m²,Clase 2 (≤27) / clase 3 (≤9) UNE-EN 12207:2017
+CTE-P0107,DB-HE,HE 1,3.1.3,Tabla 3.1.3.a-HE1,17,estanqueidad,hueco (ventana),Permeabilidad al aire de huecos a 100 Pa,"Q100,lim",zona climática de invierno A,≤,27,,m³/h·m²,Clase 2 (≤27) / clase 3 (≤9) UNE-EN 12207:2017
+CTE-P0108,DB-HE,HE 1,3.1.3,Tabla 3.1.3.a-HE1,17,estanqueidad,hueco (ventana),Permeabilidad al aire de huecos a 100 Pa,"Q100,lim",zona climática de invierno B,≤,27,,m³/h·m²,Clase 2 (≤27) / clase 3 (≤9) UNE-EN 12207:2017
+CTE-P0109,DB-HE,HE 1,3.1.3,Tabla 3.1.3.a-HE1,17,estanqueidad,hueco (ventana),Permeabilidad al aire de huecos a 100 Pa,"Q100,lim",zona climática de invierno C,≤,9,,m³/h·m²,Clase 2 (≤27) / clase 3 (≤9) UNE-EN 12207:2017
+CTE-P0110,DB-HE,HE 1,3.1.3,Tabla 3.1.3.a-HE1,17,estanqueidad,hueco (ventana),Permeabilidad al aire de huecos a 100 Pa,"Q100,lim",zona climática de invierno D,≤,9,,m³/h·m²,Clase 2 (≤27) / clase 3 (≤9) UNE-EN 12207:2017
+CTE-P0111,DB-HE,HE 1,3.1.3,Tabla 3.1.3.a-HE1,17,estanqueidad,hueco (ventana),Permeabilidad al aire de huecos a 100 Pa,"Q100,lim",zona climática de invierno E,≤,9,,m³/h·m²,Clase 2 (≤27) / clase 3 (≤9) UNE-EN 12207:2017
+CTE-P0112,DB-HE,HE 1,3.1.3,Tabla 3.1.3.b-HE1,18,estanqueidad,edificio,Relación de cambio de aire a 50 Pa,n50,Edificios nuevos residencial privado > 120 m² útiles; V/A ≤ 2,≤,6,,h⁻¹,Interpolación 2<V/A<4
+CTE-P0113,DB-HE,HE 1,3.1.3,Tabla 3.1.3.b-HE1,18,estanqueidad,edificio,Relación de cambio de aire a 50 Pa,n50,Edificios nuevos residencial privado > 120 m² útiles; V/A ≥ 4,≤,3,,h⁻¹,Interpolación 2<V/A<4
+CTE-P0114,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones horizontales; zona climática de invierno α,≤,1.9,,W/m²K,
+CTE-P0115,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones horizontales; zona climática de invierno A,≤,1.8,,W/m²K,
+CTE-P0116,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones horizontales; zona climática de invierno B,≤,1.55,,W/m²K,
+CTE-P0117,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones horizontales; zona climática de invierno C,≤,1.35,,W/m²K,
+CTE-P0118,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones horizontales; zona climática de invierno D,≤,1.2,,W/m²K,
+CTE-P0119,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones horizontales; zona climática de invierno E,≤,1.0,,W/m²K,
+CTE-P0120,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones verticales; zona climática de invierno α,≤,1.4,,W/m²K,
+CTE-P0121,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones verticales; zona climática de invierno A,≤,1.4,,W/m²K,
+CTE-P0122,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones verticales; zona climática de invierno B,≤,1.2,,W/m²K,
+CTE-P0123,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones verticales; zona climática de invierno C,≤,1.2,,W/m²K,
+CTE-P0124,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones verticales; zona climática de invierno D,≤,1.2,,W/m²K,
+CTE-P0125,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades del mismo uso; particiones verticales; zona climática de invierno E,≤,1.0,,W/m²K,
+CTE-P0126,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades de distinto uso o entre unidades de uso y zonas comunes; particiones horizontales y verticales; zona climática de invierno α,≤,1.35,,W/m²K,
+CTE-P0127,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades de distinto uso o entre unidades de uso y zonas comunes; particiones horizontales y verticales; zona climática de invierno A,≤,1.25,,W/m²K,
+CTE-P0128,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades de distinto uso o entre unidades de uso y zonas comunes; particiones horizontales y verticales; zona climática de invierno B,≤,1.1,,W/m²K,
+CTE-P0129,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades de distinto uso o entre unidades de uso y zonas comunes; particiones horizontales y verticales; zona climática de invierno C,≤,0.95,,W/m²K,
+CTE-P0130,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades de distinto uso o entre unidades de uso y zonas comunes; particiones horizontales y verticales; zona climática de invierno D,≤,0.85,,W/m²K,
+CTE-P0131,DB-HE,HE 1,3.2,Tabla 3.2-HE1,18,envolvente térmica,partición interior,Transmitancia térmica límite de particiones interiores,Ulim,Entre unidades de distinto uso o entre unidades de uso y zonas comunes; particiones horizontales y verticales; zona climática de invierno E,≤,0.7,,W/m²K,
+CTE-P0132,DB-HE,HE 1,3.1.1,,17,envolvente térmica,edificio,Demanda de calefacción y refrigeración para exención de K,,Exención del cumplimiento de Klim si ambas demandas son menores,<,15,,kWh/m²,
+CTE-P0133,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Administrativo en general,≤,3.0,,W/m²·100 lux,
+CTE-P0134,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Andenes de estaciones de transporte,≤,3.0,,W/m²·100 lux,
+CTE-P0135,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Pabellones de exposición o ferias,≤,3.0,,W/m²·100 lux,
+CTE-P0136,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Salas de diagnóstico,≤,3.5,,W/m²·100 lux,
+CTE-P0137,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Aulas y laboratorios,≤,3.5,,W/m²·100 lux,
+CTE-P0138,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Habitaciones de hospital,≤,4.0,,W/m²·100 lux,
+CTE-P0139,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Recintos interiores no descritos en este listado,≤,4.0,,W/m²·100 lux,
+CTE-P0140,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Zonas comunes,≤,4.0,,W/m²·100 lux,
+CTE-P0141,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,"Almacenes, archivos, salas técnicas y cocinas",≤,4.0,,W/m²·100 lux,
+CTE-P0142,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Aparcamientos,≤,4.0,,W/m²·100 lux,
+CTE-P0143,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Espacios deportivos,≤,4.0,,W/m²·100 lux,
+CTE-P0144,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Estaciones de transporte,≤,5.0,,W/m²·100 lux,
+CTE-P0145,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,"Supermercados, hipermercados y grandes almacenes",≤,5.0,,W/m²·100 lux,
+CTE-P0146,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,"Bibliotecas, museos y galerías de arte",≤,5.0,,W/m²·100 lux,
+CTE-P0147,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Zonas comunes en edificios no residenciales,≤,6.0,,W/m²·100 lux,
+CTE-P0148,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Centros comerciales (excluidas tiendas),≤,6.0,,W/m²·100 lux,
+CTE-P0149,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Hostelería y restauración,≤,8.0,,W/m²·100 lux,
+CTE-P0150,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Religioso en general,≤,8.0,,W/m²·100 lux,
+CTE-P0151,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,"Salones de actos, auditorios, salas de usos múltiples, ocio, reuniones y conferencias",≤,8.0,,W/m²·100 lux,
+CTE-P0152,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Tiendas y pequeño comercio,≤,8.0,,W/m²·100 lux,
+CTE-P0153,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,"Habitaciones de hoteles, hostales, etc.",≤,10.0,,W/m²·100 lux,
+CTE-P0154,DB-HE,HE 3,3.1,Tabla 3.1-HE3,24,iluminación,instalación de iluminación,Valor de eficiencia energética de la instalación límite,VEEIlim,Locales con nivel de iluminación superior a 600 lux,≤,2.5,,W/m²·100 lux,
+CTE-P0155,DB-HE,HE 3,3.2,Tabla 3.2-HE3,25,iluminación,instalación de iluminación,Potencia máxima por superficie iluminada,"PTOT,lim/STOT",Aparcamiento,≤,5,,W/m²,
+CTE-P0156,DB-HE,HE 3,3.2,Tabla 3.2-HE3,25,iluminación,instalación de iluminación,Potencia máxima por superficie iluminada,"PTOT,lim/STOT",Otros usos; iluminancia media ≤ 600 lux,≤,10,,W/m²,
+CTE-P0157,DB-HE,HE 3,3.2,Tabla 3.2-HE3,25,iluminación,instalación de iluminación,Potencia máxima por superficie iluminada,"PTOT,lim/STOT",Otros usos; iluminancia media > 600 lux,≤,25,,W/m²,
+CTE-P0158,DB-HE,HE 3,3.4,,25,iluminación,luminarias junto a ventanas,Distancia a ventana para control por luz natural,,Luminarias situadas a menos de esta distancia de una ventana o bajo lucernario,<,5,,m,
+CTE-P0159,DB-SUA,SUA 1,1,Tabla 1.1,8,resbaladicidad,pavimento,Clase de suelo según resistencia al deslizamiento,Clase,Rd ≤ 15,=,0,,clase,Rd = PTV ensayo de péndulo UNE 41901:2017 EX
+CTE-P0160,DB-SUA,SUA 1,1,Tabla 1.1,8,resbaladicidad,pavimento,Clase de suelo según resistencia al deslizamiento,Clase,15 < Rd ≤ 35,=,1,,clase,Rd = PTV ensayo de péndulo UNE 41901:2017 EX
+CTE-P0161,DB-SUA,SUA 1,1,Tabla 1.1,8,resbaladicidad,pavimento,Clase de suelo según resistencia al deslizamiento,Clase,35 < Rd ≤ 45,=,2,,clase,Rd = PTV ensayo de péndulo UNE 41901:2017 EX
+CTE-P0162,DB-SUA,SUA 1,1,Tabla 1.1,8,resbaladicidad,pavimento,Clase de suelo según resistencia al deslizamiento,Clase,Rd > 45,=,3,,clase,Rd = PTV ensayo de péndulo UNE 41901:2017 EX
+CTE-P0163,DB-SUA,SUA 1,1,Tabla 1.2,8,resbaladicidad,pavimento,Clase mínima exigible al suelo,Clase,Zonas interiores secas; pendiente < 6%,≥,1,,clase,
+CTE-P0164,DB-SUA,SUA 1,1,Tabla 1.2,8,resbaladicidad,pavimento,Clase mínima exigible al suelo,Clase,Zonas interiores secas; pendiente ≥ 6% y escaleras,≥,2,,clase,
+CTE-P0165,DB-SUA,SUA 1,1,Tabla 1.2,8,resbaladicidad,pavimento,Clase mínima exigible al suelo,Clase,"Zonas interiores húmedas (entradas, terrazas cubiertas, baños, cocinas...); pendiente < 6%",≥,2,,clase,
+CTE-P0166,DB-SUA,SUA 1,1,Tabla 1.2,8,resbaladicidad,pavimento,Clase mínima exigible al suelo,Clase,Zonas interiores húmedas; pendiente ≥ 6% y escaleras,≥,3,,clase,
+CTE-P0167,DB-SUA,SUA 1,1,Tabla 1.2,8,resbaladicidad,pavimento,Clase mínima exigible al suelo,Clase,"Zonas exteriores, piscinas, duchas",≥,3,,clase,
+CTE-P0168,DB-SUA,SUA 1,2,,9,discontinuidades,pavimento,Resalto máximo de juntas en pavimento,,,≤,4,,mm,
+CTE-P0169,DB-SUA,SUA 1,2,,9,discontinuidades,pavimento,Saliente máximo de elementos puntuales del pavimento,,p. ej. cerraderos de puertas,≤,12,,mm,
+CTE-P0170,DB-SUA,SUA 1,2,,9,discontinuidades,pavimento,Pendiente máxima para resolver desniveles ≤ 5 cm,,,≤,25,,%,
+CTE-P0171,DB-SUA,SUA 1,2,,9,discontinuidades,pavimento,Diámetro máximo de perforaciones en suelos de circulación,,no debe poder introducirse una esfera de,<,1.5,,cm,
+CTE-P0172,DB-SUA,SUA 1,2,,9,discontinuidades,pavimento,Altura mínima de barreras que delimitan zonas de circulación,,,≥,80,,cm,
+CTE-P0173,DB-SUA,SUA 1,3.1,,9,desniveles,barrera de protección,Diferencia de cota a partir de la cual se exige barrera,,"Desniveles, huecos, balcones, ventanas",>,55,,cm,
+CTE-P0174,DB-SUA,SUA 1,3.1,,9,desniveles,pavimento,Inicio de la diferenciación visual y táctil desde el borde,,Zonas de uso público con desniveles ≤ 55 cm,≥,25,,cm,
+CTE-P0175,DB-SUA,SUA 1,3.2.1,,9,desniveles,barrera de protección,Altura mínima de barrera,,Diferencia de cota ≤ 6 m,≥,0.9,,m,
+CTE-P0176,DB-SUA,SUA 1,3.2.1,,9,desniveles,barrera de protección,Altura mínima de barrera,,Diferencia de cota > 6 m,≥,1.1,,m,
+CTE-P0177,DB-SUA,SUA 1,3.2.1,,9,desniveles,barrera de protección,Altura mínima de barrera,,Huecos de escalera de anchura < 40 cm,≥,0.9,,m,
+CTE-P0178,DB-SUA,SUA 1,3.2.3,,10,desniveles,barrera de protección,Altura sin puntos de apoyo (no escalable),,"Residencial Vivienda, escuelas infantiles, zonas públicas Comercial/Pública Concurrencia; salientes > 5 cm prohibidos",rango,30,50,cm,
+CTE-P0179,DB-SUA,SUA 1,3.2.3,,10,desniveles,barrera de protección,Diámetro de esfera que no debe atravesar aberturas,,"Residencial Vivienda, escuelas infantiles, zonas públicas Comercial/Pública Concurrencia",<,10,,cm,
+CTE-P0180,DB-SUA,SUA 1,3.2.3,,10,desniveles,barrera de protección,Diámetro de esfera que no debe atravesar aberturas,,Zonas de uso público de otros usos,<,15,,cm,
+CTE-P0181,DB-SUA,SUA 1,3.2.4,,10,desniveles,barrera de protección,Altura reducida de barrera delante de asientos fijos,,Con elemento horizontal ≥ 50 cm de ancho a ≥ 50 cm de altura,≥,70,,cm,
+CTE-P0182,DB-SUA,SUA 1,4.1,,11,escaleras,escalera,Anchura mínima de tramo,,Escaleras de uso restringido,≥,0.8,,m,
+CTE-P0183,DB-SUA,SUA 1,4.1,,11,escaleras,escalera,Contrahuella máxima,,Escaleras de uso restringido,≤,20,,cm,
+CTE-P0184,DB-SUA,SUA 1,4.1,,11,escaleras,escalera,Huella mínima,,Escaleras de uso restringido,≥,22,,cm,
+CTE-P0185,DB-SUA,SUA 1,4.2.1,,11,escaleras,escalera,Huella mínima en tramos rectos,H,Escaleras de uso general,≥,28,,cm,
+CTE-P0186,DB-SUA,SUA 1,4.2.1,,11,escaleras,escalera,Contrahuella,C,Escaleras de uso general (caso general),rango,13,18.5,cm,
+CTE-P0187,DB-SUA,SUA 1,4.2.1,,11,escaleras,escalera,Contrahuella,C,Escaleras de uso general en zonas de uso público o sin ascensor alternativo,rango,13,17.5,cm,
+CTE-P0188,DB-SUA,SUA 1,4.2.1,,11,escaleras,escalera,Relación huella-contrahuella,2C + H,Escaleras de uso general,rango,54,70,cm,
+CTE-P0189,DB-SUA,SUA 1,4.2.1,,12,escaleras,escalera,Inclinación máxima de tabica respecto a la vertical,,Escaleras de uso general,≤,15,,º,
+CTE-P0190,DB-SUA,SUA 1,4.2.2,,12,escaleras,escalera,Número mínimo de peldaños por tramo,,Escaleras de uso general,≥,3,,peldaños,
+CTE-P0191,DB-SUA,SUA 1,4.2.2,,12,escaleras,escalera,Altura máxima salvada por un tramo,,Zonas de uso público o sin ascensor alternativo,≤,2.25,,m,
+CTE-P0192,DB-SUA,SUA 1,4.2.2,,12,escaleras,escalera,Altura máxima salvada por un tramo,,Demás casos,≤,3.2,,m,
+CTE-P0193,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Residencial Vivienda (incl. escalera de comunicación con aparcamiento); nº de personas ≤ 25,≥,1.0,,m,
+CTE-P0194,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Residencial Vivienda (incl. escalera de comunicación con aparcamiento); nº de personas ≤ 50,≥,1.0,,m,
+CTE-P0195,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Residencial Vivienda (incl. escalera de comunicación con aparcamiento); nº de personas ≤ 100,≥,1.0,,m,
+CTE-P0196,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Residencial Vivienda (incl. escalera de comunicación con aparcamiento); nº de personas > 100,≥,1.0,,m,
+CTE-P0197,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,"Docente infantil/primaria, Pública concurrencia y Comercial; nº de personas ≤ 25",≥,0.8,,m,"Nota (2): si comunica con zona accesible, ≥ 1,00 m"
+CTE-P0198,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,"Docente infantil/primaria, Pública concurrencia y Comercial; nº de personas ≤ 50",≥,0.9,,m,"Nota (2): si comunica con zona accesible, ≥ 1,00 m"
+CTE-P0199,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,"Docente infantil/primaria, Pública concurrencia y Comercial; nº de personas ≤ 100",≥,1.0,,m,
+CTE-P0200,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,"Docente infantil/primaria, Pública concurrencia y Comercial; nº de personas > 100",≥,1.1,,m,
+CTE-P0201,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: zonas de pacientes con giros ≥ 90º; nº de personas ≤ 25,≥,1.4,,m,
+CTE-P0202,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: zonas de pacientes con giros ≥ 90º; nº de personas ≤ 50,≥,1.4,,m,
+CTE-P0203,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: zonas de pacientes con giros ≥ 90º; nº de personas ≤ 100,≥,1.4,,m,
+CTE-P0204,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: zonas de pacientes con giros ≥ 90º; nº de personas > 100,≥,1.4,,m,
+CTE-P0205,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: otras zonas; nº de personas ≤ 25,≥,1.2,,m,
+CTE-P0206,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: otras zonas; nº de personas ≤ 50,≥,1.2,,m,
+CTE-P0207,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: otras zonas; nº de personas ≤ 100,≥,1.2,,m,
+CTE-P0208,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Sanitario: otras zonas; nº de personas > 100,≥,1.2,,m,
+CTE-P0209,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Casos restantes; nº de personas ≤ 25,≥,0.8,,m,"Nota (2): si comunica con zona accesible, ≥ 1,00 m"
+CTE-P0210,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Casos restantes; nº de personas ≤ 50,≥,0.9,,m,"Nota (2): si comunica con zona accesible, ≥ 1,00 m"
+CTE-P0211,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Casos restantes; nº de personas ≤ 100,≥,1.0,,m,
+CTE-P0212,DB-SUA,SUA 1,4.2.2,Tabla 4.1,13,escaleras,escalera,Anchura útil mínima de tramo,,Casos restantes; nº de personas > 100,≥,1.0,,m,
+CTE-P0213,DB-SUA,SUA 1,4.2.3,,13,escaleras,meseta,Longitud mínima de meseta (misma dirección),,,≥,1.0,,m,
+CTE-P0214,DB-SUA,SUA 1,4.2.3,,13,escaleras,meseta,Profundidad mínima de meseta con giro 180º,,Hospitalización o tratamientos intensivos,≥,1.6,,m,
+CTE-P0215,DB-SUA,SUA 1,4.2.3,,13,escaleras,meseta,Distancia mínima de puertas al primer peldaño,,Escaleras de zonas de uso público,≥,40,,cm,
+CTE-P0216,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Altura de escalera a partir de la cual se exige pasamanos,,,>,55,,cm,
+CTE-P0217,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Anchura a partir de la cual se exige pasamanos en ambos lados,,,>,1.2,,m,
+CTE-P0218,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Separación máxima entre pasamanos intermedios,,Tramos > 4 m de anchura,≤,4,,m,
+CTE-P0219,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Altura del pasamanos,,,rango,90,110,cm,
+CTE-P0220,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Altura del segundo pasamanos,,Escuelas infantiles y enseñanza primaria,rango,65,75,cm,
+CTE-P0221,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Separación mínima del paramento,,,≥,4,,cm,
+CTE-P0222,DB-SUA,SUA 1,4.2.4,,14,escaleras,pasamanos,Prolongación en extremos,,Zonas de uso público o sin ascensor alternativo,≥,30,,cm,
+CTE-P0223,DB-SUA,SUA 1,4.3,,14,rampas,rampa,Pendiente a partir de la cual un itinerario se considera rampa,,,>,4,,%,
+CTE-P0224,DB-SUA,SUA 1,4.3.1,,14,rampas,rampa,Pendiente máxima,,Caso general,≤,12,,%,
+CTE-P0225,DB-SUA,SUA 1,4.3.1,,14,rampas,rampa,Pendiente máxima,,Itinerario accesible; longitud < 3 m,≤,10,,%,
+CTE-P0226,DB-SUA,SUA 1,4.3.1,,14,rampas,rampa,Pendiente máxima,,Itinerario accesible; longitud < 6 m,≤,8,,%,
+CTE-P0227,DB-SUA,SUA 1,4.3.1,,14,rampas,rampa,Pendiente máxima,,Itinerario accesible; resto de casos,≤,6,,%,
+CTE-P0228,DB-SUA,SUA 1,4.3.1,,14,rampas,rampa,Pendiente máxima,,"Aparcamientos con circulación de personas, no accesible",≤,16,,%,
+CTE-P0229,DB-SUA,SUA 1,4.3.1,,14,rampas,rampa,Pendiente transversal máxima,,Itinerario accesible,≤,2,,%,
+CTE-P0230,DB-SUA,SUA 1,4.3.2,,15,rampas,rampa,Longitud máxima de tramo,,Caso general,≤,15,,m,
+CTE-P0231,DB-SUA,SUA 1,4.3.2,,15,rampas,rampa,Longitud máxima de tramo,,Itinerario accesible,≤,9,,m,
+CTE-P0232,DB-SUA,SUA 1,4.3.2,,15,rampas,rampa,Anchura mínima,,Itinerario accesible,≥,1.2,,m,
+CTE-P0233,DB-SUA,SUA 1,4.3.2,,15,rampas,rampa,Radio de curvatura mínimo,,Itinerario accesible (si no es recta),≥,30,,m,
+CTE-P0234,DB-SUA,SUA 1,4.3.2,,15,rampas,rampa,Superficie horizontal al principio y final del tramo,,Itinerario accesible,≥,1.2,,m,
+CTE-P0235,DB-SUA,SUA 1,4.3.3,,15,rampas,meseta,Longitud mínima de meseta (misma dirección),,,≥,1.5,,m,
+CTE-P0236,DB-SUA,SUA 1,4.3.3,,15,rampas,meseta,Distancia mínima de puertas/pasillos estrechos al arranque,,Caso general,≥,40,,cm,
+CTE-P0237,DB-SUA,SUA 1,4.3.3,,15,rampas,meseta,Distancia mínima de puertas/pasillos estrechos al arranque,,Itinerario accesible,≥,1.5,,m,
+CTE-P0238,DB-SUA,SUA 1,4.3.4,,15,rampas,pasamanos,Desnivel a partir del cual se exige pasamanos,,Pendiente ≥ 6%,>,550,,mm,
+CTE-P0239,DB-SUA,SUA 1,4.3.4,,15,rampas,pasamanos,Desnivel a partir del cual se exige pasamanos en ambos lados,,Itinerario accesible; pendiente ≥ 6%,>,18.5,,cm,
+CTE-P0240,DB-SUA,SUA 1,4.3.4,,15,rampas,zócalo,Altura mínima de zócalo en bordes libres,,Itinerario accesible,≥,10,,cm,
+CTE-P0241,DB-SUA,SUA 1,4.3.4,,15,rampas,pasamanos,Altura del pasamanos,,,rango,90,110,cm,
+CTE-P0242,DB-SUA,SUA 1,4.3.4,,15,rampas,pasamanos,Altura del segundo pasamanos,,"Itinerario accesible, escuelas infantiles y primaria",rango,65,75,cm,
+CTE-P0243,DB-SUA,SUA 9,1.1.2,,31,accesibilidad,ascensor accesible,Plantas a salvar a partir de las que se exige ascensor/rampa accesible,,Residencial Vivienda: más de dos plantas desde entrada accesible,>,2,,plantas,
+CTE-P0244,DB-SUA,SUA 9,1.1.2,,31,accesibilidad,ascensor accesible,Viviendas en plantas sin entrada accesible que obligan a ascensor,,Residencial Vivienda,>,12,,viviendas,
+CTE-P0245,DB-SUA,SUA 9,1.1.2,,31,accesibilidad,ascensor accesible,Superficie útil en plantas sin entrada accesible que obliga a ascensor,,Otros usos (excluida ocupación nula),>,200,,m²,
+CTE-P0246,DB-SUA,SUA 9,1.2.2,Tabla 1.1,32,accesibilidad,alojamiento accesible,Número de alojamientos accesibles,,Residencial Público; total alojamientos De 5 a 50,≥,1,,alojamientos,
+CTE-P0247,DB-SUA,SUA 9,1.2.2,Tabla 1.1,32,accesibilidad,alojamiento accesible,Número de alojamientos accesibles,,Residencial Público; total alojamientos De 51 a 100,≥,2,,alojamientos,
+CTE-P0248,DB-SUA,SUA 9,1.2.2,Tabla 1.1,32,accesibilidad,alojamiento accesible,Número de alojamientos accesibles,,Residencial Público; total alojamientos De 101 a 150,≥,4,,alojamientos,
+CTE-P0249,DB-SUA,SUA 9,1.2.2,Tabla 1.1,32,accesibilidad,alojamiento accesible,Número de alojamientos accesibles,,Residencial Público; total alojamientos De 151 a 200,≥,6,,alojamientos,
+CTE-P0250,DB-SUA,SUA 9,1.2.2,Tabla 1.1,32,accesibilidad,alojamiento accesible,Número de alojamientos accesibles,,Residencial Público; total alojamientos Más de 200,≥,"8, y uno más cada 50 alojamientos o fracción adicionales a 250",,alojamientos,
+CTE-P0251,DB-SUA,SUA 9,1.2.3,,32,accesibilidad,plaza de aparcamiento accesible,Plazas accesibles,,"Comercial, Pública Concurrencia o aparcamiento público: 1 por cada N plazas o fracción",=,33,,plazas,
+CTE-P0252,DB-SUA,SUA 9,1.2.3,,32,accesibilidad,plaza de aparcamiento accesible,Plazas accesibles,,"Otros usos: 1 por cada N plazas o fracción hasta 200, +1 por cada 100 adicionales",=,50,,plazas,
+CTE-P0253,DB-SUA,SUA 9,1.2.4,,32,accesibilidad,plaza reservada,Plazas reservadas para silla de ruedas,,Espacios con asientos fijos: 1 por cada N plazas o fracción,=,100,,plazas,
+CTE-P0254,DB-SUA,SUA 9,1.2.4,,32,accesibilidad,plaza reservada,Plazas reservadas para discapacidad auditiva,,>50 asientos con componente auditiva: 1 por cada N plazas o fracción,=,50,,plazas,
+CTE-P0255,DB-SUA,Anejo A,Terminología,,37,accesibilidad,plaza reservada,Dimensiones mínimas de plaza para silla de ruedas,,Aproximación frontal,≥,"0,80 x 1,20",,m,
+CTE-P0256,DB-SUA,Anejo A,Terminología,,37,accesibilidad,plaza reservada,Dimensiones mínimas de plaza para silla de ruedas,,Aproximación lateral,≥,"0,80 x 1,50",,m,
+CTE-P0257,DB-SUA,Anejo A,Terminología,,37,accesibilidad,punto de atención accesible,Anchura del plano de trabajo,,,≥,0.8,,m,
+CTE-P0258,DB-SUA,Anejo A,Terminología,,37,accesibilidad,punto de atención accesible,Altura del plano de trabajo,,,≤,0.85,,m,
+CTE-P0259,DB-SUA,Anejo A,Terminología,,37,accesibilidad,punto de atención accesible,Espacio libre inferior (alto x ancho x fondo),,,≥,70 x 80 x 50,,cm,
+CTE-P0260,DB-SUA,Anejo A,Terminología,,37,accesibilidad,aseo accesible,Diámetro de giro libre de obstáculos,,,≥,1.5,,m,
+CTE-P0261,DB-SUA,Anejo A,Terminología,,38,accesibilidad,vestuario accesible,"Anchura libre de paso en baterías de lavabos, duchas, taquillas",,,≥,1.2,,m,
+CTE-P0262,DB-SUA,Anejo A,Terminología,,38,accesibilidad,lavabo accesible,Espacio libre inferior (alto x fondo),,Sin pedestal,≥,70 x 50,,cm,
+CTE-P0263,DB-SUA,Anejo A,Terminología,,38,accesibilidad,lavabo accesible,Altura de la cara superior,,,≤,85,,cm,
+CTE-P0264,DB-SUA,Anejo A,Terminología,,38,accesibilidad,inodoro accesible,Anchura del espacio de transferencia lateral,,"En uso público, a ambos lados",≥,80,,cm,
+CTE-P0265,DB-SUA,Anejo A,Terminología,,38,accesibilidad,inodoro accesible,Fondo del espacio de transferencia hasta el borde frontal,,,≥,75,,cm,
+CTE-P0266,DB-SUA,Anejo A,Terminología,,38,accesibilidad,inodoro accesible,Altura del asiento,,,rango,45,50,cm,
+CTE-P0267,DB-SUA,Anejo A,Terminología,,38,accesibilidad,ducha accesible,Anchura del espacio de transferencia lateral,,Al lado del asiento,≥,80,,cm,
+CTE-P0268,DB-SUA,Anejo A,Terminología,,38,accesibilidad,ducha accesible,Pendiente de evacuación del suelo enrasado,,,≤,2,,%,
+CTE-P0269,DB-SUA,Anejo A,Terminología,,38,accesibilidad,urinario accesible,Altura del borde (al menos uno si hay más de 5),,,rango,30,40,cm,
+CTE-P0270,DB-SUA,Anejo A,Terminología,,38,accesibilidad,barra de apoyo,Diámetro de sección circular,,,rango,30,40,mm,
+CTE-P0271,DB-SUA,Anejo A,Terminología,,38,accesibilidad,barra de apoyo,Separación al paramento,,,rango,45,55,mm,
+CTE-P0272,DB-SUA,Anejo A,Terminología,,38,accesibilidad,barra de apoyo,Fuerza que debe soportar en cualquier dirección,,,≥,1,,kN,
+CTE-P0273,DB-SUA,Anejo A,Terminología,,38,accesibilidad,barra de apoyo,Altura de barras horizontales,,,rango,70,75,cm,
+CTE-P0274,DB-SUA,Anejo A,Terminología,,38,accesibilidad,barra de apoyo,Longitud de barras horizontales,,,≥,70,,cm,
+CTE-P0275,DB-SUA,Anejo A,Terminología,,38,accesibilidad,barra de apoyo,Separación entre barras a cada lado del inodoro,,,rango,65,70,cm,
+CTE-P0276,DB-SUA,Anejo A,Terminología,,38,accesibilidad,mecanismos de aseo,Alcance horizontal de grifería desde asiento,,,≤,60,,cm,
+CTE-P0277,DB-SUA,Anejo A,Terminología,,38,accesibilidad,espejo,Altura del borde inferior,,O bien orientable ≥ 10º sobre la vertical,≤,0.9,,m,
+CTE-P0278,DB-SUA,Anejo A,Terminología,,38,accesibilidad,mecanismos de aseo,Altura de uso de mecanismos y accesorios,,,rango,0.7,1.2,m,
+CTE-P0279,DB-SUA,Anejo A,Terminología,,38,accesibilidad,asiento de apoyo en ducha/vestuario,Dimensiones (fondo x ancho x alto),,Abatible y con respaldo,=,40 x 40 x 45-50,,cm,
+CTE-P0280,DB-SUA,Anejo A,Terminología,,37,accesibilidad,estación de recarga VE accesible,Altura de tomas y conectores,,,rango,80,120,cm,
+CTE-P0281,DB-SUA,Anejo A,Terminología,,37,accesibilidad,estación de recarga VE accesible,Distancia a encuentros en rincón,,,≥,35,,cm,
+CTE-P0282,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,sector de incendio,Superficie construida máxima de sector,,Residencial Vivienda,≤,2500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0283,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,sector de incendio,Superficie construida máxima de sector,,Administrativo,≤,2500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0284,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,sector de incendio,Superficie construida máxima de sector,,Comercial (en general),≤,2500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0285,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,sector de incendio,Superficie construida máxima de sector,,Comercial: edificio íntegramente con extinción automática y altura de evacuación ≤ 10 m,≤,10000,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0286,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,sector de incendio,Superficie construida máxima de sector,,Residencial Público,≤,2500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0287,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,sector de incendio,Superficie construida máxima de sector,,Docente (edificio de más de una planta),≤,4000,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0288,DB-SI,SI 1,1,Tabla 1.1,12,compartimentación,sector de incendio,Superficie construida máxima de sector,,Hospitalario: plantas de hospitalización/unidades especiales (mín. 2 sectores),≤,1500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0289,DB-SI,SI 1,1,Tabla 1.1,12,compartimentación,sector de incendio,Superficie construida máxima de sector,,Hospitalario: otras zonas,≤,2500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0290,DB-SI,SI 1,1,Tabla 1.1,12,compartimentación,sector de incendio,Superficie construida máxima de sector,,Pública Concurrencia (en general),≤,2500,,m²,Puede duplicarse con instalación automática de extinción (SI 1-1.1)
+CTE-P0291,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,pared entre viviendas,Resistencia al fuego mínima,,Residencial Vivienda: elementos que separan viviendas,≥,EI 60,,clase,
+CTE-P0292,DB-SI,SI 1,1,Tabla 1.1,11,compartimentación,pared de habitación,Resistencia al fuego mínima,,Residencial Público: habitaciones de alojamiento,≥,EI 60,,clase,
+CTE-P0293,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,Sector de riesgo mínimo; Plantas bajo rasante,≥,no se admite,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0294,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Sector de riesgo mínimo; Sobre rasante, h evacuación ≤ 15 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0295,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Sector de riesgo mínimo; Sobre rasante, 15 < h ≤ 28 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0296,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Sector de riesgo mínimo; Sobre rasante, h > 28 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0297,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Plantas bajo rasante",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0298,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Sobre rasante, h evacuación ≤ 15 m",≥,EI 60,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0299,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Sobre rasante, 15 < h ≤ 28 m",≥,EI 90,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0300,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Sobre rasante, h > 28 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0301,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Comercial, Pública Concurrencia, Hospitalario; Plantas bajo rasante",≥,EI 120 (EI 180 si h > 28 m),,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0302,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Comercial, Pública Concurrencia, Hospitalario; Sobre rasante, h evacuación ≤ 15 m",≥,EI 90,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0303,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Comercial, Pública Concurrencia, Hospitalario; Sobre rasante, 15 < h ≤ 28 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0304,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Comercial, Pública Concurrencia, Hospitalario; Sobre rasante, h > 28 m",≥,EI 180,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0305,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,Aparcamiento; Plantas bajo rasante,≥,EI 120 (EI 180 si robotizado),,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0306,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Aparcamiento; Sobre rasante, h evacuación ≤ 15 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0307,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Aparcamiento; Sobre rasante, 15 < h ≤ 28 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0308,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,pared / techo de sector,Resistencia al fuego de paredes y techos que delimitan sectores,,"Aparcamiento; Sobre rasante, h > 28 m",≥,EI 120,,clase,Techo sobre planta superior: REI en lugar de EI
+CTE-P0309,DB-SI,SI 1,1,Tabla 1.2,13,compartimentación,puerta entre sectores,Resistencia al fuego de puertas de paso,,Entre sectores de incendio,≥,EI2 t-C5 (t = mitad del tiempo de la pared; 1/4 con vestíbulo y dos puertas),,clase,
+CTE-P0310,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Cualquiera: aseos de planta,=,3,,m²/persona,
+CTE-P0311,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Residencial Vivienda: plantas de vivienda,=,20,,m²/persona,
+CTE-P0312,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Residencial Público: zonas de alojamiento,=,20,,m²/persona,
+CTE-P0313,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Residencial Público: salones de uso múltiple,=,1,,m²/persona,
+CTE-P0314,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,"Residencial Público: vestíbulos y zonas públicas en sótano, baja y entreplanta",=,2,,m²/persona,
+CTE-P0315,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Aparcamiento vinculado a actividad con horario,=,15,,m²/persona,
+CTE-P0316,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Aparcamiento: otros casos,=,40,,m²/persona,
+CTE-P0317,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Administrativo: plantas o zonas de oficinas,=,10,,m²/persona,
+CTE-P0318,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Administrativo: vestíbulos y zonas de uso público,=,2,,m²/persona,
+CTE-P0319,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Docente: conjunto de la planta o edificio,=,10,,m²/persona,
+CTE-P0320,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,"Docente: laboratorios, talleres, gimnasios, dibujo",=,5,,m²/persona,
+CTE-P0321,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Docente: aulas (excepto escuelas infantiles),=,1.5,,m²/persona,
+CTE-P0322,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Docente: aulas de escuelas infantiles y salas de lectura,=,2,,m²/persona,
+CTE-P0323,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Hospitalario: salas de espera,=,2,,m²/persona,
+CTE-P0324,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Hospitalario: zonas de hospitalización,=,15,,m²/persona,
+CTE-P0325,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Hospitalario: servicios ambulatorios y de diagnóstico,=,10,,m²/persona,
+CTE-P0326,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Hospitalario: tratamiento a pacientes internados,=,20,,m²/persona,
+CTE-P0327,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,"Comercial: áreas de venta en sótano, baja y entreplanta",=,2,,m²/persona,
+CTE-P0328,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Comercial: áreas de venta en otras plantas,=,3,,m²/persona,
+CTE-P0329,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Comercial: mercados y galerías de alimentación,=,2,,m²/persona,
+CTE-P0330,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,"Comercial: zonas comunes en sótano, baja, entreplanta o con acceso exterior",=,3,,m²/persona,
+CTE-P0331,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Comercial: zonas comunes en otras plantas,=,5,,m²/persona,
+CTE-P0332,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,"Comercial: venta sin gran afluencia (muebles, vehículos)",=,5,,m²/persona,
+CTE-P0333,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: espectadores sentados sin asientos definidos,=,0.5,,m²/persona,
+CTE-P0334,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: espectadores de pie,=,0.25,,m²/persona,
+CTE-P0335,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: público en discotecas,=,0.5,,m²/persona,
+CTE-P0336,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: público de pie en bares, cafeterías",=,1,,m²/persona,
+CTE-P0337,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: gimnasios con aparatos,=,5,,m²/persona,
+CTE-P0338,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: gimnasios sin aparatos,=,1.5,,m²/persona,
+CTE-P0339,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: piscinas, zonas de baño (superficie de vasos)",=,2,,m²/persona,
+CTE-P0340,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: piscinas descubiertas, zonas de estancia",=,4,,m²/persona,
+CTE-P0341,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: vestuarios de piscinas,=,3,,m²/persona,
+CTE-P0342,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: salones de uso múltiple en congresos, hoteles",=,1,,m²/persona,
+CTE-P0343,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: restaurantes de comida rápida,=,1.2,,m²/persona,
+CTE-P0344,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: público sentado en bares, cafeterías, restaurantes",=,1.5,,m²/persona,
+CTE-P0345,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: salas de espera, bibliotecas, museos, exposiciones",=,2,,m²/persona,
+CTE-P0346,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: vestíbulos generales en sótano, baja y entreplanta",=,2,,m²/persona,
+CTE-P0347,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Pública concurrencia: vestíbulos, camerinos anejos a salas de espectáculos",=,2,,m²/persona,
+CTE-P0348,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: terminales de transporte,=,10,,m²/persona,
+CTE-P0349,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: zonas de servicio de bares y restaurantes,=,10,,m²/persona,
+CTE-P0350,DB-SI,SI 3,2,Tabla 2.1,24,evacuación,zona / recinto,Densidad de ocupación,,"Archivos, almacenes",=,40,,m²/persona,
+CTE-P0351,DB-SI,SI 3,2,Tabla 2.1,23,evacuación,zona / recinto,Densidad de ocupación,,Pública concurrencia: espectadores sentados con asientos definidos,=,1,,persona/asiento,
+CTE-P0352,DB-SI,SI 3,3,Tabla 3.1,24,evacuación,salida de planta,Ocupación admisible,,Una única salida: ocupación máxima (general),≤,100,,personas,
+CTE-P0353,DB-SI,SI 3,3,Tabla 3.1,24,evacuación,salida de planta,Ocupación admisible,,Una única salida: ocupación máxima en edificio de viviendas (conjunto del edificio),≤,500,,personas,
+CTE-P0354,DB-SI,SI 3,3,Tabla 3.1,24,evacuación,salida de planta,Ocupación admisible,,Una única salida: ocupación máxima con evacuación ascendente > 2 m,≤,50,,personas,
+CTE-P0355,DB-SI,SI 3,3,Tabla 3.1,24,evacuación,salida de planta,Ocupación admisible,,"Una única salida: alumnos en escuelas infantiles, primaria o secundaria",≤,50,,personas,
+CTE-P0356,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,recorrido de evacuación,Longitud máxima del recorrido hasta salida de planta,,Una única salida (general),≤,25,,m,+25% con instalación automática de extinción
+CTE-P0357,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,recorrido de evacuación,Longitud máxima del recorrido hasta salida de planta,,Una única salida; uso Aparcamiento,≤,35,,m,+25% con instalación automática de extinción
+CTE-P0358,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,recorrido de evacuación,Longitud máxima del recorrido hasta salida de planta,,"Una única salida; salida directa al exterior y ≤ 25 ocupantes, o espacio al aire libre",≤,50,,m,+25% con instalación automática de extinción
+CTE-P0359,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,recorrido de evacuación,Longitud máxima del recorrido hasta salida de planta,,Más de una salida (general),≤,50,,m,+25% con instalación automática de extinción
+CTE-P0360,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,recorrido de evacuación,Longitud máxima del recorrido hasta salida de planta,,"Más de una salida; ocupantes que duermen, hospitalización, escuela infantil o primaria",≤,35,,m,+25% con instalación automática de extinción
+CTE-P0361,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,recorrido de evacuación,Longitud máxima del recorrido hasta salida de planta,,Más de una salida; espacios al aire libre de riesgo irrelevante,≤,75,,m,+25% con instalación automática de extinción
+CTE-P0362,DB-SI,SI 3,3,Tabla 3.1,25,evacuación,edificio,Altura de evacuación descendente máxima con una única salida,,General (excepto Residencial Público),≤,28,,m,
+CTE-P0363,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,puertas y pasos,Dimensionado de elementos de evacuación,A,Puertas y pasos,fórmula,A ≥ P/200,,m,"≥ 0,80 m (hoja entre 0,60 y 1,23 m)"
+CTE-P0364,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,pasillos y rampas,Dimensionado de elementos de evacuación,A,Pasillos y rampas,fórmula,A ≥ P/200,,m,"≥ 1,00 m"
+CTE-P0365,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,escaleras no protegidas,Dimensionado de elementos de evacuación,A,"Escaleras no protegidas, evacuación descendente",fórmula,A ≥ P/160,,m,SUA 1 Tabla 4.1
+CTE-P0366,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,escaleras no protegidas,Dimensionado de elementos de evacuación,A,"Escaleras no protegidas, evacuación ascendente",fórmula,A ≥ P/(160-10h),,m,SUA 1 Tabla 4.1
+CTE-P0367,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,escaleras protegidas,Dimensionado de elementos de evacuación,A,Escaleras protegidas,fórmula,E ≤ 3S + 160·AS,,m,SUA 1 Tabla 4.1
+CTE-P0368,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,pasillos protegidos,Dimensionado de elementos de evacuación,A,Pasillos protegidos,fórmula,P ≤ 3S + 200·A,,m,
+CTE-P0369,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,zonas al aire libre,Dimensionado de elementos de evacuación,A,"Zonas al aire libre: pasos, pasillos y rampas",fórmula,A ≥ P/600,,m,
+CTE-P0370,DB-SI,SI 3,4.2,Tabla 4.1,26,evacuación,zonas al aire libre,Dimensionado de elementos de evacuación,A,Zonas al aire libre: escaleras,fórmula,A ≥ P/480,,m,
+CTE-P0371,DB-SI,SI 3,4.2,Tabla 4.1,27,evacuación,puerta,Anchura mínima de puerta,A,Uso Hospitalario (incluso habitaciones),≥,1.05,,m,
+CTE-P0372,DB-SI,SI 3,4.2,Tabla 4.1,27,evacuación,pasillo,Anchura mínima de pasillo,A,Uso Hospitalario,≥,2.2,,m,"2,10 m en paso a través de puertas"
+CTE-P0373,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,Evacuación descendente; Residencial Vivienda,≤,h ≤ 14 m,,m,
+CTE-P0374,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,Evacuación descendente; Residencial Vivienda,≤,h ≤ 28 m,,m,Especialmente protegida: se admite en todo caso
+CTE-P0375,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,"Evacuación descendente; Administrativo, Docente",≤,h ≤ 14 m,,m,
+CTE-P0376,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,"Evacuación descendente; Administrativo, Docente",≤,h ≤ 28 m,,m,Especialmente protegida: se admite en todo caso
+CTE-P0377,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,"Evacuación descendente; Comercial, Pública concurrencia",≤,h ≤ 10 m,,m,
+CTE-P0378,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,"Evacuación descendente; Comercial, Pública concurrencia",≤,h ≤ 20 m,,m,Especialmente protegida: se admite en todo caso
+CTE-P0379,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,Evacuación descendente; Residencial Público,≤,Baja más una,,m,
+CTE-P0380,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,Evacuación descendente; Residencial Público,≤,h ≤ 28 m,,m,Especialmente protegida: se admite en todo caso
+CTE-P0381,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,Evacuación descendente; Hospitalario: hospitalización o tratamiento intensivo,≤,No se admite,,m,
+CTE-P0382,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,Evacuación descendente; Hospitalario: hospitalización o tratamiento intensivo,≤,h ≤ 14 m,,m,Especialmente protegida: se admite en todo caso
+CTE-P0383,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,Evacuación descendente; Hospitalario: otras zonas,≤,h ≤ 10 m,,m,
+CTE-P0384,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,Evacuación descendente; Hospitalario: otras zonas,≤,h ≤ 20 m,,m,Especialmente protegida: se admite en todo caso
+CTE-P0385,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera no protegida,h,Evacuación descendente; Aparcamiento,≤,No se admite,,m,
+CTE-P0386,DB-SI,SI 3,5,Tabla 5.1,28,evacuación,escalera,Altura de evacuación admisible para escalera protegida,h,Evacuación descendente; Aparcamiento,≤,No se admite,,m,Especialmente protegida: se admite en todo caso
+CTE-P0387,DB-SI,SI 3,6,,29,evacuación,puerta,Ocupantes a partir de los cuales la puerta abre en sentido de evacuación,,Residencial Vivienda: paso previsto,>,200,,personas,
+CTE-P0388,DB-SI,SI 3,6,,29,evacuación,puerta,Ocupantes a partir de los cuales la puerta abre en sentido de evacuación,,Demás casos: paso previsto,>,100,,personas,
+CTE-P0389,DB-SI,SI 3,6,,29,evacuación,puerta,Ocupantes a partir de los cuales la puerta abre en sentido de evacuación,,Ocupantes del recinto donde está la puerta,>,50,,personas,
+CTE-P0390,DB-SI,SI 3,8,,30,control de humo,sistema de control de humo,Ocupación que obliga a control de humo,,Comercial o Pública concurrencia,>,1000,,personas,
+CTE-P0391,DB-SI,SI 3,8,,30,control de humo,sistema de control de humo,Ocupación que obliga a control de humo,,Atrios,>,500,,personas,
+CTE-P0392,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de paredes y techos,Clase mínima de reacción al fuego,Euroclase,Zonas ocupables (excluye interior de viviendas),≥,"C-s2,d0",,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0393,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de suelos,Clase mínima de reacción al fuego,Euroclase,Zonas ocupables (excluye interior de viviendas),≥,EFL,,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0394,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de paredes y techos,Clase mínima de reacción al fuego,Euroclase,Pasillos y escaleras protegidos (y uso Hospitalario),≥,"B-s1,d0",,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0395,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de suelos,Clase mínima de reacción al fuego,Euroclase,Pasillos y escaleras protegidos (y uso Hospitalario),≥,CFL-s1,,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0396,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de paredes y techos,Clase mínima de reacción al fuego,Euroclase,Aparcamientos y recintos de riesgo especial,≥,"B-s1,d0",,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0397,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de suelos,Clase mínima de reacción al fuego,Euroclase,Aparcamientos y recintos de riesgo especial,≥,BFL-s1,,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0398,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de paredes y techos,Clase mínima de reacción al fuego,Euroclase,"Espacios ocultos no estancos (patinillos, falsos techos, suelos elevados)",≥,"B-s3,d0",,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0399,DB-SI,SI 1,4,Tabla 4.1,17,reacción al fuego,revestimiento de suelos,Clase mínima de reacción al fuego,Euroclase,"Espacios ocultos no estancos (patinillos, falsos techos, suelos elevados)",≥,BFL-s2,,clase,Aplica si el revestimiento supera el 5% de la superficie; UNE-EN 13501-1
+CTE-P0400,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,Vivienda unifamiliar; Plantas de sótano,≥,R 30,,min,
+CTE-P0401,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Vivienda unifamiliar; Sobre rasante, h evacuación ≤ 15 m",≥,R 30,,min,
+CTE-P0402,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Plantas de sótano",≥,R 120,,min,
+CTE-P0403,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Sobre rasante, h evacuación ≤ 15 m",≥,R 60,,min,
+CTE-P0404,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Sobre rasante, h ≤ 28 m",≥,R 90,,min,
+CTE-P0405,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Residencial Vivienda, Residencial Público, Docente, Administrativo; Sobre rasante, h > 28 m",≥,R 120,,min,
+CTE-P0406,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Comercial, Pública concurrencia, Hospitalario; Plantas de sótano",≥,R 120 (R 180 si h > 28 m),,min,
+CTE-P0407,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Comercial, Pública concurrencia, Hospitalario; Sobre rasante, h evacuación ≤ 15 m",≥,R 90,,min,
+CTE-P0408,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Comercial, Pública concurrencia, Hospitalario; Sobre rasante, h ≤ 28 m",≥,R 120,,min,
+CTE-P0409,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,"Comercial, Pública concurrencia, Hospitalario; Sobre rasante, h > 28 m",≥,R 180,,min,
+CTE-P0410,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,Aparcamiento (edificio exclusivo o sobre otro uso),≥,R 90,,min,
+CTE-P0411,DB-SI,SI 6,3,Tabla 3.1,39,resistencia al fuego,estructura principal,Resistencia al fuego suficiente de elementos estructurales,R,Aparcamiento situado bajo un uso distinto,≥,R 120 (R 180 si robotizado),,min,
+CTE-P0412,DB-SI,SI 6,3,Tabla 3.2,39,resistencia al fuego,estructura de zona de riesgo especial,Resistencia al fuego suficiente,R,Riesgo especial bajo,≥,R 90,,min,
+CTE-P0413,DB-SI,SI 6,3,Tabla 3.2,39,resistencia al fuego,estructura de zona de riesgo especial,Resistencia al fuego suficiente,R,Riesgo especial medio,≥,R 120,,min,
+CTE-P0414,DB-SI,SI 6,3,Tabla 3.2,39,resistencia al fuego,estructura de zona de riesgo especial,Resistencia al fuego suficiente,R,Riesgo especial alto,≥,R 180,,min,
+CTE-P0415,DB-SI,SI 6,3,,40,resistencia al fuego,estructura en escalera/pasillo protegido,Resistencia al fuego mínima,R,Elementos contenidos en el recinto,≥,R 30,,min,
+CTE-P0416,DB-SI,Anejo SI A,Espacio exterior seguro,,45,evacuación,espacio exterior seguro,Superficie mínima delante de cada salida,,"Dentro de un radio 0,1P m (P = ocupantes por la salida; no se comprueba si P ≤ 50)",≥,"0,5·P",,m²,
+CTE-P0417,DB-HR,DB-HR,2.1.1,,8,acústica,elemento de separación,Índice global de reducción acústica,,Tabiquería dentro de la misma unidad de uso (residencial privado): RA,≥,33,,dBA,
+CTE-P0418,DB-HR,DB-HR,2.1.1,,8,acústica,elemento de separación,Aislamiento acústico a ruido aéreo,,"Recinto protegido – recinto habitable/protegido de otra unidad de uso: DnT,A",≥,50,,dBA,
+CTE-P0419,DB-HR,DB-HR,2.1.1,,8,acústica,elemento de separación,Aislamiento acústico a ruido aéreo,,"Recinto protegido – recinto de instalaciones o de actividad: DnT,A",≥,55,,dBA,
+CTE-P0420,DB-HR,DB-HR,2.1.1,,9,acústica,elemento de separación,Aislamiento acústico a ruido aéreo,,"Recinto habitable – recinto habitable/protegido de otra unidad de uso: DnT,A",≥,45,,dBA,
+CTE-P0421,DB-HR,DB-HR,2.1.1,,10,acústica,elemento de separación,Aislamiento acústico a ruido aéreo,,"Recinto habitable – recinto de instalaciones o de actividad: DnT,A",≥,45,,dBA,
+CTE-P0422,DB-HR,DB-HR,2.1.1,,8,acústica,elemento de separación,Índice global de reducción acústica,,Puertas/ventanas compartidas entre recinto protegido y otra unidad de uso: RA de la puerta,≥,30,,dBA,
+CTE-P0423,DB-HR,DB-HR,2.1.1,,8,acústica,elemento de separación,Índice global de reducción acústica,,Cerramiento con puertas compartidas: RA del cerramiento,≥,50,,dBA,
+CTE-P0424,DB-HR,DB-HR,2.1.1,,10,acústica,elemento de separación,Aislamiento acústico a ruido aéreo,,"Medianería: D2m,nT,Atr de cada cerramiento",≥,40,,dBA,
+CTE-P0425,DB-HR,DB-HR,2.1.1,,10,acústica,elemento de separación,Aislamiento acústico a ruido aéreo,,"Medianería: DnT,A del conjunto de los dos cerramientos (alternativa)",≥,50,,dBA,
+CTE-P0426,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: dormitorios; Ld ≤ 60 dBA,≥,30,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0427,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: estancias; Ld ≤ 60 dBA,≥,30,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0428,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: estancias; Ld ≤ 60 dBA",≥,30,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0429,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: aulas; Ld ≤ 60 dBA",≥,30,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0430,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: dormitorios; 60 < Ld ≤ 65 dBA,≥,32,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0431,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: estancias; 60 < Ld ≤ 65 dBA,≥,30,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0432,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: estancias; 60 < Ld ≤ 65 dBA",≥,32,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0433,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: aulas; 60 < Ld ≤ 65 dBA",≥,30,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0434,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: dormitorios; 65 < Ld ≤ 70 dBA,≥,37,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0435,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: estancias; 65 < Ld ≤ 70 dBA,≥,32,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0436,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: estancias; 65 < Ld ≤ 70 dBA",≥,37,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0437,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: aulas; 65 < Ld ≤ 70 dBA",≥,32,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0438,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: dormitorios; 70 < Ld ≤ 75 dBA,≥,42,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0439,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: estancias; 70 < Ld ≤ 75 dBA,≥,37,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0440,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: estancias; 70 < Ld ≤ 75 dBA",≥,42,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0441,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: aulas; 70 < Ld ≤ 75 dBA",≥,37,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0442,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: dormitorios; Ld > 75 dBA,≥,47,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0443,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr",Residencial y hospitalario: estancias; Ld > 75 dBA,≥,42,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0444,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: estancias; Ld > 75 dBA",≥,47,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0445,DB-HR,DB-HR,2.1.1,Tabla 2.1,9,acústica,fachada / cubierta,Aislamiento a ruido aéreo frente al exterior,"D2m,nT,Atr","Cultural, sanitario, docente y administrativo: aulas; Ld > 75 dBA",≥,42,,dBA,+4 dBA si el ruido dominante es de aeronaves
+CTE-P0446,DB-HR,DB-HR,2.1.2,,10,acústica,forjado / suelo,Nivel global de presión de ruido de impactos,"L'nT,w",Recinto protegido; otra unidad de uso,≤,65,,dB,
+CTE-P0447,DB-HR,DB-HR,2.1.2,,10,acústica,forjado / suelo,Nivel global de presión de ruido de impactos,"L'nT,w",Recinto protegido; recinto de instalaciones o actividad,≤,60,,dB,
+CTE-P0448,DB-HR,DB-HR,2.1.2,,10,acústica,forjado / suelo,Nivel global de presión de ruido de impactos,"L'nT,w",Recinto habitable; recinto de instalaciones o actividad,≤,60,,dB,
+CTE-P0449,DB-HR,DB-HR,2.2,,10,acústica,recinto,Tiempo de reverberación máximo,T,Aulas y salas de conferencias vacías < 350 m³,≤,0.7,,s,
+CTE-P0450,DB-HR,DB-HR,2.2,,10,acústica,recinto,Tiempo de reverberación máximo,T,Aulas y salas de conferencias con butacas < 350 m³,≤,0.5,,s,
+CTE-P0451,DB-HR,DB-HR,2.2,,10,acústica,recinto,Tiempo de reverberación máximo,T,Restaurantes y comedores vacíos,≤,0.9,,s,
+CTE-P0452,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 0 ó 1 dormitorios; Dormitorio principal,≥,8,,l/s,
+CTE-P0453,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 0 ó 1 dormitorios; Salas de estar y comedores,≥,6,,l/s,
+CTE-P0454,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 0 ó 1 dormitorios; Locales húmedos: mínimo en total,≥,12,,l/s,
+CTE-P0455,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 0 ó 1 dormitorios; Locales húmedos: mínimo por local,≥,6,,l/s,
+CTE-P0456,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 2 dormitorios; Dormitorio principal,≥,8,,l/s,
+CTE-P0457,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 2 dormitorios; Resto de dormitorios,≥,4,,l/s,
+CTE-P0458,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 2 dormitorios; Salas de estar y comedores,≥,8,,l/s,
+CTE-P0459,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 2 dormitorios; Locales húmedos: mínimo en total,≥,24,,l/s,
+CTE-P0460,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 2 dormitorios; Locales húmedos: mínimo por local,≥,7,,l/s,
+CTE-P0461,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 3 o más dormitorios; Dormitorio principal,≥,8,,l/s,
+CTE-P0462,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 3 o más dormitorios; Resto de dormitorios,≥,4,,l/s,
+CTE-P0463,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 3 o más dormitorios; Salas de estar y comedores,≥,10,,l/s,
+CTE-P0464,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 3 o más dormitorios; Locales húmedos: mínimo en total,≥,33,,l/s,
+CTE-P0465,DB-HS,HS 3,2,Tabla 2.1,64,ventilación,local habitable,Caudal mínimo de ventilación (caudal constante),qv,Vivienda de 3 o más dormitorios; Locales húmedos: mínimo por local,≥,8,,l/s,
+CTE-P0466,DB-HS,HS 3,2,,64,ventilación,local habitable,Caudal mínimo en periodos de no ocupación,qv,Por local habitable,≥,1.5,,l/s,
+CTE-P0467,DB-HS,HS 3,2,,64,ventilación,cocina,Caudal de extracción en zona de cocción,qv,Independiente de la ventilación general,≥,50,,l/s,
+CTE-P0468,DB-HS,HS 3,2,Tabla 2.2,64,ventilación,trastero,Caudal mínimo de ventilación,qv,Trasteros y sus zonas comunes,≥,0.7,,l/s·m²,
+CTE-P0469,DB-HS,HS 3,2,Tabla 2.2,64,ventilación,aparcamiento,Caudal mínimo de ventilación,qv,Aparcamientos y garajes,≥,120,,l/s·plaza,
+CTE-P0470,DB-HS,HS 3,2,Tabla 2.2,64,ventilación,almacén de residuos,Caudal mínimo de ventilación,qv,Almacenes de residuos,≥,10,,l/s·m²,
+CTE-P0471,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,"Resistencia; Permanente: peso propio, peso del terreno; desfavorable/desestabilizadora",=,1.35,,-,
+CTE-P0472,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,"Resistencia; Permanente: peso propio, peso del terreno; favorable/estabilizadora",=,0.8,,-,
+CTE-P0473,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Resistencia; Permanente: empuje del terreno; desfavorable/desestabilizadora,=,1.35,,-,
+CTE-P0474,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Resistencia; Permanente: empuje del terreno; favorable/estabilizadora,=,0.7,,-,
+CTE-P0475,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Resistencia; Permanente: presión del agua; desfavorable/desestabilizadora,=,1.2,,-,
+CTE-P0476,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Resistencia; Permanente: presión del agua; favorable/estabilizadora,=,0.9,,-,
+CTE-P0477,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Resistencia; Variable; desfavorable/desestabilizadora,=,1.5,,-,
+CTE-P0478,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Resistencia; Variable; favorable/estabilizadora,=,0,,-,
+CTE-P0479,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,"Estabilidad; Permanente: peso propio, peso del terreno; desfavorable/desestabilizadora",=,1.1,,-,
+CTE-P0480,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,"Estabilidad; Permanente: peso propio, peso del terreno; favorable/estabilizadora",=,0.9,,-,
+CTE-P0481,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Estabilidad; Permanente: empuje del terreno; desfavorable/desestabilizadora,=,1.35,,-,
+CTE-P0482,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Estabilidad; Permanente: empuje del terreno; favorable/estabilizadora,=,0.8,,-,
+CTE-P0483,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Estabilidad; Permanente: presión del agua; desfavorable/desestabilizadora,=,1.05,,-,
+CTE-P0484,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Estabilidad; Permanente: presión del agua; favorable/estabilizadora,=,0.95,,-,
+CTE-P0485,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Estabilidad; Variable; desfavorable/desestabilizadora,=,1.5,,-,
+CTE-P0486,DB-SE,DB-SE,4.2.2,Tabla 4.1,17,estructura,acciones,Coeficiente parcial de seguridad,γ,Estabilidad; Variable; favorable/estabilizadora,=,0,,-,
+CTE-P0487,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Sobrecarga de uso: zonas residenciales (A),=,0.7,,-,
+CTE-P0488,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Sobrecarga de uso: zonas residenciales (A),=,0.5,,-,
+CTE-P0489,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Sobrecarga de uso: zonas residenciales (A),=,0.3,,-,
+CTE-P0490,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Sobrecarga de uso: zonas administrativas (B),=,0.7,,-,
+CTE-P0491,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Sobrecarga de uso: zonas administrativas (B),=,0.5,,-,
+CTE-P0492,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Sobrecarga de uso: zonas administrativas (B),=,0.3,,-,
+CTE-P0493,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Sobrecarga de uso: zonas destinadas al público (C),=,0.7,,-,
+CTE-P0494,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Sobrecarga de uso: zonas destinadas al público (C),=,0.7,,-,
+CTE-P0495,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Sobrecarga de uso: zonas destinadas al público (C),=,0.6,,-,
+CTE-P0496,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Sobrecarga de uso: zonas comerciales (D),=,0.7,,-,
+CTE-P0497,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Sobrecarga de uso: zonas comerciales (D),=,0.7,,-,
+CTE-P0498,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Sobrecarga de uso: zonas comerciales (D),=,0.6,,-,
+CTE-P0499,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Sobrecarga de uso: tráfico y aparcamiento ligeros (E),=,0.7,,-,
+CTE-P0500,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Sobrecarga de uso: tráfico y aparcamiento ligeros (E),=,0.7,,-,
+CTE-P0501,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Sobrecarga de uso: tráfico y aparcamiento ligeros (E),=,0.6,,-,
+CTE-P0502,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Nieve: altitud > 1000 m,=,0.7,,-,
+CTE-P0503,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Nieve: altitud > 1000 m,=,0.5,,-,
+CTE-P0504,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Nieve: altitud > 1000 m,=,0.2,,-,
+CTE-P0505,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Nieve: altitud ≤ 1000 m,=,0.5,,-,
+CTE-P0506,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Nieve: altitud ≤ 1000 m,=,0.2,,-,
+CTE-P0507,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Nieve: altitud ≤ 1000 m,=,0,,-,
+CTE-P0508,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Viento,=,0.6,,-,
+CTE-P0509,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Viento,=,0.5,,-,
+CTE-P0510,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Viento,=,0,,-,
+CTE-P0511,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Temperatura,=,0.6,,-,
+CTE-P0512,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Temperatura,=,0.5,,-,
+CTE-P0513,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Temperatura,=,0,,-,
+CTE-P0514,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ0,Acciones variables del terreno,=,0.7,,-,
+CTE-P0515,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ1,Acciones variables del terreno,=,0.7,,-,
+CTE-P0516,DB-SE,DB-SE,4.2.2,Tabla 4.2,17,estructura,acciones,Coeficiente de simultaneidad,ψ2,Acciones variables del terreno,=,0.7,,-,
+CTE-P0517,DB-SE,DB-SE,4.3.3.1,,18,estructura,forjado / viga,Flecha relativa máxima,f/L,Integridad: pisos con tabiques frágiles o pavimentos rígidos sin juntas,<,1/500,,-,
+CTE-P0518,DB-SE,DB-SE,4.3.3.1,,18,estructura,forjado / viga,Flecha relativa máxima,f/L,Integridad: pisos con tabiques ordinarios o pavimentos rígidos con juntas,<,1/400,,-,
+CTE-P0519,DB-SE,DB-SE,4.3.3.1,,18,estructura,forjado / viga,Flecha relativa máxima,f/L,Integridad: resto de casos,<,1/300,,-,
+CTE-P0520,DB-SE,DB-SE,4.3.3.1,,18,estructura,forjado / viga,Flecha relativa máxima,f/L,Confort de usuarios (acciones de corta duración),<,1/350,,-,
+CTE-P0521,DB-SE,DB-SE,4.3.3.1,,18,estructura,forjado / viga,Flecha relativa máxima,f/L,Apariencia (combinación casi permanente),<,1/300,,-,
+CTE-P0522,DB-SE,DB-SE,4.3.3.2,,19,estructura,estructura global,Desplome máximo,,Integridad: desplome total respecto a altura total del edificio,<,1/500,,-,
+CTE-P0523,DB-SE,DB-SE,4.3.3.2,,19,estructura,estructura global,Desplome máximo,,Integridad: desplome local respecto a altura de planta,<,1/250,,-,
+CTE-P0524,DB-SE,DB-SE,4.3.3.2,,19,estructura,estructura global,Desplome máximo,,Apariencia: desplome relativo (casi permanente),<,1/250,,-,
+CTE-P0525,DB-SE,DB-SE,4.3.4,,19,estructura,forjado,Frecuencia propia mínima de planta,f,Gimnasios y polideportivos,>,8,,Hz,
+CTE-P0526,DB-SE,DB-SE,4.3.4,,19,estructura,forjado,Frecuencia propia mínima de planta,f,Salas de fiesta y pública concurrencia sin asientos fijos,>,7,,Hz,
+CTE-P0527,DB-SE,DB-SE,4.3.4,,19,estructura,forjado,Frecuencia propia mínima de planta,f,Locales de espectáculos con asientos fijos,>,3.4,,Hz,
+CTE-P0528,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,A1: Viviendas y zonas de habitaciones en hospitales y hoteles,=,2,,kN/m²,
+CTE-P0529,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,A1: Viviendas y zonas de habitaciones en hospitales y hoteles,=,2,,kN,
+CTE-P0530,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,A2: Trasteros,=,3,,kN/m²,
+CTE-P0531,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,A2: Trasteros,=,2,,kN,
+CTE-P0532,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,B: Zonas administrativas,=,2,,kN/m²,
+CTE-P0533,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,B: Zonas administrativas,=,2,,kN,
+CTE-P0534,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,C1: Zonas con mesas y sillas,=,3,,kN/m²,
+CTE-P0535,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,C1: Zonas con mesas y sillas,=,4,,kN,
+CTE-P0536,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,C2: Zonas con asientos fijos,=,4,,kN/m²,
+CTE-P0537,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,C2: Zonas con asientos fijos,=,4,,kN,
+CTE-P0538,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,"C3: Zonas sin obstáculos (vestíbulos, salas de exposición en museos)",=,5,,kN/m²,
+CTE-P0539,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,"C3: Zonas sin obstáculos (vestíbulos, salas de exposición en museos)",=,4,,kN,
+CTE-P0540,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,C4: Gimnasio o actividades físicas,=,5,,kN/m²,
+CTE-P0541,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,C4: Gimnasio o actividades físicas,=,7,,kN,
+CTE-P0542,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,"C5: Zonas de aglomeración (salas de conciertos, estadios)",=,5,,kN/m²,
+CTE-P0543,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,"C5: Zonas de aglomeración (salas de conciertos, estadios)",=,4,,kN,
+CTE-P0544,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,D1: Locales comerciales,=,5,,kN/m²,
+CTE-P0545,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,D1: Locales comerciales,=,4,,kN,
+CTE-P0546,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,"D2: Supermercados, hipermercados o grandes superficies",=,5,,kN/m²,
+CTE-P0547,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,"D2: Supermercados, hipermercados o grandes superficies",=,7,,kN,
+CTE-P0548,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,E: Tráfico y aparcamiento de vehículos ligeros (< 30 kN),=,2,,kN/m²,
+CTE-P0549,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,E: Tráfico y aparcamiento de vehículos ligeros (< 30 kN),=,20,,kN,
+CTE-P0550,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,F: Cubiertas transitables accesibles sólo privadamente,=,1,,kN/m²,
+CTE-P0551,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,F: Cubiertas transitables accesibles sólo privadamente,=,2,,kN,
+CTE-P0552,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,G1: Cubiertas con inclinación < 20º (conservación),=,1,,kN/m²,
+CTE-P0553,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,G1: Cubiertas con inclinación < 20º (conservación),=,2,,kN,
+CTE-P0554,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,"G1: Cubiertas ligeras sobre correas, sin forjado (conservación)",=,0.4,,kN/m²,
+CTE-P0555,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,"G1: Cubiertas ligeras sobre correas, sin forjado (conservación)",=,1,,kN,
+CTE-P0556,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga uniforme,qk,G2: Cubiertas con inclinación > 40º (conservación),=,0,,kN/m²,
+CTE-P0557,DB-SE-AE,DB-SE-AE,3.1.1,Tabla 3.1,9,acciones,forjado / cubierta,Sobrecarga de uso: carga concentrada,Qk,G2: Cubiertas con inclinación > 40º (conservación),=,2,,kN,
+CTE-P0558,DB-SE-AE,DB-SE-AE,3.1.1,,10,acciones,escalera / portal,Incremento de sobrecarga en accesos y evacuación,,"Categorías A y B: portales, mesetas, escaleras",+,1,,kN/m²,
+CTE-P0559,DB-SE-AE,DB-SE-AE,3.1.1,,10,acciones,balcón,Sobrecarga lineal en bordes de balcones volados,,,=,2,,kN/m,
+CTE-P0560,DB-SE-AE,DB-SE-AE,3.2,Tabla 3.3,11,acciones,barandilla / antepecho,Fuerza horizontal sobre barandillas,,"Categoría de uso C5; aplicada a 1,2 m o en el borde superior",=,3.0,,kN/m,
+CTE-P0561,DB-SE-AE,DB-SE-AE,3.2,Tabla 3.3,11,acciones,barandilla / antepecho,Fuerza horizontal sobre barandillas,,"Categoría de uso C3, C4, E, F; aplicada a 1,2 m o en el borde superior",=,1.6,,kN/m,
+CTE-P0562,DB-SE-AE,DB-SE-AE,3.2,Tabla 3.3,11,acciones,barandilla / antepecho,Fuerza horizontal sobre barandillas,,"Categoría de uso Resto de los casos; aplicada a 1,2 m o en el borde superior",=,0.8,,kN/m,
+CTE-P0563,DB-SE-AE,DB-SE-AE,3.2,,11,acciones,peto de aparcamiento,Fuerza horizontal en petos de zonas de vehículos,qk,"Aplicada a 1,2 m sobre 1 m de longitud",≥,50,,kN,
+CTE-P0564,DB-SE-AE,DB-SE-AE,3.3.2,,11,acciones,edificio,Presión dinámica del viento (valor simplificado),qb,Cualquier punto del territorio español,=,0.5,,kN/m²,
+CTE-P0565,DB-SE-AE,DB-SE-AE,3.3.2,,11,acciones,edificio,Coeficiente de exposición (simplificado),ce,Edificios urbanos de hasta 8 plantas,=,2.0,,-,
+CTE-P0566,DB-SE-AE,DB-SE-AE,3.5.2,,15,acciones,cubierta,Peso específico de la nieve,,nieve recién caída,=,1.2,,kN/m³,
+CTE-P0567,DB-SE-AE,DB-SE-AE,3.5.2,,15,acciones,cubierta,Peso específico de la nieve,,nieve prensada o empapada,=,2.0,,kN/m³,
+CTE-P0568,DB-SE-AE,DB-SE-AE,3.5.2,,15,acciones,cubierta,Peso específico de la nieve,,nieve mezclada con granizo,=,4.0,,kN/m³,
