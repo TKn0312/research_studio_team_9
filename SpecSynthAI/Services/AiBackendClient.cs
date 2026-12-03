@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -29,6 +30,7 @@ namespace SpecSynthAI.Services
     public sealed class AiQueryResponse
     {
         public string Route { get; set; } = "";
+        public string DetectedCategory { get; set; } = "";
         public string Answer { get; set; } = "";
         public int Count { get; set; }
         public List<AiAssemblyMatch> Assemblies { get; set; } = new();
@@ -36,12 +38,14 @@ namespace SpecSynthAI.Services
 
     public sealed class AiPdfExtractionResponse
     {
-        public string AssemblyId { get; set; } = "";
-        public string Name { get; set; } = "";
+        public string StagedId { get; set; } = "";
+        public string ProductName { get; set; } = "";
         public string Manufacturer { get; set; } = "";
-        public double? ThicknessMm { get; set; }
-        public string FireResistance { get; set; } = "";
-        public string RawSummary { get; set; } = "";
+        public string ModelNumber { get; set; } = "";
+        public string Category { get; set; } = "";
+        public string ProductType { get; set; } = "";
+        public string VerificationStatus { get; set; } = "";
+        public string AttributesJson { get; set; } = "";
     }
 
     public static class AiBackendClient
@@ -64,8 +68,8 @@ namespace SpecSynthAI.Services
                 var root = JsonNode.Parse(body)?.AsObject();
                 var stats = root?["v3_stats"]?.AsObject();
                 int assemblies = stats?["assemblies"]?.GetValue<int>() ?? 0;
-                int chunks = stats?["chroma_chunks"]?.GetValue<int>() ?? 0;
-                return (true, $"Connected ({assemblies} v3.0 assemblies · {chunks} vectors)");
+                int products = stats?["products"]?.GetValue<int>() ?? 0;
+                return (true, $"Connected ({assemblies} assemblies · {products} products)");
             }
             catch (Exception ex)
             {
@@ -73,45 +77,70 @@ namespace SpecSynthAI.Services
             }
         }
 
+        private static string? FindBackendDirectory()
+        {
+            string? envDir = Environment.GetEnvironmentVariable("SPECSYNTH_BACKEND_DIR");
+            if (!string.IsNullOrWhiteSpace(envDir) && File.Exists(Path.Combine(envDir, "api.py")))
+                return envDir;
+
+            // Walk up from executing assembly location to find SpecSynthAI_Backend/api.py
+            string? dir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            for (int i = 0; i < 6 && !string.IsNullOrWhiteSpace(dir); i++)
+            {
+                string candidate = Path.Combine(dir, "SpecSynthAI_Backend");
+                if (File.Exists(Path.Combine(candidate, "api.py")))
+                    return candidate;
+                dir = Directory.GetParent(dir)?.FullName;
+            }
+            return null;
+        }
+
+        private static string? FindPythonExecutable(string backendDir)
+        {
+            string? envPy = Environment.GetEnvironmentVariable("SPECSYNTH_PYTHON_EXE");
+            if (!string.IsNullOrWhiteSpace(envPy) && File.Exists(envPy))
+                return envPy;
+
+            string localVenv = Path.Combine(backendDir, ".venv", "Scripts", "python.exe");
+            if (File.Exists(localVenv))
+                return localVenv;
+
+            string? condaPrefix = Environment.GetEnvironmentVariable("CONDA_PREFIX");
+            if (!string.IsNullOrWhiteSpace(condaPrefix))
+            {
+                string condaPy = Path.Combine(condaPrefix, "python.exe");
+                if (File.Exists(condaPy))
+                    return condaPy;
+            }
+
+            // Check sibling specsynth_261024\.venv if present
+            string? repoParent = Directory.GetParent(backendDir)?.Parent?.FullName;
+            if (!string.IsNullOrWhiteSpace(repoParent))
+            {
+                string siblingVenv = Path.Combine(repoParent, "specsynth_261024", ".venv", "Scripts", "python.exe");
+                if (File.Exists(siblingVenv))
+                    return siblingVenv;
+            }
+
+            return "python";
+        }
+
         public static bool TryLaunchLocalBackend(out string info)
         {
             try
             {
-                string[] candidatePythons =
+                string? backendDir = FindBackendDirectory();
+                if (backendDir == null)
                 {
-                    @"C:\Users\soumy\specsynth_261024\.venv\Scripts\python.exe",
-                    "python"
-                };
-
-                string? pythonExe = null;
-                foreach (var p in candidatePythons)
-                {
-                    if (p == "python" || File.Exists(p))
-                    {
-                        pythonExe = p;
-                        break;
-                    }
+                    info = "Could not locate SpecSynthAI_Backend/api.py. Set SPECSYNTH_BACKEND_DIR or start api.py manually.";
+                    return false;
                 }
 
-                string[] candidateScripts =
+                string apiScript = Path.Combine(backendDir, "api.py");
+                string? pythonExe = FindPythonExecutable(backendDir);
+                if (string.IsNullOrWhiteSpace(pythonExe))
                 {
-                    @"C:\Users\soumy\research_studio_team_9\SpecSynthAI_Backend\api.py",
-                    Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SpecSynthAI_Backend", "api.py")
-                };
-
-                string? apiScript = null;
-                foreach (var s in candidateScripts)
-                {
-                    if (File.Exists(s))
-                    {
-                        apiScript = s;
-                        break;
-                    }
-                }
-
-                if (pythonExe == null || apiScript == null)
-                {
-                    info = "Could not locate SpecSynthAI_Backend/api.py or Python executable.";
+                    info = "Could not locate Python interpreter. Set SPECSYNTH_PYTHON_EXE.";
                     return false;
                 }
 
@@ -119,17 +148,23 @@ namespace SpecSynthAI.Services
                 {
                     FileName = pythonExe,
                     Arguments = $"\"{apiScript}\"",
-                    WorkingDirectory = Path.GetDirectoryName(apiScript)!,
+                    WorkingDirectory = backendDir,
                     UseShellExecute = false,
                     CreateNoWindow = true
                 };
-                Process.Start(psi);
-                info = "Started SpecSynth AI Python backend in background.";
+                var proc = Process.Start(psi);
+                if (proc == null)
+                {
+                    info = "Failed to start Python backend process.";
+                    return false;
+                }
+
+                info = $"Started AI backend using {Path.GetFileName(pythonExe)}.";
                 return true;
             }
             catch (Exception ex)
             {
-                info = ex.Message;
+                info = $"Backend launch failed: {ex.Message}";
                 return false;
             }
         }
@@ -156,6 +191,7 @@ namespace SpecSynthAI.Services
             var result = new AiQueryResponse
             {
                 Route = root["route"]?.GetValue<string>() ?? "hybrid",
+                DetectedCategory = root["detected_category"]?.GetValue<string>() ?? "",
                 Answer = root["answer"]?.GetValue<string>() ?? "",
                 Count = root["count"]?.GetValue<int>() ?? 0
             };
@@ -170,7 +206,7 @@ namespace SpecSynthAI.Services
                         AssemblyId = obj["assembly_id"]?.GetValue<string>() ?? "",
                         AssemblyName = obj["assembly_name"]?.GetValue<string>() ?? "",
                         AssemblyClass = obj["assembly_class"]?.GetValue<string>() ?? "",
-                        Manufacturer = obj["manufacturer_name"]?.GetValue<string>() ?? "Generic / Computed",
+                        Manufacturer = obj["manufacturer_name"]?.GetValue<string>() ?? "Computed Template",
                         TotalThicknessMm = obj["total_thickness_mm"]?.GetValue<double?>(),
                         UValue = obj["u_value_W_m2K"]?.GetValue<double?>(),
                         SoundTldDb = obj["sound_tld_dB"]?.GetValue<double?>(),
@@ -198,7 +234,10 @@ namespace SpecSynthAI.Services
 
             var sb = new StringBuilder();
             sb.AppendLine($"Assembly: {root["assembly_name"]?.GetValue<string>()} ({assemblyId})");
-            sb.AppendLine($"Total Thickness: {root["total_thickness_mm"]?.GetValue<double?>()?.ToString("0.#") ?? "N/A"} mm");
+            sb.AppendLine($"Status: {root["data_status"]?.GetValue<string>() ?? "N/A"} | Total: {root["total_thickness_mm"]?.GetValue<double?>()?.ToString("0.#") ?? "N/A"} mm");
+            string? src = root["document_title"]?.GetValue<string>() ?? root["source_name"]?.GetValue<string>();
+            if (!string.IsNullOrWhiteSpace(src))
+                sb.AppendLine($"Source: {src}");
             sb.AppendLine();
             sb.AppendLine("Layers:");
             if (root["layers"] is JsonArray layers && layers.Count > 0)
@@ -207,12 +246,13 @@ namespace SpecSynthAI.Services
                 {
                     if (node is not JsonObject lyr) continue;
                     var idx = lyr["layer_index"]?.GetValue<int?>() ?? 0;
-                    var role = lyr["layer_role"]?.GetValue<string>() ?? "layer";
-                    var desc = lyr["material_description"]?.GetValue<string>() ?? "";
+                    var desc = lyr["material_description"]?.GetValue<string>() ?? "Material Layer";
                     var thk = lyr["thickness_mm"]?.GetValue<double?>();
                     var lam = lyr["lambda_W_mK"]?.GetValue<double?>();
-                    string lamStr = lam.HasValue ? $" (λ={lam:0.###})" : "";
-                    sb.AppendLine($"  {idx}. [{role}] {desc} — {thk?.ToString("0.#") ?? "?"} mm{lamStr}");
+                    var basis = lyr["value_basis"]?.GetValue<string>() ?? "";
+                    string lamStr = lam.HasValue ? $" | λ={lam:0.###}" : "";
+                    string basisStr = !string.IsNullOrWhiteSpace(basis) ? $" [{basis}]" : "";
+                    sb.AppendLine($"  {idx}. {desc} — {thk?.ToString("0.#") ?? "?"} mm{lamStr}{basisStr}");
                 }
             }
             else
@@ -243,17 +283,19 @@ namespace SpecSynthAI.Services
                 throw new InvalidOperationException($"PDF ingestion error ({(int)res.StatusCode}): {json}");
 
             var root = JsonNode.Parse(json)?.AsObject();
-            var extracted = root?["extracted"]?.AsObject();
-            var row = extracted?["row"]?.AsObject();
+            var ext = root?["extracted"]?.AsObject();
+            var attrs = ext?["attributes"]?.AsObject();
 
             return new AiPdfExtractionResponse
             {
-                AssemblyId = extracted?["assembly_id"]?.GetValue<string>() ?? "",
-                Name = row?["name_en"]?.GetValue<string>() ?? Path.GetFileName(filePath),
-                Manufacturer = row?["manufacturer"]?.GetValue<string>() ?? "",
-                ThicknessMm = row?["total_thickness_mm"]?.GetValue<double?>(),
-                FireResistance = row?["fire_resistance"]?.GetValue<string>() ?? "",
-                RawSummary = row?.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) ?? json
+                StagedId = ext?["staged_id"]?.GetValue<string>() ?? "",
+                ProductName = ext?["product_name"]?.GetValue<string>() ?? Path.GetFileName(filePath),
+                Manufacturer = ext?["manufacturer"]?.GetValue<string>() ?? "Unknown",
+                ModelNumber = ext?["model_number"]?.GetValue<string>() ?? "N/A",
+                Category = ext?["category"]?.GetValue<string>() ?? "Needs Review",
+                ProductType = ext?["product_type"]?.GetValue<string>() ?? "",
+                VerificationStatus = ext?["verification_status"]?.GetValue<string>() ?? "NEEDS_REVIEW",
+                AttributesJson = attrs?.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) ?? "{}"
             };
         }
     }
