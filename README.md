@@ -187,7 +187,9 @@ building or deploying elsewhere.
     `git clone https://github.com/iaac-maai/research_studio_team_9.git`, then
     `.\tools\validate_repo.ps1` inside the folder.
 2.  Open `SpecSynthAI.slnx` (team add-in: `SpecSynthAI/SpecSynthAI.csproj`),
-    or build from PowerShell: `dotnet build .\SpecSynthAI.slnx -c Release`.
+    or build from PowerShell: `dotnet build .\SpecSynthAI\SpecSynthAI.csproj -c Release`
+    (the two `07_Development_Tests` projects in the solution don't build yet:
+    the code they reference is not on GitHub).
 3.  Confirm the project references the Revit 2027 API assemblies
     installed on your machine.
 4.  Restore NuGet packages and build the project.

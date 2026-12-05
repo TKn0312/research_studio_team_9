@@ -91,7 +91,7 @@ Never commit: `bin/`, `obj/`, `.venv/`, `__pycache__/`, `*.pdb`, API keys, your 
 - [ ] No absolute paths (C:\Users\..., D:\...) and no keys in the code
 - [ ] .\tools\validate_repo.ps1 shows no FAIL
 - [ ] Tested from a fresh clone: build + install + run once (say in which host and version)
-- [ ] Other plugins still build (dotnet build .\SpecSynthAI.slnx) and were not changed
+- [ ] Other plugins still build (dotnet build .\SpecSynthAI\SpecSynthAI.csproj -c Release) and were not changed
 - [ ] What was NOT tested is written here
 ```
 

@@ -211,8 +211,10 @@ cd $env:TEMP
 git clone https://github.com/iaac-maai/research_studio_team_9.git rs9_check
 cd rs9_check
 .\tools\validate_repo.ps1
-dotnet build .\SpecSynthAI.slnx -c Release
+dotnet build .\SpecSynthAI\SpecSynthAI.csproj -c Release
 ```
+
+(`dotnet build .\SpecSynthAI.slnx` also builds the two projects in `07_Development_Tests`. They currently fail, because they reference code that was only in the old `02_RevitPlugin/SpecSynthAI` link and is not on GitHub.)
 
 Then follow your plugin's README install steps and run it once in Revit / Rhino / Python. Delete the test clone afterwards (`Remove-Item -Recurse -Force $env:TEMP\rs9_check`).
 
