@@ -645,6 +645,10 @@ namespace SpecSynthAI.UI.Workflow
             var scatter = new ClusterScatter(250);
             var legend = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
             var sp = new StackPanel();
+            // Which clustering: v3.1 two-track (default) or the team's v3.0 map (kept as the old route).
+            sp.Children.Add(Segmented(new[] { SourceV31, SourceTeam }, _clusterSource, v => { _clusterSource = v; RenderResults(); }, stretch: true));
+            var sourceNote = new TextBlock { Foreground = SpecSynthTheme.Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 8) };
+            sp.Children.Add(sourceNote);
             var viewSwitch = new ContentControl { Margin = new Thickness(0, -6, 0, 8) };   // PCA / UMAP / t-SNE, only shown when the backend has the extra views
             var viewNote = new TextBlock { Foreground = SpecSynthTheme.Amber, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6), Visibility = Visibility.Collapsed };
             sp.Children.Add(viewSwitch);
@@ -665,12 +669,22 @@ namespace SpecSynthAI.UI.Workflow
 
             _ = Dispatcher.BeginInvoke(new Action(async () =>
             {
-                ClusterMapData? map = await AssemblyDetailClient.GetClusterMapAsync();
+                ClusterMapData? map = await ClusterMapForSourceAsync();
                 if (map == null)
                 {
                     legend.Children.Add(Note("The cluster map needs the updated AI backend (restart it after installing). Showing nothing rather than a guess.", SpecSynthTheme.Amber));
                     return;
                 }
+                bool v31 = ShowingV31;
+                if (_clusterSource == SourceV31 && !v31)
+                {
+                    sourceNote.Text = "The v3.1 clustering needs the updated AI backend (restart it after installing). Showing the team's v3.0 clusters.";
+                    sourceNote.Foreground = SpecSynthTheme.Amber;
+                }
+                else
+                    sourceNote.Text = v31
+                        ? "Real walls (R) are grouped by type, not clustered. Computed walls (W) are clustered on their own and are PRELIMINARY. Walls without a U-value have no point on the map."
+                        : "The team's original K-Means clusters on catalogue v3.0 (real and computed walls together).";
                 var mine = (_response?.Assemblies ?? new()).Select(a => a.AssemblyId).ToHashSet();
                 var views = new[] { ("PCA", "pca"), ("UMAP", "umap"), ("t-SNE", "tsne") }.Where(v => v.Item2 == "pca" || map.HasView(v.Item2)).ToArray();
                 if (!views.Any(v => v.Item1 == _clusterView)) _clusterView = "PCA";
@@ -679,7 +693,7 @@ namespace SpecSynthAI.UI.Workflow
                     string key = views.First(v => v.Item1 == _clusterView).Item2;
                     ClusterMapData shown = key == "pca" ? map : map.WithView(key);
                     scatter.SetData(shown, mine, ResultNames(), _selected?.AssemblyId);
-                    method.Text = $"{shown.Points.Count:N0} walls · {map.Clusters.Count} clusters · {(key == "pca" ? map.Method : map.ViewsMethod)}";
+                    method.Text = $"{shown.Points.Count:N0} walls · {map.Clusters.Count} {(v31 ? "groups" : "clusters")} · {(key == "pca" ? map.Method : map.ViewsMethod)}";
                     viewNote.Text = key == "pca" ? "" : $"{_clusterView} pulls similar walls into clear groups, but the distance between two groups means little. Use PCA to judge how far apart walls are.";
                     viewNote.Visibility = key == "pca" ? Visibility.Collapsed : Visibility.Visible;
                     if (views.Length > 1)
@@ -691,7 +705,7 @@ namespace SpecSynthAI.UI.Workflow
                 foreach (CatalogueCluster c in map.Clusters.OrderByDescending(c => mineByCluster.GetValueOrDefault(c.Id)).ThenBy(c => c.Id))
                 {
                     int n = mineByCluster.GetValueOrDefault(c.Id);
-                    var row = ClusterRow(c, n);
+                    var row = ClusterRow(c, n, ClusterCode(map, c.Id, v31));
                     row.MouseLeftButtonUp += (_, _) =>
                     {
                         bool off = active == row;
@@ -706,7 +720,7 @@ namespace SpecSynthAI.UI.Workflow
             return Panel(sp);
         }
 
-        private static Border ClusterRow(CatalogueCluster c, int mine)
+        private static Border ClusterRow(CatalogueCluster c, int mine, string? code = null)
         {
             var g = new Grid();
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(16) });
@@ -717,7 +731,7 @@ namespace SpecSynthAI.UI.Workflow
                 Width = 9, Height = 9, Fill = new SolidColorBrush(ClusterScatter.ColourOf(c.Id)), VerticalAlignment = VerticalAlignment.Center
             });
             var t = new TextBlock { FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
-            t.Inlines.Add(new Run($"C{c.Id} ") { Foreground = SpecSynthTheme.Muted, FontFamily = SpecSynthTheme.Mono, FontSize = 10 });
+            t.Inlines.Add(new Run((code ?? $"C{c.Id}") + " ") { Foreground = SpecSynthTheme.Muted, FontFamily = SpecSynthTheme.Mono, FontSize = 10 });
             t.Inlines.Add(new Run(c.Label) { Foreground = mine > 0 ? SpecSynthTheme.Ink : SpecSynthTheme.Muted, FontWeight = mine > 0 ? FontWeights.SemiBold : FontWeights.Normal });
             Grid.SetColumn(t, 1);
             g.Children.Add(t);
@@ -740,7 +754,8 @@ namespace SpecSynthAI.UI.Workflow
         private UIElement SimilarWallsCard(AiAssemblyMatch a)
         {
             var sp = new StackPanel();
-            sp.Children.Add(LayerVisuals.Tiny("SIMILAR WALLS · CLUSTERING", SpecSynthTheme.Muted));
+            var source = LayerVisuals.Tiny("SIMILAR WALLS · CLUSTERING", SpecSynthTheme.Muted);
+            sp.Children.Add(source);
             var scatter = new ClusterScatter(150) { Margin = new Thickness(0, 6, 0, 0) };
             sp.Children.Add(scatter);
             var text = new TextBlock { FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0), Foreground = SpecSynthTheme.Muted };
@@ -752,16 +767,28 @@ namespace SpecSynthAI.UI.Workflow
 
             _ = Dispatcher.BeginInvoke(new Action(async () =>
             {
-                ClusterMapData? map = await AssemblyDetailClient.GetClusterMapAsync();
+                ClusterMapData? map = await ClusterMapForSourceAsync();
                 if (map == null) { text.Text = "Cluster map not available (restart the AI backend after installing)."; return; }
+                bool v31 = ShowingV31;
+                source.Text = v31 ? "SIMILAR WALLS · CLUSTERING v3.1" : "SIMILAR WALLS · CLUSTERING (TEAM v3.0)";
                 ClusterPoint me = map.Points.FirstOrDefault(p => p.Id == a.AssemblyId);
                 scatter.SetData(map, (_response?.Assemblies ?? new()).Select(x => x.AssemblyId), ResultNames(), a.AssemblyId);
-                if (me.Id == null) { text.Text = "This wall is not in the clustering run."; return; }
+                if (me.Id == null)
+                {
+                    if (map.Unplaced.TryGetValue(a.AssemblyId, out int g))
+                    {
+                        scatter.Focus(g);
+                        CatalogueCluster? gc = map.Clusters.FirstOrDefault(x => x.Id == g);
+                        text.Text = $"{ClusterCode(map, g, v31)} {gc?.Label}. This wall has no U-value in the catalogue, so it has no point on the map; its group is highlighted.";
+                    }
+                    else text.Text = "This wall is not in the clustering run.";
+                    return;
+                }
                 scatter.Focus(me.ClusterId);
                 CatalogueCluster? c = map.Clusters.FirstOrDefault(x => x.Id == me.ClusterId);
                 text.Inlines.Clear();
                 text.Inlines.Add(new Run("● ") { Foreground = new SolidColorBrush(ClusterScatter.ColourOf(me.ClusterId)) });
-                text.Inlines.Add(new Run($"C{me.ClusterId} {c?.Label}") { Foreground = SpecSynthTheme.Ink, FontWeight = FontWeights.SemiBold });
+                text.Inlines.Add(new Run($"{ClusterCode(map, me.ClusterId, v31)} {c?.Label}") { Foreground = SpecSynthTheme.Ink, FontWeight = FontWeights.SemiBold });
                 if (c != null)
                     text.Inlines.Add(new Run($"\n{c.Count} walls, typically {c.MedianThicknessMm:0} mm and U {c.MedianU:0.###} W/m²K. " +
                         $"This wall: {(a.TotalThicknessMm.HasValue ? a.TotalThicknessMm.Value.ToString("0.#", CultureInfo.InvariantCulture) + " mm" : "– mm")}, " +
@@ -861,6 +888,10 @@ namespace SpecSynthAI.UI.Workflow
             {
                 _assemblyBody.Children.Add(Note(d == null ? "Couldn't load the layers (is the AI backend running?)." : "No layers recorded for this assembly.", SpecSynthTheme.Amber));
             }
+
+            // detail drawing (Yoshino walls; see SpecSynthWorkflowPane.Drawings.cs)
+            UIElement? drawing = DetailDrawingCard(a.AssemblyId);
+            if (drawing != null) _assemblyBody.Children.Add(drawing);
 
             // value tiles
             var tiles = new UniformGrid2();

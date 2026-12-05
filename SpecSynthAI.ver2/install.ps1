@@ -41,12 +41,31 @@ if (Test-Path (Join-Path $teamBackend 'api.py')) {
         /XF staging_extractions.db specsynth.db *.pyc | Out-Null
     if ($LASTEXITCODE -ge 8) { Write-Error "Copying the AI backend failed (robocopy code $LASTEXITCODE)." }
     $global:LASTEXITCODE = 0
+    # Catalogue v3.1 (2026-12-05): the team copy above is the older v3.0 data. When the rebuilt catalogue from the
+    # dataset package is on this machine, it replaces that copy in the INSTALL folder only (same file name and
+    # schema, extra rows + additive tables). Without the package (e.g. a fresh repo copy) the team copy stays.
+    $catalogueV31 = Join-Path $PSScriptRoot '..\..\dataset\SpecSynth_Production_Catalogue_v3.0\01_Master_Database\SpecSynth_Production_Catalogue_v3.0.sqlite'
+    if (Test-Path $catalogueV31) {
+        Copy-Item $catalogueV31 (Join-Path $backendDir 'SpecSynth_Production_Catalogue_v3.0.sqlite') -Force
+        # The search index (chroma_db_v3) refreshes itself at backend start when the product / assembly ids change
+        # (v3_engine.ensure_chroma_indexed), so it is kept here.
+        Write-Host "Catalogue v3.1 installed from the dataset package."
+    }
     # ver2 layer (AiBackend_ver2\api.py): the team api.py runs as team_api.py, and the ver2 api.py wraps it to
     # return the limits the query understood + U-value / fire-rating labels. Team files stay unchanged.
     $ver2Api = Join-Path $PSScriptRoot 'AiBackend_ver2\api.py'
     if (Test-Path $ver2Api) {
         Copy-Item (Join-Path $teamBackend 'api.py') (Join-Path $backendDir 'team_api.py') -Force
         Copy-Item $ver2Api (Join-Path $backendDir 'api.py') -Force
+        # Two-track clustering v3.1 results for /api/cluster-map-v31 (read-only; made by two_tracks_v3_1.py).
+        $clu = Join-Path $PSScriptRoot 'AiBackend_ver2\clustering_v3_1'
+        if (Test-Path (Join-Path $clu 'two_tracks_v3_1.sqlite')) {
+            $cluDst = Join-Path $backendDir 'clustering_v3_1'
+            New-Item -ItemType Directory -Force -Path $cluDst | Out-Null
+            foreach ($f in 'two_tracks_v3_1.sqlite', 'assembly_clusters_v3_1.sqlite') {
+                if (Test-Path (Join-Path $clu $f)) { Copy-Item (Join-Path $clu $f) $cluDst -Force }
+            }
+        }
     }
     # The pane's 'Start AI Backend' button looks for SpecSynthAI_Backend\.venv\Scripts\python.exe.
     # Point it at the shared Python environment in Team9_AI_Backend (a link, not a copy).
@@ -60,6 +79,18 @@ if (Test-Path (Join-Path $teamBackend 'api.py')) {
     }
 } else {
     Write-Warning "AI backend not found at $teamBackend (run 'git pull' in SpecSynthAI.ver1). AI Assistant will stay offline."
+}
+
+# Detail drawings for the Workflow pane's Assembly step (2026-12-05): SpecSynth's own section drawings of the Yoshino
+# walls, made by data\Yoshino\make_section_drawings.py (one source copy in the shared data folder). Without the
+# folder (e.g. a fresh repo copy) the pane simply shows no drawing.
+$drawingsSrc = Join-Path (Split-Path $PSScriptRoot -Parent) 'data\Yoshino\section_drawings'
+if (Test-Path (Join-Path $drawingsSrc 'index.json')) {
+    $drawingsDst = Join-Path $installDir 'YoshinoDrawings'
+    New-Item -ItemType Directory -Force -Path $drawingsDst | Out-Null
+    Copy-Item (Join-Path $drawingsSrc 'index.json') $drawingsDst -Force
+    Copy-Item (Join-Path $drawingsSrc '*.png') $drawingsDst -Force
+    Write-Host "Yoshino detail drawings installed to $drawingsDst"
 }
 
 # Keep an existing settings file (machine-specific paths) instead of resetting it.

@@ -1,0 +1,2474 @@
+{
+  "schema": "specsynth.yoshino.partition_systems/1.0",
+  "source": {
+    "publisher": "Yoshino Gypsum Co., Ltd. (吉野石膏株式会社)",
+    "catalogue": "Yoshino Fire & Sound Partition Systems (吉野耐火遮音システム)",
+    "catalabo_id": "434550000",
+    "catalabo_url": "https://www.catalabo.org/iportal/cv.do?c=434550000&v=CATALABO",
+    "catalogue_revision_notice": "2026-04-14",
+    "cross_check": "Tiger Board catalogue, Catalabo 434540000, pp.31-32",
+    "transcribed": "2026-11-28",
+    "method": "Manual transcription from catalogue page images (not an official Yoshino data feed)"
+  },
+  "field_d_rule": "Field D estimated as TLD - 10 (Yoshino's rule of thumb); confirm on site.",
+  "tld_concrete_equivalence": [
+    {
+      "tld": 45,
+      "concrete_mm": 120
+    },
+    {
+      "tld": 50,
+      "concrete_mm": 180
+    },
+    {
+      "tld": 55,
+      "concrete_mm": 260
+    },
+    {
+      "tld": 60,
+      "concrete_mm": 500
+    },
+    {
+      "tld": 65,
+      "concrete_mm": 900
+    },
+    {
+      "tld": 75,
+      "concrete_mm": 3000
+    },
+    {
+      "tld": 80,
+      "concrete_mm": 5000
+    }
+  ],
+  "boards": [
+    {
+      "code": "TB",
+      "name_ja": "タイガーボード",
+      "name_en": "Tiger Board",
+      "type_ja": "せっこうボード",
+      "type_en": "gypsum board",
+      "jis": "GB-R",
+      "sizes": [
+        {
+          "thickness_mm": 9.5,
+          "weight_kg_m2": 6.6,
+          "noncombustible_cert": "QM-9828"
+        },
+        {
+          "thickness_mm": 12.5,
+          "weight_kg_m2": 8.5,
+          "noncombustible_cert": "NM-8619"
+        }
+      ]
+    },
+    {
+      "code": "TBZ",
+      "name_ja": "タイガーボード・タイプZ",
+      "name_en": "Tiger Board Type Z",
+      "type_ja": "強化せっこうボード",
+      "type_en": "fire-resistant (reinforced) gypsum board",
+      "jis": "GB-F",
+      "sizes": [
+        {
+          "thickness_mm": 12.5,
+          "weight_kg_m2": 9.8,
+          "noncombustible_cert": "NM-8615"
+        },
+        {
+          "thickness_mm": 15,
+          "weight_kg_m2": 11.7,
+          "noncombustible_cert": "NM-8615"
+        },
+        {
+          "thickness_mm": 21,
+          "weight_kg_m2": 16.4,
+          "noncombustible_cert": "NM-8615"
+        }
+      ]
+    },
+    {
+      "code": "TBZ-WR",
+      "name_ja": "タイガーボード・タイプZ-WR",
+      "name_en": "Tiger Board Type Z-WR",
+      "type_ja": "強化せっこうボード",
+      "type_en": "fire-resistant gypsum board, water-resistant",
+      "jis": "GB-F",
+      "sizes": [
+        {
+          "thickness_mm": 12.5,
+          "weight_kg_m2": 9.8,
+          "noncombustible_cert": "NM-1498"
+        },
+        {
+          "thickness_mm": 15,
+          "weight_kg_m2": 11.7,
+          "noncombustible_cert": "NM-1498"
+        },
+        {
+          "thickness_mm": 21,
+          "weight_kg_m2": 16.4,
+          "noncombustible_cert": "NM-1498"
+        }
+      ]
+    },
+    {
+      "code": "TSH",
+      "name_ja": "タイガースーパーハード",
+      "name_en": "Tiger Super Hard",
+      "type_ja": "普通硬質せっこうボード",
+      "type_en": "hard gypsum board",
+      "jis": "GB-R-H",
+      "sizes": [
+        {
+          "thickness_mm": 9.5,
+          "weight_kg_m2": 11.6,
+          "noncombustible_cert": "NM-9645"
+        }
+      ]
+    },
+    {
+      "code": "THHC",
+      "name_ja": "タイガーハイパーハードC",
+      "name_en": "Tiger Hyper Hard C",
+      "type_ja": "普通硬質せっこうボード",
+      "type_en": "hard gypsum board",
+      "jis": "GB-R-H",
+      "sizes": [
+        {
+          "thickness_mm": 9.5,
+          "weight_kg_m2": 9.7,
+          "noncombustible_cert": "NM-1908"
+        }
+      ]
+    },
+    {
+      "code": "TGR",
+      "name_ja": "タイガーグラスロック",
+      "name_en": "Tiger Glass Rock",
+      "type_ja": "—",
+      "type_en": "glass-mat gypsum board",
+      "jis": null,
+      "sizes": [
+        {
+          "thickness_mm": 8,
+          "weight_kg_m2": 6.7,
+          "noncombustible_cert": "NM-2286"
+        }
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "id": "A2000-WI",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI",
+      "name_en": "A-2000-WI",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 56,
+      "field_d_estimate": 46,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 136,
+      "weight_kg_m2_approx": 62,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 7,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "A2000-WI-AC",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI アクリア仕様",
+      "name_en": "A-2000-WI, Aclear spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Aclear stud-core roll 14 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 56,
+      "field_d_estimate": 46,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 136,
+      "weight_kg_m2_approx": 62,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 7,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "A2000-WI-S",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI -S(生活音対策)仕様",
+      "name_en": "A-2000-WI, -S living-noise spec (Sound Cut damping sheet)",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": true,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 57,
+      "field_d_estimate": 47,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 137,
+      "weight_kg_m2_approx": 63,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 8,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 76.0
+    },
+    {
+      "id": "A2000-WI-MS",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI 目透かし仕様",
+      "name_en": "A-2000-WI, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": 56,
+      "field_d_estimate": 46,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 136,
+      "weight_kg_m2_approx": 62,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 8,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "A2000-WI-B",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI 敷目板タイプ",
+      "name_en": "A-2000-WI, batten-board type",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 55,
+      "field_d_estimate": 45,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 151,
+      "weight_kg_m2_approx": 64,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 9,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "A2000-WI-B-AC",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI 敷目板タイプ アクリア仕様",
+      "name_en": "A-2000-WI, batten-board type, Aclear spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Aclear stud-core roll 14 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 55,
+      "field_d_estimate": 45,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 151,
+      "weight_kg_m2_approx": 64,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 9,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "A2000-WI-B-S",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI 敷目板タイプ-S(生活音対策)仕様",
+      "name_en": "A-2000-WI, batten-board type, -S living-noise spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": true,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 56,
+      "field_d_estimate": 46,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 152,
+      "weight_kg_m2_approx": 64,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 10,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 91.0
+    },
+    {
+      "id": "A2000-WI-B-MS",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI 敷目板タイプ 目透かし仕様",
+      "name_en": "A-2000-WI, batten-board type, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": true,
+      "tld": 55,
+      "field_d_estimate": 45,
+      "concrete_equiv_mm": 260,
+      "min_thickness_mm": 151,
+      "weight_kg_m2_approx": 64,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 10,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "A2000-WI-60",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI-60",
+      "name_en": "A-2000-WI-60",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 61,
+      "field_d_estimate": 51,
+      "concrete_equiv_mm": 500,
+      "min_thickness_mm": 161,
+      "weight_kg_m2_approx": 64,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 11,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 100.0
+    },
+    {
+      "id": "A2000-WI-B-60",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WI 敷目板タイプ-60",
+      "name_en": "A-2000-WI batten-board type -60",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 60,
+      "field_d_estimate": 50,
+      "concrete_equiv_mm": 500,
+      "min_thickness_mm": 186,
+      "weight_kg_m2_approx": 67,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0261",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 11,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 125.0
+    },
+    {
+      "id": "A2000-WII",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "A-2000・WII",
+      "name_en": "A-2000-WII",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared ×2 rows",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 61,
+      "field_d_estimate": 51,
+      "concrete_equiv_mm": 500,
+      "min_thickness_mm": 200,
+      "weight_kg_m2_approx": 64,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0261",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 12,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 139.0
+    },
+    {
+      "id": "SWA-WII",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "スーパーウォールA・WII",
+      "name_en": "Super Wall A-WII",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "None",
+      "studs": "shared ×2 rows",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 54,
+      "field_d_estimate": 44,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 200,
+      "weight_kg_m2_approx": 62,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": "SOI-0261",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 12,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 139.0
+    },
+    {
+      "id": "SWA-T",
+      "family": "fire+sound",
+      "series": "A-2000-WI / Super Wall A",
+      "name_ja": "スーパーウォールA-T",
+      "name_en": "Super Wall A-T",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "None",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 51,
+      "field_d_estimate": 41,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 136,
+      "weight_kg_m2_approx": 61,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "集合住宅・ホテル",
+      "uses_en": [
+        "apartment",
+        "hotel"
+      ],
+      "catalogue_page": 13,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "S12-WI",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI",
+      "name_en": "S12-WI",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 51,
+      "field_d_estimate": 41,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 125,
+      "weight_kg_m2_approx": 45,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 17,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "S12-WI-AC",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI アクリア仕様",
+      "name_en": "S12-WI, Aclear spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Aclear stud-core roll 14 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 51,
+      "field_d_estimate": 41,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 125,
+      "weight_kg_m2_approx": 45,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 17,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "S12-WI-S",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI -S(生活音対策)仕様",
+      "name_en": "S12-WI, -S living-noise spec (Sound Cut damping sheet)",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": true,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 53,
+      "field_d_estimate": 43,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 126,
+      "weight_kg_m2_approx": 46,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 18,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 76.0
+    },
+    {
+      "id": "S12-WI-MS",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI 目透かし仕様",
+      "name_en": "S12-WI, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": 50,
+      "field_d_estimate": 40,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 125,
+      "weight_kg_m2_approx": 45,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0185-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 18,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "S12-WI-B",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI 敷目板タイプ",
+      "name_en": "S12-WI, batten-board type",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 50,
+      "field_d_estimate": 40,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 140,
+      "weight_kg_m2_approx": 47,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 19,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "S12-WI-B-AC",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI 敷目板タイプ アクリア仕様",
+      "name_en": "S12-WI, batten-board type, Aclear spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Aclear stud-core roll 14 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 51,
+      "field_d_estimate": 41,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 140,
+      "weight_kg_m2_approx": 46,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 19,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "S12-WI-B-S",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI 敷目板タイプ-S(生活音対策)仕様",
+      "name_en": "S12-WI, batten-board type, -S living-noise spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": true,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 53,
+      "field_d_estimate": 43,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 141,
+      "weight_kg_m2_approx": 47,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 20,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 91.0
+    },
+    {
+      "id": "S12-WI-B-MS",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12・WI 敷目板タイプ 目透かし仕様",
+      "name_en": "S12-WI, batten-board type, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": true,
+      "tld": 50,
+      "field_d_estimate": 40,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 140,
+      "weight_kg_m2_approx": 47,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(2)",
+      "sound_cert": "SOI-0185-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 20,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "S12-T",
+      "family": "fire+sound",
+      "series": "S12",
+      "name_ja": "S12-T",
+      "name_en": "S12-T",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "None",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 44,
+      "field_d_estimate": 34,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 125,
+      "weight_kg_m2_approx": 44,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(1)",
+      "sound_cert": "SOI-0173-1",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 21,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "HWZ-WI",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI",
+      "name_en": "Hyper Wall Z-WI",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 52,
+      "field_d_estimate": 42,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 119,
+      "weight_kg_m2_approx": 45,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 23,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "HWZ-WI-AC",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI アクリア仕様",
+      "name_en": "Hyper Wall Z-WI, Aclear spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Aclear stud-core roll 14 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 52,
+      "field_d_estimate": 42,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 119,
+      "weight_kg_m2_approx": 45,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 23,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "HWZ-WI-S",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI -S(生活音対策)仕様",
+      "name_en": "Hyper Wall Z-WI, -S living-noise spec (Sound Cut damping sheet)",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": true,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 54,
+      "field_d_estimate": 44,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 120,
+      "weight_kg_m2_approx": 46,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 24,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 76.0
+    },
+    {
+      "id": "HWZ-WI-MS",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI 目透かし仕様",
+      "name_en": "Hyper Wall Z-WI, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": 52,
+      "field_d_estimate": 42,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 119,
+      "weight_kg_m2_approx": 45,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 24,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "HWZ-WI-B",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI 敷目板タイプ",
+      "name_en": "Hyper Wall Z-WI, batten-board type",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 52,
+      "field_d_estimate": 42,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 134,
+      "weight_kg_m2_approx": 47,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 25,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "HWZ-WI-B-AC",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI 敷目板タイプ アクリア仕様",
+      "name_en": "Hyper Wall Z-WI, batten-board type, Aclear spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Aclear stud-core roll 14 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 52,
+      "field_d_estimate": 42,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 134,
+      "weight_kg_m2_approx": 46,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 25,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "HWZ-WI-B-S",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI 敷目板タイプ-S(生活音対策)仕様",
+      "name_en": "Hyper Wall Z-WI, batten-board type, -S living-noise spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": true,
+      "reveal_joint": false,
+      "batten_board": true,
+      "tld": 53,
+      "field_d_estimate": 43,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 135,
+      "weight_kg_m2_approx": 47,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 26,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 91.0
+    },
+    {
+      "id": "HWZ-WI-B-MS",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ・WI 敷目板タイプ 目透かし仕様",
+      "name_en": "Hyper Wall Z-WI, batten-board type, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 24 kg/m³, 50 mm",
+      "studs": "shared (共通)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": true,
+      "tld": 52,
+      "field_d_estimate": 42,
+      "concrete_equiv_mm": 180,
+      "min_thickness_mm": 134,
+      "weight_kg_m2_approx": 47,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 26,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 90.0
+    },
+    {
+      "id": "HWZ-T",
+      "family": "fire+sound",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ-T",
+      "name_en": "Hyper Wall Z-T",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "None",
+      "studs": "staggered (千鳥)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 44,
+      "field_d_estimate": 34,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 119,
+      "weight_kg_m2_approx": 44,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": "SOI-0260",
+      "uses_ja": "ホテル・寮・学校・病院",
+      "uses_en": [
+        "hotel",
+        "dormitory",
+        "school",
+        "hospital"
+      ],
+      "catalogue_page": 27,
+      "lineup_page": 3,
+      "notes": null,
+      "implied_cavity_mm": 75.0
+    },
+    {
+      "id": "DREAMY-65",
+      "family": "fire+sound",
+      "series": "Tiger Dreamy",
+      "name_ja": "タイガードリーミィ・65",
+      "name_en": "Tiger Dreamy 65",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 32 kg/m³, 50 mm",
+      "studs": "shared ×2 rows",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 64,
+      "field_d_estimate": 54,
+      "concrete_equiv_mm": 500,
+      "min_thickness_mm": 271,
+      "weight_kg_m2_approx": 67,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": null,
+      "uses_ja": "映画館・音楽スタジオ・機械室",
+      "uses_en": [
+        "cinema",
+        "music studio",
+        "plant room"
+      ],
+      "catalogue_page": 31,
+      "lineup_page": 3,
+      "notes": "Inner layers of Tiger Dreamy (multi-row studs) not transcribed."
+    },
+    {
+      "id": "DREAMY-75",
+      "family": "fire+sound",
+      "series": "Tiger Dreamy",
+      "name_ja": "タイガードリーミィ・75",
+      "name_en": "Tiger Dreamy 75",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 32 kg/m³, 50 mm",
+      "studs": "shared ×3 rows",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 76,
+      "field_d_estimate": 66,
+      "concrete_equiv_mm": 3000,
+      "min_thickness_mm": 411.5,
+      "weight_kg_m2_approx": 101,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": null,
+      "uses_ja": "映画館・音楽スタジオ・機械室",
+      "uses_en": [
+        "cinema",
+        "music studio",
+        "plant room"
+      ],
+      "catalogue_page": 31,
+      "lineup_page": 3,
+      "notes": "Inner layers of Tiger Dreamy (multi-row studs) not transcribed."
+    },
+    {
+      "id": "DREAMY-80",
+      "family": "fire+sound",
+      "series": "Tiger Dreamy",
+      "name_ja": "タイガードリーミィ・80",
+      "name_en": "Tiger Dreamy 80",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": "Glass wool 32 kg/m³, 50 mm",
+      "studs": "shared ×4 rows",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": 80,
+      "field_d_estimate": 70,
+      "concrete_equiv_mm": 5000,
+      "min_thickness_mm": 552,
+      "weight_kg_m2_approx": 136,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(2)",
+      "sound_cert": null,
+      "uses_ja": "映画館・音楽スタジオ・機械室",
+      "uses_en": [
+        "cinema",
+        "music studio",
+        "plant room"
+      ],
+      "catalogue_page": 32,
+      "lineup_page": 3,
+      "notes": "Inner layers of Tiger Dreamy (multi-row studs) not transcribed."
+    },
+    {
+      "id": "SWALL-ONE",
+      "family": "fire",
+      "series": "S Wall (one-sided)",
+      "name_ja": "Sウォールワン",
+      "name_en": "S Wall One",
+      "sides": "one-sided (boards on one side only)",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "one-sided (片側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 107,
+      "weight_kg_m2_approx": 37,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0497",
+      "sound_cert": null,
+      "uses_ja": "階段室・エレベーターシャフト・パイプスペース",
+      "uses_en": [
+        "stairwell",
+        "lift shaft",
+        "pipe space"
+      ],
+      "catalogue_page": 33,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup. Board code 'TBZ×2' read as two 21 mm TBZ layers on one side."
+    },
+    {
+      "id": "SWALL-90",
+      "family": "fire",
+      "series": "S Wall (one-sided)",
+      "name_ja": "Sウォール-90",
+      "name_en": "S Wall-90",
+      "sides": "one-sided (boards on one side only)",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "one-sided (片側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 132,
+      "weight_kg_m2_approx": 37,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0516",
+      "sound_cert": null,
+      "uses_ja": "階段室・エレベーターシャフト・パイプスペース",
+      "uses_en": [
+        "stairwell",
+        "lift shaft",
+        "pipe space"
+      ],
+      "catalogue_page": 35,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup. Board code 'TBZ×2' read as two 21 mm TBZ layers on one side."
+    },
+    {
+      "id": "S12-F",
+      "family": "fire",
+      "series": "S12",
+      "name_ja": "S12",
+      "name_en": "S12 (fire only)",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 115,
+      "weight_kg_m2_approx": 43,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 38,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "S12-F-MS",
+      "family": "fire",
+      "series": "S12",
+      "name_ja": "S12 目透かし仕様",
+      "name_en": "S12 (fire only), reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 115,
+      "weight_kg_m2_approx": 43,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 38,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "HWZ-F",
+      "family": "fire",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ",
+      "name_en": "Hyper Wall Z (fire only)",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 109,
+      "weight_kg_m2_approx": 43,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 39,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "HWZ-F-MS",
+      "family": "fire",
+      "series": "Hyper Wall Z",
+      "name_ja": "ハイパーウォールZ 目透かし仕様",
+      "name_en": "Hyper Wall Z (fire only), reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "THHC",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Hyper Hard C",
+          "noncombustible_cert": "NM-1908",
+          "weight_kg_m2": 9.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 109,
+      "weight_kg_m2_approx": 43,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 39,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "SWA-F",
+      "family": "fire",
+      "series": "Super Wall A",
+      "name_ja": "スーパーウォールA",
+      "name_en": "Super Wall A (fire only)",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 126,
+      "weight_kg_m2_approx": 60,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 40,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "SWA-F-MS",
+      "family": "fire",
+      "series": "Super Wall A",
+      "name_ja": "スーパーウォールA 目透かし仕様",
+      "name_en": "Super Wall A (fire only), reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TSH",
+          "thickness_mm": 9.5,
+          "name_en": "Tiger Super Hard",
+          "noncombustible_cert": "NM-9645",
+          "weight_kg_m2": 11.6
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 126,
+      "weight_kg_m2_approx": 60,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0473-1(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 40,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "B15-F",
+      "family": "fire",
+      "series": "B15",
+      "name_ja": "B15",
+      "name_en": "B15",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 15,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 11.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 15,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 11.7
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 125,
+      "weight_kg_m2_approx": 51,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 41,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "B15-F-MS",
+      "family": "fire",
+      "series": "B15",
+      "name_ja": "B15 目透かし仕様",
+      "name_en": "B15, reveal-joint spec",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TBZ",
+          "thickness_mm": 15,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 11.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 15,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 11.7
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": true,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 125,
+      "weight_kg_m2_approx": 51,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0483(1)",
+      "sound_cert": null,
+      "uses_ja": "学校・事務所・病院・工場・倉庫",
+      "uses_en": [
+        "school",
+        "office",
+        "hospital",
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 41,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "GR-1",
+      "family": "fire",
+      "series": "GR",
+      "name_ja": "GR-1",
+      "name_en": "GR-1",
+      "sides": "both",
+      "layers_each_side": [
+        {
+          "role": "face",
+          "board": "TGR",
+          "thickness_mm": 8,
+          "name_en": "Tiger Glass Rock",
+          "noncombustible_cert": "NM-2286",
+          "weight_kg_m2": 6.7
+        },
+        {
+          "role": "base",
+          "board": "TBZ",
+          "thickness_mm": 12.5,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 9.8
+        }
+      ],
+      "alt_base_board": null,
+      "cavity_insulation": null,
+      "studs": "both sides (両側)",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 106,
+      "weight_kg_m2_approx": 37,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0509(1)",
+      "sound_cert": null,
+      "uses_ja": "工場、倉庫",
+      "uses_en": [
+        "factory",
+        "warehouse"
+      ],
+      "catalogue_page": 42,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    },
+    {
+      "id": "A60",
+      "family": "fire",
+      "series": "A60",
+      "name_ja": "A60",
+      "name_en": "A60 (21 TBZ × 3, no studs)",
+      "sides": "solid board wall",
+      "layers_each_side": [
+        {
+          "role": "layer",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        },
+        {
+          "role": "layer",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        },
+        {
+          "role": "layer",
+          "board": "TBZ",
+          "thickness_mm": 21,
+          "name_en": "Tiger Board Type Z",
+          "noncombustible_cert": "NM-8615",
+          "weight_kg_m2": 16.4
+        }
+      ],
+      "alt_base_board": "TBZ-WR",
+      "cavity_insulation": null,
+      "studs": "none",
+      "damping_sheet": false,
+      "reveal_joint": false,
+      "batten_board": false,
+      "tld": null,
+      "field_d_estimate": null,
+      "concrete_equiv_mm": null,
+      "min_thickness_mm": 63,
+      "weight_kg_m2_approx": 50,
+      "fire_rating": "1 h fire-resistive partition (非耐力壁)",
+      "fire_cert": "FP060NP-0258-1",
+      "sound_cert": null,
+      "uses_ja": "パイプスペース",
+      "uses_en": [
+        "pipe space"
+      ],
+      "catalogue_page": 42,
+      "lineup_page": 4,
+      "notes": "Sound performance not rated in the fire-only lineup."
+    }
+  ]
+}

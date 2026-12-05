@@ -1,0 +1,12 @@
+﻿code,name_en,name_ja,type_en,jis,thickness_mm,weight_kg_m2,noncombustible_cert
+TB,Tiger Board,タイガーボード,gypsum board,GB-R,9.5,6.6,QM-9828
+TB,Tiger Board,タイガーボード,gypsum board,GB-R,12.5,8.5,NM-8619
+TBZ,Tiger Board Type Z,タイガーボード・タイプZ,fire-resistant (reinforced) gypsum board,GB-F,12.5,9.8,NM-8615
+TBZ,Tiger Board Type Z,タイガーボード・タイプZ,fire-resistant (reinforced) gypsum board,GB-F,15,11.7,NM-8615
+TBZ,Tiger Board Type Z,タイガーボード・タイプZ,fire-resistant (reinforced) gypsum board,GB-F,21,16.4,NM-8615
+TBZ-WR,Tiger Board Type Z-WR,タイガーボード・タイプZ-WR,"fire-resistant gypsum board, water-resistant",GB-F,12.5,9.8,NM-1498
+TBZ-WR,Tiger Board Type Z-WR,タイガーボード・タイプZ-WR,"fire-resistant gypsum board, water-resistant",GB-F,15,11.7,NM-1498
+TBZ-WR,Tiger Board Type Z-WR,タイガーボード・タイプZ-WR,"fire-resistant gypsum board, water-resistant",GB-F,21,16.4,NM-1498
+TSH,Tiger Super Hard,タイガースーパーハード,hard gypsum board,GB-R-H,9.5,11.6,NM-9645
+THHC,Tiger Hyper Hard C,タイガーハイパーハードC,hard gypsum board,GB-R-H,9.5,9.7,NM-1908
+TGR,Tiger Glass Rock,タイガーグラスロック,glass-mat gypsum board,,8,6.7,NM-2286
