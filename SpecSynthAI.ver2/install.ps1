@@ -77,6 +77,25 @@ if (Test-Path $settingsFile) {
     }
 }
 
+# CTE building-code tables that come with the repo copy (data\CTE_Dataset\data at the repo root, next to this folder).
+# CteDatasetPath is filled in only when it is missing or empty; a value already set is never changed.
+$cteRepo = Join-Path (Split-Path $PSScriptRoot -Parent) 'data\CTE_Dataset\data'
+if ((Test-Path $settingsFile) -and (Test-Path (Join-Path $cteRepo 'parameters.csv'))) {
+    $text = Get-Content $settingsFile -Raw
+    $cteJson = $cteRepo.Replace('\', '\\')
+    $emptyCte = '"CteDatasetPath"\s*:\s*""'
+    $new = $null
+    if ($text -match $emptyCte) {
+        $new = $text -replace $emptyCte, ('"CteDatasetPath": "' + $cteJson + '"')
+    } elseif ($text -notmatch '"CteDatasetPath"') {
+        $new = ([regex]'\{').Replace($text, ("{`r`n  `"CteDatasetPath`": `"" + $cteJson + "`",`r`n"), 1)
+    }
+    if ($new) {
+        Set-Content -Path $settingsFile -Value $new -Encoding utf8 -NoNewline
+        Write-Host "Set CteDatasetPath in $settingsFile"
+    }
+}
+
 if (-not (Test-Path $manifest)) {
     $guid = [guid]::NewGuid().ToString().ToUpper()
     @"
