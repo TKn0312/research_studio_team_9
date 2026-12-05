@@ -1,0 +1,329 @@
+{
+  "catalogue": "%USERPROFILE%\\Iaac_2026-27\\studio\\dataset\\SpecSynth_Production_Catalogue_v3.0\\01_Master_Database\\SpecSynth_Production_Catalogue_v3.0.sqlite",
+  "seed": 42,
+  "features": [
+    "log_thickness",
+    "log_u_value",
+    "log_insulation_thk",
+    "insulation_share",
+    "layer_count",
+    "has_framing"
+  ],
+  "optimal_k": 10,
+  "silhouette": 0.3836,
+  "k_selection_metrics": [
+    {
+      "k": 4,
+      "silhouette": 0.3231,
+      "calinski_harabasz": 3272.8,
+      "davies_bouldin": 1.0671,
+      "min_cluster_size": 479
+    },
+    {
+      "k": 5,
+      "silhouette": 0.3293,
+      "calinski_harabasz": 3141.5,
+      "davies_bouldin": 0.9397,
+      "min_cluster_size": 31
+    },
+    {
+      "k": 6,
+      "silhouette": 0.365,
+      "calinski_harabasz": 3300.6,
+      "davies_bouldin": 0.8952,
+      "min_cluster_size": 31
+    },
+    {
+      "k": 7,
+      "silhouette": 0.3818,
+      "calinski_harabasz": 3311.4,
+      "davies_bouldin": 0.8856,
+      "min_cluster_size": 31
+    },
+    {
+      "k": 8,
+      "silhouette": 0.3533,
+      "calinski_harabasz": 3303.3,
+      "davies_bouldin": 0.8661,
+      "min_cluster_size": 31
+    },
+    {
+      "k": 9,
+      "silhouette": 0.3638,
+      "calinski_harabasz": 3314.4,
+      "davies_bouldin": 0.8967,
+      "min_cluster_size": 31
+    },
+    {
+      "k": 10,
+      "silhouette": 0.3836,
+      "calinski_harabasz": 3252.9,
+      "davies_bouldin": 0.8741,
+      "min_cluster_size": 31
+    }
+  ],
+  "walls_total": 4984,
+  "walls_clustered": 4928,
+  "walls_without_u_cannot_verify": 56,
+  "distinct_stacks_fitted": 4866,
+  "duplicate_walls_not_refitted": 62,
+  "walls_thickness_mismatch": 45,
+  "walls_with_insulation": 4884,
+  "insulation_rule_counts": {
+    "layer: by product category": 15320,
+    "layer: insulation by category": 4884,
+    "layer: no product link -> lambda rule": 248,
+    "layer: insulation by lambda <= 0.06": 0
+  },
+  "u_rules": {
+    "walls_with_both": 4570,
+    "differ_more_than_1pct": 1303,
+    "max_abs_diff_pct": 10.8
+  },
+  "class_by_cluster": {
+    "-1": {
+      "ACTUAL_MANUFACTURER_SYSTEM": 49,
+      "APPLICATION_RULE_TEMPLATE": 7
+    },
+    "0": {
+      "COMPUTED_TEMPLATE_COMBINATION": 1021
+    },
+    "1": {
+      "COMPUTED_TEMPLATE_COMBINATION": 785
+    },
+    "2": {
+      "COMPUTED_TEMPLATE_COMBINATION": 584,
+      "ACTUAL_MANUFACTURER_SYSTEM": 2
+    },
+    "3": {
+      "COMPUTED_TEMPLATE_COMBINATION": 379
+    },
+    "4": {
+      "COMPUTED_TEMPLATE_COMBINATION": 923
+    },
+    "5": {
+      "COMPUTED_TEMPLATE_COMBINATION": 360
+    },
+    "6": {
+      "COMPUTED_TEMPLATE_COMBINATION": 332
+    },
+    "7": {
+      "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL": 31,
+      "COMPUTED_TEMPLATE_COMBINATION": 31
+    },
+    "8": {
+      "COMPUTED_TEMPLATE_COMBINATION": 111,
+      "ACTUAL_MANUFACTURER_SYSTEM": 42
+    },
+    "9": {
+      "COMPUTED_TEMPLATE_COMBINATION": 327
+    }
+  },
+  "cluster_profiles": [
+    {
+      "cluster_id": -1,
+      "cluster_label": "CANNOT VERIFY - no U-value",
+      "cluster_description": "Walls without a stored U-value; not placed (no imputation).",
+      "count": 56,
+      "median_thickness_mm": 125.0,
+      "median_u_value_W_m2K": null,
+      "median_insulation_share": 0.0,
+      "median_layers": 5.0,
+      "pct_manufacturer": 87.5
+    },
+    {
+      "cluster_id": 0,
+      "cluster_label": "Low-Energy External Envelopes",
+      "cluster_description": "Median thickness 402 mm, median U 0.159 W/(m²·K), ~3 layers, insulation 37% of the thickness; 0% manufacturer-catalogued.",
+      "count": 1021,
+      "median_thickness_mm": 402.5,
+      "median_u_value_W_m2K": 0.159,
+      "median_insulation_share": 0.373,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.0
+    },
+    {
+      "cluster_id": 1,
+      "cluster_label": "Ultra-Low U-Value Thick Envelopes",
+      "cluster_description": "Median thickness 492 mm, median U 0.117 W/(m²·K), ~3 layers, insulation 49% of the thickness; 0% manufacturer-catalogued.",
+      "count": 785,
+      "median_thickness_mm": 492.5,
+      "median_u_value_W_m2K": 0.1171,
+      "median_insulation_share": 0.487,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.0
+    },
+    {
+      "cluster_id": 2,
+      "cluster_label": "Standard Insulated Walls",
+      "cluster_description": "Median thickness 292 mm, median U 0.358 W/(m²·K), ~3 layers, insulation 15% of the thickness; 0% manufacturer-catalogued.",
+      "count": 586,
+      "median_thickness_mm": 292.5,
+      "median_u_value_W_m2K": 0.3584,
+      "median_insulation_share": 0.151,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.3
+    },
+    {
+      "cluster_id": 3,
+      "cluster_label": "High-Performance Compact Envelopes",
+      "cluster_description": "Median thickness 248 mm, median U 0.237 W/(m²·K), ~3 layers, insulation 46% of the thickness; 0% manufacturer-catalogued.",
+      "count": 379,
+      "median_thickness_mm": 247.5,
+      "median_u_value_W_m2K": 0.237,
+      "median_insulation_share": 0.458,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.0
+    },
+    {
+      "cluster_id": 4,
+      "cluster_label": "High-Performance Compact Envelopes (338 mm / U=0.24)",
+      "cluster_description": "Median thickness 338 mm, median U 0.239 W/(m²·K), ~3 layers, insulation 26% of the thickness; 0% manufacturer-catalogued.",
+      "count": 923,
+      "median_thickness_mm": 337.5,
+      "median_u_value_W_m2K": 0.2387,
+      "median_insulation_share": 0.256,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.0
+    },
+    {
+      "cluster_id": 5,
+      "cluster_label": "Standard Insulated Walls (188 mm / U=0.38)",
+      "cluster_description": "Median thickness 188 mm, median U 0.378 W/(m²·K), ~3 layers, insulation 27% of the thickness; 0% manufacturer-catalogued.",
+      "count": 360,
+      "median_thickness_mm": 187.5,
+      "median_u_value_W_m2K": 0.3776,
+      "median_insulation_share": 0.27,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.0
+    },
+    {
+      "cluster_id": 6,
+      "cluster_label": "Low-Energy External Envelopes (350 mm / U=0.15)",
+      "cluster_description": "Median thickness 350 mm, median U 0.150 W/(m²·K), ~4 layers, insulation 52% of the thickness; 0% manufacturer-catalogued.",
+      "count": 332,
+      "median_thickness_mm": 350.0,
+      "median_u_value_W_m2K": 0.1499,
+      "median_insulation_share": 0.519,
+      "median_layers": 4.0,
+      "pct_manufacturer": 0.0
+    },
+    {
+      "cluster_id": 7,
+      "cluster_label": "Standard Insulated Walls (60 mm / U=0.34)",
+      "cluster_description": "Median thickness 60 mm, median U 0.341 W/(m²·K), ~1 layers, insulation 100% of the thickness; 50% manufacturer-catalogued.",
+      "count": 62,
+      "median_thickness_mm": 60.0,
+      "median_u_value_W_m2K": 0.3413,
+      "median_insulation_share": 1.0,
+      "median_layers": 1.0,
+      "pct_manufacturer": 50.0
+    },
+    {
+      "cluster_id": 8,
+      "cluster_label": "Lightly Insulated Partitions",
+      "cluster_description": "Median thickness 140 mm, median U 0.581 W/(m²·K), ~3 layers, insulation 8% of the thickness; 27% manufacturer-catalogued.",
+      "count": 153,
+      "median_thickness_mm": 140.0,
+      "median_u_value_W_m2K": 0.5808,
+      "median_insulation_share": 0.082,
+      "median_layers": 3.0,
+      "pct_manufacturer": 27.5
+    },
+    {
+      "cluster_id": 9,
+      "cluster_label": "Low-Energy External Envelopes (352 mm / U=0.14)",
+      "cluster_description": "Median thickness 352 mm, median U 0.144 W/(m²·K), ~3 layers, insulation 62% of the thickness; 0% manufacturer-catalogued.",
+      "count": 327,
+      "median_thickness_mm": 352.5,
+      "median_u_value_W_m2K": 0.1439,
+      "median_insulation_share": 0.615,
+      "median_layers": 3.0,
+      "pct_manufacturer": 0.0
+    }
+  ],
+  "compare_with_team_clustering": {
+    "old_silhouette_reported": 0.42,
+    "old_k": 9,
+    "old_share_with_mass_by_cluster": {
+      "0": 0.015,
+      "1": 0.905,
+      "2": 0.992,
+      "3": 0.06,
+      "4": 0.998,
+      "5": 0.951,
+      "6": 1.0,
+      "7": 0.964,
+      "8": 0.0
+    },
+    "new_share_with_mass_by_cluster": {
+      "-1": 0.875,
+      "0": 0.129,
+      "1": 0.194,
+      "2": 0.242,
+      "3": 1.0,
+      "4": 0.168,
+      "5": 1.0,
+      "6": 0.786,
+      "7": 0.903,
+      "8": 1.0,
+      "9": 1.0
+    },
+    "cross_table_old_x_new": {
+      "old C0": {
+        "new C2": 454,
+        "new C4": 218
+      },
+      "old C1": {
+        "new C-1": 1,
+        "new C7": 62
+      },
+      "old C2": {
+        "new C-1": 1,
+        "new C0": 1,
+        "new C2": 88,
+        "new C3": 341,
+        "new C4": 92,
+        "new C5": 22,
+        "new C6": 53,
+        "new C9": 55
+      },
+      "old C3": {
+        "new C0": 333,
+        "new C1": 691,
+        "new C6": 12
+      },
+      "old C4": {
+        "new C-1": 2,
+        "new C2": 31,
+        "new C3": 38,
+        "new C5": 331,
+        "new C8": 47
+      },
+      "old C5": {
+        "new C-1": 51,
+        "new C2": 2,
+        "new C8": 28
+      },
+      "old C6": {
+        "new C5": 7,
+        "new C8": 78
+      },
+      "old C7": {
+        "new C0": 127,
+        "new C1": 94,
+        "new C2": 11,
+        "new C4": 63,
+        "new C6": 241,
+        "new C9": 272
+      },
+      "old C8": {
+        "new C-1": 1,
+        "new C0": 560,
+        "new C4": 550,
+        "new C6": 26
+      }
+    }
+  },
+  "note": "Silhouette values are only roughly comparable with the team's 0.42: features, scaling and the fitted set differ."
+}

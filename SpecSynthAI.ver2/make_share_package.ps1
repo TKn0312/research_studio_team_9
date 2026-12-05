@@ -27,6 +27,22 @@ $ai = Join-Path $pkg 'AI_Backend'
 robocopy $teamBackend $ai /E /NFL /NDL /NJH /NJS /NP /XD __pycache__ .venv chroma_db chroma_db_v3 chroma_db_staging extracted_swatches /XF staging_extractions.db specsynth.db *.pyc | Out-Null
 Copy-Item (Join-Path $teamBackend 'api.py') (Join-Path $ai 'team_api.py') -Force      # same layering as install.ps1
 Copy-Item (Join-Path $root 'AiBackend_ver2\api.py') (Join-Path $ai 'api.py') -Force
+# 2026-12-05 additions (same as install.ps1): catalogue v3.1 when the dataset package is on this machine,
+# the two-track clustering results (/api/cluster-map-v31) and the Yoshino detail drawings (next to the DLL).
+$catalogueV31 = Join-Path $studio '..\dataset\SpecSynth_Production_Catalogue_v3.0\01_Master_Database\SpecSynth_Production_Catalogue_v3.0.sqlite'
+if (Test-Path $catalogueV31) { Copy-Item $catalogueV31 (Join-Path $ai 'SpecSynth_Production_Catalogue_v3.0.sqlite') -Force }
+$clu = Join-Path $root 'AiBackend_ver2\clustering_v3_1'
+if (Test-Path (Join-Path $clu 'two_tracks_v3_1.sqlite')) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $ai 'clustering_v3_1') | Out-Null
+    foreach ($f in 'two_tracks_v3_1.sqlite', 'assembly_clusters_v3_1.sqlite') { Copy-Item (Join-Path $clu $f) (Join-Path $ai 'clustering_v3_1') -Force }
+}
+$drawings = Join-Path $studio 'data\Yoshino\section_drawings'
+if (Test-Path (Join-Path $drawings 'index.json')) {
+    $drawDst = Join-Path $pkg 'addin\YoshinoDrawings'
+    New-Item -ItemType Directory -Force -Path $drawDst | Out-Null
+    Copy-Item (Join-Path $drawings 'index.json') $drawDst -Force
+    Copy-Item (Join-Path $drawings '*.png') $drawDst -Force
+}
 $cte = Join-Path $pkg 'data\CTE_Dataset\data'
 New-Item -ItemType Directory -Force -Path $cte | Out-Null
 foreach ($f in 'parameters.csv', 'climate_zones.csv', 'documents.csv') { Copy-Item (Join-Path $studio "data\CTE_Dataset\data\$f") $cte }

@@ -1,0 +1,256 @@
+{
+  "catalogue": "%USERPROFILE%\\Iaac_2026-27\\studio\\dataset\\SpecSynth_Production_Catalogue_v3.0\\01_Master_Database\\SpecSynth_Production_Catalogue_v3.0.sqlite",
+  "seed": 42,
+  "track_1_products": {
+    "products": 88,
+    "train": 72,
+    "test": 16,
+    "optimal_k": 7,
+    "silhouette_train": 0.613,
+    "silhouette_test": 0.414,
+    "mean_family_purity": 0.593,
+    "k_selection": [
+      {
+        "k": 3,
+        "silhouette_train": 0.565,
+        "silhouette_test": 0.489,
+        "min_cluster_size": 16
+      },
+      {
+        "k": 4,
+        "silhouette_train": 0.56,
+        "silhouette_test": 0.407,
+        "min_cluster_size": 8
+      },
+      {
+        "k": 5,
+        "silhouette_train": 0.57,
+        "silhouette_test": 0.428,
+        "min_cluster_size": 8
+      },
+      {
+        "k": 6,
+        "silhouette_train": 0.584,
+        "silhouette_test": 0.428,
+        "min_cluster_size": 6
+      },
+      {
+        "k": 7,
+        "silhouette_train": 0.613,
+        "silhouette_test": 0.414,
+        "min_cluster_size": 5
+      },
+      {
+        "k": 8,
+        "silhouette_train": 0.606,
+        "silhouette_test": 0.43,
+        "min_cluster_size": 3
+      }
+    ],
+    "features": [
+      "log_lambda",
+      "log_density",
+      "euroclass_rank"
+    ]
+  },
+  "track_2_real_walls": {
+    "walls": 131,
+    "by_class": {
+      "ACTUAL_MANUFACTURER_SYSTEM": 93,
+      "ACTUAL_MANUFACTURER_PRODUCT_AS_WALL": 31,
+      "APPLICATION_RULE_TEMPLATE": 7
+    },
+    "by_group": {
+      "Internal partitions (fire / acoustic systems)": 93,
+      "Panel products used as a wall": 31,
+      "Other / rule templates": 7
+    },
+    "with_u": 75,
+    "with_fire": 99,
+    "with_sound": 81,
+    "note": "Not clustered: too few distinct real walls; k-means on ~40 points gives clusters of ~4 walls."
+  },
+  "track_3_computed_walls": {
+    "walls": 4853,
+    "distinct_stacks_fitted": 4853,
+    "optimal_k": 3,
+    "silhouette_equal_template_sample": 0.423,
+    "k_selection": [
+      {
+        "k": 3,
+        "silhouette_equal_template_sample": 0.423,
+        "min_cluster_size": 31
+      },
+      {
+        "k": 4,
+        "silhouette_equal_template_sample": 0.422,
+        "min_cluster_size": 14
+      },
+      {
+        "k": 5,
+        "silhouette_equal_template_sample": 0.344,
+        "min_cluster_size": 14
+      },
+      {
+        "k": 6,
+        "silhouette_equal_template_sample": 0.357,
+        "min_cluster_size": 14
+      },
+      {
+        "k": 7,
+        "silhouette_equal_template_sample": 0.344,
+        "min_cluster_size": 14
+      },
+      {
+        "k": 8,
+        "silhouette_equal_template_sample": 0.362,
+        "min_cluster_size": 14
+      },
+      {
+        "k": 9,
+        "silhouette_equal_template_sample": 0.378,
+        "min_cluster_size": 14
+      },
+      {
+        "k": 10,
+        "silhouette_equal_template_sample": 0.369,
+        "min_cluster_size": 14
+      }
+    ],
+    "templates": {
+      "T3_MASONRY_EXTERNAL_INSULATION": 1485,
+      "T1_INTERNAL_LINING": 1362,
+      "T2_EXTERNAL_INSULATION_NO_FINISH": 1362,
+      "T4_CLT_EXTERNAL_INSULATION_CEMENT_BOARD": 513,
+      "T6_V16_CLT_EXTERNAL_INSULATION_CEMENT_BOARD": 100,
+      "T5_SANDWICH_PANEL_SINGLE_LAYER": 31
+    },
+    "weighting": "each template has the same total weight in the fit (sample_weight = 1 / walls in its template)",
+    "status": "PRELIMINARY: hypothetical template combinations, U = 1/(Rsi + sum R + Rse), no bridging"
+  },
+  "product_profiles": [
+    {
+      "track": "products",
+      "cluster_id": 0,
+      "cluster_label": "Lightweight board / masonry, non-combustible (A1/A2)",
+      "count": 6,
+      "n_train": 5,
+      "n_test": 1,
+      "median_lambda_W_mK": 0.081,
+      "median_density_kg_m3": 440.0,
+      "median_euroclass_rank": 2.0,
+      "family_groups": "AAC 2, wood_wool 2, calcium_silicate_board 1, hemp_lime 1",
+      "countries": "? 2, GB 1, RO 1, BE 1, IT 1"
+    },
+    {
+      "track": "products",
+      "cluster_id": 1,
+      "cluster_label": "Insulation, combustible (D-F)",
+      "count": 29,
+      "n_train": 22,
+      "n_test": 7,
+      "median_lambda_W_mK": 0.036,
+      "median_density_kg_m3": 32.5,
+      "median_euroclass_rank": 6.0,
+      "family_groups": "XPS 7, EPS 5, wood_fibre 4, hemp_fibre 3, sheep_wool 3, PIR_PUR_board 2, cellular_glass 2, glass_wool 2, cork 1",
+      "countries": "DE 8, ? 6, GB 5, ES 2, EE 1, GR 1, HU 1, BE 1, PT 1, FR 1, SE 1, AT 1"
+    },
+    {
+      "track": "products",
+      "cluster_id": 2,
+      "cluster_label": "Insulation, non-combustible (A1/A2)",
+      "count": 8,
+      "n_train": 7,
+      "n_test": 1,
+      "median_lambda_W_mK": 0.035,
+      "median_density_kg_m3": 19.5,
+      "median_euroclass_rank": 1.0,
+      "family_groups": "glass_wool 8",
+      "countries": "DE 3, GB 3, ES 2"
+    },
+    {
+      "track": "products",
+      "cluster_id": 3,
+      "cluster_label": "Insulation, non-combustible (A1/A2)",
+      "count": 5,
+      "n_train": 5,
+      "n_test": 0,
+      "median_lambda_W_mK": 0.041,
+      "median_density_kg_m3": 110.0,
+      "median_euroclass_rank": 1.0,
+      "family_groups": "cellular_glass 3, stone_wool 2",
+      "countries": "GB 3, ES 1, ? 1"
+    },
+    {
+      "track": "products",
+      "cluster_id": 4,
+      "cluster_label": "Lightweight board / masonry, combustible (D-F)",
+      "count": 6,
+      "n_train": 5,
+      "n_test": 1,
+      "median_lambda_W_mK": 0.12,
+      "median_density_kg_m3": 462.0,
+      "median_euroclass_rank": 5.0,
+      "family_groups": "CLT 5, LVL 1",
+      "countries": "IT 3, AT 2, FI 1"
+    },
+    {
+      "track": "products",
+      "cluster_id": 5,
+      "cluster_label": "Dense board / masonry, non-combustible (A1/A2)",
+      "count": 24,
+      "n_train": 20,
+      "n_test": 4,
+      "median_lambda_W_mK": 0.2105,
+      "median_density_kg_m3": 839.0,
+      "median_euroclass_rank": 1.0,
+      "family_groups": "gypsum_board 13, AAC 4, fired_clay_masonry 4, cement_board 2, calcium_silicate_board 1",
+      "countries": "GB 18, ? 3, EU 1, DE 1, IN 1"
+    },
+    {
+      "track": "products",
+      "cluster_id": 6,
+      "cluster_label": "High-performance insulation, limited combustibility (B-C)",
+      "count": 10,
+      "n_train": 8,
+      "n_test": 2,
+      "median_lambda_W_mK": 0.021,
+      "median_density_kg_m3": 40.0,
+      "median_euroclass_rank": 3.5,
+      "family_groups": "sandwich_panel 6, aerogel 4",
+      "countries": "ES 6, IT 2, GB 1, ? 1"
+    }
+  ],
+  "computed_profiles": [
+    {
+      "track": "computed_walls",
+      "cluster_id": 0,
+      "cluster_label": "Computed: U ≤ 0.15, ~405 mm (mostly internal lining)",
+      "count": 2716,
+      "median_thickness_mm": 405.0,
+      "median_u_value_W_m2K": 0.1462,
+      "median_insulation_share": 0.444,
+      "templates": "T1_INTERNAL_LINING 813, T2_EXTERNAL_INSULATION_NO_FINISH 813, T3_MASONRY_EXTERNAL_INSULATION 667, T4_CLT_EXTERNAL_INSULATION_CEMENT_BOARD 326, T6_V16_CLT_EXTERNAL_INSULATION_CEMENT_BOARD 97"
+    },
+    {
+      "track": "computed_walls",
+      "cluster_id": 1,
+      "cluster_label": "Computed: U > 0.30, ~60 mm (mostly sandwich panel single layer)",
+      "count": 31,
+      "median_thickness_mm": 60.0,
+      "median_u_value_W_m2K": 0.3311,
+      "median_insulation_share": 1.0,
+      "templates": "T5_SANDWICH_PANEL_SINGLE_LAYER 31"
+    },
+    {
+      "track": "computed_walls",
+      "cluster_id": 2,
+      "cluster_label": "Computed: U 0.20-0.30, ~293 mm (mostly masonry external insulation)",
+      "count": 2106,
+      "median_thickness_mm": 293.0,
+      "median_u_value_W_m2K": 0.295,
+      "median_insulation_share": 0.229,
+      "templates": "T3_MASONRY_EXTERNAL_INSULATION 818, T1_INTERNAL_LINING 549, T2_EXTERNAL_INSULATION_NO_FINISH 549, T4_CLT_EXTERNAL_INSULATION_CEMENT_BOARD 187, T6_V16_CLT_EXTERNAL_INSULATION_CEMENT_BOARD 3"
+    }
+  ]
+}

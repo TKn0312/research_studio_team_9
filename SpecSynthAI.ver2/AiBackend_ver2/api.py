@@ -1,7 +1,7 @@
 """SpecSynth AI.ver2 - thin layer over the team AI backend (GitHub SpecSynthAI_Backend/api.py).
 
 install.ps1 deploys the team api.py as team_api.py and this file as api.py, so the AI Spec Assistant pane
-(which starts "python api.py") gets the team backend plus three ver2 additions on POST /api/query:
+(which starts "python api.py") gets the team backend plus five ver2 additions on POST /api/query:
 
 1. "constraints": the measurable limits the backend understood from the question (max thickness, max U,
    min TLD, fire rating ...). The team engine already uses them to filter, but did not send them back.
@@ -10,11 +10,18 @@ install.ps1 deploys the team api.py as team_api.py and this file as api.py, so t
    MANUFACTURER DECLARED) is added to data_status, and fire ratings that are national certificates
    (e.g. Japanese 耐火構造, not EN 13501-2) are marked "not EN".
 3. "evidence" per wall: value types, statuses, source name and URL, for the later model check.
+4. Questions that name a catalogue manufacturer of products (not of wall systems) also search products
+   (the team router only does that for a few words and six brand names).
+5. Wall questions that name a wall-system maker (Yoshino, Pladur, Magon) are filtered to that maker's walls.
+
+Extra GET routes: /api/last-query, /api/cluster-map (team clustering, v3.0) and /api/cluster-map-v31
+(two-track clustering v3.1, read from the clustering_v3_1 folder next to this file).
 
 Team files are not edited. Nothing in the catalogue is changed (the database is opened read-only).
 """
 import contextvars
 import os
+import re
 import sqlite3
 from pathlib import Path
 
@@ -24,7 +31,7 @@ from starlette.routing import Route, request_response
 
 from team_api import app, v3_engine
 
-VER2_LAYER = "ver2-constraints-4"
+VER2_LAYER = "ver2-constraints-7"
 _last_query: dict = {}  # last /api/query, for the Revit model check (GET /api/last-query)
 _last_plan: contextvars.ContextVar = contextvars.ContextVar("last_plan", default=None)
 
@@ -36,11 +43,121 @@ def _ensure_recording(engine):
 
     def plan_route_recording(user_query, api_key=None):
         plan = team_plan_route(user_query, api_key=api_key)
+        plan = _manufacturer_product_route(plan, user_query)
         _last_plan.set(plan)
         return plan
 
     engine.plan_route = plan_route_recording
     engine._ver2_recording = True
+
+
+# 4. Manufacturer names -> product search (2026-12-05). The team router looks at products only for a few words
+#    ("product", "board", "lambda") and six brand names. A question that names a catalogue manufacturer that has
+#    products but no wall systems ("Essepi CLT panel", "ISOMAT EPS graphite") now searches products too.
+#    Questions with wall words (wall, partition, U-value ...) and manufacturers of wall systems (e.g. Yoshino)
+#    keep the team's route.
+# 5. Wall-system makers -> manufacturer filter (2026-12-05). A wall question that names a maker of wall systems in
+#    the catalogue (Yoshino, Pladur, Magon) sets the engine's existing manufacturer filter, so only that maker's
+#    walls are returned (the meaning-only search could miss them). The "Understood:" line shows the filter.
+_ASSEMBLY_WORDS = re.compile(r"\b(wall|walls|assembly|assemblies|partition|partitions|envelope|u-value|u_value|tld|passive|cluster|layer|layers)\b")
+_NAME_STOP = {"building", "solutions", "insulation", "insulations", "group", "industries", "industry", "limited", "ltd", "gmbh",
+              "s.a.", "s.p.a.", "s.r.l", "srl", "spa", "nyrt", "plaat", "sanayi", "ticaret", "products", "systems", "materials",
+              "international", "company", "corporation", "the", "and", "pty", "oyj", "nv", "bv", "ag", "as", "sa", "sl", "inc"}
+_PLACE_WORDS = {"europe", "european", "france", "british", "britain", "east", "west", "north", "south", "spain", "italia", "italy",
+                "germany", "deutschland", "hungary", "vietnam", "india", "mexico", "australia", "brand", "construction", "technologies",
+                "technology", "manufacturing", "holding", "holdings", "d.o.o", "a.s", "kft", "s.l", "s.r.l", "s.a", "co.", "ltd.",
+                # generic words found in maker names that are also ordinary query words
+                "brick", "fiber", "fibre", "peak", "performance", "power", "middle", "system", "innovations", "packaging",
+                "renewable", "plywood", "beton", "clima", "relais", "grup", "grupo", "l.l.c", "s.p.a", "x-lam", "xlam",
+                "styrene", "bonus"}
+_maker_tokens = None
+_wall_maker_tokens = None
+_WALL_MAKER_STOP = {"gypsum", "master", "panel", "panels", "group"}
+
+
+def _load_maker_tokens():
+    """Distinctive name words of manufacturers that have products but no wall systems in the catalogue."""
+    tokens = set()
+    try:
+        uri = f"file:{Path(v3_engine.db_path).as_posix()}?mode=ro"
+        with sqlite3.connect(uri, uri=True) as con:
+            rows = con.execute("""
+                SELECT DISTINCT m.manufacturer_name FROM manufacturers m
+                WHERE EXISTS (SELECT 1 FROM products p WHERE p.manufacturer_id = m.manufacturer_id)
+                  AND NOT EXISTS (SELECT 1 FROM assemblies a WHERE a.manufacturer_id = m.manufacturer_id)""").fetchall()
+            # Words that also name materials or walls ("gypsum", "brick", "cork", "glass" ...) are not brand words,
+            # and neither are words of makers that DO have wall systems (e.g. Saint-Gobain via British Gypsum).
+            common = set()
+            for (txt,) in con.execute("""
+                    SELECT m.manufacturer_name FROM manufacturers m
+                    WHERE EXISTS (SELECT 1 FROM assemblies a WHERE a.manufacturer_id = m.manufacturer_id)"""):
+                common.update(w.strip(".-") for w in re.split(r"[\s,/()]+", (txt or "").lower()))
+            for (txt,) in con.execute("""
+                    SELECT assembly_name FROM assemblies UNION ALL SELECT family_name FROM material_families
+                    UNION ALL SELECT material_family_id FROM material_families UNION ALL SELECT category_id FROM material_families"""):
+                common.update(w.strip(".-") for w in re.split(r"[\s,/()_+:]+", (txt or "").lower()))
+        for (name,) in rows:
+            for w in re.split(r"[\s,/()]+", (name or "").lower()):
+                w = w.strip(".-")
+                if len(w) >= 4 and w not in _NAME_STOP and w not in _PLACE_WORDS and w not in common and not w.isdigit():
+                    tokens.add(w)
+    except Exception:
+        pass  # no catalogue: keep the team's routing unchanged
+    return tokens
+
+
+def _load_wall_maker_tokens():
+    """Distinctive name words of manufacturers that have wall systems (assemblies) in the catalogue."""
+    tokens = set()
+    try:
+        uri = f"file:{Path(v3_engine.db_path).as_posix()}?mode=ro"
+        with sqlite3.connect(uri, uri=True) as con:
+            rows = con.execute("""
+                SELECT DISTINCT m.manufacturer_name FROM manufacturers m
+                WHERE EXISTS (SELECT 1 FROM assemblies a WHERE a.manufacturer_id = m.manufacturer_id)""").fetchall()
+            material = set()
+            for (txt,) in con.execute("SELECT family_name FROM material_families UNION ALL SELECT material_family_id FROM material_families"):
+                material.update(w.strip(".-") for w in re.split(r"[\s,/()_+:]+", (txt or "").lower()))
+        for (name,) in rows:
+            for w in re.split(r"[\s,/()]+", (name or "").lower()):
+                w = w.strip(".-")
+                if (len(w) >= 4 and w not in _NAME_STOP and w not in _PLACE_WORDS and w not in _WALL_MAKER_STOP
+                        and w not in material and not w.isdigit()):
+                    tokens.add(w)
+    except Exception:
+        pass
+    return tokens
+
+
+def _manufacturer_product_route(plan, user_query):
+    global _maker_tokens, _wall_maker_tokens
+    try:
+        if plan is None or getattr(plan, "target_entity", None) != "assembly":
+            return plan
+        ql = (user_query or "").lower()
+        if _wall_maker_tokens is None:
+            _wall_maker_tokens = _load_wall_maker_tokens()
+        wall_hit = next((t for t in sorted(_wall_maker_tokens) if re.search(rf"(?<![\w-]){re.escape(t)}(?![\w-])", ql)), None)
+        if wall_hit:
+            if not getattr(plan, "manufacturer_contains", None):
+                plan.manufacturer_contains = wall_hit  # engine filter: substring of manufacturer_name, case-insensitive
+                if plan.route == "semantic":
+                    plan.route = "hybrid"
+                plan.reasoning = (plan.reasoning or "") + f" [ver2: wall-system maker '{wall_hit}' named -> manufacturer filter]"
+            return plan
+        if _ASSEMBLY_WORDS.search(ql):
+            return plan
+        if _maker_tokens is None:
+            _maker_tokens = _load_maker_tokens()
+        hit = next((t for t in sorted(_maker_tokens) if re.search(rf"(?<![\w-]){re.escape(t)}(?![\w-])", ql)), None)
+        if not hit:
+            return plan
+        plan.target_entity = "product"
+        plan.detected_category = "Thermal Insulation / Board"
+        plan.reasoning = (plan.reasoning or "") + f" [ver2: manufacturer '{hit}' named -> product search]"
+    except Exception:
+        pass  # never break the team route
+    return plan
 
 
 # (field, label, unit, how the engine applies it)
@@ -254,6 +371,76 @@ async def cluster_map(request: Request) -> JSONResponse:
     return JSONResponse(_cluster_map_cache)
 
 
+_cluster_map_v31_cache = None
+
+
+async def cluster_map_v31(request: Request) -> JSONResponse:
+    """Two-track clustering v3.1 (clustering_v3_1\\two_tracks_v3_1.py) in the same shape as /api/cluster-map.
+    Real walls are a reference library (groups, not clusters); computed walls are clustered separately and are
+    PRELIMINARY. The 2-D positions are the v3.1 PCA of all walls (assembly_clusters_v3_1.sqlite), for display only.
+    Group ids: 0-2 real-wall library groups, 3+ computed-wall clusters (W0 = 3). Read-only."""
+    global _cluster_map_v31_cache
+    if _cluster_map_v31_cache is None:
+        folder = Path(__file__).resolve().parent / "clustering_v3_1"
+        tracks, pca = folder / "two_tracks_v3_1.sqlite", folder / "assembly_clusters_v3_1.sqlite"
+        missing = [p.name for p in (tracks, pca) if not p.exists()]
+        if missing:
+            return JSONResponse({"error": f"{', '.join(missing)} not found in {folder}"}, status_code=404)
+        con = sqlite3.connect(f"file:{tracks.as_posix()}?mode=ro", uri=True)
+        try:
+            real = con.execute("SELECT assembly_id, library_group, total_thickness_mm, u_value_W_m2K "
+                               "FROM real_wall_library").fetchall()
+            groups = sorted({r[1] for r in real})
+            gid = {g: i for i, g in enumerate(groups)}
+            offset = len(groups)
+            comp = con.execute("SELECT assembly_id, cluster_id FROM computed_wall_clusters").fetchall()
+            comp_prof = con.execute("SELECT cluster_id, cluster_label, count, median_thickness_mm, median_u_value_W_m2K "
+                                    "FROM cluster_profiles WHERE track='computed_walls' ORDER BY cluster_id").fetchall()
+        finally:
+            con.close()
+        group_of = {r[0]: gid[r[1]] for r in real}
+        group_of.update({a: offset + int(c) for a, c in comp})
+
+        def median(vals):
+            v = sorted(x for x in vals if x is not None)
+            if not v:
+                return None
+            m = len(v) // 2
+            return round(v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2, 4)
+
+        prof = []
+        for g in groups:
+            rows = [r for r in real if r[1] == g]
+            prof.append({"cluster_id": gid[g], "cluster_label": f"Real walls: {g}", "count": len(rows),
+                         "median_thickness_mm": median(r[2] for r in rows),
+                         "median_u_value_W_m2K": median(r[3] for r in rows), "track": "real_walls"})
+        for cid, label, count, mt, mu in comp_prof:
+            prof.append({"cluster_id": offset + int(cid), "cluster_label": f"{label} [PRELIMINARY]", "count": count,
+                         "median_thickness_mm": mt, "median_u_value_W_m2K": mu, "track": "computed_walls"})
+        con = sqlite3.connect(f"file:{pca.as_posix()}?mode=ro", uri=True)
+        try:
+            pts = [[r[0], group_of[r[0]], round(float(r[1]), 4), round(float(r[2]), 4)] for r in con.execute(  # stored as text
+                "SELECT assembly_id, pca_1, pca_2 FROM assembly_clusters WHERE pca_1 IS NOT NULL AND pca_2 IS NOT NULL")
+                if r[0] in group_of]
+        finally:
+            con.close()
+        placed = {p[0] for p in pts}
+        # Walls without a map position (no U-value, so no PCA point) still belong to a group.
+        unplaced = [[a, g] for a, g in sorted(group_of.items()) if a not in placed]
+        _cluster_map_v31_cache = {
+            "method": "v3.1 two tracks: real walls = reference library groups (not clustered); computed walls = "
+                      "K-Means, equal weight per template (PRELIMINARY). Positions: v3.1 PCA, display only.",
+            "source": "clustering_v3_1/two_tracks_v3_1.sqlite + assembly_clusters_v3_1.sqlite",
+            "fields": ["assembly_id", "cluster_id", "pca_1", "pca_2"],
+            "points": pts,
+            "clusters": prof,
+            "unplaced": unplaced,
+            "views": {},
+            "views_method": "",
+        }
+    return JSONResponse(_cluster_map_v31_cache)
+
+
 async def health_ver2(request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "ver2_layer": VER2_LAYER, "v3_stats": v3_engine.get_stats()})
 
@@ -269,6 +456,7 @@ for _r in app.router.routes:
 
 app.router.routes.append(Route("/api/last-query", last_query, methods=["GET"]))
 app.router.routes.append(Route("/api/cluster-map", cluster_map, methods=["GET"]))
+app.router.routes.append(Route("/api/cluster-map-v31", cluster_map_v31, methods=["GET"]))
 
 
 if __name__ == "__main__":

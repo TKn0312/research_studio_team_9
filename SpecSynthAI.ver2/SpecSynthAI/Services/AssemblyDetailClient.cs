@@ -64,6 +64,9 @@ namespace SpecSynthAI.Services
         public List<CatalogueCluster> Clusters { get; } = new();
         public string Method { get; init; } = "";
 
+        /// <summary>v3.1 only: walls that have a group but no map position (no U-value), id → group id.</summary>
+        public Dictionary<string, int> Unplaced { get; } = new();
+
         /// <summary>Axis name drawn on the map ("PCA", "UMAP", "t-SNE").</summary>
         public string Axis { get; init; } = "PCA";
 
@@ -196,12 +199,36 @@ namespace SpecSynthAI.Services
         public static async Task<ClusterMapData?> GetClusterMapAsync()
         {
             if (_map != null) return _map;
+            _map = await ReadClusterMapAsync("/api/cluster-map");
+            return _map;
+        }
+
+        private static ClusterMapData? _mapV31;
+
+        /// <summary>
+        /// Two-track clustering v3.1 (ver2 backend /api/cluster-map-v31, same shape): real-wall library groups and
+        /// computed-wall clusters (PRELIMINARY). Null when the backend is offline or older than ver2-constraints-7.
+        /// </summary>
+        public static async Task<ClusterMapData?> GetClusterMapV31Async()
+        {
+            if (_mapV31 != null) return _mapV31;
+            _mapV31 = await ReadClusterMapAsync("/api/cluster-map-v31");
+            return _mapV31;
+        }
+
+        private static async Task<ClusterMapData?> ReadClusterMapAsync(string path)
+        {
             try
             {
-                using HttpResponseMessage res = await Http.GetAsync("/api/cluster-map");
+                using HttpResponseMessage res = await Http.GetAsync(path);
                 if (!res.IsSuccessStatusCode) return null;
                 if (JsonNode.Parse(await res.Content.ReadAsStringAsync()) is not JsonObject root) return null;
                 var data = new ClusterMapData { Method = Str(root, "method"), ViewsMethod = Str(root, "views_method") };
+                // v3.1 only: walls without a map position (no U-value) and their group.
+                if (root["unplaced"] is JsonArray up)
+                    foreach (JsonNode? n in up)
+                        if (n is JsonArray u && u.Count >= 2)
+                            data.Unplaced[u[0]!.GetValue<string>()] = u[1]!.GetValue<int>();
                 if (root["points"] is JsonArray pts)
                     foreach (JsonNode? n in pts)
                         if (n is JsonArray a && a.Count >= 4)
@@ -232,8 +259,7 @@ namespace SpecSynthAI.Services
                             }
                 }
                 catch { data.Views.Clear(); }
-                _map = data.Points.Count > 0 ? data : null;
-                return _map;
+                return data.Points.Count > 0 ? data : null;
             }
             catch
             {
