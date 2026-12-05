@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to config.local.json (ignored by git) and fill in. Use %USERPROFILE% instead of C:\\Users\\<name>.",
+  "python_exe": "%USERPROFILE%\\path\\to\\python.exe",
+  "data_root": "",
+  "backend_url": "http://127.0.0.1:8000"
+}

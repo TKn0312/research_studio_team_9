@@ -51,3 +51,55 @@ SpecSynthAI_Backend/chroma_db_v3/
 SpecSynthAI_Backend/chroma_db_staging/
 SpecSynthAI_Backend/staging_extractions.db
 SpecSynthAI_Backend/extracted_swatches/
+
+# ---------------------------------------------------------------------
+# Added 2026-12 (repo hygiene, phase 1). Rules: ignore only things that are
+# REBUILT or RE-DOWNLOADED. Datasets (*.csv, *.json, *.sqlite, *.joblib)
+# are NOT ignored in general: many are essential. See docs/DATASETS.md.
+# A rule here does not un-track files that are already in git.
+# ---------------------------------------------------------------------
+
+# .NET / Visual Studio (extra)
+*.DotSettings.user
+TestResults/
+*.nupkg
+.idea/
+
+# Revit: automatic backups (Model.0001.rvt ...) and local temp files.
+# Keep real test models; add new ones only after reading docs/DATASETS.md.
+*.[0-9][0-9][0-9][0-9].rvt
+*.[0-9][0-9][0-9][0-9].rfa
+*.[0-9][0-9][0-9][0-9].rte
+*_backup/
+*.slog
+journal.*.txt
+
+# Rhino / Grasshopper autosave and backups
+*.3dmbak
+*.rhl
+*.ghbak
+RhinoAutosave*
+
+# Python / Conda (extra)
+.venv*/
+.conda/
+*.egg-info/
+.ipynb_checkpoints/
+.cache/
+
+# AI / ML generated files (rebuilt by scripts)
+chroma_db*/
+**/checkpoints/
+*.ckpt
+mlruns/
+wandb/
+lightning_logs/
+
+# Local secrets and machine-specific settings (use *.example files instead)
+*.local.json
+secrets.*
+!secrets.example.*
+
+# Share packages and temporary exports
+*.zip.tmp
+~$*

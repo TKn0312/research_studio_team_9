@@ -4,13 +4,13 @@ VisualStudioVersion = 18.11.12315.225 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpecSynthAI", "SpecSynthAI\SpecSynthAI.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0001}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ThermalEngine", "..\..\06_AI_Performance_Engine\01_Thermal_Engine\ThermalEngine.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0002}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ThermalEngine", "06_AI_Performance_Engine\01_Thermal_Engine\ThermalEngine.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0002}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ThermalEngine.UI", "..\..\06_AI_Performance_Engine\ThermalEngine.UI\ThermalEngine.UI.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0003}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ThermalEngine.UI", "06_AI_Performance_Engine\ThermalEngine.UI\ThermalEngine.UI.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0003}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpecSynthValidationTest", "..\..\07_Development_Tests\SpecSynthValidationTest\SpecSynthValidationTest.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0004}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpecSynthValidationTest", "07_Development_Tests\SpecSynthValidationTest\SpecSynthValidationTest.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0004}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpecSynthValidationTest2", "..\..\07_Development_Tests\SpecSynthValidationTest2\SpecSynthValidationTest2.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0005}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpecSynthValidationTest2", "07_Development_Tests\SpecSynthValidationTest2\SpecSynthValidationTest2.csproj", "{D74E7A11-0C5B-4E1B-8A2D-0B1A6A1D0005}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

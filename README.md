@@ -118,44 +118,41 @@ Revit wall and compound-structure layers
 
 ## Repository structure
 
-This repository follows the studio's Spec-Driven Development layout:
+One git repository, one root. There is no repository inside it, and no submodules.
+
+What each folder holds today:
 
 ``` text
 research_studio_team_9/
-├── AGENTS.md                 # System constitution for the agent harness
-├── README.md                 # Problem & data brief, team, how to run
-├── spec/
-│   └── constitution/
-│       ├── mission.md
-│       ├── roadmap.md
-│       └── tech_stack.md
-├── src/                      # Features (Revit add-in code goes here)
-├── tests/                    # Tests, including the non-AI baseline comparison
+├── README.md  AGENTS.md          # this file; rules for AI agents (read before working)
+├── SpecSynthAI.slnx              # Visual Studio solution: team add-in + thermal engine + tests
+├── SpecSynthAI/                  # Team Revit 2027 add-in (tab "SpecSynth AI")
+├── SpecSynthAI.ver2/             # ver2 Revit 2027 add-in (tab "SpecSynth AI.ver2"), own install.ps1
+├── SpecSynthAI_Backend/          # Python AI backend (RAG API, clustering, Streamlit companion)
+├── 06_AI_Performance_Engine/     # Thermal engine + UI used by the team add-in (ProjectReference)
+├── 01_Thermal_Engine/ ThermalEngine.UI/ SpecSynthPerformance/   # older copies of the thermal engine
+├── 02_ML_Engine/                 # ML notebooks and package (copy also in 06_…/02_ML_Engine)
+├── 03_Product_Document_Extraction/  # PDF → evidence extraction experiments
+├── 04_Product_Dataset/           # Product, EPD and master databases + pipeline (see DATA_GOVERNANCE.md)
+├── 05_Research_Experiments/      # Optimisation / ML experiments
+├── 07_Development_Tests/         # C# validation test projects
+├── 01_Revit/                     # Revit test models
+├── 02_RevitPlugin/               # Dated backup copies of the add-in (history is also in git)
+├── data/                         # Shared datasets: CTE_Dataset/, Yoshino/
+├── plugins/_template/            # Copy this to add a new plugin (see docs/PLUGIN_INTEGRATION.md)
+├── spec/constitution/            # Mission, roadmap, tech stack (team approval needed to edit)
+├── src/  tests/                  # Original Spec-Driven Development prototype layout
+├── tools/validate_repo.ps1       # Read-only PASS / WARNING / FAIL check, run before every PR
 └── docs/
-    ├── BLOG_POST/            # IAAC blog post draft
-    ├── PITCH_DECK/           # Pitch deck and promo video
-    └── DEMO_OUTPUTS/         # Example Excel exports from the prototype
+    ├── GIT_WORKFLOW.md           # Clone, branch, commit, PR, update, recovery (PowerShell)
+    ├── PLUGIN_INTEGRATION.md     # How to add a Revit / Grasshopper / Python plugin
+    ├── DATASETS.md               # Which data is in git, LFS or downloaded; dataset list
+    ├── BLOG_POST/  PITCH_DECK/  DEMO_OUTPUTS/
 ```
 
-The Revit add-in source is planned to live under `src/` with this layout:
+**New plugins** go in `plugins/revit/`, `plugins/grasshopper/` or `plugins/python/`, each in its own folder made from `plugins/_template/`.
 
-``` text
-src/SpecSynthAI/
-├── App.cs
-├── Commands/
-│   ├── InspectElementCommand.cs
-│   ├── ExportScheduleCommand.cs
-│   └── ExportThermalScheduleCommand.cs
-├── Models/
-├── Requirements/
-├── products.json
-├── InspectElement.png
-└── ExportThermalSchedule.png
-```
-
-`ExportScheduleCommand.cs` is reserved for future generic
-schedule-export functionality. The current demo uses
-`ExportThermalScheduleCommand.cs`.
+**Planned clean-up** (only with the team's agreement, one component per pull request): one copy of the thermal engine and ML engine, existing add-ins moved under `plugins/`, backup folders replaced by git tags, and Revit models in Git LFS. The install scripts use today's paths, so nothing is moved until each one is updated and tested.
 
 ## SpecSynthAI.ver2 (final add-in, Revit 2027)
 
@@ -186,9 +183,11 @@ building or deploying elsewhere.
 
 ## Setup and run
 
-1.  Clone or download this repository.
-2.  Open the C# solution/project under
-    `src/SpecSynthAI/`.
+1.  Clone this repository and check it (details: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)):
+    `git clone https://github.com/iaac-maai/research_studio_team_9.git`, then
+    `.\tools\validate_repo.ps1` inside the folder.
+2.  Open `SpecSynthAI.slnx` (team add-in: `SpecSynthAI/SpecSynthAI.csproj`),
+    or build from PowerShell: `dotnet build .\SpecSynthAI.slnx -c Release`.
 3.  Confirm the project references the Revit 2027 API assemblies
     installed on your machine.
 4.  Restore NuGet packages and build the project.
@@ -263,6 +262,23 @@ documentation before using it for real project decisions.
     preview, and user approval.
 7.  Expand support for curtain-wall panels and other construction
     systems.
+
+## Contributing, updating and getting help
+
+-   **Workflow:** never push to `main`. Make a feature branch, run
+    `.\tools\validate_repo.ps1`, push (to your fork if you have
+    read-only access) and open a pull request. Full commands and a
+    recovery guide: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
+-   **Update your copy:** `git switch main`, `git fetch team`,
+    `git pull --ff-only team main`.
+-   **New plugin:** [`docs/PLUGIN_INTEGRATION.md`](docs/PLUGIN_INTEGRATION.md)
+    and `plugins/_template/`.
+-   **Data and large files:** [`docs/DATASETS.md`](docs/DATASETS.md).
+    Never commit API keys, `.env` files or personal paths
+    (`C:\Users\<name>\…`); use `%USERPROFILE%` or a setting.
+-   **AI agents:** follow [`AGENTS.md`](AGENTS.md).
+-   **Problems:** open a GitHub issue in this repository, or ask in the
+    team chat, with the output of `.\tools\validate_repo.ps1`.
 
 ## Safety and intended use
 
