@@ -1,4 +1,4 @@
-## PROJECT REQUIREMENTS (read from %USERPROFILE%\AppData\Local\SpecSynthAI\project_requirements.json)
+﻿## PROJECT REQUIREMENTS (read from %USERPROFILE%\AppData\Local\SpecSynthAI\project_requirements.json)
 lambda max  = 0.022 W/(m·K)
 ext U max   = 0.3
 int U max   = 0.6

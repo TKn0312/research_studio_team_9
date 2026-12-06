@@ -16,6 +16,10 @@ install.ps1 deploys the team api.py as team_api.py and this file as api.py, so t
 
 Extra GET routes: /api/last-query, /api/cluster-map (team clustering, v3.0) and /api/cluster-map-v31
 (two-track clustering v3.1, read from the clustering_v3_1 folder next to this file).
+Added 2026-12-05 (layer ver2-constraints-8): POST /api/web-product-search + /api/web-product-stage
+(web_search_ver2.py, results PARTIALLY_VERIFIED at most, staged as NEEDS_REVIEW), GET /api/carbon/assembly/{id},
+POST /api/carbon/layers and GET /api/carbon/insulations (carbon_ver2.py, EPD GWP-total A1-A3).
+(Climate Analysis runs inside the add-in, Services/ClimateEstimator.cs, and needs no backend.)
 
 Team files are not edited. Nothing in the catalogue is changed (the database is opened read-only).
 """
@@ -31,7 +35,7 @@ from starlette.routing import Route, request_response
 
 from team_api import app, v3_engine
 
-VER2_LAYER = "ver2-constraints-7"
+VER2_LAYER = "ver2-constraints-8"
 _last_query: dict = {}  # last /api/query, for the Revit model check (GET /api/last-query)
 _last_plan: contextvars.ContextVar = contextvars.ContextVar("last_plan", default=None)
 
@@ -457,6 +461,86 @@ for _r in app.router.routes:
 app.router.routes.append(Route("/api/last-query", last_query, methods=["GET"]))
 app.router.routes.append(Route("/api/cluster-map", cluster_map, methods=["GET"]))
 app.router.routes.append(Route("/api/cluster-map-v31", cluster_map_v31, methods=["GET"]))
+
+# Web product search (2026-12-05, web_search_ver2.py): results are PARTIALLY_VERIFIED (web) leads, never catalogue data.
+async def web_product_search(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import web_search_ver2
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse({"error": "Invalid JSON body."}, status_code=400)
+    api_key = (body.get("api_key") or "").strip() or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        return JSONResponse({"error": "A Gemini API key is needed for the web search."}, status_code=400)
+    try:
+        res = await run_in_threadpool(web_search_ver2.search, body.get("query") or "", api_key, int(body.get("max_pages") or 3))
+        return JSONResponse(res)
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)[:400]}, status_code=502)
+
+
+async def web_product_stage(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import web_search_ver2
+    from team_api import staging_storage
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse({"error": "Invalid JSON body."}, status_code=400)
+    try:
+        rec = await run_in_threadpool(web_search_ver2.stage, body.get("candidate") or {}, staging_storage)
+        return JSONResponse({"status": "ok", "staged": rec})
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    except Exception as exc:
+        return JSONResponse({"error": str(exc)[:400]}, status_code=500)
+
+
+app.router.routes.append(Route("/api/web-product-search", web_product_search, methods=["POST"]))
+app.router.routes.append(Route("/api/web-product-stage", web_product_stage, methods=["POST"]))
+
+# Embodied carbon from EPDs (2026-12-05, carbon_ver2.py): GWP-total A1-A3 per m² of wall, CANNOT VERIFY unless
+# every layer has an EPD value. Read-only.
+def _catalogue_db() -> str:
+    import v3_engine as _v3mod  # module (the name v3_engine above is the team's engine object)
+    return str(_v3mod.V3_DB_DEFAULT)
+
+
+async def carbon_assembly(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import carbon_ver2
+    aid = request.path_params["assembly_id"]
+    res = await run_in_threadpool(carbon_ver2.assembly_carbon, _catalogue_db(), aid)
+    if res is None:
+        return JSONResponse({"error": f"Assembly '{aid}' not found."}, status_code=404)
+    return JSONResponse(res)
+
+
+async def carbon_layers(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import carbon_ver2
+    try:
+        body = await request.json()
+        layers = [l for l in (body.get("layers") or []) if isinstance(l, dict)]
+    except Exception:
+        return JSONResponse({"error": "Invalid JSON body."}, status_code=400)
+    return JSONResponse(await run_in_threadpool(carbon_ver2.layers_carbon, _catalogue_db(), layers))
+
+
+app.router.routes.append(Route("/api/carbon/assembly/{assembly_id}", carbon_assembly, methods=["GET"]))
+app.router.routes.append(Route("/api/carbon/layers", carbon_layers, methods=["POST"]))
+
+
+async def carbon_insulations(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import carbon_ver2
+    return JSONResponse({"insulations": await run_in_threadpool(carbon_ver2.insulations_with_epd, _catalogue_db())})
+
+
+app.router.routes.append(Route("/api/carbon/insulations", carbon_insulations, methods=["GET"]))
 
 
 if __name__ == "__main__":

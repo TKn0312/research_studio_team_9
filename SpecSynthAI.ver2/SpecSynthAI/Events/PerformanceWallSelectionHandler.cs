@@ -213,6 +213,15 @@ namespace SpecSynthAI.Events
 
         public WallAssembly? Assembly { get; set; }
 
+        /// <summary>Area, exterior-face direction and level (audit F10). Filled only by the Assistant's wall pick; null elsewhere.</summary>
+        public SpecSynthAI.Services.WallGeometryFacts? Geometry { get; set; }
+
+        /// <summary>The wall type's facts as the Model step reads them (U, thickness, TLD, Fire Rating). Assistant pick only.</summary>
+        public SpecSynthAI.Services.ModelWallFacts? TypeFacts { get; set; }
+
+        /// <summary>Each layer's catalogue variant id stored by the Material Importer (embodied carbon). Assistant pick only.</summary>
+        public System.Collections.Generic.List<SpecSynthAI.Services.WallLayerProduct>? LayerProducts { get; set; }
+
 
         public static PerformanceWallSelectionResult Failed(
             string message)

@@ -1,4 +1,4 @@
-python.exe : test_all_solutions_respect_hard_constraints 
+﻿python.exe : test_all_solutions_respect_hard_constraints 
 (test_stage910_engine.EngineBehaviour.test_all_solutions_respect_hard_constraints) ... ok
 At line:1 char:405
 + ... periments"; & "%USERPROFILE%\AppData\Local\Python\bin\python.exe" -m ...

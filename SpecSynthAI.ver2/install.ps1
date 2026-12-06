@@ -57,12 +57,25 @@ if (Test-Path (Join-Path $teamBackend 'api.py')) {
     if (Test-Path $ver2Api) {
         Copy-Item (Join-Path $teamBackend 'api.py') (Join-Path $backendDir 'team_api.py') -Force
         Copy-Item $ver2Api (Join-Path $backendDir 'api.py') -Force
+        # ver2 helper modules (2026-12-05): web product search, EPD carbon, climate, ver2 companion. New files only;
+        # no team file has these names.
+        Get-ChildItem (Join-Path $PSScriptRoot 'AiBackend_ver2') -Filter '*_ver2.py' | ForEach-Object {
+            Copy-Item $_.FullName (Join-Path $backendDir $_.Name) -Force
+        }
+        # Companion (2026-12-05): the team companion_app.py runs unchanged as team_companion_app.py ("Team v3.0
+        # companion" page); the ver2 companion_app.py adds the v3.1 page. Launchers still start companion_app.py.
+        $ver2Comp = Join-Path $PSScriptRoot 'AiBackend_ver2\companion_app.py'
+        if ((Test-Path $ver2Comp) -and (Test-Path (Join-Path $teamBackend 'companion_app.py'))) {
+            Copy-Item (Join-Path $teamBackend 'companion_app.py') (Join-Path $backendDir 'team_companion_app.py') -Force
+            Copy-Item $ver2Comp (Join-Path $backendDir 'companion_app.py') -Force
+        }
         # Two-track clustering v3.1 results for /api/cluster-map-v31 (read-only; made by two_tracks_v3_1.py).
         $clu = Join-Path $PSScriptRoot 'AiBackend_ver2\clustering_v3_1'
         if (Test-Path (Join-Path $clu 'two_tracks_v3_1.sqlite')) {
             $cluDst = Join-Path $backendDir 'clustering_v3_1'
             New-Item -ItemType Directory -Force -Path $cluDst | Out-Null
-            foreach ($f in 'two_tracks_v3_1.sqlite', 'assembly_clusters_v3_1.sqlite') {
+            # + map positions and the k-selection report for the ver2 companion (companion_team_v31_ver2.py)
+            foreach ($f in 'two_tracks_v3_1.sqlite', 'assembly_clusters_v3_1.sqlite', 'projections_v3_1.sqlite', 'two_tracks_v3_1_report.json') {
                 if (Test-Path (Join-Path $clu $f)) { Copy-Item (Join-Path $clu $f) $cluDst -Force }
             }
         }
