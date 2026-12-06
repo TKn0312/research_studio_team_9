@@ -23,9 +23,9 @@ namespace SpecSynthAI.Events
     /// Colour = show those results in the active view with the existing Compliance Heatmap session, so the normal
     ///          Compliance Mode button resets it. Only view graphics are overridden; no element is created or changed.
     /// </summary>
-    public class QueryModelCheckEventHandler : IExternalEventHandler
+    public partial class QueryModelCheckEventHandler : IExternalEventHandler
     {
-        public enum Mode { Check, Colour, Link, Show, OpenPane, PickWall }
+        public enum Mode { Check, Colour, Link, Show, OpenPane, PickWall, Insights, ReadWall, CreateType }
 
         private Mode _mode;
         private LastQuery? _query;
@@ -111,20 +111,32 @@ namespace SpecSynthAI.Events
             picker.RequestSelection(r =>
             {
                 // The wall type's Function (Exterior / Interior) decides which project / code limit applies.
-                string function = "";
-                try
-                {
-                    if (long.TryParse(r.WallId, out long id) &&
-                        app.ActiveUIDocument?.Document.GetElement(new ElementId(id)) is Wall w)
-                        function = w.WallType.Function.ToString();
-                }
-                catch
-                {
-                    function = "";
-                }
+                string function = FillAssistantExtras(app, r);
                 _wallPicked?.Invoke(r, function);
             });
             picker.Execute(app);   // PickObject + layer extraction, same code as the WALL tab
+        }
+
+        /// <summary>Read-only extras for the Assistant (F10 geometry; type facts for Compare; layer products for carbon). Returns the type's Function.</summary>
+        private string FillAssistantExtras(UIApplication app, PerformanceWallSelectionResult r)
+        {
+            string function = "";
+            try
+            {
+                Document? doc = app.ActiveUIDocument?.Document;
+                if (doc != null && long.TryParse(r.WallId, out long id) && doc.GetElement(new ElementId(id)) is Wall w)
+                {
+                    function = w.WallType.Function.ToString();
+                    try { r.Geometry = WallGeometryReader.Read(doc, w); } catch { r.Geometry = null; }
+                    try { r.TypeFacts = ReadFacts(doc, w, new List<long> { w.Id.Value }, LoadCatalog()); } catch { r.TypeFacts = null; }
+                    try { r.LayerProducts = WallLayerProductReader.Read(doc, w); } catch { r.LayerProducts = null; }
+                }
+            }
+            catch
+            {
+                function = "";
+            }
+            return function;
         }
 
         public void RequestShow(IEnumerable<long> wallIds, Action<string> done)
@@ -141,7 +153,66 @@ namespace SpecSynthAI.Events
             else if (_mode == Mode.Show) RunShow(app);
             else if (_mode == Mode.OpenPane) RunOpenPane(app);
             else if (_mode == Mode.PickWall) RunPickWall(app);
+            else if (_mode == Mode.Insights) RunInsights(app);
+            else if (_mode == Mode.ReadWall) RunReadWall(app);
+            else if (_mode == Mode.CreateType) RunCreateType(app);
             else RunColour(app);
+        }
+
+        // ------------------------------------------------------------------ project insights (step 6, read-only)
+
+        private Action<ProjectInsightsData?, string>? _insights;
+
+        /// <summary>Assistant step 6: every wall type with its placed walls (area, facing), U, λ completeness, layer products.</summary>
+        public void RequestInsights(Action<ProjectInsightsData?, string> done)
+        {
+            _mode = Mode.Insights; _insights = done;
+        }
+
+        private void RunInsights(UIApplication app)
+        {
+            try
+            {
+                Document? doc = app.ActiveUIDocument?.Document;
+                if (doc == null) { _insights?.Invoke(null, "Open a Revit project first."); return; }
+                ProductCatalog? catalog = LoadCatalog();
+                List<Wall> walls = new FilteredElementCollector(doc)
+                    .OfClass(typeof(Wall)).WhereElementIsNotElementType()
+                    .Cast<Wall>().Where(w => w.WallType != null).ToList();
+                var types = new List<InsightType>();
+                foreach (var group in walls.GroupBy(w => w.WallType.Id.Value))
+                {
+                    Wall rep = group.First();
+                    ModelWallFacts facts = ReadFacts(doc, rep, group.Select(w => w.Id.Value).ToList(), catalog);
+                    int layers = 0, withLambda = 0;
+                    var products = new List<WallLayerProduct>();
+                    if (!facts.IsCurtainOrStacked)
+                    {
+                        try
+                        {
+                            WallAssembly asm = _extraction.ExtractAssembly(doc, rep, catalog);
+                            layers = asm.Layers.Count;
+                            withLambda = asm.Layers.Count(l => l.ThermalConductivityWmK is > 0);
+                        }
+                        catch { }
+                        try { products = WallLayerProductReader.Read(doc, rep); } catch { }
+                    }
+                    var placed = new List<InsightWall>();
+                    foreach (Wall w in group)
+                    {
+                        WallGeometryFacts? g = null;
+                        try { g = WallGeometryReader.Read(doc, w); } catch { }
+                        placed.Add(new InsightWall { Id = w.Id.Value, AreaM2 = g?.NetAreaM2, AzimuthDeg = g?.AzimuthDeg, Compass = g?.Compass ?? "" });
+                    }
+                    types.Add(new InsightType { Facts = facts, Walls = placed, LayerCount = layers, LayersWithLambda = withLambda, LayerProducts = products });
+                }
+                _insights?.Invoke(new ProjectInsightsData { DocumentTitle = doc.Title, Types = types },
+                    walls.Count == 0 ? "No walls are placed in this project." : "");
+            }
+            catch (Exception ex)
+            {
+                _insights?.Invoke(null, "Reading the project failed: " + ex.Message);
+            }
         }
 
         // ------------------------------------------------------------------ check
@@ -154,10 +225,7 @@ namespace SpecSynthAI.Events
                 if (doc == null) { _checked?.Invoke(null, "Open a Revit project first."); return; }
                 if (_query == null) { _checked?.Invoke(null, "No query."); return; }
 
-                ProductCatalog? catalog = null;
-                string catalogPath = Path.Combine(
-                    Path.GetDirectoryName(typeof(QueryModelCheckEventHandler).Assembly.Location) ?? "", "products.json");
-                if (File.Exists(catalogPath)) catalog = ProductCatalog.Load(catalogPath);
+                ProductCatalog? catalog = LoadCatalog();
 
                 List<Wall> walls = new FilteredElementCollector(doc)
                     .OfClass(typeof(Wall)).WhereElementIsNotElementType()
@@ -184,6 +252,14 @@ namespace SpecSynthAI.Events
             {
                 _checked?.Invoke(null, "Model check failed: " + ex.Message);
             }
+        }
+
+        /// <summary>products.json next to the add-in, as the model check has always used it (null when missing).</summary>
+        private static ProductCatalog? LoadCatalog()
+        {
+            string catalogPath = Path.Combine(
+                Path.GetDirectoryName(typeof(QueryModelCheckEventHandler).Assembly.Location) ?? "", "products.json");
+            return File.Exists(catalogPath) ? ProductCatalog.Load(catalogPath) : null;
         }
 
         private ModelWallFacts ReadFacts(Document doc, Wall rep, List<long> ids, ProductCatalog? catalog)

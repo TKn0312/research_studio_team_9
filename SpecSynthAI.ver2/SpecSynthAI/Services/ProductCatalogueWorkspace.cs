@@ -275,21 +275,22 @@ namespace SpecSynthAI.Services
             if (!IsPositiveFinite(v.ThicknessMm)) a.Incomplete.Add("A positive finite variant thickness is not supplied.");
             if (!IsPositiveFinite(v.ThermalConductivityWmK)) a.Incomplete.Add("A positive finite variant thermal conductivity is not supplied.");
 
-            // Source traceability.
+            // Source traceability. Since 2026-12-05 (user decision) a missing or unresolved source is a WARNING,
+            // not a block: the variant can be imported, and the warning is written into the Revit material's source text.
             if (v.SourceIds.Count == 0)
-                a.Blocked.Add("No source evidence is linked to this variant.");
+                a.Warnings.Add("No source evidence is linked to this variant.");
             foreach (string id in v.SourceIds)
             {
                 if (!ws.Sources.TryGetValue(id, out CatalogueSource? s))
                 {
                     if (ws.Sources.Count > 0 || ws.Format.StartsWith("master", StringComparison.Ordinal))
-                        a.Blocked.Add($"Linked source '{id}' is not present in sources.json.");
+                        a.Warnings.Add($"Linked source '{id}' is not present in sources.json.");
                     else
-                        a.Blocked.Add($"Linked source '{id}' cannot be resolved: this dataset has no source register.");
+                        a.Warnings.Add($"Linked source '{id}' cannot be resolved: this dataset has no source register.");
                 }
                 else if (!string.IsNullOrWhiteSpace(s.EvidenceRole) &&
                          !s.EvidenceRole.Equals("evidence", StringComparison.OrdinalIgnoreCase))
-                    a.Blocked.Add($"Linked source '{id}' has role '{s.EvidenceRole}', not evidence.");
+                    a.Warnings.Add($"Linked source '{id}' has role '{s.EvidenceRole}', not evidence.");
             }
 
             // λ evidence quality: variant provenance first, then the parent property.
@@ -342,7 +343,8 @@ namespace SpecSynthAI.Services
                     SourceDocument =
                         $"{(first == null ? "" : first.Document + " | ")}evidence: {string.Join(", ", v.SourceIds)} | " +
                         $"catalogue {ws.DatasetVersion} | published data_status: {Fallback(v.DataStatus, "not supplied")} | " +
-                        "SpecSynth automatic variant verification (dataset readiness, not an independent manufacturer audit)",
+                        "SpecSynth automatic variant verification (dataset readiness, not an independent manufacturer audit)" +
+                        (a.Warnings.Count == 0 ? "" : " | WARNING: " + string.Join(" ", a.Warnings)),
                     AvailableThicknessesMm = product.Variants.Where(x => IsPositiveFinite(x.ThicknessMm)).Select(x => x.ThicknessMm!.Value).ToList()
                 };
 
@@ -409,7 +411,7 @@ namespace SpecSynthAI.Services
                     Csv(sb, v.Id, p.Id, p.Name, p.Manufacturer, p.Category, Fmt(v.ThicknessMm), Fmt(v.ThermalConductivityWmK),
                         Fmt(v.DeclaredResistanceM2KW), v.DataStatus, v.Assessment.LambdaEvidenceStatus,
                         v.Assessment.Readiness.ToString().ToUpperInvariant(),
-                        string.Join("; ", v.Assessment.Incomplete.Concat(v.Assessment.Blocked)),
+                        string.Join("; ", v.Assessment.Incomplete.Concat(v.Assessment.Blocked).Concat(v.Assessment.Warnings.Select(w => "WARNING: " + w))),
                         v.Assessment.Readiness == VariantReadiness.Eligible ? v.Assessment.RevitMaterialName : "",
                         string.Join("; ", v.SourceIds), v.ProductCode);
             File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
@@ -586,6 +588,8 @@ namespace SpecSynthAI.Services
         public VariantReadiness Readiness { get; set; } = VariantReadiness.Incomplete;
         public List<string> Incomplete { get; } = new();
         public List<string> Blocked { get; } = new();
+        /// <summary>Source problems: shown and written into the material, but they do not block the import.</summary>
+        public List<string> Warnings { get; } = new();
         public List<string> Traceability { get; } = new();
         public string LambdaEvidenceStatus { get; set; } = "";
         public string RevitMaterialName { get; set; } = "";

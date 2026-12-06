@@ -41,6 +41,9 @@ namespace SpecSynthAI.UI.Workflow
 
         public event Action<string>? ResultClicked;
 
+        /// <summary>Optional short code for a group in the hover text (v3.1: "R0" / "W2", same as the legend). Null: "Cluster N" (team map).</summary>
+        public Func<int, string>? ClusterCodeFor { get; set; }
+
         public ClusterScatter(double height = 240)
         {
             Height = height;
@@ -165,7 +168,7 @@ namespace SpecSynthAI.UI.Workflow
             if (p is not ClusterPoint q || _data == null) { _tip.IsOpen = false; return; }
             string cluster = _data.Clusters.FirstOrDefault(c => c.Id == q.ClusterId)?.Label ?? "";
             _tip.Content = (isResult && _names.TryGetValue(q.Id, out string? n) ? n + "\n" : "") + q.Id +
-                           $"\nCluster {q.ClusterId} · {cluster}" + (isResult ? "\nIn your results · click to open" : "");
+                           $"\n{ClusterCodeFor?.Invoke(q.ClusterId) ?? $"Cluster {q.ClusterId}"} · {cluster}" + (isResult ? "\nIn your results · click to open" : "");
             _tip.IsOpen = true;
         }
 

@@ -24,7 +24,7 @@ namespace SpecSynthAI.UI.Workflow
         /// <summary>One optimiser option, the same for both engines.</summary>
         private sealed record Option(
             int Index, string Material, double LayerMm, double WallMm, double U, double? Carbon, double? Cost,
-            string Currency, int? Rank, string Evidence, bool Feasible);
+            string Currency, int? Rank, string Evidence, bool Feasible, double? Lambda = null, string VariantId = "");
 
         private PerformanceWallSelectionResult? _optPick;
         private string _optWallFunction = "";
@@ -52,6 +52,7 @@ namespace SpecSynthAI.UI.Workflow
         {
             _optWallFunction = function;
             _optPicking = false;
+            _fixReading = false;
             if (result.WasCancelled) { SetOptMessage("Wall pick cancelled.", SpecSynthTheme.Muted); RenderOptimise(); return; }
             if (!result.Success || result.Assembly == null)
             {
@@ -64,12 +65,19 @@ namespace SpecSynthAI.UI.Workflow
             (_optLayer, _optLayerReason) = OptimiseBaseline.RecommendLayer(_optWall.Layers);
             _optResult = null; _options.Clear(); _optSelected = null;
             SetOptMessage("", SpecSynthTheme.Muted);
+            if (!_classicMode) StartFixRun();   // stage 2: options run by themselves (read-only)
             RenderOptimise();
         }
 
         private void SetOptMessage(string text, Brush colour) { _optMessage = text; _optMessageColour = colour; }
 
         private void RenderOptimise()
+        {
+            RenderOptimiseClassic();
+            RefreshStage(Stage.Fix);
+        }
+
+        private void RenderOptimiseClassic()
         {
             var (reqLimits, _, reqSummary) = CurrentLimits();
             _optHandOff = reqLimits == null ? null
@@ -94,6 +102,8 @@ namespace SpecSynthAI.UI.Workflow
 
             _optimiseBody.Children.Add(RequirementsCard(compact: true));
             _optimiseBody.Children.Add(WallCard());
+            if (_optWall != null) _optimiseBody.Children.Add(ExplorerCard());   // SpecSynthWorkflowPane.Explorer.cs
+            if (_optWall != null) _optimiseBody.Children.Add(ClimateCard());    // SpecSynthWorkflowPane.Climate.cs
             if (_optWall != null) _optimiseBody.Children.Add(GoalCard());
             _optimiseBody.Children.Add(RunRow());
             if (_optResult != null) foreach (UIElement e in ResultBlocks()) _optimiseBody.Children.Add(e);
@@ -156,6 +166,7 @@ namespace SpecSynthAI.UI.Workflow
             tiles.Add(Tile("THICKNESS", total.ToString("0", CultureInfo.InvariantCulture), "mm", tCol,
                 maxWall is double mw2 ? $"{(tCol == SpecSynthTheme.Teal ? "PASS" : "FAIL")} · your max {mw2:0.#}" : $"{_optWall.Layers.Count} layers"));
             sp.Children.Add(tiles.Build());
+            if (_optPick?.Geometry is { } geo) sp.Children.Add(WhereCard(geo));
 
             sp.Children.Add(LayerVisuals.Tiny("LAYER TO IMPROVE · TAP TO CHANGE", SpecSynthTheme.Muted));
             foreach (BaselineAssemblyLayer l in _optWall.Layers)
@@ -359,9 +370,9 @@ namespace SpecSynthAI.UI.Workflow
             }
         }
 
-        private OptimisationRequest BuildRequest(BaselineAssemblyContext wall, int layer, double maxWall)
+        private OptimisationRequest BuildRequest(BaselineAssemblyContext wall, int layer, double maxWall, string? engine = null)
         {
-            bool catalogue = _optEngine == EngineCatalogue;
+            bool catalogue = (engine ?? _optEngine) == EngineCatalogue;
             var weights = new Dictionary<string, double>();
             if (_goalU) weights["minimise_u_value"] = 5;
             if (_goalCarbon) weights["minimise_carbon"] = 3;
@@ -392,9 +403,9 @@ namespace SpecSynthAI.UI.Workflow
         {
             if (r.IsCatalogue)
                 return r.ParetoSolutions.Select((s, i) => new Option(i, s.VariantName, s.ThicknessMm, s.WallThicknessMm, s.UValueWm2K,
-                    s.GwpPerM2, s.PricePerM2, s.PriceCurrency ?? "", s.ParetoRank, s.Evidence, true)).ToList();
+                    s.GwpPerM2, s.PricePerM2, s.PriceCurrency ?? "", s.ParetoRank, s.Evidence, true, s.ThermalConductivityWmK, s.VariantId)).ToList();
             return r.Solutions.Select((s, i) => new Option(i, Pretty(s.MaterialLabel), s.ThicknessMm, s.WallThicknessMm, s.UValueWm2K,
-                s.CarbonKgCo2eM2, s.CostEurM2, "EUR", s.PriorityRank, "synthetic, illustrative", s.Feasible)).ToList();
+                s.CarbonKgCo2eM2, s.CostEurM2, "EUR", s.PriorityRank, "synthetic, illustrative", s.Feasible, s.InsulationLambdaWmK)).ToList();
         }
 
         // ---------------------------------------------------------------- results

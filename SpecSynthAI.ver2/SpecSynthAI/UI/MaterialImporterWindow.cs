@@ -620,16 +620,21 @@ namespace SpecSynthAI.UI
             if (a.Traceability.Count == 0) sb.AppendLine("No required value can be traced.");
             foreach (string line in a.Traceability) sb.AppendLine(line);
             sb.AppendLine();
-            if (a.Readiness == VariantReadiness.Eligible) sb.Append("All required variant values, provenance and source references passed.");
+            if (a.Readiness == VariantReadiness.Eligible)
+                sb.AppendLine(a.Warnings.Count == 0
+                    ? "All required variant values, provenance and source references passed."
+                    : "Required values passed. It can be imported, but with the source warnings below.");
             else
             {
                 foreach (string s in a.Incomplete) sb.AppendLine("• INCOMPLETE: " + s);
                 foreach (string s in a.Blocked) sb.AppendLine("• BLOCKED: " + s);
             }
+            foreach (string s in a.Warnings) sb.AppendLine("• WARNING: " + s);
             _variantDetail.Children.Add(Box(new TextBlock
             {
                 Text = sb.ToString().TrimEnd(), TextWrapping = TextWrapping.Wrap, FontSize = 12.5,
-                Foreground = a.Readiness == VariantReadiness.Eligible ? SpecSynthTheme.Ink : a.Readiness == VariantReadiness.Blocked ? SpecSynthTheme.Red : SpecSynthTheme.Amber
+                Foreground = a.Readiness == VariantReadiness.Eligible ? (a.Warnings.Count == 0 ? SpecSynthTheme.Ink : SpecSynthTheme.Amber)
+                    : a.Readiness == VariantReadiness.Blocked ? SpecSynthTheme.Red : SpecSynthTheme.Amber
             }));
         }
 
@@ -680,7 +685,8 @@ namespace SpecSynthAI.UI
                 ("Linked sources", p.SourceIds.Count == 0 ? "none" : string.Join(", ", p.SourceIds)),
             })));
 
-            var reasons = p.Variants.SelectMany(v => v.Assessment.Incomplete.Select(r => "INCOMPLETE: " + r).Concat(v.Assessment.Blocked.Select(r => "BLOCKED: " + r)))
+            var reasons = p.Variants.SelectMany(v => v.Assessment.Incomplete.Select(r => "INCOMPLETE: " + r).Concat(v.Assessment.Blocked.Select(r => "BLOCKED: " + r))
+                    .Concat(v.Assessment.Warnings.Select(r => "WARNING (import allowed): " + r)))
                 .GroupBy(r => r).OrderByDescending(g => g.Count()).ToList();
             _quality.Children.Add(SectionLabel("Variant readiness reasons"));
             _quality.Children.Add(Box(reasons.Count == 0

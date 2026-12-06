@@ -31,6 +31,9 @@ namespace SpecSynthAI.UI.Workflow
 
         private bool ShowingV31 => _clusterSource == SourceV31 && !_v31Missing;
 
+        /// <summary>A product-search result (team engine assembly_class "PRODUCT"): its u_value_W_m2K field holds λ, W/(m·K).</summary>
+        private static bool IsProduct(AiAssemblyMatch a) => string.Equals(a.AssemblyClass, "PRODUCT", System.StringComparison.OrdinalIgnoreCase);
+
         private static bool IsRealGroup(CatalogueCluster c) => c.Label.StartsWith("Real walls", System.StringComparison.OrdinalIgnoreCase);
 
         /// <summary>Short code for a group: R0.. real-wall groups, W0.. computed clusters (v3.1); C0.. team clusters.</summary>

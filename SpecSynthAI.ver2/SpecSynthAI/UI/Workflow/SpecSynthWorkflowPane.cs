@@ -22,13 +22,14 @@ namespace SpecSynthAI.UI.Workflow
     /// <summary>
     /// ver2 AI Assistant as an architect's journey, one screen per step:
     /// 1 Ask (natural language) → 2 Results (cards with layer thumbnails, or a cluster map) → 3 Assembly (section,
-    /// layers, value tiles, General / Thermal / Source / BIM) → 4 Model (PASS / FAIL / CANNOT VERIFY) → 5 Optimise.
+    /// layers, value tiles, General / Thermal / Source / BIM) → 4 Model (PASS / FAIL / CANNOT VERIFY) → 5 Optimise
+    /// → 6 Project (Project Insights, read-only overview of all walls; SpecSynthWorkflowPane.Project.cs).
     /// Uses the team backend unchanged (/api/query, /api/assemblies, /api/clusters) plus ver2's /api/last-query.
     /// Nothing is drawn in Revit: "Link" only writes text type parameters (asks first).
     /// </summary>
     public partial class SpecSynthWorkflowPane : UserControl
     {
-        private enum Step { Ask, Results, Assembly, Model, Optimise }
+        private enum Step { Ask, Results, Assembly, Model, Optimise, Project }
 
         private readonly QueryModelCheckEventHandler _handler = new();
         private readonly ExternalEvent? _event;   // null only outside Revit (design preview)
@@ -83,6 +84,7 @@ namespace SpecSynthAI.UI.Workflow
             BuildStepper();
             DockPanel.SetDock(_stepper, Dock.Top);
             root.Children.Add(_stepper);
+            BuildStageChrome(root);   // 3-stage architect workflow (SpecSynthWorkflowPane.Stages.cs)
 
             var host = new Grid();
             root.Children.Add(host);
@@ -179,19 +181,25 @@ namespace SpecSynthAI.UI.Workflow
             // ---- 5 Optimise
             AddView(host, Step.Optimise, _optimiseBody);
 
+            // ---- 6 Project (SpecSynthWorkflowPane.Project.cs)
+            AddView(host, Step.Project, _projectBody);
+            AddStageViews(host);
+
             Content = root;
-            Show(Step.Ask);
+            if (_classicMode) Show(Step.Ask);
+            else ShowStage(Stage.Project);
             RenderResults();
             RenderAssembly();
             RenderOptimise();
-            Loaded += async (_, _) => await RefreshBackendAsync();
+            RenderProject();
+            Loaded += async (_, _) => { AutoReadProject(); await RefreshBackendAsync(); };
         }
 
         // ================================================================ stepper
 
         private static readonly (Step Step, string Label)[] Steps =
         {
-            (Step.Ask, "Ask"), (Step.Results, "Results"), (Step.Assembly, "Assembly"), (Step.Model, "Model"), (Step.Optimise, "Optimise")
+            (Step.Ask, "Ask"), (Step.Results, "Results"), (Step.Assembly, "Assembly"), (Step.Model, "Model"), (Step.Optimise, "Optimise"), (Step.Project, "Project")
         };
 
         private void BuildStepper()
@@ -260,12 +268,15 @@ namespace SpecSynthAI.UI.Workflow
             if (!Available(s)) return;
             if (s == Step.Model) RenderModelRequirements();
             if (s == Step.Optimise) RenderOptimise();
+            if (s == Step.Project) RenderProject();
             Show(s);
         }
 
         private void Show(Step s)
         {
+            if (!_classicMode) SetClassic(true, show: false);   // a classic page was asked for: show the 6-step view
             _current = s;
+            foreach (ScrollViewer v in _stageViews.Values) v.Visibility = Visibility.Collapsed;
             foreach (var (step, view) in _views) view.Visibility = step == s ? Visibility.Visible : Visibility.Collapsed;
             _views[s].ScrollToTop();
             PaintStepper();
@@ -445,6 +456,7 @@ namespace SpecSynthAI.UI.Workflow
             if (_response.Assemblies.Count == 0)
             {
                 _resultsBody.Children.Add(Note("No catalogue wall meets all of these limits. Try relaxing one (for example a thicker wall).", SpecSynthTheme.Amber));
+                _resultsBody.Children.Add(WebSearchCard());   // SpecSynthWorkflowPane.Web.cs
                 AddAnswer();
                 return;
             }
@@ -472,6 +484,7 @@ namespace SpecSynthAI.UI.Workflow
             foreach (AiAssemblyMatch a in items) _resultsBody.Children.Add(ResultCard(a));
 
             _resultsBody.Children.Add(EvidenceLegend());
+            _resultsBody.Children.Add(WebSearchCard());   // SpecSynthWorkflowPane.Web.cs
             AddAnswer();
         }
 
@@ -558,7 +571,9 @@ namespace SpecSynthAI.UI.Workflow
                 Foreground = SpecSynthTheme.Muted, FontSize = 10.5, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 1, 0, 4)
             });
             var metrics = new WrapPanel();
-            if (a.UValue.HasValue) metrics.Children.Add(Metric("U", a.UValue.Value.ToString("0.###", CultureInfo.InvariantCulture), "W/m²K", LimitColour("max_u_value", a.UValue)));
+            // Product-search results carry the product's lowest λ in u_value_W_m2K (team engine); show it as λ, W/(m·K).
+            if (a.UValue.HasValue && IsProduct(a)) metrics.Children.Add(Metric("λ", a.UValue.Value.ToString("0.###", CultureInfo.InvariantCulture), "W/(m·K)", null));
+            else if (a.UValue.HasValue) metrics.Children.Add(Metric("U", a.UValue.Value.ToString("0.###", CultureInfo.InvariantCulture), "W/m²K", LimitColour("max_u_value", a.UValue)));
             if (a.TotalThicknessMm.HasValue) metrics.Children.Add(Metric("", a.TotalThicknessMm.Value.ToString("0.#", CultureInfo.InvariantCulture), "mm", LimitColour("max_thickness_mm", a.TotalThicknessMm)));
             if (a.SoundTldDb.HasValue) metrics.Children.Add(Metric("TLD", a.SoundTldDb.Value.ToString("0", CultureInfo.InvariantCulture), "dB", LimitColour("min_tld", a.SoundTldDb, higherIsBetter: true)));
             if (!string.IsNullOrWhiteSpace(a.FireResistance)) metrics.Children.Add(Metric("Fire", ShortFire(a.FireResistance), "", null));
@@ -692,6 +707,7 @@ namespace SpecSynthAI.UI.Workflow
                 {
                     string key = views.First(v => v.Item1 == _clusterView).Item2;
                     ClusterMapData shown = key == "pca" ? map : map.WithView(key);
+                    scatter.ClusterCodeFor = v31 ? id => ClusterCode(map, id, true) : null;
                     scatter.SetData(shown, mine, ResultNames(), _selected?.AssemblyId);
                     method.Text = $"{shown.Points.Count:N0} walls · {map.Clusters.Count} {(v31 ? "groups" : "clusters")} · {(key == "pca" ? map.Method : map.ViewsMethod)}";
                     viewNote.Text = key == "pca" ? "" : $"{_clusterView} pulls similar walls into clear groups, but the distance between two groups means little. Use PCA to judge how far apart walls are.";
@@ -772,6 +788,7 @@ namespace SpecSynthAI.UI.Workflow
                 bool v31 = ShowingV31;
                 source.Text = v31 ? "SIMILAR WALLS · CLUSTERING v3.1" : "SIMILAR WALLS · CLUSTERING (TEAM v3.0)";
                 ClusterPoint me = map.Points.FirstOrDefault(p => p.Id == a.AssemblyId);
+                scatter.ClusterCodeFor = v31 ? id => ClusterCode(map, id, true) : null;
                 scatter.SetData(map, (_response?.Assemblies ?? new()).Select(x => x.AssemblyId), ResultNames(), a.AssemblyId);
                 if (me.Id == null)
                 {
@@ -896,14 +913,17 @@ namespace SpecSynthAI.UI.Workflow
             // value tiles
             var tiles = new UniformGrid2();
             tiles.Add(Tile("TOTAL THICKNESS", a.TotalThicknessMm.HasValue ? a.TotalThicknessMm.Value.ToString("0.#", CultureInfo.InvariantCulture) : "–", "mm", LimitColour("max_thickness_mm", a.TotalThicknessMm), LimitText("max_thickness_mm", a.TotalThicknessMm)));
-            tiles.Add(Tile("U-VALUE", a.UValue.HasValue ? a.UValue.Value.ToString("0.###", CultureInfo.InvariantCulture) : "–", "W/m²K", LimitColour("max_u_value", a.UValue), LimitText("max_u_value", a.UValue) + UType(a.DataStatus)));
+            if (IsProduct(a))   // product search: the value is the product's lowest declared λ, not a wall U-value
+                tiles.Add(Tile("THERMAL CONDUCTIVITY λ", a.UValue.HasValue ? a.UValue.Value.ToString("0.###", CultureInfo.InvariantCulture) : "–", "W/(m·K)", null, "lowest declared λ of the product"));
+            else
+                tiles.Add(Tile("U-VALUE", a.UValue.HasValue ? a.UValue.Value.ToString("0.###", CultureInfo.InvariantCulture) : "–", "W/m²K", LimitColour("max_u_value", a.UValue), LimitText("max_u_value", a.UValue) + UType(a.DataStatus)));
             if (a.SoundTldDb.HasValue) tiles.Add(Tile("SOUND TLD", a.SoundTldDb.Value.ToString("0", CultureInfo.InvariantCulture), "dB", LimitColour("min_tld", a.SoundTldDb, higherIsBetter: true), LimitText("min_tld", a.SoundTldDb, higherIsBetter: true)));
             if (!string.IsNullOrWhiteSpace(a.FireResistance)) tiles.Add(Tile("FIRE", ShortFire(a.FireResistance), "", null, a.DataStatus.Contains("national", StringComparison.OrdinalIgnoreCase) ? "national rating, not EN 13501-2" : a.FireResistance));
             _assemblyBody.Children.Add(tiles.Build());
             _assemblyBody.Children.Add(SimilarWallsCard(a));
 
             // tabs
-            _assemblyBody.Children.Add(Segmented(new[] { "General", "Thermal", "Source", "BIM" }, _assemblyTab, v => { _assemblyTab = v; RenderAssembly(); }, stretch: true));
+            _assemblyBody.Children.Add(Segmented(new[] { "General", "Thermal", "Source", "BIM", "Compare" }, _assemblyTab, v => { _assemblyTab = v; RenderAssembly(); }, stretch: true));
             _assemblyBody.Children.Add(Panel(TabBody(a, d)));
         }
 
@@ -912,8 +932,15 @@ namespace SpecSynthAI.UI.Workflow
             var sp = new StackPanel();
             switch (_assemblyTab)
             {
+                case "Compare":   // SpecSynthWorkflowPane.Compare.cs
+                    sp.Children.Add(CompareBody(a, d));
+                    break;
+
                 case "Thermal":
-                    sp.Children.Add(KeyValue("U-value", a.UValue.HasValue ? $"{a.UValue:0.###} W/m²K" : "not in catalogue"));
+                    if (IsProduct(a))
+                        sp.Children.Add(KeyValue("Thermal conductivity λ", a.UValue.HasValue ? $"{a.UValue:0.###} W/(m·K) (lowest declared)" : "not in catalogue"));
+                    else
+                        sp.Children.Add(KeyValue("U-value", a.UValue.HasValue ? $"{a.UValue:0.###} W/m²K" : "not in catalogue"));
                     sp.Children.Add(KeyValue("How it was found", UTypeLong(a.DataStatus)));
                     if (d != null && d.Layers.Any(l => l.LambdaWmK.HasValue || l.RM2KW.HasValue))
                     {

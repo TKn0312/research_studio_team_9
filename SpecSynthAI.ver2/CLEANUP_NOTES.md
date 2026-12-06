@@ -503,6 +503,15 @@ User: "Yes, make it" (new share package of the final version).
 - Sandbox test (temp folder, not the real Revit folder): install OK, settings OK; -SetupAI 62 s here (uv cache; a teammate downloads 2-4 GB); backend from the package on port 8010: /health OK, cluster-map 4,984 points + umap/tsne, query returned 5; companion on 8611 started. Sandbox removed.
 - Not tested: a real teammate PC (fresh Windows, no uv cache), install via Install.cmd double-click into Revit, the pip (no-uv) path.
 
+## Published to GitHub (2026-12-03 / pushed after the usage break)
+
+User: "this is the final version and i want to push it to github. so my team mate can pull it as main." Rule changed in CLAUDE.md.
+- TKn0312 has read-only access to iaac-maai/research_studio_team_9, so: separate sparse clone (temp folder, core.longpaths) of the fork, branch `ver2-final` from team/main aa7a1b4, commit ba024fa (433 files: SpecSynthAI.ver2/ without bin/obj/caches, data/CTE_Dataset/ 3 CSV + README, one new README section). No team folder changed.
+- Local paths written as %USERPROFILE% (3 text files); scan for user name / email / API keys: 0 hits.
+- Pushed to TKn0312/research_studio_team_9 branch ver2-final; pull request https://github.com/iaac-maai/research_studio_team_9/pull/5 into main (mergeable, no CI). Teammates get it on main after an admin merges it.
+- install.ps1 / make_share_package.ps1 now fall back to ..\SpecSynthAI_Backend (repo layout); install.ps1 fills an EMPTY ResearchProjectRoot. Not yet run from the repo layout.
+- SpecSynthAI.ver1 untouched (still a mirror of GitHub).
+
 ## CTE tables not found on a teammate's PC (2026-12-05)
 
 After PR #5 a teammate saw "CTE dataset not found" on Building code. The tables ARE in the repo (data/CTE_Dataset/data at the repo root), but the add-in only finds them via CteDatasetPath or by walking up from ResearchProjectRoot, and install.ps1 kept an older non-empty ResearchProjectRoot. Fix: install.ps1 now fills a missing/EMPTY CteDatasetPath with <repo root>\data\CTE_Dataset\data (values already set are never changed). No C# change. Tested on 3 sample settings files (missing / empty / set); not run on the teammate's PC or in Revit.

@@ -47,6 +47,8 @@ namespace SpecSynthAI.UI.Workflow
             _req.Save();
             if (_current == Step.Model) RenderModelRequirements();
             if (_current == Step.Optimise) RenderOptimise();
+            if (_current == Step.Project) RenderProject();
+            if (!_classicMode) { RenderOptimise(); RenderProject(); }   // stages share one rules bar
         }
 
         private UIElement RequirementsCard(bool compact)
