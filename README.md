@@ -1,35 +1,30 @@
-# SpecSynth AI
+<h1 align="center">
+  <img src="docs/assets/specsynth_header.svg" alt="SpecSynth.AI: AI-Native Wall Specification &amp; Revit BIM Intelligence" width="100%">
+</h1>
 
-**AI-powered Construction Product Intelligence and Design Verification**
+**Team 9:** Fawad Saleem · Soumyajyoti Datta · Kazuko Nakao<br>
+MaAI01 · IAAC 2026/27<br>
+Operable Futures: AI Systems for AEC · Research Studio: Smart Construction
+
+<h2 align="center">AI-powered Construction Product Intelligence and Design Verification</h2>
 
 From manufacturer product information to evidence-based building design decisions.
 
-SpecSynth AI is being developed as part of the IAAC Master's programme, Research Studio — Smart Construction, exploring the application of AI, BIM and computational methods to improve decision-making in the Architecture, Engineering and Construction industry. The
-current prototype connects Revit wall-layer information to a local JSON
-product catalogue, applies an explicit material-to-product mapping,
-checks a product property against a configured threshold, and exports a
-thermal schedule to Excel.
+SpecSynth AI is being developed as part of the IAAC Master's programme, Research Studio: Smart Construction, exploring the application of AI, BIM and computational methods to improve decision-making in the Architecture, Engineering and Construction industry. The current add-in (SpecSynthAI.ver2, Revit 2027) reads a project's walls, checks them against project requirements or the Spanish building code (CTE), helps to find and compare products with an AI Assistant, and lets the designer optimise a failing wall and apply the result in Revit.
 
-> **Prototype status:** This is a research/demo prototype, not a
-> certified compliance tool. The current workflow uses hardcoded
-> mappings and deterministic rules; AI-assisted product matching is
-> planned, not implemented.
-
-Operable Futures: AI Systems for AEC · Research Studio: Smart Construction · MaAI01 · IAAC 2026/27 · **Team 9**
+> **Prototype status:** This is a research prototype, not a certified
+> compliance tool. Checks are written rules and plain physics and say only
+> PASS, FAIL or CANNOT VERIFY. AI is used to find, read and compare product
+> data, never to decide compliance. Review product data and its sources
+> before using them for real project decisions.
 
 **Stop non-compliant products reaching the spec.** SpecSynth AI extracts manufacturer data into material schedules, validates it against project requirements and links every value to its evidence.
 
-## Team
+<p align="center">
+  <img src="docs/assets/companion_tour.gif" alt="Tour of the SpecSynth.AI Companion website: Home, Overview, Cluster Map, GA / Pareto optimisation, Database explorer, Embodied carbon" width="100%">
+</p>
 
-- Fawad Saleem
-- Soumyajyoti Datta
-- Kazuko Nakao
-
-## AEC stage
-
-**Procurement & Off-Site Manufacturing** (materials, suppliers, prefabrication, logistics)
-
-## Problem brief
+## Problem
 
 Construction product information is fragmented across manufacturer catalogues, technical datasheets and BIM models. Architects must manually interpret product specifications, connect them to building elements, verify project requirements and evaluate their impact on building performance.
 
@@ -38,249 +33,224 @@ BIM models are geometrically precise but are often populated with unverified, di
 - **User:** architects, specifiers and BIM coordinators checking product data before tender.
 - **Moment in the project:** product selection and approval, before the specification is issued.
 
-## Data brief
+## How SpecSynth.AI assists
 
-| Source | Format | What it gives us | Gaps / limits |
-|---|---|---|---|
-| Manufacturer data sheets | PDF | Thermal conductivity (λ), fire rating, thickness | Layout varies by manufacturer; values may be missing or ambiguous |
-| Product catalogue | JSON (`products.json`) | Structured product records with source URL and verification status | Currently small and hand-entered |
-| BIM model | Revit | Wall types, compound-structure layers, materials, thicknesses | Materials often generic |
-| Project requirements | Hardcoded threshold (0.022 W/(m·K)) | Target limit for the thermal check | Not yet configurable; TODO: name the code or project source |
+A designer has a Revit model and a wall in it that does not meet the building requirements. Fixing it should be simple. In practice the answer is scattered across product catalogues (PDFs), web searches over many sources, manual checks in Excel and the regulations themselves. Which products can I use? Is this wall compliant? Can I update it in Revit? Each existing tool solves one part, and none covers the whole way from product to BIM:
 
+| Tool | What it solves | What it leaves open |
+|---|---|---|
+| BIM (Revit) | design, modelling, coordination | no product intelligence or performance check |
+| Product databases (NBS, manufacturer sites) | product data, datasheets, EPDs | not linked to the model |
+| Analysis tools (energy, carbon, Python) | thermal and carbon evaluation | outside BIM, manual data transfer |
+| Regulations (CTE, national codes) | compliance limits (U-value, fire) | not connected to products or the model |
 
-## What it does
+The result is a fragmented workflow: slow, repetitive, and exposed to missing or outdated data.
 
--   **Inspect Element** --- select a wall in Revit and inspect its
-    insulation layer, mapped product information, and thermal-check
-    result.
--   **Export Thermal Schedule** --- export insulation-layer information
-    from wall types used by placed wall instances into an Excel
-    workbook.
--   **Product catalogue** --- read product records from `products.json`.
--   **Rule-based thermal check** --- compare a mapped product's thermal
-    conductivity with a configured maximum of `0.022 W/(m·K)`.
--   **Three demo outcomes** --- `PASS`, `FAIL`, and `CANNOT VERIFY`.
+**SpecSynth AI** is the connecting layer. It sits inside Revit and links requirements, product catalogues, AI analysis and external information in one workflow:
 
-## Demo outcomes
+1. **Analyse.** Read the model, check it against the requirements (project or CTE) and detect which walls fail.
+2. **Discover.** Find and filter relevant products from the catalogues and the web. Ask in plain language, for example "find insulation products that meet the required U-value". Every product comes with verified specifications and evidence.
+3. **Evaluate.** Calculate U-value, carbon and cost layer by layer, and cluster and compare alternatives (ML: PCA / UMAP / t-SNE).
+4. **Optimise.** Run NSGA-II and explore the trade-offs between U-value, embodied carbon and cost. Move a slider, such as insulation thickness, and watch the U-value and the PASS / FAIL result change live.
 
-  ---------------------------------------------------------------------------------------------------------
-  Scenario      Revit material           Catalogue product                   Conductivity Result
-  ------------- ------------------------ ------------------------------ ----------------- -----------------
-  Within        `SSAI_PIR_Insulation`    `MAGON_MASTER_BASIC_PIR_100`     `0.020 W/(m·K)` `PASS`
-  configured                             (Magon MASTER-BASIC)                             
-  threshold                                                                               
+The outcome is a wall that goes **from FAIL to PASS**: a compliant, optimised, evidence-backed assembly, ready to become a new wall type in Revit.
+### The app inside Revit
 
-  Above         `SSAI_Demo_Insulation`   `DEMO_INSULATION_BOARD_100`      `0.028 W/(m·K)` `FAIL`
-  configured                             (illustrative demo product)                      
-  threshold                                                                               
+The **AI Spec Assistant** is a dockable pane in Revit, in three steps: **1 · Project**, **2 · Fix a wall**, **3 · Results**.
 
-  No product    `Rigid insulation`       No match                                 Unknown `CANNOT VERIFY`
-  mapping                                                                                 
-  ---------------------------------------------------------------------------------------------------------
+**1 · Project.** Pick the rules to check against (project requirements or the building code) and read the model. The pane shows the number of walls, the wall area, the area-weighted mean U-value and how many layers have a conductivity (λ). A bar shows PASS / FAIL / CANNOT VERIFY by area. Below it, each wall type is listed with the reason it fails and two actions: **Fix this wall** and **Show in model**, which colours the walls in the view. Embodied carbon (EPD A1-A3) is reported only when a layer uses an imported material; otherwise it says CANNOT VERIFY.
 
-**Demo-data note:** `DEMO_INSULATION_BOARD_100` uses illustrative values
-created for demonstration only. It is not a verified manufacturer
-product or real manufacturer specification. Do not present its values as
-factual product data.
+**2 · Fix a wall.** Choose a failing wall type from step 1, or click **Pick a wall in Revit** and select one in the view. From here the Assistant discovers products, evaluates the assembly and optimises it. The advanced view keeps the classic 6-step flow (ask a question, cluster map, PDF cut sheet, model check), run history and run comparison.
 
-## Current workflow
+**3 · Results.** See where the project stands now: the share of wall area that passes the U-value rule and the area-weighted mean U-value. After you swap walls to the new types in Revit, press **Read the project again** to see the change. The pane also lists the new wall types created in this session (the predicted U-value is SpecSynth's calculation; the project check then reads the new type from Revit) and the embodied carbon (EPD A1-A3). Export the thermal schedule or project walls from the ribbon, or open the Companion website, or show it inside Revit.
 
-``` text
-Revit wall and compound-structure layers
-                 |
-                 v
-       Read material and thickness
-                 |
-                 v
-      Explicit material-name mapping
-                 |
-                 v
-       Local products.json catalogue
-                 |
-                 v
- Compare conductivity to configured limit
-                 |
-                 v
-          PASS / FAIL / CANNOT VERIFY
-                 |
-                 v
-          Export thermal schedule to Excel
+The **Companion website** (shown above) lets the team explore the products, cluster maps and detailed results outside Revit.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="top"><img src="docs/assets/assistant_project.png" alt="Assistant step 1, Project: wall statistics, U-value check by area, failing wall types" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_fix_a_wall.png" alt="Assistant step 2, Fix a wall: pick a wall in Revit or choose a failing wall type" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_results.png" alt="Assistant step 3, Results: project now, new wall types, export, Companion" width="200"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>1 · Project</sub></td>
+    <td align="center"><sub>2 · Fix a wall</sub></td>
+    <td align="center"><sub>3 · Results</sub></td>
+  </tr>
+</table>
+
+### Ribbon tools
+
+Tab **SpecSynth AI.ver2** in Revit:
+
+| Panel | Buttons |
+|---|---|
+| Check | Inspect Element · Wall Performance · Compliance Mode · Performance Dashboard |
+| Project | Project Requirements · Material Importer |
+| Export | Thermal Schedule · Project Walls |
+| AI | AI Spec Assistant · Companion (website or inside Revit) |
+
+## How SpecSynth.AI works
+
+```mermaid
+flowchart LR
+    SRC["Product catalogues<br/>specs, EPDs, datasheets"]
+    WEB["External web<br/>manufacturer information"]
+    REQ["Requirements<br/>project rules or CTE"]
+
+    A["Designer<br/>BIM model in Revit"]
+    B["1 Analyse<br/>read walls,<br/>check requirements"]
+    C["2 Discover<br/>AI Assistant finds<br/>and filters products"]
+    D["3 Evaluate<br/>U-value, carbon, cost,<br/>cluster and compare"]
+    E["4 Optimise<br/>NSGA-II trade-offs:<br/>U / carbon / cost"]
+    F["Designer<br/>picks the best option"]
+    G["Revit<br/>new wall type applied"]
+    R["PASS / FAIL /<br/>CANNOT VERIFY<br/>with evidence link"]
+
+    A --> B --> C --> D --> E --> F --> G
+    REQ --> B
+    SRC --> C
+    WEB --> C
+    B --> R
+    E --> R
+    G -. "Read the project again" .-> B
+
+    classDef people fill:#ffffff,stroke:#333,color:#111;
+    classDef rules fill:#d9d9d9,stroke:#555,color:#111;
+    classDef model fill:#111111,stroke:#111,color:#ffffff;
+    class A,F,G people;
+    class SRC,WEB,REQ,B,D,E,R rules;
+    class C model;
 ```
+
+White: people and Revit. Grey: data, written rules and plain calculation. Black: learned models (the AI Assistant; clustering is shown in the Companion).
+
+- **Data comes in from three places.** Product catalogues (specifications, EPDs, verified data), the external web (manufacturer information and product leads), and the requirements (project rules or the building code).
+- **The designer stays in control.** SpecSynth reads the Revit model, proposes and ranks options, and the designer picks one. The pick goes back into Revit as a new wall type.
+- **Rules decide, models suggest.** The requirement check and the U-value are written rules and plain physics. Every value carries its source; if one is missing, the answer is CANNOT VERIFY.
+- **A loop, not a one-off.** After the walls are swapped in Revit, the project is read again and the result is checked against the same requirements.
+
+## Where AI is used
+
+AI helps to find, read and compare product data. It never decides compliance: every check against the requirements is a written rule or plain physics, so the same wall always gets the same answer, and every answer names its rule and its source. Where a value is missing the answer is CANNOT VERIFY.
+
+| Job | Done by | Compared with | Result so far |
+|---|---|---|---|
+| Understand the request ("find insulation that meets the requirement") | Gemini language model in the 3-stage AI Spec Assistant, over the v3 catalogue query | Fixed filters and manual search | Tested in Revit 2027, Assistant steps 1-5. No accuracy benchmark yet |
+| Read manufacturer PDF datasheets | Gemini extraction into an isolated staging store | Copying values by hand | Extracted values wait in staging and are not added to the catalogue until checked |
+| Find matching products in the data | Gemini embeddings and cosine search (vector store) | Keyword search | Used by the Assistant. No benchmark yet |
+| Find products on the web | Gemini with web search, using the user's own `GEMINI_API_KEY` | Searching manufacturer sites by hand | Gives product leads only, not verified data |
+| Group similar walls | K-Means (k = 3) on 6 wall features, scaled with RobustScaler; UMAP, t-SNE and PCA for the maps | Real manufacturer walls kept as an unclustered reference library (R0-R2) | Silhouette 0.423 for the computed walls, still PRELIMINARY. Products: k = 7, silhouette 0.613 on train and 0.414 on test products |
+| Trade off U-value, carbon and cost | NSGA-II (evolutionary optimiser, not a learned model) | Trying options one by one | Tested in Revit 2027: optimise and Pareto chart |
+| U-value of a wall | Layer-by-layer calculation (Rsi / Rse), no AI | Hand calculation | Tested in Revit 2027 |
+| PASS / FAIL against requirements | Written rules (project requirements, CTE DB-HE), no AI | Reading the code by hand | Tested in Revit 2027. Interior-wall CTE limit not tested yet |
+| Embodied carbon | EPD values (A1-A3) looked up per material, no AI | Looking up EPDs by hand | CANNOT VERIFY until a material with an EPD is imported |
+
+Cluster maps show similarity for display only: map distances are not physical. These are results on our own catalogue and test model, not a benchmark against other tools. Details: `SpecSynthAI.ver2/CLEANUP_NOTES.md`.
 
 ## Technology stack
 
--   **C# / .NET** --- Revit add-in implementation
--   **Autodesk Revit API** --- read wall types, compound structures,
-    layers, and materials
--   **JSON / System.Text.Json** --- local product catalogue
--   **ClosedXML** --- Excel workbook generation
--   **WPF imaging** --- Revit ribbon button icons
-
-## Repository structure
-
-One git repository, one root. There is no repository inside it, and no submodules.
-
-What each folder holds today:
-
-``` text
-research_studio_team_9/
-├── README.md  AGENTS.md          # this file; rules for AI agents (read before working)
-├── SpecSynthAI.slnx              # Visual Studio solution: team add-in + thermal engine + tests
-├── SpecSynthAI/                  # Team Revit 2027 add-in (tab "SpecSynth AI")
-├── SpecSynthAI.ver2/             # ver2 Revit 2027 add-in (tab "SpecSynth AI.ver2"), own install.ps1
-├── SpecSynthAI_Backend/          # Python AI backend (RAG API, clustering, Streamlit companion)
-├── 06_AI_Performance_Engine/     # Thermal engine + UI used by the team add-in (ProjectReference)
-├── 01_Thermal_Engine/ ThermalEngine.UI/ SpecSynthPerformance/   # older copies of the thermal engine
-├── 02_ML_Engine/                 # ML notebooks and package (copy also in 06_…/02_ML_Engine)
-├── 03_Product_Document_Extraction/  # PDF → evidence extraction experiments
-├── 04_Product_Dataset/           # Product, EPD and master databases + pipeline (see DATA_GOVERNANCE.md)
-├── 05_Research_Experiments/      # Optimisation / ML experiments
-├── 07_Development_Tests/         # C# validation test projects
-├── 01_Revit/                     # Revit test models
-├── 02_RevitPlugin/               # Dated backup copies of the add-in (history is also in git)
-├── data/                         # Shared datasets: CTE_Dataset/, Yoshino/
-├── plugins/_template/            # Copy this to add a new plugin (see docs/PLUGIN_INTEGRATION.md)
-├── spec/constitution/            # Mission, roadmap, tech stack (team approval needed to edit)
-├── src/  tests/                  # Original Spec-Driven Development prototype layout
-├── tools/validate_repo.ps1       # Read-only PASS / WARNING / FAIL check, run before every PR
-└── docs/
-    ├── GIT_WORKFLOW.md           # Clone, branch, commit, PR, update, recovery (PowerShell)
-    ├── PLUGIN_INTEGRATION.md     # How to add a Revit / Grasshopper / Python plugin
-    ├── DATASETS.md               # Which data is in git, LFS or downloaded; dataset list
-    ├── BLOG_POST/  PITCH_DECK/  DEMO_OUTPUTS/
-```
-
-**New plugins** go in `plugins/revit/`, `plugins/grasshopper/` or `plugins/python/`, each in its own folder made from `plugins/_template/`.
-
-**Planned clean-up** (only with the team's agreement, one component per pull request): one copy of the thermal engine and ML engine, existing add-ins moved under `plugins/`, backup folders replaced by git tags, and Revit models in Git LFS. The install scripts use today's paths, so nothing is moved until each one is updated and tested.
-
-## SpecSynthAI.ver2 (final add-in, Revit 2027)
-
-`SpecSynthAI.ver2/` is the final, cleaned version of the add-in, with its own ribbon tab **"SpecSynth AI.ver2"**.
-It installs next to the team add-in above (own DLL name, tab and pane IDs), so both can be used.
-It adds the step-by-step AI Spec Assistant (Ask → Results → Assembly → Model → Optimise), requirements from the
-question, the project or the Spanish building code (CTE DB-HE, tables in `data/CTE_Dataset/`), the cluster map
-(PCA / UMAP / t-SNE) and a **Companion** button that opens the team's Streamlit companion app
-(`SpecSynthAI_Backend/companion_app.py`, unchanged). It reuses this repo's `SpecSynthAI_Backend/`.
-
-- Build + install (needs the .NET 10 SDK, Revit closed): `powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\install.ps1`
-- Teammate zip (no SDK needed): `powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\make_share_package.ps1`
-- Details, folder structure and test status: [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md); change log: `SpecSynthAI.ver2/CLEANUP_NOTES.md`.
-
-## Requirements
-
--   Autodesk Revit 2027
--   Visual Studio with a compatible .NET SDK and Windows desktop/WPF
-    targeting support
--   Revit 2027 API assemblies (`RevitAPI.dll` and `RevitAPIUI.dll`)
--   NuGet package: ClosedXML
--   A Revit model containing wall types and compound-structure layers
-    for testing
-
-The current project targets `net10.0-windows` with WPF enabled. Confirm
-framework and API compatibility in the development environment before
-building or deploying elsewhere.
+| Layer | Technology |
+|---|---|
+| Revit add-in | C# on .NET 10, Autodesk Revit 2027 API (wall types, compound-structure layers, materials), WPF panes and ribbon |
+| Backend | Python 3.12: the AI API and the Streamlit Companion website |
+| AI | Gemini (Assistant, datasheet extraction, embeddings, web search); K-Means with UMAP, t-SNE and PCA for clustering; NSGA-II for optimisation |
+| Data | JSON catalogue, a vector store for embeddings, EPD carbon values and the CTE DB-HE tables |
+| Thermal check | Layer-by-layer U-value engine (Rsi / Rse) in C#, written compliance rules |
+| Exports | Thermal schedule and project walls to Excel (ClosedXML) |
 
 ## Setup and run
 
 1.  Clone this repository and check it (details: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)):
     `git clone https://github.com/iaac-maai/research_studio_team_9.git`, then
     `.\tools\validate_repo.ps1` inside the folder.
-2.  Open `SpecSynthAI.slnx` (team add-in: `SpecSynthAI/SpecSynthAI.csproj`),
-    or build from PowerShell: `dotnet build .\SpecSynthAI\SpecSynthAI.csproj -c Release`
-    (the two `07_Development_Tests` projects in the solution don't build yet:
-    the code they reference is not on GitHub).
-3.  Confirm the project references the Revit 2027 API assemblies
-    installed on your machine.
-4.  Restore NuGet packages and build the project.
-5.  Ensure `products.json`, `InspectElement.png`, and
-    `ExportThermalSchedule.png` are copied to the same output directory
-    as `SpecSynthAI.dll`.
-6.  Configure the Revit add-in manifest to point to the built
-    `SpecSynthAI.dll` and the correct application entry point,
-    `SpecSynthAI.App`.
-7.  Start or restart Revit 2027 and open a test model.
-8.  Use **SpecSynth AI → Inspection → Inspect Element** to inspect a
-    wall.
-9.  Use **SpecSynth AI → Inspection → Export Thermal Schedule** to
-    create an Excel workbook.
+2.  Close Revit, then build and install the ver2 add-in (needs the .NET 10 SDK):
 
-Paths to Revit API assemblies and the add-in manifest are
-machine-specific and may need to be updated.
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\install.ps1
+    ```
 
-## Product catalogue
+    It installs to `%APPDATA%\Autodesk\Revit\Addins7\SpecSynthAI_ver2\` and deploys the AI backend there.
+3.  Set your own `GEMINI_API_KEY` as a user environment variable, never committed (needed only for web product search).
+    You also need Revit 2027, Python 3.12 (or `uv`) and a test model with wall types and compound-structure layers.
+4.  Open Revit 2027 and a test model, then use the tab **SpecSynth AI.ver2**. Click **Start AI Backend** in the
+    Assistant pane (http://127.0.0.1:8000). **AI → Companion** opens the website (http://127.0.0.1:8501).
+5.  After every `git pull`, close Revit and run `install.ps1` again.
 
-The catalogue is stored in `products.json`. Each product record
-currently supports fields such as:
+No .NET 10 SDK? Build a teammate zip with `powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\make_share_package.ps1`.
+If Revit reports "no /api/web-product-search route", an old backend is still running on port 8000: stop that process,
+then click **Start AI Backend** again. More: [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md).
 
--   `product_id`
--   `manufacturer`
--   `product_name`
--   `category`
--   `thickness_mm`
--   `thermal_conductivity_W_mK`
--   `compressive_strength_kPa`
--   `compressive_strength_tolerance_kPa`
--   `reaction_to_fire`
--   `source_url`
--   `verification_status`
+The team add-in (`SpecSynthAI/`) builds from `SpecSynthAI.slnx`. The two `07_Development_Tests` projects in it don't
+build yet (the code they reference is not on GitHub), and the Revit API paths are machine-specific.
 
-Example catalogue records include a Magon product and an explicitly
-labelled illustrative demo product. Review all catalogue data and source
-documentation before using it for real project decisions.
+## Repository
 
+One git repository, one root: no repository inside it, and no submodules.
+
+| Folder | What is in it |
+|---|---|
+| [`SpecSynthAI.ver2/`](SpecSynthAI.ver2/) | the final Revit 2027 add-in (tab "SpecSynth AI.ver2"): the 3-stage AI Spec Assistant, Compare, Explore, cluster map, web product search, EPD carbon and the Climate card; own `install.ps1` |
+| [`SpecSynthAI/`](SpecSynthAI/) | the team Revit 2027 add-in (tab "SpecSynth AI") |
+| [`SpecSynthAI_Backend/`](SpecSynthAI_Backend/) | the Python AI backend: RAG API, v3 catalogue query, clustering and the Streamlit Companion website |
+| [`06_AI_Performance_Engine/`](06_AI_Performance_Engine/) | the thermal engine and its UI used by the team add-in |
+| `01_Thermal_Engine/`, `ThermalEngine.UI/`, `SpecSynthPerformance/` | older copies of the thermal engine (ignore) |
+| [`02_ML_Engine/`](02_ML_Engine/) | ML notebooks and package for clustering and classification |
+| [`03_Product_Document_Extraction/`](03_Product_Document_Extraction/) | PDF to evidence extraction experiments |
+| [`04_Product_Dataset/`](04_Product_Dataset/) | product, EPD and master databases and their pipeline (see `DATA_GOVERNANCE.md`) |
+| [`05_Research_Experiments/`](05_Research_Experiments/) | optimisation and ML experiments |
+| [`07_Development_Tests/`](07_Development_Tests/) | the C# validation test projects |
+| `01_Revit/`, `02_RevitPlugin/` | Revit test models and dated add-in backups (ignore the backups) |
+| [`data/`](data/) | shared datasets: `CTE_Dataset/` (Spanish building code) and `Yoshino/` |
+| [`plugins/_template/`](plugins/_template/) | copy this to add a new plugin (see `docs/PLUGIN_INTEGRATION.md`) |
+| [`spec/`](spec/) | the constitution: mission, roadmap, tech stack (team approval needed to edit) |
+| [`src/`](src/), [`tests/`](tests/) | the original spec-driven prototype layout |
+| [`tools/`](tools/) | `validate_repo.ps1`, a read-only PASS / WARNING / FAIL check to run before every PR |
+| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR), `PLUGIN_INTEGRATION.md`, `DATASETS.md`, blog post, pitch deck, demo outputs |
+
+`AGENTS.md` is the system constitution: how anyone, a person or a coding agent, works in this repository. `SpecSynthAI.slnx` is the Visual Studio solution (team add-in, thermal engine and tests).
+## Data
+
+| Source | Format | What it gives us | Gaps / limits |
+|---|---|---|---|
+| Manufacturer data sheets | PDF | Thermal conductivity (λ), fire rating, thickness | Layout varies; values may be missing |
+| Master product catalogue (v3.1) | JSON / database in `04_Product_Dataset/` | 4,984 wall assemblies, 293 products, 105 manufacturers; each record with source URL and verification status | Some walls have no U-value |
+| EPD carbon data | EPD A1-A3 values | Embodied carbon per material | Only for imported materials |
+| Building code (CTE DB-HE) | Tables in `data/CTE_Dataset/` | U-limits and climate zones for "Requirements from: Building code" | Spanish code only |
+| BIM model | Revit | Wall types, compound-structure layers, materials, thicknesses | Materials often generic |
+| Project requirements | Entered in the Assistant (project rules) | Target limits for the check | Set per project |
+| Web search | Gemini search with the user's own `GEMINI_API_KEY` | Product leads from manufacturer sites | Leads only, not verified |
 ## Important limitations
 
--   Material-to-product mappings are hardcoded in the current C#
-    commands; arbitrary materials are not matched automatically.
--   The maximum conductivity threshold (`0.022 W/(m·K)`) is hardcoded in
-    the current command.
--   The current checker evaluates catalogue conductivity only. It does
-    not verify installed product identity, independently validate
-    manufacturer documentation, assess the full wall assembly, or
-    establish regulatory compliance.
--   `CANNOT VERIFY` means the current system lacks a usable product
-    mapping/value. It does not mean the material is non-compliant.
--   `PASS` means the stored conductivity value is at or below the
-    configured threshold; it is not a certification.
--   The thermal exporter focuses on compound-structure layers classified
-    as `Insulation`. Curtain-wall panels and other construction systems
-    may require separate handling.
+-   `PASS` means the checked value meets the chosen requirement; it is not a certification.
+-   `CANNOT VERIFY` means a usable value or source is missing (for example no U-value, or no EPD for a material). It does
+    not mean the wall is non-compliant.
+-   Values from web search are product leads and need their datasheet. Extracted datasheet values stay in staging
+    until checked.
+-   The cluster map is for display only: map distances are not physical, and computed-wall clusters (W0-W2) are
+    PRELIMINARY. 56 walls without a U-value have no position.
+-   Embodied carbon (EPD A1-A3) appears only for materials imported with the Material Importer.
+-   Not tested yet: the interior-wall CTE limit in Revit (the test model has no interior walls). The AI parts have no
+    accuracy benchmark yet.
+-   SpecSynth does not draw or change model geometry. Wall types it creates are applied by the designer in Revit.
 -   Excel-to-Revit updates are not implemented.
--   AI-assisted product matching and automated document verification are
-    future work.
 
 ## Roadmap
 
-1.  Replace hardcoded material-to-product mappings with data-driven
-    configuration.
-2.  Make project requirements configurable.
-3.  Improve source traceability and evidence tracking for product
-    properties.
-4.  Distinguish missing catalogue values from actual zero values.
-5.  Explore AI-assisted product candidate matching while keeping
-    compliance rules explainable.
-6.  Design a controlled Excel-to-Revit update workflow with validation,
-    preview, and user approval.
-7.  Expand support for curtain-wall panels and other construction
-    systems.
+1.  Test the interior-wall CTE limit and more building types in Revit.
+2.  Benchmark the AI steps (request understanding, datasheet extraction, product retrieval) against hand-made answers.
+3.  Calibrate and validate the wall clusters, then drop the PRELIMINARY label.
+4.  Grow the verified product and EPD data, with source and verification status for every value.
+5.  Design a controlled Excel-to-Revit update workflow with validation, preview and user approval.
+6.  Expand support for curtain-wall panels and other construction systems.
 
-## Contributing, updating and getting help
+## Contributing
 
--   **Workflow:** never push to `main`. Make a feature branch, run
-    `.\tools\validate_repo.ps1`, push (to your fork if you have
-    read-only access) and open a pull request. Full commands and a
-    recovery guide: [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md).
--   **Update your copy:** `git switch main`, `git fetch team`,
-    `git pull --ff-only team main`.
--   **New plugin:** [`docs/PLUGIN_INTEGRATION.md`](docs/PLUGIN_INTEGRATION.md)
-    and `plugins/_template/`.
--   **Data and large files:** [`docs/DATASETS.md`](docs/DATASETS.md).
-    Never commit API keys, `.env` files or personal paths
-    (`C:\Users\<name>\…`); use `%USERPROFILE%` or a setting.
--   **AI agents:** follow [`AGENTS.md`](AGENTS.md).
--   **Problems:** open a GitHub issue in this repository, or ask in the
-    team chat, with the output of `.\tools\validate_repo.ps1`.
+-   **Workflow:** never push to `main`. Use a branch, run `.\tools\validate_repo.ps1` and open a pull request
+    ([`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)).
+-   **Never commit** API keys, `.env` files or personal paths (`C:\Users\<name>\…`); use `%USERPROFILE%` or a setting.
+-   **More:** [`AGENTS.md`](AGENTS.md), [`docs/PLUGIN_INTEGRATION.md`](docs/PLUGIN_INTEGRATION.md), [`docs/DATASETS.md`](docs/DATASETS.md).
+-   **Problems:** open a GitHub issue with the output of `.\tools\validate_repo.ps1`.
 
 ## Safety and intended use
 
