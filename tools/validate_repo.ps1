@@ -107,7 +107,7 @@ $brokenLinks = @($gitlinks | Where-Object { $modules -notcontains $_ })
 if ($brokenLinks.Count -gt 0) {
     Add-Result 'FAIL' 'Submodule links' 'Folders stored as links to another repo without .gitmodules: they are EMPTY after a clone. Fix: docs/GIT_WORKFLOW.md R8.' $brokenLinks
 } elseif ($gitlinks.Count -gt 0) {
-    Add-Result 'WARNING' 'Submodule links' 'Submodules are in use. Make sure the team agreed (docs/PLUGIN_INTEGRATION.md).' $gitlinks
+    Add-Result 'WARNING' 'Submodule links' 'Submodules are in use. Make sure the team agreed.' $gitlinks
 } else {
     Add-Result 'PASS' 'Submodule links' 'none'
 }
@@ -143,12 +143,10 @@ if ($unreadable.Count -gt 0) {
 
 # ---------------------------------------------------------------- 5. required folders and files
 $required = @(
-    'README.md', 'AGENTS.md', '.gitignore', 'SpecSynthAI.slnx',
-    'docs/GIT_WORKFLOW.md', 'docs/PLUGIN_INTEGRATION.md', 'docs/DATASETS.md',
-    'plugins/_template/README.md', 'plugins/_template/plugin.json',
-    'SpecSynthAI/SpecSynthAI.csproj',
-    'SpecSynthAI.ver2/SpecSynthAI/SpecSynthAI.csproj', 'SpecSynthAI.ver2/install.ps1',
-    'SpecSynthAI_Backend', '06_AI_Performance_Engine/01_Thermal_Engine/ThermalEngine.csproj',
+    'README.md', '.gitignore', 'docs/GIT_WORKFLOW.md',
+    'SpecSynthAI.ver2/SpecSynthAI.slnx', 'SpecSynthAI.ver2/SpecSynthAI/SpecSynthAI.csproj', 'SpecSynthAI.ver2/install.ps1',
+    'SpecSynthAI.ver2/01_Thermal_Engine/ThermalEngine.csproj', 'SpecSynthAI.ver2/ThermalEngine.UI/ThermalEngine.UI.csproj',
+    'SpecSynthAI_Backend',
     'data/CTE_Dataset', 'data/Yoshino'
 )
 $missing = @($required | Where-Object { -not (Test-Path (Join-Path $expectedRoot $_)) })
@@ -188,10 +186,10 @@ foreach ($f in $files) {
 $tooBig = @($big | Where-Object { $_.MB -ge $FailMB })
 $warnBig = @($big | Where-Object { $_.MB -lt $FailMB })
 if ($tooBig.Count -gt 0) {
-    Add-Result 'FAIL' 'Large files' ("{0} file(s) over {1} MB: GitHub will refuse the push. See docs/DATASETS.md." -f $tooBig.Count, $FailMB) ($tooBig | ForEach-Object { '{0} MB  {1}' -f $_.MB, $_.Path })
+    Add-Result 'FAIL' 'Large files' ("{0} file(s) over {1} MB: GitHub will refuse the push." -f $tooBig.Count, $FailMB) ($tooBig | ForEach-Object { '{0} MB  {1}' -f $_.MB, $_.Path })
 }
 if ($warnBig.Count -gt 0) {
-    Add-Result 'WARNING' 'Large files' ("{0} file(s) over {1} MB. Consider Git LFS (docs/DATASETS.md)." -f $warnBig.Count, $WarnMB) ($warnBig | ForEach-Object { '{0} MB  {1}' -f $_.MB, $_.Path })
+    Add-Result 'WARNING' 'Large files' ("{0} file(s) over {1} MB. Consider Git LFS." -f $warnBig.Count, $WarnMB) ($warnBig | ForEach-Object { '{0} MB  {1}' -f $_.MB, $_.Path })
 }
 if ($big.Count -eq 0) { Add-Result 'PASS' 'Large files' ("none over {0} MB ({1} files checked)" -f $WarnMB, $files.Count) }
 
@@ -263,7 +261,7 @@ foreach ($c in $components) {
     }
 }
 if ($pluginProblems.Count -gt 0) {
-    Add-Result 'FAIL' 'Plugin docs' 'Plugins under plugins/ must have README.md, plugin.json and a dependency file (docs/PLUGIN_INTEGRATION.md).' $pluginProblems.ToArray()
+    Add-Result 'FAIL' 'Plugin docs' 'Plugins under plugins/ must have README.md, plugin.json and a dependency file.' $pluginProblems.ToArray()
 } else {
     Add-Result 'PASS' 'Plugin docs' ("{0} plugin(s) under plugins/ complete" -f $pluginCount)
 }

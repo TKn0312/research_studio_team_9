@@ -1,8 +1,0 @@
-﻿epd_product_id,normalisation_method,rule_expression_or_constraint,source_location,approval_status,approved_for_release
-KNAUF_MINERAL_PLUS_ADP030,LINEAR_THICKNESS,target_thickness_mm / 100,Extracted EPD text page 9; target thickness / 100 mm stated. Awaiting PDF visual sign-off.,PRELIMINARY_TEXT_RULE_CONSISTENT,False
-KNAUF_OFFSITE_ROLL35,LINEAR_THICKNESS,target_thickness_mm / 120,Extracted EPD text page 9; target thickness / 120 mm stated. Awaiting PDF visual sign-off.,PRELIMINARY_TEXT_RULE_CONSISTENT,False
-KNAUF_BOARD_G45,THICKNESS_CONVERSION_TABLE,DO NOT APPLY. EPD text states reference 36 mm; table factors 40 mm=0.90 and 44 mm=1.00 conflict with prose target/36 mm.,Extracted EPD text page 9; visual confirmation required.,BLOCKED_SOURCE_CONFLICT,False
-KNAUF_BASIC,NONE_CONFIRMED,No scaling rule established in the extracted source; retain original declared reference only.,Not established,NOT_APPLICABLE,NOT_APPLICABLE
-KNAUF_TPKD432,NONE_CONFIRMED,No scaling rule established in the extracted source; retain original declared reference only.,Not established,NOT_APPLICABLE,NOT_APPLICABLE
-ROCKWOOL_CORE_SOLUTIONS,PRODUCT_SPECIFIC_FACTORS,DO NOT APPLY generic scaling. Product-specific factors only; reference thickness conflict between pp.4/8 (34 mm) and p.16 (39 mm).,"Extracted EPD text pages 4, 8, 16.",BLOCKED_REFERENCE_THICKNESS_CONFLICT,False
-ROCKWOOL_FIXROCK035,PRODUCT_SPECIFIC_FACTORS,No generic scaling rule; only product-specific factors may be used for other EPD products.,PDF page 15,NOT_APPLICABLE,NOT_APPLICABLE

@@ -28,7 +28,7 @@ git config --global user.name "Your Name"
 git config --global user.email "you@students.iaac.net"
 ```
 
-`core.longpaths` stops "Filename too long" errors in our deep dataset folders. `git lfs install` prepares Git LFS (large file storage). We use it for new large files only, see `docs/DATASETS.md`.
+`core.longpaths` stops "Filename too long" errors in our deep dataset folders. `git lfs install` prepares Git LFS (large file storage). We use it for new large files only.
 
 ### Clone
 
@@ -70,7 +70,7 @@ git branch --show-current
 
 ### Install what a plugin needs
 
-Each plugin has its own `README.md` with setup steps (see `docs/PLUGIN_INTEGRATION.md`). Example, the ver2 Revit add-in: `.\SpecSynthAI.ver2\install.ps1` (close Revit first).
+Each plugin has its own `README.md` with setup steps. Example, the ver2 Revit add-in: `.\SpecSynthAI.ver2\install.ps1` (close Revit first).
 
 ---
 
@@ -92,7 +92,7 @@ git switch -c feature/short-description
 
 ## 3. Adding a plugin or a big folder
 
-Follow `docs/PLUGIN_INTEGRATION.md`. The git-specific steps are:
+Give the new folder its own `README.md` and dependency file. The git-specific steps are:
 
 ### Copy large folders with Robocopy, not Copy-Item
 
@@ -211,10 +211,8 @@ cd $env:TEMP
 git clone https://github.com/iaac-maai/research_studio_team_9.git rs9_check
 cd rs9_check
 .\tools\validate_repo.ps1
-dotnet build .\SpecSynthAI\SpecSynthAI.csproj -c Release
+dotnet build .\SpecSynthAI.ver2\SpecSynthAI.slnx -c Release
 ```
-
-(`dotnet build .\SpecSynthAI.slnx` also builds the two projects in `07_Development_Tests`. They currently fail, because they reference code that was only in the old `02_RevitPlugin/SpecSynthAI` link and is not on GitHub.)
 
 Then follow your plugin's README install steps and run it once in Revit / Rhino / Python. Delete the test clone afterwards (`Remove-Item -Recurse -Force $env:TEMP\rs9_check`).
 
@@ -309,7 +307,7 @@ Not committed yet:
 git restore --staged path\to\big.file
 ```
 
-This only un-stages. The file stays on disk. Add a rule to `.gitignore`, or track it with LFS (`docs/DATASETS.md`).
+This only un-stages. The file stays on disk. Add a rule to `.gitignore`, or track it with LFS.
 
 Committed but not pushed: run `git reset --soft HEAD~1`, then the line above. If it was pushed, ask the admin. Removing it from history needs a force-push ⚠ that affects everyone.
 

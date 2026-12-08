@@ -1,9 +1,0 @@
-feature,non_missing,missing,missing_pct,unique_non_missing,constant_or_all_missing
-substrate_resistance_m2k_w,720,77,9.661229611041405,4,False
-substrate_thickness_mm,720,77,9.661229611041405,3,False
-insulation_thickness_mm,797,0,0.0,26,False
-insulation_lambda_w_mk,720,77,9.661229611041405,10,False
-lining_thickness_mm,720,77,9.661229611041405,2,False
-lining_lambda_w_mk,720,77,9.661229611041405,2,False
-total_thickness_mm,797,0,0.0,51,False
-number_of_layers,797,0,0.0,1,True

@@ -1,35 +1,28 @@
-# AGENTS.md: SpecSynth AI system constitution
+# AGENTS map
 
-This file sets the rules for any AI agent working in this repository. Read it before every session.
+How this repository is laid out, for people and for coding agents. Read this before changing anything.
 
-## Project context
+## Folders
 
-- Read `README.md` and `spec/constitution/` (mission, roadmap, tech stack) before planning work.
-- SpecSynth AI extracts product data from manufacturer documents, validates it against project requirements, and links every value to its source.
-- The current prototype is a C# / .NET Revit 2027 add-in with a local `products.json` catalogue and deterministic rules. AI-assisted matching is planned, not implemented.
-
-## Modes
-
-- **Plan mode:** read specs, propose a plan, and wait for approval. Do not edit code.
-- **Build mode:** implement only what the approved plan and specs describe.
+| Path | What it is | Notes |
+|---|---|---|
+| `SpecSynthAI.ver2/` | The Revit 2027 add-in (tab "SpecSynth AI.ver2"). C# solution `SpecSynthAI.slnx`, `install.ps1`, `make_share_package.ps1` | The app. Keep its folder name and position: `install.ps1` finds `..\SpecSynthAI_Backend` and `..\data` next to it |
+| `SpecSynthAI.ver2/SpecSynthAI/` | Add-in project: commands, UI panes, services | |
+| `SpecSynthAI.ver2/01_Thermal_Engine/`, `ThermalEngine.UI/` | U-value engine and its UI, referenced by the add-in | |
+| `SpecSynthAI.ver2/AiBackend_ver2/` | ver2 layer over the team AI backend | |
+| `SpecSynthAI.ver2/Optimisation/` | Python optimisation engine (`ResearchProjectRoot`) | |
+| `SpecSynthAI.ver2/ProductCatalogue/` | JSON product catalogue built into the add-in | |
+| `SpecSynthAI_Backend/` | Python AI backend (`api.py`, port 8000) and Streamlit Companion (`companion_app.py`, port 8501) | Copied to the install folder by `install.ps1` |
+| `data/CTE_Dataset/` | Spanish building code (CTE DB-HE) tables | Read for "Requirements from: Building code" |
+| `data/Yoshino/` | Yoshino wall data and `section_drawings/` | Drawings installed next to the add-in |
+| `docs/` | `GIT_WORKFLOW.md` and the README images in `assets/` | |
+| `tools/validate_repo.ps1` | Read-only PASS / WARNING / FAIL check | Run before every pull request |
+| `requirements.txt` | Points to `SpecSynthAI_Backend/requirements.txt` | |
 
 ## Rules
 
-- Every extracted value must keep a link to its evidence (file, page, and the text it came from).
-- If a value cannot be found or verified, return `CANNOT VERIFY`. Never guess or fill in a typical value.
-- Compliance results are only `PASS`, `FAIL` or `CANNOT VERIFY`.
-- Units must be explicit and converted consistently (e.g. λ in W/(m·K), U-value in W/(m²·K)).
-- Every feature in `src/` needs tests in `tests/`, including a comparison against the manual (non-AI) method.
-
-## Do not
-
-- Do not invent product data, test results, standards or citations.
-- Do not change requirement thresholds without a source.
-- Do not present illustrative demo products (e.g. `DEMO_INSULATION_BOARD_100`) as real manufacturer data.
-- `PASS` is not a certification and `CANNOT VERIFY` does not mean non-compliant; keep this wording in all outputs.
-- Do not commit API keys, credentials or client data.
-- Do not edit files in `spec/constitution/` without the team's approval.
-
-## Context hygiene
-
-Keep project knowledge in these files, not in chat history. Reset long sessions (`/compact`, `/clear`) and re-read this file.
+- Never push to `main`: branch, run `.\tools\validate_repo.ps1`, open a pull request (`docs/GIT_WORKFLOW.md`).
+- Do not move or rename `SpecSynthAI.ver2/`, `SpecSynthAI_Backend/` or `data/`: the install scripts use these relative paths.
+- No API keys, `.env` files or personal paths (`C:\Users\<name>\...`) in commits.
+- After a pull: close Revit, run `SpecSynthAI.ver2\install.ps1` again.
+- Older versions, research pipelines and Revit models were removed in December 2026; they are in the git history.

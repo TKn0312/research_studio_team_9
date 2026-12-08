@@ -1,0 +1,4 @@
+# Python packages for SpecSynth.AI (AI backend + Companion website).
+# The list itself lives next to the backend; this file only points to it.
+#   pip install -r requirements.txt
+-r SpecSynthAI_Backend/requirements.txt

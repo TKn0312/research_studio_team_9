@@ -181,8 +181,7 @@ No .NET 10 SDK? Build a teammate zip with `powershell -ExecutionPolicy Bypass -F
 If Revit reports "no /api/web-product-search route", an old backend is still running on port 8000: stop that process,
 then click **Start AI Backend** again. More: [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md).
 
-The team add-in (`SpecSynthAI/`) builds from `SpecSynthAI.slnx`. The two `07_Development_Tests` projects in it don't
-build yet (the code they reference is not on GitHub), and the Revit API paths are machine-specific.
+The add-in builds from `SpecSynthAI.ver2/SpecSynthAI.slnx`. The Revit API paths are machine-specific.
 
 ## Repository
 
@@ -191,30 +190,22 @@ One git repository, one root: no repository inside it, and no submodules.
 | Folder | What is in it |
 |---|---|
 | [`SpecSynthAI.ver2/`](SpecSynthAI.ver2/) | the final Revit 2027 add-in (tab "SpecSynth AI.ver2"): the 3-stage AI Spec Assistant, Compare, Explore, cluster map, web product search, EPD carbon and the Climate card; own `install.ps1` |
-| [`SpecSynthAI/`](SpecSynthAI/) | the team Revit 2027 add-in (tab "SpecSynth AI") |
-| [`SpecSynthAI_Backend/`](SpecSynthAI_Backend/) | the Python AI backend: RAG API, v3 catalogue query, clustering and the Streamlit Companion website |
-| [`06_AI_Performance_Engine/`](06_AI_Performance_Engine/) | the thermal engine and its UI used by the team add-in |
-| `01_Thermal_Engine/`, `ThermalEngine.UI/`, `SpecSynthPerformance/` | older copies of the thermal engine (ignore) |
-| [`02_ML_Engine/`](02_ML_Engine/) | ML notebooks and package for clustering and classification |
-| [`03_Product_Document_Extraction/`](03_Product_Document_Extraction/) | PDF to evidence extraction experiments |
-| [`04_Product_Dataset/`](04_Product_Dataset/) | product, EPD and master databases and their pipeline (see `DATA_GOVERNANCE.md`) |
-| [`05_Research_Experiments/`](05_Research_Experiments/) | optimisation and ML experiments |
-| [`07_Development_Tests/`](07_Development_Tests/) | the C# validation test projects |
-| `01_Revit/`, `02_RevitPlugin/` | Revit test models and dated add-in backups (ignore the backups) |
-| [`data/`](data/) | shared datasets: `CTE_Dataset/` (Spanish building code) and `Yoshino/` |
-| [`plugins/_template/`](plugins/_template/) | copy this to add a new plugin (see `docs/PLUGIN_INTEGRATION.md`) |
-| [`spec/`](spec/) | the constitution: mission, roadmap, tech stack (team approval needed to edit) |
-| [`src/`](src/), [`tests/`](tests/) | the original spec-driven prototype layout |
+| [`SpecSynthAI_Backend/`](SpecSynthAI_Backend/) | the Python AI backend: RAG API, v3 catalogue query, clustering and the Streamlit Companion website (deployed by `install.ps1`) |
+| [`data/`](data/) | shared datasets read by ver2: `CTE_Dataset/` (Spanish building code) and `Yoshino/` (wall-section drawings) |
 | [`tools/`](tools/) | `validate_repo.ps1`, a read-only PASS / WARNING / FAIL check to run before every PR |
-| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR), `PLUGIN_INTEGRATION.md`, `DATASETS.md`, blog post, pitch deck, demo outputs |
+| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR) and the images used in this README |
+| [`AGENTS.md`](AGENTS.md) | map of the repository and the rules for changing it |
+| [`requirements.txt`](requirements.txt) | Python packages (points to `SpecSynthAI_Backend/requirements.txt`) |
 
-`AGENTS.md` is the system constitution: how anyone, a person or a coding agent, works in this repository. `SpecSynthAI.slnx` is the Visual Studio solution (team add-in, thermal engine and tests).
+Older add-in versions, the research pipelines (ML engine, dataset building, experiments), Revit test models and
+backups were removed in the December 2026 cleanup. They are still in the git history.
+
 ## Data
 
 | Source | Format | What it gives us | Gaps / limits |
 |---|---|---|---|
 | Manufacturer data sheets | PDF | Thermal conductivity (λ), fire rating, thickness | Layout varies; values may be missing |
-| Master product catalogue (v3.1) | JSON / database in `04_Product_Dataset/` | 4,984 wall assemblies, 293 products, 105 manufacturers; each record with source URL and verification status | Some walls have no U-value |
+| Master product catalogue (v3.1) | JSON in `SpecSynthAI.ver2/ProductCatalogue/`, database in `SpecSynthAI_Backend/` | 4,984 wall assemblies, 293 products, 105 manufacturers; each record with source URL and verification status | Some walls have no U-value |
 | EPD carbon data | EPD A1-A3 values | Embodied carbon per material | Only for imported materials |
 | Building code (CTE DB-HE) | Tables in `data/CTE_Dataset/` | U-limits and climate zones for "Requirements from: Building code" | Spanish code only |
 | BIM model | Revit | Wall types, compound-structure layers, materials, thicknesses | Materials often generic |
@@ -249,7 +240,7 @@ One git repository, one root: no repository inside it, and no submodules.
 -   **Workflow:** never push to `main`. Use a branch, run `.\tools\validate_repo.ps1` and open a pull request
     ([`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)).
 -   **Never commit** API keys, `.env` files or personal paths (`C:\Users\<name>\…`); use `%USERPROFILE%` or a setting.
--   **More:** [`AGENTS.md`](AGENTS.md), [`docs/PLUGIN_INTEGRATION.md`](docs/PLUGIN_INTEGRATION.md), [`docs/DATASETS.md`](docs/DATASETS.md).
+-   **More:** [`AGENTS.md`](AGENTS.md), [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md).
 -   **Problems:** open a GitHub issue with the output of `.\tools\validate_repo.ps1`.
 
 ## Safety and intended use

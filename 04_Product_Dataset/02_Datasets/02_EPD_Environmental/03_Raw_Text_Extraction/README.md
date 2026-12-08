@@ -1,1 +1,0 @@
-The extraction script writes one `.txt` file per PDF here. These are raw text aids for review, not validated environmental data. Tables may be flattened or poorly extracted; inspect the original PDF pages for all numeric values.
