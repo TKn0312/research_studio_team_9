@@ -178,7 +178,7 @@ namespace SpecSynthAI.UI
 
             
 
-            headerStack.Children.Add(SpecSynthTheme.Heading("Building performance", "intelligence", 18));
+            headerStack.Children.Add(SpecSynthTheme.Heading("Building performance", "intelligence", 18, onHeader: true));
 
             header.Child = headerStack;
 

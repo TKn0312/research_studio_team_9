@@ -77,7 +77,7 @@ namespace SpecSynthAI.UI
 
             var headerStack = new StackPanel();
             headerStack.Children.Add(SpecSynthTheme.Brandbar("Inspection"));
-            { var h = SpecSynthTheme.Heading("Insulation", "Inspection", 25); h.Margin = new Thickness(0, 0, 0, 5); headerStack.Children.Add(h); }
+            { var h = SpecSynthTheme.Heading("Insulation", "Inspection", 25, onHeader: true); h.Margin = new Thickness(0, 0, 0, 5); headerStack.Children.Add(h); }
             headerStack.Children.Add(new TextBlock
             {
                 Text = "Wall type: " + wallTypeName,

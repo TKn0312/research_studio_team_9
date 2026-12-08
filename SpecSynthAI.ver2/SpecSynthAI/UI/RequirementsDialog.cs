@@ -84,7 +84,7 @@ namespace SpecSynthAI.UI
 
             headerStack.Children.Add(SpecSynthTheme.Brandbar("Project requirements"));
 
-            { var h = SpecSynthTheme.Heading("Project", "Requirements", 25); h.Margin = new Thickness(0, 0, 0, 4); headerStack.Children.Add(h); }
+            { var h = SpecSynthTheme.Heading("Project", "Requirements", 25, onHeader: true); h.Margin = new Thickness(0, 0, 0, 4); headerStack.Children.Add(h); }
 
             headerStack.Children.Add(new TextBlock
             {

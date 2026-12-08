@@ -81,6 +81,12 @@ namespace SpecSynthAI.UI.Workflow
             DockPanel.SetDock(header, Dock.Top);
             root.Children.Add(header);
 
+            // Background: LIGHT / DARK switch below the title bar, right edge in line with the status pill's text
+            // (header padding 14 + pill border 1 + pill padding 8).
+            var themeSwitch = SpecSynthTheme.CreateThemeSwitch(23);
+            DockPanel.SetDock(themeSwitch, Dock.Top);
+            root.Children.Add(themeSwitch);
+
             BuildStepper();
             DockPanel.SetDock(_stepper, Dock.Top);
             root.Children.Add(_stepper);

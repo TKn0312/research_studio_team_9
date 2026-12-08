@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 
 namespace SpecSynthAI.UI
@@ -45,6 +46,14 @@ namespace SpecSynthAI.UI
         public static readonly Brush CvBg = Freeze(new SolidColorBrush(Hex("#2A2112")));
         public static readonly Brush CvBorder = Freeze(new SolidColorBrush(Hex("#54401C")));
 
+        // ---- brand header bar: stays black with light text in both themes (exact colours, never swapped)
+        private static readonly Brush BrandHeaderBg = Freeze(new LinearGradientBrush(RawHex("#161B33"), RawHex("#101219"), 0));
+        private static readonly Brush BrandHeaderInk = Freeze(new SolidColorBrush(RawHex("#F2F3F5")));
+        private static readonly Brush BrandHeaderMuted = Freeze(new SolidColorBrush(RawHex("#8892B0")));
+        private static readonly Brush BrandHeaderAccent = Freeze(new SolidColorBrush(RawHex("#7D8CFF")));
+        private static readonly Brush BrandHeaderRaised = Freeze(new SolidColorBrush(RawHex("#1C1E25")));
+        private static readonly Brush BrandHeaderLine = Freeze(new SolidColorBrush(RawHex("#262830")));
+
         // ---- fonts
         public static FontFamily UiFont => Sans;
         public static FontFamily MonoFont => Mono;
@@ -68,20 +77,20 @@ namespace SpecSynthAI.UI
             brand.Children.Add(new TextBlock
             {
                 Text = "SpecSynth.AI", FontFamily = Display, FontWeight = FontWeights.SemiBold, FontSize = 15,
-                Foreground = Ink, VerticalAlignment = VerticalAlignment.Center
+                Foreground = BrandHeaderInk, VerticalAlignment = VerticalAlignment.Center
             });
-            var badge = Label(sectionTitle, Accent);
+            var badge = Label(sectionTitle, BrandHeaderAccent);
             badge.FontSize = 9.5;
             brand.Children.Add(new Border
             {
-                Background = Raised, BorderBrush = Line, BorderThickness = new Thickness(1),
+                Background = BrandHeaderRaised, BorderBrush = BrandHeaderLine, BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(4), Padding = new Thickness(5, 1, 5, 1),
                 Margin = new Thickness(8, 1, 0, 0), VerticalAlignment = VerticalAlignment.Center, Child = badge
             });
             titles.Children.Add(brand);
             titles.Children.Add(new TextBlock
             {
-                Text = subtitle ?? "The AI-Empowered Enterprise Data Engine", Foreground = Muted, FontSize = 10.5,
+                Text = subtitle ?? "The AI-Empowered Enterprise Data Engine", Foreground = BrandHeaderMuted, FontSize = 10.5,
                 Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis
             });
             Grid.SetColumn(titles, 1);
@@ -101,9 +110,62 @@ namespace SpecSynthAI.UI
 
             return new Border
             {
-                Background = Header, BorderBrush = Line, BorderThickness = new Thickness(0, 0, 0, 1),
+                Background = BrandHeaderBg, BorderBrush = BrandHeaderLine, BorderThickness = new Thickness(0, 0, 0, 1),
                 Padding = new Thickness(16, 14, 16, 14), Child = row
             };
+        }
+
+        /// <summary>
+        /// "Background: LIGHT / DARK" switch for the window look, placed below a pane's title bar. Click to choose
+        /// the other look; the choice is saved and applies the next time Revit starts (a note says so until then).
+        /// rightInset lines its right edge up with the status pill's text in the title bar above.
+        /// </summary>
+        public static FrameworkElement CreateThemeSwitch(double rightInset)
+        {
+            var light = new Run("LIGHT");
+            var dark = new Run("DARK");
+            var toggle = new TextBlock
+            {
+                FontFamily = Mono, FontSize = 9.5, Foreground = Muted, Cursor = System.Windows.Input.Cursors.Hand,
+                VerticalAlignment = VerticalAlignment.Center, Tag = "ThemeSwitch",
+                ToolTip = "Window background: light grey or dark. Click to switch. Applies the next time Revit starts."
+            };
+            toggle.Inlines.Add(new Run("Background: "));
+            toggle.Inlines.Add(light);
+            toggle.Inlines.Add(new Run(" / "));
+            toggle.Inlines.Add(dark);
+            var note = new TextBlock
+            {
+                FontSize = 9, Foreground = Accent, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 8, 0), Text = "restart Revit to apply"
+            };
+
+            void Refresh()
+            {
+                bool saved = SavedLightTheme;
+                light.Foreground = saved ? Ink : Muted;
+                light.FontWeight = saved ? FontWeights.Bold : FontWeights.Normal;
+                dark.Foreground = saved ? Muted : Ink;
+                dark.FontWeight = saved ? FontWeights.Normal : FontWeights.Bold;
+                note.Visibility = saved == UseLightTheme ? Visibility.Collapsed : Visibility.Visible;
+            }
+
+            toggle.MouseLeftButtonUp += (_, _) =>
+            {
+                if (!SaveThemeChoice(!SavedLightTheme))
+                    note.Text = "could not save the choice";
+                Refresh();
+            };
+            Refresh();
+
+            var stack = new StackPanel
+            {
+                Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
+                Margin = new Thickness(0, 6, rightInset, 0)
+            };
+            stack.Children.Add(note);
+            stack.Children.Add(toggle);
+            return stack;
         }
 
         /// <summary>Mono uppercase section label (same as <see cref="Label"/>, with spacing below).</summary>

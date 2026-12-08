@@ -73,6 +73,14 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 Needs the .NET 10 SDK. Installs to `%APPDATA%\Autodesk\Revit\Addins\2027\SpecSynthAI_ver2\` and deploys the AI backend there.
 Machine paths (Python, optimisation folder, catalogue) are in `specsynth_settings.json` in that folder.
 
+**After every `git pull`:** close Revit and run `install.ps1` again, from the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\SpecSynthAI.ver2\install.ps1
+```
+
+Web product search (Assistant) uses your own `GEMINI_API_KEY`; set it as a user environment variable. Never commit it.
+
 ### Package for teammates (no .NET SDK needed on their side)
 
 ```powershell
@@ -89,6 +97,18 @@ AI Assistant + Companion (downloads the Python packages, Python 3.12 or `uv` nee
 | Add-in | Revit 2027 → tab **SpecSynth AI.ver2** |
 | AI backend (Assistant) | `..\Team9_AI_Backend\Start-AI-Backend.cmd` (http://127.0.0.1:8000), or "Start AI Backend" in the pane |
 | Companion website | Ribbon **AI → Companion** opens it in the browser (starts it if needed); ▾ → **Companion in Revit** shows it in a panel. Or `..\Team9_AI_Backend\Start-Companion-App.cmd` (http://127.0.0.1:8501). Local only. |
+
+## Troubleshooting
+
+**"no /api/web-product-search route" (or another missing `/api/...` route).** An old Python backend is still
+running on port 8000 and answers instead of the updated one. Stop it, then start the backend again:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+Then click **Start AI Backend** in the Assistant pane (or run `Start-AI-Backend.cmd`). If the route is still missing,
+close Revit and re-run `install.ps1` (see "After every `git pull`").
 
 ## Ribbon
 
