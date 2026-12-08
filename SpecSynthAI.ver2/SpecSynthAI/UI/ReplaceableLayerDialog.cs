@@ -126,6 +126,7 @@ namespace SpecSynthAI.UI
             {
                 Content = "Cancel",
                 Background = SpecSynthTheme.Raised,
+                Foreground = SpecSynthTheme.Ink,
                 BorderBrush = SpecSynthTheme.Line,
                 Margin = new Thickness(0, 0, 8, 0),
                 IsCancel = true

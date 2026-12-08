@@ -18,6 +18,77 @@ namespace SpecSynthAI.UI
     /// </summary>
     public static partial class SpecSynthTheme
     {
+        // ---------------------------------------------------------------- theme switch
+        /// <summary>
+        /// true = light grey look (grey ground, white cards, dark text, deeper PASS/FAIL/CANNOT VERIFY colours).
+        /// false = the original black SpecSynth promo look. The black colours below are never changed; in light
+        /// mode each one is swapped via <see cref="LightPalette"/>.
+        /// Chosen with the Light / Dark switch in the Assistant header (saved in
+        /// %LOCALAPPDATA%\SpecSynthAI\ver2_theme.txt) and fixed for the Revit session: a new choice applies
+        /// the next time Revit starts. No file = light grey.
+        /// </summary>
+        public static bool UseLightTheme => ThemeChoice.SessionLight.Value;
+
+        /// <summary>The look saved for the next Revit start (may differ from the running one).</summary>
+        public static bool SavedLightTheme => ThemeChoice.ReadSaved();
+
+        /// <summary>Saves the look for the next Revit start. Returns false if the file could not be written.</summary>
+        public static bool SaveThemeChoice(bool light)
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(ThemeChoice.FilePath)!);
+                System.IO.File.WriteAllText(ThemeChoice.FilePath, light ? "light" : "dark");
+                return true;
+            }
+            catch { return false; }
+        }
+
+        private static class ThemeChoice
+        {
+            public static readonly string FilePath = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SpecSynthAI", "ver2_theme.txt");
+
+            public static readonly Lazy<bool> SessionLight = new(ReadSaved);
+
+            public static bool ReadSaved()
+            {
+                try
+                {
+                    return !System.IO.File.Exists(FilePath)
+                        || !System.IO.File.ReadAllText(FilePath).Trim().Equals("dark", StringComparison.OrdinalIgnoreCase);
+                }
+                catch { return true; }
+            }
+        }
+
+        /// <summary>Black-theme colour -> light-grey-theme colour. Only used when <see cref="UseLightTheme"/> is true.</summary>
+        private static class LightPalette
+        {
+            public static readonly Dictionary<string, string> Map = new(StringComparer.OrdinalIgnoreCase)
+            {
+                // surfaces: ground, cards, raised, headers, inputs, grid rows, hover, selection
+                ["#0A0A0B"] = "#E5E5E5", ["#17181D"] = "#FFFFFF", ["#111215"] = "#F7F7F8", ["#141519"] = "#FFFFFF",
+                ["#1C1E25"] = "#ECEDEF", ["#151B33"] = "#E3E8FB",
+                // (header bars #161B33 -> #101219 are not listed, so they stay black in both themes)
+                ["#101114"] = "#FFFFFF", ["#0F1014"] = "#FFFFFF", ["#121317"] = "#FFFFFF", ["#16171C"] = "#F4F5F7",
+                ["#1A1C23"] = "#E4E6EB", ["#1E2A5E"] = "#C9D2FA", ["#1A2148"] = "#DCE2FB",
+                // lines / borders
+                ["#262830"] = "#B9BCC4", ["#20222A"] = "#DADCE1", ["#343744"] = "#A3A7B2", ["#343846"] = "#A3A7B2",
+                // text: ink, secondary, muted, eyebrow, disabled
+                ["#F2F3F5"] = "#1A1A1A", ["#D7DAE3"] = "#2A2D36", ["#C5CAD8"] = "#343844", ["#A3ABC4"] = "#3F4558",
+                ["#8892B0"] = "#4A4F63", ["#6B7390"] = "#5A6078", ["#5C627A"] = "#8A8F9E",
+                // accents and PASS / FAIL / CANNOT VERIFY (deeper shades so they read on grey)
+                ["#7D8CFF"] = "#3A4FD0", ["#2EC4B6"] = "#13867B", ["#FF5A6E"] = "#C8243A", ["#FFB547"] = "#9A6400",
+                ["#0F2A27"] = "#DDF3EF", ["#1D4D47"] = "#8CCFC6", ["#2A1216"] = "#FBE0E4", ["#5C2430"] = "#E8A1AC",
+                ["#2A2112"] = "#FFF1D6", ["#54401C"] = "#D9B26A",
+            };
+        }
+
+        /// <summary>Returns the light-grey version of a black-theme colour when the light theme is on.</summary>
+        public static string Themed(string hex) =>
+            UseLightTheme && LightPalette.Map.TryGetValue(hex.Trim(), out string? light) ? light : hex;
+
         // ---------------------------------------------------------------- palette
         public static readonly Color GroundColor = Hex("#0A0A0B");
         public static readonly Color BlueColor = Hex("#4361EE");
@@ -75,17 +146,29 @@ namespace SpecSynthAI.UI
             ["#E4E7EC"] = "#262830",
         };
 
-        public static string MapHex(string hex) =>
-            LightToDark.TryGetValue(hex.Trim(), out string? dark) ? dark : hex;
+        /// <summary>Text colours used only inside the black header bars: they stay light in both themes.</summary>
+        private static readonly HashSet<string> HeaderBarText = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "#B8C2CC", "#D6E1EB", "#D6DFEA", "#70E1C1"
+        };
+
+        public static string MapHex(string hex)
+        {
+            string dark = LightToDark.TryGetValue(hex.Trim(), out string? d) ? d : hex;
+            return HeaderBarText.Contains(hex.Trim()) ? dark : Themed(dark);
+        }
 
         public static SolidColorBrush Brush(string hex)
         {
-            var b = new SolidColorBrush(Hex(MapHex(hex)));
+            var b = new SolidColorBrush(RawHex(MapHex(hex)));
             b.Freeze();
             return b;
         }
 
-        public static Color Hex(string hex) => (Color)ColorConverter.ConvertFromString(hex);
+        public static Color Hex(string hex) => RawHex(Themed(hex));
+
+        /// <summary>Exact colour, never swapped by the light theme (used for the Revit ribbon icons).</summary>
+        private static Color RawHex(string hex) => (Color)ColorConverter.ConvertFromString(hex);
 
         private static T Freeze<T>(T f) where T : Freezable { f.Freeze(); return f; }
 
@@ -204,13 +287,14 @@ namespace SpecSynthAI.UI
         // ---------------------------------------------------------------- typography helpers
 
         /// <summary>Heading with the promo's blue italic serif accent word, e.g. "Material <em>Library</em>".</summary>
-        public static TextBlock Heading(string plain, string accent, double size = 26)
+        /// <param name="onHeader">true when the heading sits on a black header bar: keeps its text light.</param>
+        public static TextBlock Heading(string plain, string accent, double size = 26, bool onHeader = false)
         {
-            var t = new TextBlock { FontSize = size, FontFamily = Display, FontWeight = FontWeights.SemiBold, Foreground = Ink };
+            var t = new TextBlock { FontSize = size, FontFamily = Display, FontWeight = FontWeights.SemiBold, Foreground = onHeader ? BrandHeaderInk : Ink };
             t.Inlines.Add(new Run(plain + " "));
             t.Inlines.Add(new Run(accent)
             {
-                FontFamily = Serif, FontStyle = FontStyles.Italic, FontWeight = FontWeights.Normal, Foreground = Accent
+                FontFamily = Serif, FontStyle = FontStyles.Italic, FontWeight = FontWeights.Normal, Foreground = onHeader ? BrandHeaderAccent : Accent
             });
             return t;
         }
@@ -274,12 +358,22 @@ namespace SpecSynthAI.UI
             row.Children.Add(new TextBlock
             {
                 Text = "SpecSynth.AI", FontFamily = Display, FontWeight = FontWeights.SemiBold, FontSize = 14,
-                Foreground = Ink, Margin = new Thickness(8, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center
+                Foreground = BrandHeaderInk, Margin = new Thickness(8, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center
             });
-            var label = Label(module, Accent);
+            var label = Label(module, BrandHeaderAccent);
             label.VerticalAlignment = VerticalAlignment.Center;
             row.Children.Add(label);
-            return row;
+            if (!UseLightTheme)
+                return row;
+
+            // Light theme: the logo + title strip keeps its black background (also on grey windows).
+            Thickness outer = row.Margin;
+            row.Margin = new Thickness(0);
+            return new Border
+            {
+                Child = row, Background = BrandHeaderBg, CornerRadius = new CornerRadius(6),
+                Padding = new Thickness(8, 5, 12, 5), Margin = outer, HorizontalAlignment = HorizontalAlignment.Left
+            };
         }
 
         // ---------------------------------------------------------------- ribbon icons
@@ -293,8 +387,8 @@ namespace SpecSynthAI.UI
             using (DrawingContext dc = visual.RenderOpen())
             {
                 double s = size;
-                var tile = new LinearGradientBrush(Hex("#1B1F33"), Hex("#0A0A0B"), 90);
-                dc.DrawRoundedRectangle(tile, new Pen(new SolidColorBrush(Hex("#2B3466")), 1),
+                var tile = new LinearGradientBrush(RawHex("#1B1F33"), RawHex("#0A0A0B"), 90);
+                dc.DrawRoundedRectangle(tile, new Pen(new SolidColorBrush(RawHex("#2B3466")), 1),
                     new Rect(0.5, 0.5, s - 1, s - 1), s * 0.22, s * 0.22);
                 var pen = new Pen(new SolidColorBrush(BlueColor), s / 14) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
                 var teal = new Pen(new SolidColorBrush(TealColor), s / 14) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
@@ -359,7 +453,8 @@ namespace SpecSynthAI.UI
 
         private static ResourceDictionary? _styles;
 
-        private static ResourceDictionary Styles() => _styles ??= (ResourceDictionary)XamlReader.Parse(StylesXaml);
+        private static ResourceDictionary Styles() => _styles ??= (ResourceDictionary)XamlReader.Parse(
+            System.Text.RegularExpressions.Regex.Replace(StylesXaml, "#[0-9A-Fa-f]{6}\\b", m => Themed(m.Value)));
 
         private const string StylesXaml = @"
 <ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
