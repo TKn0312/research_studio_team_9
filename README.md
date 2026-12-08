@@ -194,6 +194,8 @@ One git repository, one root: no repository inside it, and no submodules.
 | [`data/`](data/) | shared datasets read by ver2: `CTE_Dataset/` (Spanish building code) and `Yoshino/` (wall-section drawings) |
 | [`tools/`](tools/) | `validate_repo.ps1`, a read-only PASS / WARNING / FAIL check to run before every PR |
 | [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR) and the images used in this README |
+| [`AGENTS.md`](AGENTS.md) | map of the repository and the rules for changing it |
+| [`requirements.txt`](requirements.txt) | Python packages (points to `SpecSynthAI_Backend/requirements.txt`) |
 
 Older add-in versions, the research pipelines (ML engine, dataset building, experiments), Revit test models and
 backups were removed in the December 2026 cleanup. They are still in the git history.
@@ -238,7 +240,7 @@ backups were removed in the December 2026 cleanup. They are still in the git his
 -   **Workflow:** never push to `main`. Use a branch, run `.\tools\validate_repo.ps1` and open a pull request
     ([`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md)).
 -   **Never commit** API keys, `.env` files or personal paths (`C:\Users\<name>\…`); use `%USERPROFILE%` or a setting.
--   **More:** [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md).
+-   **More:** [`AGENTS.md`](AGENTS.md), [`SpecSynthAI.ver2/README.md`](SpecSynthAI.ver2/README.md).
 -   **Problems:** open a GitHub issue with the output of `.\tools\validate_repo.ps1`.
 
 ## Safety and intended use
