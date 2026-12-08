@@ -1,5 +1,0 @@
-source_dataset,data_class,records
-Assembly_Features+Assembly_Performance_Labels,deterministic_1d_layer_calculation,8
-Assembly_Features+Assembly_Performance_Labels,nan,2
-synthetic_multiobjective_assembly_scenarios_v1.0,SYNTHETIC_SCENARIO_SIMULATION,720
-thermal_surrogate_baseline_v2,thermalengine_baseline,77

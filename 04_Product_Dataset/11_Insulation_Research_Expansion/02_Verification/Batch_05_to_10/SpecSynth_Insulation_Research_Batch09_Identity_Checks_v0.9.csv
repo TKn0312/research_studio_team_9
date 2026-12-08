@@ -1,6 +1,0 @@
-Identity_Check,Instruction
-Supafil Loft 045 vs Supafil 34 Cavity Wall,Distinct named products and different declared conductivity/application. Keep separate product identities; share manufacturer only.
-Hunton Nativo blown-in vs Nativo boards,Different product forms. Do not merge blown-in loose-fill with board insulation.
-Climacell Green Nature vs Climacell S / pure / loft,Green Nature is a named 2025 variant. Do not treat every family variant as independent manufacturer/product lineage without identity rules. Family-level values need exact variant confirmation.
-Thickness and density configurations,"Thicknesses and application densities are configurations/variants, not independent products. Keep application and installation conditions in the data model."
-Import and training status,"All rows are staging-only and REVIEW_REQUIRED. Do not assign product_id, variant_id or split_group_id until deduplication and schema validation."

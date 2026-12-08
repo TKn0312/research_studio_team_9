@@ -1,6 +1,0 @@
-topic,note
-ISOLENA family identity,"ISOLENA Optimal is a distinct named product within the ISOLENA sheep-wool range. Other variants such as Premium, Optimal Plus and Klemmfilz should be recorded separately only when exact product-level documentation and identity are available. Thickness/article-number options are variants, not independent products."
-Thermafleece product identity,CosyWool Roll is distinct from CosyWool Slab and UltraWool Slab. Do not merge those forms into one product row; they have different reported conductivity/density.
-STEICO timberfloc composition,This is a wood-fibre/cellulose blend. Classify according to the project taxonomy and composition metadata; do not count it as an independent pure-cellulose product.
-Import status,"All records remain REVIEW_REQUIRED. Check existing batches/master for duplicates, verify current document revisions, map provenance and source-specific property semantics, then run schema and group-integrity validation."
-Workflow protection,"No master dataset, split manifest, models, training scripts, C# integration services, Revit plugin or WPF UI was modified. No product_id, variant_id or split_group_id assigned."
