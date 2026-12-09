@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecSynth.AI ver2 Review</title>
+<meta name="claude:search" content="A full-screen slide presenter for the SpecSynth.AI ver2 studio review: eleven dark slides that zoom in with a soft blur, elements that rise in one after another, an animated title image, and two embedded videos that play in place. Step through with arrow keys or buttons, open speaker notes, and go full screen.">
+<style>
+/*
+VOICE: the team's own deck, shown exactly as designed; motion carries the story, never decorates it.
+IDEA: a projector in a dark room; each slide drifts forward out of depth and its parts settle in turn.
+PICTURE: the slides themselves, cut into their own parts; the title image is a live layered composition.
+COLOUR and TYPE: dark only, as the brand; Inter for the small controls; blue-to-teal progress line.
+LAYOUT: stacked slides, one per screen; thin control bar; notes drawer on N.
+*/
+:root{color-scheme:dark;--bg:#050608;--ink:#e6e9f2;--mut:#8892b0;--blue:#4361ee;--teal:#2ec4b6;--line:#1c2130;
+  --bar:52px;--t-slide:1s;--t-in:.9s;--ease:cubic-bezier(.22,.8,.24,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#0d1224 0%,var(--bg) 70%);color:var(--ink);font:15px/1.5 Inter,system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#deck{position:fixed;inset:0 0 var(--bar) 0;perspective:1200px;overflow:hidden}
+body.notes #deck{bottom:calc(var(--bar) + 34vh)}
+body.full #deck{bottom:0}
+.slide{position:absolute;inset:0;display:grid;place-items:center;padding:8px;opacity:0;pointer-events:none;
+  transform:scale(.88);filter:blur(14px);
+  transition:opacity var(--t-slide) var(--ease),transform var(--t-slide) var(--ease),filter var(--t-slide) var(--ease)}
+.slide.back{transform:scale(1.12)}
+.slide.on{opacity:1;transform:none;filter:none;pointer-events:auto;z-index:2;transition-delay:.18s}
+.slide.off{opacity:0;transform:scale(1.12);filter:blur(12px);z-index:1;transition-delay:0s}
+.slide.off.back{transform:scale(.88)}
+.stage{position:relative;width:min(100%,calc((100vh - 68px) * 16 / 9));aspect-ratio:16/9;background:#0a0a0b;overflow:hidden;
+  box-shadow:0 40px 100px -30px #000,0 0 80px -30px rgba(67,97,238,.35)}
+body.notes .stage{width:min(100%,calc((66vh - 68px) * 16 / 9))}
+body.full .stage{width:min(100vw,calc(100vh * 16 / 9));box-shadow:none}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* one element of the slide = a window onto the finished slide image */
+.u{position:absolute;background-repeat:no-repeat;opacity:0;transform:translateY(22px) scale(.985);filter:blur(7px);
+  transition:opacity var(--t-in) var(--ease),transform var(--t-in) var(--ease),filter var(--t-in) var(--ease)}
+.slide.on .u,.slide.on .h{opacity:1;transform:none;filter:none;transition-delay:var(--d)}
+.stage video{position:absolute;object-fit:contain;background:#000}
+/* slide-1 hero layers */
+.h{position:absolute;opacity:0;transform:translateY(26px) scale(.97);filter:blur(8px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.h img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h.model{transform:translateY(40px) scale(.92)}
+.on .h.model .float{animation:float 7s ease-in-out 1.6s infinite alternate}
+.on .h.card .float{animation:float 9s ease-in-out 2.4s infinite alternate-reverse}
+.float{position:absolute;inset:0}
+@keyframes float{from{translate:0 0}to{translate:0 -1.1%}}
+.pulse{position:absolute;width:5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid #e23e54;opacity:0}
+.on .pulse{animation:pulse 2.4s ease-out 2.2s infinite}
+@keyframes pulse{0%{scale:.3;opacity:.9}100%{scale:1.6;opacity:0}}
+.play{position:absolute;inset:0;margin:auto;width:88px;height:88px;border-radius:50%;border:2px solid var(--blue);background:rgba(10,14,30,.8);color:#fff;font-size:30px;cursor:pointer;display:none;z-index:3}
+.play.on{display:block}
+#progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:5;background:transparent}
+#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));box-shadow:0 0 12px var(--blue);transition:width var(--t-slide) var(--ease)}
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 12px;background:#0b0d12;border-top:1px solid var(--line);z-index:4}
+body.full #bar{display:none}
+button.c{min-width:44px;height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:#121622;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+button.c:hover{border-color:var(--blue)}
+button.c:focus-visible,.play:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#count{font-variant-numeric:tabular-nums;color:var(--mut);margin:0 6px;white-space:nowrap}
+.sp{flex:1}
+.hint{color:var(--mut);font-size:13px;white-space:nowrap}
+#notes{position:fixed;left:0;right:0;bottom:var(--bar);height:34vh;overflow:auto;padding:14px max(4vw,16px);background:#0b0d12;border-top:1px solid var(--line);display:none;white-space:pre-wrap;font-size:16px;line-height:1.55;color:#cbd5e1;z-index:4}
+body.notes #notes{display:block}
+@media(max-width:600px){.hint{display:none}button.c{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){
+  .slide,.u,.h,#progress i{transition-duration:.01s!important;transition-delay:0s!important}
+  .float,.pulse{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"><i></i></div>
+<main id="deck" aria-label="Slides" tabindex="-1"></main>
+<aside id="notes" aria-label="Speaker notes"></aside>
+<nav id="bar" aria-label="Slide controls">
+  <button class="c" id="prev" aria-label="Previous slide">←</button>
+  <span id="count">1 / 11</span>
+  <button class="c" id="next" aria-label="Next slide">→</button>
+  <span class="sp"></span>
+  <span class="hint">← → or space · N notes · F full screen</span>
+  <button class="c" id="nb" aria-pressed="false">Notes</button>
+  <button class="c" id="fb">Full screen</button>
+</nav>
+<script>
+{
+const SLIDES = [{"bg": "slides/bg-01.png", "full": "slides/full-01.png", "units": [{"x": 4.8, "y": 7.6, "w": 23.325, "h": 6.133}, {"x": 53.025, "y": 12.267, "w": 42.825, "h": 76.133}, {"x": 4.8, "y": 26.267, "w": 8.1, "h": 14.4}, {"x": 13.05, "y": 26.667, "w": 42.45, "h": 14.133}, {"x": 4.8, "y": 41.867, "w": 47.7, "h": 11.467}, {"x": 4.8, "y": 53.6, "w": 45.075, "h": 14.8}, {"x": 4.8, "y": 90.4, "w": 91.05, "h": 2.293}, {"x": 4.8, "y": 92.0, "w": 53.7, "h": 5.867}, {"x": 70.65, "y": 92.0, "w": 25.2, "h": 5.867}], "vids": [], "hero": [{"src": "hero/0_bg.png", "key": "0_bg", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}, {"src": "hero/1_model.png", "key": "1_model", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}, {"src": "hero/2_callout.png", "key": "2_callout", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}, {"src": "hero/3_detail.png", "key": "3_detail", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}, {"src": "hero/5_assembly.png", "key": "5_assembly", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}, {"src": "hero/4_link.png", "key": "4_link", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}, {"src": "hero/6_chips.png", "key": "6_chips", "x": 54.525, "y": 14.933, "w": 39.825, "h": 70.8}], "notes": "TIMING: 0:15\n\nGood afternoon. We are SpecSynth.AI—built to help architectural teams build with certainty.\nWe turn fragmented manufacturer catalogs into verified, code-compliant, low-carbon BIM assemblies directly inside Autodesk Revit."}, {"bg": "slides/bg-02.png", "full": "slides/full-02.png", "units": [{"x": 4.4, "y": 3.933, "w": 37.919, "h": 4.633}, {"x": 89.4, "y": 3.933, "w": 8.544, "h": 4.633}, {"x": 4.4, "y": 14.532, "w": 83.231, "h": 13.058}, {"x": 4.4, "y": 27.957, "w": 91.2, "h": 2.272}, {"x": 44.0, "y": 33.584, "w": 51.6, "h": 60.328}, {"x": 4.4, "y": 40.251, "w": 18.29, "h": 9.356}, {"x": 19.634, "y": 40.667, "w": 18.388, "h": 5.606}, {"x": 4.4, "y": 49.973, "w": 37.362, "h": 2.272}, {"x": 19.634, "y": 44.556, "w": 18.388, "h": 4.633}, {"x": 4.4, "y": 52.612, "w": 18.29, "h": 9.356}, {"x": 19.634, "y": 53.028, "w": 20.731, "h": 5.606}, {"x": 4.4, "y": 62.334, "w": 37.362, "h": 2.272}, {"x": 19.634, "y": 56.917, "w": 20.731, "h": 4.633}, {"x": 4.4, "y": 64.973, "w": 18.29, "h": 9.356}, {"x": 19.634, "y": 69.278, "w": 17.802, "h": 4.633}, {"x": 19.634, "y": 65.389, "w": 17.802, "h": 5.606}, {"x": 4.4, "y": 75.251, "w": 37.362, "h": 15.2}, {"x": 47.75, "y": 76.362, "w": 52.25, "h": 4.633}, {"x": 5.806, "y": 77.195, "w": 42.887, "h": 4.633}, {"x": 5.806, "y": 80.251, "w": 42.887, "h": 8.8}], "vids": [], "hero": [], "notes": "TIMING: 0:40\n\nRevit models are drawn to the millimetre, but the materials inside them are generic. On the left is our test model, Villa62, as a normal Revit view: it looks finished. On the right is the same model after a SpecSynth check against the Spanish code CTE (zone C2): 98 % of the wall area, 2,061 of 2,108 m², cannot be verified. Only 2 of 19 material layers have a thermal conductivity, and none comes from a named product. By count: 0 walls pass, 12 fail, the rest cannot be verified.\nOur users are architects and engineers in Design Development and Construction Design, when the wall build-up is being fixed.\n(The three market figures on the left come from the earlier pitch deck: FMI/Autodesk, Navigant/Autodesk, Architect's Newspaper. We did not re-check them.)"}, {"bg": "slides/bg-03.png", "full": "slides/full-03.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 4.5, "y": 23.2, "w": 25.125, "h": 10.4}, {"x": 30.6, "y": 23.2, "w": 14.85, "h": 10.4}, {"x": 46.35, "y": 23.2, "w": 15.15, "h": 10.4}, {"x": 62.4, "y": 23.2, "w": 15.15, "h": 10.4}, {"x": 77.55, "y": 21.867, "w": 18.975, "h": 72.267}, {"x": 3.9, "y": 34.4, "w": 74.1, "h": 13.867}, {"x": 3.9, "y": 48.533, "w": 74.1, "h": 13.867}, {"x": 3.9, "y": 62.667, "w": 74.1, "h": 13.867}, {"x": 3.9, "y": 76.8, "w": 74.1, "h": 13.867}], "vids": [], "hero": [], "notes": "TIMING: 0:30\n\nExisting tools solve isolated slices of the problem, never the closed loop.\nClash engines like Solibri and Navisworks check geometry, not manufacturer physics. Code portals like UpCodes and NBS hold static reference text completely disconnected from the live model.\nSpecSynth owns the unoccupied white space: ingesting real product evidence, checking thermal and carbon compliance, running Pareto optimization, and writing verified wall types straight back into Revit."}, {"bg": "slides/bg-04.png", "full": "slides/full-04.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 3.9, "y": 21.333, "w": 61.575, "h": 73.333}, {"x": 66.525, "y": 21.333, "w": 29.55, "h": 23.733}, {"x": 66.525, "y": 46.0, "w": 29.55, "h": 23.733}, {"x": 66.525, "y": 70.667, "w": 29.55, "h": 23.733}], "vids": [], "hero": [], "notes": "TIMING: 0:40\n\nSpecSynth runs inside Revit 2027 as an add-in, with a local Python backend.\nStep 1, Diagnose: it reads every wall's layers, calculates U where every layer has a thickness and a lambda, and marks each wall PASS, FAIL or CANNOT VERIFY against the chosen rule. On screen: the failing interior walls in red.\nStep 2, Optimize: for a failing wall, two optimisers add an insulation layer. One uses real catalogue products at their declared thickness; the other is NSGA-II over generic materials, marked preliminary. The chart in the pane shows the best trade-offs.\nStep 3, Commit: after a confirmation dialog it creates a new wall type, with the evidence parameters, in one undoable step. It never changes placed walls: the architect swaps them with Revit's Type Selector."}, {"bg": "slides/bg-05.png", "full": "slides/full-05.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}], "vids": [{"src": "video/demo.mp4", "loop": false, "x": 14.325, "y": 22.367, "w": 71.4, "h": 71.4}], "hero": [], "notes": "TIMING: 1:20 (video plays; about 78 s)\n\nThe video is a real run on Villa62 on 9 December 2026.\n0:00 The model looks finished. 0:07 SpecSynth checks it against CTE: 98 % of the wall area cannot be verified.\n0:15 The data: 150 sources (certificates, datasheets, EPDs) from 58 manufacturers; every value keeps unit, status and source.\n0:25 The Material Importer: 1,749 of 1,941 thicknesses are eligible for Revit.\n0:30 The AI Assistant answers a plain-language question only from the catalogue.\n0:38 12 walls fail; this one has U 2.23 against a limit of 1.2.\n0:44 Similar walls and two optimisers. 0:52 60 mm URSA glass wool: predicted U 0.452, PASS; one confirmed click creates the wall type.\n0:59 Swapped in Revit: 5 walls now pass (Revit refused 5 others because of joined geometry); mean U of all verifiable walls 2.27 to 0.93, measured.\n1:06 The Companion: K-Means groups 4,928 catalogue walls, shown in 3D; 21 of 4,561 candidates are Pareto-optimal.\nThe swap was undone afterwards; the model was not saved."}, {"bg": "slides/bg-06.png", "full": "slides/full-06.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 3.9, "y": 21.867, "w": 45.075, "h": 21.867}, {"x": 50.025, "y": 21.867, "w": 46.05, "h": 72.267}, {"x": 24.525, "y": 41.467, "w": 3.825, "h": 5.867}, {"x": 3.9, "y": 45.333, "w": 45.075, "h": 21.867}, {"x": 3.9, "y": 68.8, "w": 45.075, "h": 21.867}, {"x": 24.525, "y": 64.933, "w": 3.825, "h": 5.867}], "vids": [], "hero": [], "notes": "TIMING: 0:35\n\nThe first question every architecture principal asks about AI is liability: 'What if it hallucinates a code pass?'\nOur architecture draws a hard firewall. AI handles search, PDF parsing, clustering, and optimization—it never invents a compliance number.\nDeterministic EN ISO 6946 building physics computes every U-value against cited code tables. If thermal conductivity or EPD data is missing, we strictly flag Cannot Verify.\nAnd SpecSynth never silently overwrites placed walls—the licensed architect always reviews and confirms every Revit write, fully Undo-safe."}, {"bg": "slides/bg-07.png", "full": "slides/full-07.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 21.333, "w": 33.825, "h": 13.333}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 57.9, "y": 20.267, "w": 19.05, "h": 5.867}, {"x": 76.65, "y": 20.267, "w": 19.425, "h": 5.867}, {"x": 36.525, "y": 26.933, "w": 6.975, "h": 2.133}, {"x": 42.3, "y": 25.333, "w": 53.775, "h": 48.533}, {"x": 3.9, "y": 34.4, "w": 33.825, "h": 13.333}, {"x": 36.525, "y": 40.0, "w": 6.975, "h": 2.133}, {"x": 3.9, "y": 47.467, "w": 33.825, "h": 13.333}, {"x": 36.525, "y": 53.067, "w": 6.975, "h": 2.133}, {"x": 3.9, "y": 60.533, "w": 33.825, "h": 13.333}, {"x": 36.525, "y": 66.133, "w": 6.975, "h": 2.133}, {"x": 53.775, "y": 71.733, "w": 1.2, "h": 8.8}, {"x": 68.55, "y": 71.733, "w": 1.2, "h": 8.8}, {"x": 83.4, "y": 71.733, "w": 1.2, "h": 8.8}, {"x": 3.9, "y": 78.4, "w": 92.175, "h": 16.267}], "vids": [{"src": "video/umap.mp4", "loop": true, "x": 48.415, "y": 32.747, "w": 22.119, "h": 37.173}], "hero": [], "notes": "TIMING: 0:45\n\nAI is used where language or documents must be understood. Every number the architect acts on comes from the database or a deterministic calculation.\n01 Document parsing: Docling reads a PDF, Gemini extracts product fields; the result goes to a staging database marked NEEDS_REVIEW, never straight into the master data.\n02 Clustering: K-Means groups the 4,984 catalogue walls into families. The video shows the UMAP map: 4,928 walls are placed; the 56 without a U-value are not placed, they stay CANNOT VERIFY. UMAP and t-SNE only draw the groups; K-Means makes them.\n03 Optimisation: an exact Pareto search over real catalogue products, plus NSGA-II over generic materials (preliminary).\n04 Assistant: Gemini turns a question into filters and a semantic search, then summarises only the walls that were found.\nOutput on the right: the demo wall with 60 mm URSA PUREONE Pure Floc KD, predicted U 0.452 W/m2K against a limit of 1.2, A1-A3 carbon 1.58 kg CO2e/m2 from EPD S-P-08681.\nData layer: 4,984 walls in Production Catalogue v3.0, of which 131 are real manufacturer systems and 4,853 are computed (labelled PRELIMINARY)."}, {"bg": "slides/bg-08.png", "full": "slides/full-08.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 3.9, "y": 21.067, "w": 30.075, "h": 13.6}, {"x": 34.95, "y": 21.067, "w": 30.075, "h": 13.6}, {"x": 66.0, "y": 21.067, "w": 30.075, "h": 13.6}, {"x": 5.85, "y": 37.867, "w": 46.2, "h": 5.333}, {"x": 5.85, "y": 44.533, "w": 27.825, "h": 45.333}, {"x": 36.3, "y": 44.533, "w": 27.45, "h": 45.333}, {"x": 66.45, "y": 44.533, "w": 27.75, "h": 22.133}, {"x": 62.55, "y": 54.533, "w": 5.1, "h": 2.133}, {"x": 32.475, "y": 66.133, "w": 5.025, "h": 2.133}, {"x": 66.45, "y": 67.733, "w": 27.75, "h": 22.133}, {"x": 62.55, "y": 77.733, "w": 5.1, "h": 2.133}], "vids": [], "hero": [], "notes": "TIMING: 0:30\n\nEnterprise architecture firms won't upload confidential client BIM models to third-party clouds.\nSpecSynth runs locally on the designer's workstation via a native C#/.NET 10 Revit add-in talking to a local Python physics engine—keeping client IP completely on-premise.\nOur Streamlit analytics companion is strictly view-only, and any live web search for missing products is quarantined in a NEEDS_REVIEW staging store until a human verifies the datasheet."}, {"bg": "slides/bg-09.png", "full": "slides/full-09.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 3.9, "y": 21.067, "w": 17.85, "h": 14.933}, {"x": 21.75, "y": 21.067, "w": 17.85, "h": 14.933}, {"x": 39.6, "y": 21.067, "w": 17.85, "h": 14.933}, {"x": 58.65, "y": 21.067, "w": 37.425, "h": 5.867}, {"x": 58.65, "y": 26.667, "w": 37.425, "h": 21.333}, {"x": 3.9, "y": 36.267, "w": 53.55, "h": 57.867}, {"x": 58.65, "y": 48.533, "w": 37.425, "h": 21.333}, {"x": 58.65, "y": 70.4, "w": 37.425, "h": 21.333}], "vids": [], "hero": [], "notes": "TIMING: 0:45\n\nAll numbers here are from the real run on Villa62, 9 December 2026.\nThe chart is the optimiser output for the failing interior wall WA_Int_Hollow-Block_150 (U 2.233 against the CTE limit 1.2 for partitions between units). Lower-left is better.\nGreen: the catalogue engine, 13 Pareto-optimal real products (URSA glass wool) at their declared thickness, carbon from their EPDs. It evaluates all 53 eligible variants exactly.\nAmber: NSGA-II over generic materials, 34 Pareto options. Its carbon values are illustrative, so they are marked PRELIMINARY; NSGA-II matched the exhaustive reference set.\nWhite ring: the option chosen in the demo, 60 mm URSA PUREONE Pure Floc KD, U about 0.45, PASS (optimiser 0.445 with the declared R; the created wall type shows 0.452 from thickness over lambda).\nTiles: the wall goes from 2.23 to 0.45 (predicted). After the swap in Revit, 5 of 10 walls rebuilt and all 5 passed when read back (measured); Revit refused the other 5 because of joined geometry.\nGuardrails: missing lambda gives CANNOT VERIFY, never a default; new PDF extractions wait in NEEDS_REVIEW; 56 catalogue walls without U are not imputed; a PASS covers thermal U only, not fire or sound."}, {"bg": "slides/bg-10.png", "full": "slides/full-10.png", "units": [{"x": 3.9, "y": 2.133, "w": 3.45, "h": 6.133}, {"x": 6.9, "y": 2.533, "w": 53.7, "h": 5.333}, {"x": 87.525, "y": 2.533, "w": 8.55, "h": 5.333}, {"x": 3.9, "y": 7.733, "w": 92.175, "h": 11.733}, {"x": 3.9, "y": 18.133, "w": 92.175, "h": 2.333}, {"x": 3.9, "y": 22.4, "w": 30.075, "h": 71.2}, {"x": 34.95, "y": 22.4, "w": 30.075, "h": 71.2}, {"x": 66.0, "y": 22.4, "w": 30.075, "h": 71.2}], "vids": [], "hero": [], "notes": "TIMING: 0:25\n\nAutomating specification certainty creates three compounding dividends.\nEconomically, cutting manual spec auditing by up to 85% protects firm margins and prevents costly tender rework.\nEnvironmentally, surfacing verified EPD A1–A3 carbon during design—when switching materials costs virtually nothing—decarbonizes buildings before procurement.\nSocially, it puts high-precision building physics within reach of small and regional studios, not just global megafirms."}, {"bg": "slides/bg-11.png", "full": "slides/full-11.png", "units": [{"x": 4.4, "y": 4.767, "w": 35.166, "h": 4.633}, {"x": 89.4, "y": 4.767, "w": 8.544, "h": 4.633}, {"x": 4.4, "y": 20.418, "w": 29.95, "h": 15.05}, {"x": 4.4, "y": 17.223, "w": 91.2, "h": 2.272}, {"x": 6.119, "y": 22.64, "w": 32.841, "h": 7.133}, {"x": 35.025, "y": 20.418, "w": 29.95, "h": 15.05}, {"x": 36.744, "y": 22.64, "w": 32.841, "h": 7.133}, {"x": 65.65, "y": 20.418, "w": 29.95, "h": 15.05}, {"x": 67.369, "y": 22.64, "w": 32.631, "h": 7.133}, {"x": 6.119, "y": 28.195, "w": 32.841, "h": 5.05}, {"x": 36.744, "y": 28.195, "w": 32.841, "h": 5.05}, {"x": 67.369, "y": 28.195, "w": 32.631, "h": 5.05}, {"x": 4.4, "y": 47.037, "w": 20.653, "h": 29.633}, {"x": 27.916, "y": 47.037, "w": 20.653, "h": 29.633}, {"x": 51.431, "y": 47.037, "w": 20.653, "h": 29.633}, {"x": 74.947, "y": 47.037, "w": 20.653, "h": 29.633}, {"x": 5.962, "y": 55.648, "w": 21.61, "h": 4.633}, {"x": 29.478, "y": 55.648, "w": 21.61, "h": 4.633}, {"x": 52.994, "y": 55.648, "w": 21.61, "h": 4.633}, {"x": 76.509, "y": 55.648, "w": 21.61, "h": 4.633}, {"x": 5.962, "y": 59.814, "w": 22.631, "h": 6.022}, {"x": 24.947, "y": 59.398, "w": 3.075, "h": 4.911}, {"x": 29.478, "y": 59.814, "w": 22.631, "h": 6.022}, {"x": 48.462, "y": 59.398, "w": 3.075, "h": 4.911}, {"x": 52.994, "y": 59.814, "w": 22.631, "h": 6.022}, {"x": 71.978, "y": 59.398, "w": 3.075, "h": 4.911}, {"x": 76.509, "y": 59.814, "w": 22.631, "h": 6.022}, {"x": 4.4, "y": 87.406, "w": 91.2, "h": 8.106}, {"x": 66.822, "y": 89.767, "w": 33.178, "h": 5.744}], "vids": [], "hero": [], "notes": ""}];
+const DOT = {x: 77.02, y: 32.39};              // FAIL dot inside the hero image, in %
+const HERO_T = {'0_bg': 0, '1_model': .35, '2_callout': 1.0, '3_detail': 1.25, '5_assembly': 1.5, '4_link': 1.75, '6_chips': 2.0};
+const deck = document.getElementById('deck');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box = o => `left:${o.x}%;top:${o.y}%;width:${o.w}%;height:${o.h}%`;
+function unit(u, k, full){
+  const bx = u.w >= 99.9 ? 0 : u.x / (100 - u.w) * 100, by = u.h >= 99.9 ? 0 : u.y / (100 - u.h) * 100;
+  const d = (.3 + Math.min(k * .07, 1.2)).toFixed(2);
+  return `<div class="u" style="${box(u)};--d:${d}s;background-image:url('${esc(full)}');background-size:${(1e4 / u.w).toFixed(3)}% ${(1e4 / u.h).toFixed(3)}%;background-position:${bx.toFixed(3)}% ${by.toFixed(3)}%"></div>`;
+}
+function heroLayer(h){
+  const cls = h.key === '1_model' || h.key === '2_callout' ? 'model' : (h.key === '0_bg' || h.key === '6_chips' ? '' : 'card');
+  const pulse = h.key === '2_callout' ? `<span class="pulse" style="left:${DOT.x}%;top:${DOT.y}%"></span>` : '';
+  return `<div class="h ${cls}" style="${box(h)};--d:${(.3 + HERO_T[h.key]).toFixed(2)}s"><div class="float"><img src="${esc(h.src)}" alt="" draggable="false">${pulse}</div></div>`;
+}
+deck.innerHTML = SLIDES.map((s, i) => `<section class="slide" id="s${i+1}" aria-label="Slide ${i+1}"><div class="stage" role="img" aria-label="Slide ${i+1}">
+  <img class="bg" src="${esc(s.bg)}" alt="" draggable="false">
+  ${s.units.map((u, k) => unit(u, k, s.full)).join('')}
+  ${s.hero.map(heroLayer).join('')}
+  ${s.vids.map(v => `<video class="u" src="${esc(v.src)}" preload="${v.loop ? 'auto' : 'metadata'}" playsinline ${v.loop ? 'loop muted' : 'controls'}
+     style="${box(v)};--d:.6s"></video>`).join('')}
+  <button class="play" aria-label="Play video">▶</button></div></section>`).join('');
+const secs = [...deck.querySelectorAll('.slide')];
+const count = document.getElementById('count'), notes = document.getElementById('notes'), prog = document.querySelector('#progress i');
+let cur = -1;
+// preload the next slide's images so the transition never waits
+const warm = i => { const s = SLIDES[i]; if (!s) return; [s.bg, s.full, ...s.hero.map(h => h.src)].forEach(src => { const im = new Image(); im.src = src; }); };
+function go(i){
+  i = Math.max(0, Math.min(secs.length - 1, i));
+  if (i === cur) return;
+  const back = i < cur;
+  secs.forEach((sec, k) => {
+    sec.classList.toggle('back', back);
+    if (k === i) { sec.classList.remove('off'); void sec.offsetWidth; sec.classList.add('on'); }
+    else if (k === cur) { sec.classList.remove('on'); sec.classList.add('off'); }
+    else sec.classList.remove('on', 'off');
+    sec.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+  });
+  cur = i;
+  count.textContent = `${i+1} / ${secs.length}`;
+  prog.style.width = ((i + 1) / secs.length * 100) + '%';
+  notes.textContent = SLIDES[i].notes || 'No notes for this slide.';
+  try { history.replaceState(null, '', '#s' + (i+1)); } catch(e) {}
+  secs.forEach((sec, k) => sec.querySelectorAll('video').forEach(v => {
+    if (k !== i) { v.pause(); return; }
+    if (!v.loop) v.currentTime = 0;
+    const p = v.play(), btn = sec.querySelector('.play');
+    if (p) p.then(() => btn.classList.remove('on')).catch(() => btn.classList.add('on'));
+  }));
+  warm(i + 1);
+}
+deck.addEventListener('click', e => {
+  const b = e.target.closest('.play');
+  if (!b) return;
+  const v = b.parentElement.querySelector('video:not([loop])') || b.parentElement.querySelector('video');
+  v.play().then(() => b.classList.remove('on')).catch(() => {});
+});
+function toggleNotes(){ const on = document.body.classList.toggle('notes'); document.getElementById('nb').setAttribute('aria-pressed', on); }
+function toggleFull(){
+  const el = document.documentElement;
+  if (!document.fullscreenElement) { (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).then(() => document.body.classList.add('full')).catch(() => document.body.classList.toggle('full')); }
+  else document.exitFullscreen().catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => document.body.classList.toggle('full', !!document.fullscreenElement));
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+document.getElementById('nb').onclick = toggleNotes;
+document.getElementById('fb').onclick = toggleFull;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'VIDEO' && (e.key === ' ' || e.key === 'k')) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); go(cur + 1); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); go(cur - 1); }
+  else if (k === 'Home') go(0); else if (k === 'End') go(secs.length - 1);
+  else if (k === 'n' || k === 'N') toggleNotes();
+  else if (k === 'f' || k === 'F') toggleFull();
+  else if (k === 'Escape' && document.body.classList.contains('full') && !document.fullscreenElement) document.body.classList.remove('full');
+});
+let tx = null;
+deck.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+deck.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+const start = /^#s(\d+)$/.exec(location.hash);
+go(start ? +start[1] - 1 : 0);
+}
+</script>
+</body>
+</html>
