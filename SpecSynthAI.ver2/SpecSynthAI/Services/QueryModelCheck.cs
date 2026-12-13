@@ -145,7 +145,7 @@ namespace SpecSynthAI.Services
                     case "max_u_value":
                         items.Add(f.UValue.HasValue
                             ? Compare(req, f.UValue, l, "W/m²K", "0.###",
-                                $"Calculated by SpecSynth ver2 ThermalEngine from the layers of {typeRef} " +
+                                $"Calculated by SpecSynth.AI ThermalEngine from the layers of {typeRef} " +
                                 "(Rsi 0.13 + Σ d/λ + Rse 0.04; λ from the product catalogue or Revit thermal assets)", "")
                             : Cv(req, "no U-value",
                                 $"{typeRef}: U-value cannot be calculated. {f.UProblem}".Trim()));

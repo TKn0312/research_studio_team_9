@@ -24,7 +24,7 @@ namespace SpecSynthAI.UI.Workflow
         /// <summary>One optimiser option, the same for both engines.</summary>
         private sealed record Option(
             int Index, string Material, double LayerMm, double WallMm, double U, double? Carbon, double? Cost,
-            string Currency, int? Rank, string Evidence, bool Feasible, double? Lambda = null, string VariantId = "");
+            string Currency, int? Rank, string Evidence, bool Feasible, double? Lambda = null, string VariantId = "", string ProductId = "");
 
         private PerformanceWallSelectionResult? _optPick;
         private string _optWallFunction = "";
@@ -63,6 +63,8 @@ namespace SpecSynthAI.UI.Workflow
             _optPick = result;
             _optWall = OptimiseBaseline.FromSelection(result, out _optWallU);
             (_optLayer, _optLayerReason) = OptimiseBaseline.RecommendLayer(_optWall.Layers);
+            _addedLayer = null;
+            MaybeAddInsulationLayer();   // stage mode only: solid / one-layer walls get insulation ADDED, not replaced (AddLayer.cs)
             _optResult = null; _options.Clear(); _optSelected = null;
             SetOptMessage("", SpecSynthTheme.Muted);
             if (!_classicMode) StartFixRun();   // stage 2: options run by themselves (read-only)
@@ -75,6 +77,9 @@ namespace SpecSynthAI.UI.Workflow
         {
             RenderOptimiseClassic();
             RefreshStage(Stage.Fix);
+            RenderFixWindow();   // the Fix window shows the same cards (FixDialog.cs)
+            _bigChartRefresh?.Invoke();   // 2026-12-13: the enlarged graph's shortlist panel (FixDialog.cs)
+            _cmpWinRefresh?.Invoke();     // 2026-12-13: the side-by-side compare window (FixDialog.cs)
         }
 
         private void RenderOptimiseClassic()
@@ -112,23 +117,38 @@ namespace SpecSynthAI.UI.Workflow
 
         // ---------------------------------------------------------------- ① wall
 
-        private static UIElement StepTitle(string number, string text, bool done)
+        /// <param name="filled">2026-12-12 (user: "make question mark circle blue and question mark text white"): blue circle
+        /// with the white number / sign even when the step is not done.</param>
+        private static UIElement StepTitle(string number, string text, bool done, bool filled = false)
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 8) };
             row.Children.Add(new Border
             {
                 Width = 18, Height = 18, CornerRadius = new CornerRadius(9), Margin = new Thickness(0, 0, 7, 0),
-                Background = done ? SpecSynthTheme.Blue : SpecSynthTheme.Ground, BorderBrush = SpecSynthTheme.Blue, BorderThickness = new Thickness(1),
-                Child = new TextBlock { Text = done ? "✓" : number, FontSize = 10, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+                Background = done || filled ? SpecSynthTheme.Blue : SpecSynthTheme.Ground, BorderBrush = SpecSynthTheme.Blue, BorderThickness = new Thickness(1),
+                Child = new TextBlock { Text = done ? "✓" : number, FontSize = 10, FontWeight = filled ? FontWeights.Bold : FontWeights.Normal, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
             });
             row.Children.Add(new TextBlock { Text = text, Foreground = SpecSynthTheme.Ink, FontSize = 12.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
             return row;
         }
 
-        private UIElement WallCard()
+        private bool _whereOpen;   // 2026-12-12: "Where this wall is" box in ① Your wall, closed at first
+
+        /// <param name="withWhy">2026-12-12: ① Your wall of stage 2 shows "Why" inside this card (under the tiles) and the
+        /// "Where this wall is" facts as a box that opens / closes. false = as before (classic step, one-page layout).</param>
+        private UIElement WallCard(bool withWhy = false)
         {
             var sp = new StackPanel();
-            sp.Children.Add(StepTitle("1", "Your wall", _optWall != null));
+            WallTypeCheckResult? check = withWhy ? CurrentWallCheck() : null;
+            if (withWhy && _optWall != null)
+            {
+                // 2026-12-12 (user: "next to 'Your wall' on the top, place 'CANNOT VERIFY', and remove check mark")
+                var title = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
+                if (check != null) { var pill = Status(check.Overall); DockPanel.SetDock(pill, Dock.Right); title.Children.Add(pill); }
+                title.Children.Add(new TextBlock { Text = "Your wall", Foreground = SpecSynthTheme.Ink, FontSize = 12.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+                sp.Children.Add(title);
+            }
+            else sp.Children.Add(StepTitle("1", "Your wall", _optWall != null));
 
             if (_optWall == null)
             {
@@ -144,18 +164,60 @@ namespace SpecSynthAI.UI.Workflow
             }
 
             var head = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
-            var again = new TextBlock { Text = "Pick another", Foreground = SpecSynthTheme.Accent, FontSize = 11, Cursor = Cursors.Hand, VerticalAlignment = VerticalAlignment.Center };
-            again.MouseLeftButtonUp += (_, _) => PickWall();
-            DockPanel.SetDock(again, Dock.Right);
-            head.Children.Add(again);
+            // 2026-12-12 (user: "'pick another' should show walls that have 'pass' values"): in the 3-stage view it opens the
+            // list of PASS wall types (PassWallsList, Stages.cs; picking in Revit stays as a link there). Classic view: unchanged.
+            // Later 2026-12-12 (user: "omit 'pick another'" and the "WALL TYPES THAT PASS … Or click a wall in Revit" list):
+            // in the 3-stage view there is no "Pick another" and no PASS list (‹ Back returns to the wall lists).
+            // PassWallsList stays in the code, unused. Classic view: "Pick another" → PickWall, unchanged.
+            if (_classicMode)
+            {
+                var again = new TextBlock { Text = "Pick another", Foreground = SpecSynthTheme.Accent, FontSize = 11, Cursor = Cursors.Hand, VerticalAlignment = VerticalAlignment.Center };
+                again.MouseLeftButtonUp += (_, _) => PickWall();
+                DockPanel.SetDock(again, Dock.Right);
+                head.Children.Add(again);
+            }
             head.Children.Add(new TextBlock { Text = _optWall.AssemblyName, Foreground = SpecSynthTheme.Ink, FontSize = 13, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
             sp.Children.Add(head);
+            if (withWhy) sp.Children.Add(AgainstLine(check?.Overall));   // 2026-12-12: the rules, under the wall name
 
-            sp.Children.Add(LayerVisuals.Section(AsDetail(_optWall, _optLayer), 58));
+            // 2026-12-12 (user: "under 'your wall', the layers do not need to be updated. this tab only show current wall
+            // composition"): ① shows the wall as it is in Revit: without SpecSynth's "+ New insulation layer", rows not
+            // selectable, no add / remove link. The layer the options change is still chosen automatically (and the
+            // one-page layout / classic step keep the old list).
+            BaselineAssemblyContext drawn = withWhy
+                ? new BaselineAssemblyContext { AssemblyName = _optWall.AssemblyName, TotalThicknessMm = _optWall.TotalThicknessMm, Layers = _optWall.Layers.Where(l => !IsAddedLayer(l.LayerOrder)).ToList() }
+                : _optWall;
+            sp.Children.Add(LayerVisuals.Section(AsDetail(drawn, withWhy ? null : _optLayer), 58, readable: !_classicMode));
+
+            void AddLayerList()
+            {
+                if (withWhy)
+                {
+                    var head2 = LayerVisuals.Tiny("YOUR WALL COMPOSITION", SpecSynthTheme.Muted);
+                    head2.Margin = new Thickness(0, 8, 0, 0);
+                    sp.Children.Add(head2);
+                    foreach (BaselineAssemblyLayer l in drawn.Layers) sp.Children.Add(LayerRow(l, selectable: false));
+                    return;
+                }
+                var lbl = LayerVisuals.Tiny("LAYER TO IMPROVE · TAP TO CHANGE", SpecSynthTheme.Muted);
+                if (!_classicMode) lbl.Margin = new Thickness(0, 8, 0, 0);
+                sp.Children.Add(lbl);
+                foreach (BaselineAssemblyLayer l in _optWall.Layers)
+                    sp.Children.Add(LayerRow(l));
+
+                if (!_classicMode)   // 2026-12-09: add / remove the new insulation layer (AddLayer.cs)
+                    sp.Children.Add(_addedLayer == null
+                        ? LinkText("+ Add a new insulation layer instead (keep all layers)", () => { AddInsulationLayer(); StartFixRun(); RenderOptimise(); })
+                        : LinkText("Remove the new layer (change an existing layer instead)", () => { RemoveAddedLayer(); StartFixRun(); RenderOptimise(); }, SpecSynthTheme.Muted));
+            }
+            // 2026-12-12 (user: "move these below the wall image"): in the 3-stage view the layer list sits right under the
+            // drawing, so each numbered band and its row are read together. Classic view: same order as before.
+            if (!_classicMode) AddLayerList();
 
             var tiles = new UniformGrid2();
             double? maxU = _optHandOff?.MaxUValue;
             Brush? uCol = maxU is double mu && _optWallU is double u ? (u <= mu + 0.0005 ? SpecSynthTheme.Teal : SpecSynthTheme.Red) : null;
+            if (withWhy && !_optWallU.HasValue) uCol = SpecSynthTheme.CannotVerify;   // 2026-12-12 (user): grey CANNOT VERIFY box
             tiles.Add(Tile("U-VALUE NOW", _optWallU is double uu ? uu.ToString("0.000", CultureInfo.InvariantCulture) : "?", _optWallU.HasValue ? "W/m²K" : "",
                 uCol, _optWallU.HasValue
                     ? (maxU is double m ? $"{(uCol == SpecSynthTheme.Teal ? "PASS" : "FAIL")} · your max {m.ToString("0.###", CultureInfo.InvariantCulture)}" : "calculated (EN ISO 6946)")
@@ -164,14 +226,22 @@ namespace SpecSynthAI.UI.Workflow
             double? maxWall = _optHandOff?.MaxWallThicknessMm;
             Brush? tCol = maxWall is double mw ? (total <= mw + 0.05 ? SpecSynthTheme.Teal : SpecSynthTheme.Red) : null;
             tiles.Add(Tile("THICKNESS", total.ToString("0", CultureInfo.InvariantCulture), "mm", tCol,
-                maxWall is double mw2 ? $"{(tCol == SpecSynthTheme.Teal ? "PASS" : "FAIL")} · your max {mw2:0.#}" : $"{_optWall.Layers.Count} layers"));
+                maxWall is double mw2 ? $"{(tCol == SpecSynthTheme.Teal ? "PASS" : "FAIL")} · your max {mw2:0.#}" : $"{drawn.Layers.Count} layers"));
             sp.Children.Add(tiles.Build());
-            if (_optPick?.Geometry is { } geo) sp.Children.Add(WhereCard(geo));
+            if (withWhy) sp.Children.Add(FullWidthTile(CurrentWallCarbonTile()));   // 2026-12-13 (user): embodied carbon box (CarbonTiles.cs)
+            if (withWhy)
+            {
+                // 2026-12-12 (user: "place 'why' under U-value"; "move [where this wall is] below 'why' and make it to be
+                // able to open and close"): Why, then the Revit facts box, closed at first
+                sp.Children.Add(WhyBody(inWallCard: true));
+                if (_optPick?.Geometry is { } g2)
+                    sp.Children.Add(TitledBox("Where this wall is · read from Revit", _whereOpen,
+                        () => { _whereOpen = !_whereOpen; RenderOptimise(); }, WhereCard(g2, inBox: true),
+                        "Net area, which way the outside face looks, level", "Close this box"));
+            }
+            else if (_optPick?.Geometry is { } geo) sp.Children.Add(WhereCard(geo));
 
-            sp.Children.Add(LayerVisuals.Tiny("LAYER TO IMPROVE · TAP TO CHANGE", SpecSynthTheme.Muted));
-            foreach (BaselineAssemblyLayer l in _optWall.Layers)
-                sp.Children.Add(LayerRow(l));
-
+            if (_classicMode) AddLayerList();
             if (_optLayer is int ord && OptimiseBaseline.IsOnlyLayer(_optWall, ord))
                 sp.Children.Add(Note("This wall has only one layer in Revit, so the whole wall gets replaced: each option is the insulation on its own. " +
                                      "For a real comparison, give the wall type its layers (Edit Type › Structure) and pick it again.", SpecSynthTheme.Amber));
@@ -180,9 +250,11 @@ namespace SpecSynthAI.UI.Workflow
             return Panel(sp);
         }
 
-        private UIElement LayerRow(BaselineAssemblyLayer l)
+        /// <param name="selectable">2026-12-12 (user: "it is not necessary to be able to select layers"): false = a plain row of the
+        /// wall composition (no highlight, no click), used in ① Your wall.</param>
+        private UIElement LayerRow(BaselineAssemblyLayer l, bool selectable = true)
         {
-            bool on = l.LayerOrder == _optLayer, usable = l.ThicknessMm > 0;
+            bool on = selectable && l.LayerOrder == _optLayer, usable = selectable && l.ThicknessMm > 0;
             var layer = new AssemblyLayer { Index = l.LayerOrder, Material = l.MaterialName, ThicknessMm = l.ThicknessMm, LambdaWmK = l.ThermalConductivityWmK };
             var g = new Grid();
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -191,15 +263,19 @@ namespace SpecSynthAI.UI.Workflow
             var sw = LayerVisuals.Swatch(layer);
             sw.Margin = new Thickness(0, 0, 8, 0);
             g.Children.Add(sw);
-            var name = new TextBlock { FontSize = 11.5, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Foreground = usable ? SpecSynthTheme.Ink : SpecSynthTheme.TextEyebrow };
+            var name = new TextBlock { FontSize = 11.5, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Foreground = usable || (!selectable && l.ThicknessMm > 0) ? SpecSynthTheme.Ink : SpecSynthTheme.TextEyebrow };
             name.Inlines.Add(new Run($"{l.LayerOrder}. {l.MaterialName}"));
-            if (on) name.Inlines.Add(new Run("  ← improve this") { Foreground = SpecSynthTheme.Accent, FontSize = 10.5 });
+            // 2026-12-12 (user: "remove 'improve this', let it be able to select the box"): 3-stage view shows the chosen row by
+            // its blue box only; classic view keeps the "← improve this" text
+            if (on && _classicMode) name.Inlines.Add(new Run("  ← improve this") { Foreground = SpecSynthTheme.Accent, FontSize = 10.5 });
+            if (on && !_classicMode) name.FontWeight = FontWeights.SemiBold;
             Grid.SetColumn(name, 1);
             g.Children.Add(name);
             var right = new TextBlock
             {
                 FontFamily = SpecSynthTheme.Mono, FontSize = 10.5, Foreground = SpecSynthTheme.Muted, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0),
-                Text = $"{l.ThicknessMm:0.#} mm · " + (l.ThermalConductivityWmK is double lam ? $"λ {lam.ToString("0.###", CultureInfo.InvariantCulture)}" : "no λ")
+                Text = IsAddedLayer(l.LayerOrder) ? $"new · {AddedSide()} side"
+                     : $"{l.ThicknessMm:0.#} mm · " + (l.ThermalConductivityWmK is double lam ? $"λ {lam.ToString("0.###", CultureInfo.InvariantCulture)}" : "no λ")
             };
             Grid.SetColumn(right, 2);
             g.Children.Add(right);
@@ -208,16 +284,31 @@ namespace SpecSynthAI.UI.Workflow
                 Child = g, CornerRadius = new CornerRadius(8), Padding = new Thickness(8, 5, 8, 5), Margin = new Thickness(0, 4, 0, 0),
                 Background = on ? SpecSynthTheme.Raised : Brushes.Transparent, BorderBrush = on ? SpecSynthTheme.Blue : SpecSynthTheme.Line,
                 BorderThickness = new Thickness(1), Cursor = usable ? Cursors.Hand : Cursors.Arrow,
-                ToolTip = usable ? (on && _optLayerReason != null ? "Suggested: " + _optLayerReason : "Improve this layer") : "0 mm layer (membrane): can't be improved"
+                ToolTip = !selectable ? null : usable ? (on && _optLayerReason != null ? "Suggested: " + _optLayerReason : "Improve this layer") : "0 mm layer (membrane): can't be improved"
             };
+            void Choose()
+            {
+                if (_optLayer == l.LayerOrder) return;
+                _optLayer = l.LayerOrder; _optLayerReason = null;
+                _optResult = null; _options.Clear(); _optSelected = null;
+                if (!_classicMode) StartFixRun();   // stage options were for the old layer: run them again
+                RenderOptimise();
+            }
             if (usable)
-                row.MouseLeftButtonUp += (_, _) =>
+            {
+                if (_classicMode) row.MouseLeftButtonUp += (_, _) => Choose();
+                else
                 {
-                    if (_optLayer == l.LayerOrder) return;
-                    _optLayer = l.LayerOrder; _optLayerReason = null;
-                    _optResult = null; _options.Clear(); _optSelected = null;
-                    RenderOptimise();
-                };
+                    // 2026-12-12 (user: "let it be able to select the box"): react on press, as the other stage buttons do
+                    // (mouse-up did not always arrive in the Revit dock), and show the chosen box clearly
+                    OnPress(row, Choose);
+                    if (on)
+                    {
+                        row.BorderThickness = new Thickness(2);
+                        row.Background = new SolidColorBrush(Color.FromArgb(0x26, 0x43, 0x61, 0xEE));
+                    }
+                }
+            }
             return row;
         }
 
@@ -382,7 +473,7 @@ namespace SpecSynthAI.UI.Workflow
 
             return new OptimisationRequest
             {
-                Project = new ProjectContext { ProjectId = $"REVIT-WALL-{wall.AssemblyId}", ProjectName = "Revit Assembly Optimisation (ver2 Assistant)" },
+                Project = new ProjectContext { ProjectId = $"REVIT-WALL-{wall.AssemblyId}", ProjectName = "Revit Assembly Optimisation (Assistant)" },
                 BaselineAssembly = OptimiseBaseline.BuildThermalBaseline(wall, layer, keepUnknown: true),
                 Optimisation = new OptimisationSettings
                 {
@@ -403,7 +494,7 @@ namespace SpecSynthAI.UI.Workflow
         {
             if (r.IsCatalogue)
                 return r.ParetoSolutions.Select((s, i) => new Option(i, s.VariantName, s.ThicknessMm, s.WallThicknessMm, s.UValueWm2K,
-                    s.GwpPerM2, s.PricePerM2, s.PriceCurrency ?? "", s.ParetoRank, s.Evidence, true, s.ThermalConductivityWmK, s.VariantId)).ToList();
+                    s.GwpPerM2, s.PricePerM2, s.PriceCurrency ?? "", s.ParetoRank, s.Evidence, true, s.ThermalConductivityWmK, s.VariantId, s.ProductId)).ToList();
             return r.Solutions.Select((s, i) => new Option(i, Pretty(s.MaterialLabel), s.ThicknessMm, s.WallThicknessMm, s.UValueWm2K,
                 s.CarbonKgCo2eM2, s.CostEurM2, "EUR", s.PriorityRank, "synthetic, illustrative", s.Feasible, s.InsulationLambdaWmK)).ToList();
         }
@@ -436,7 +527,7 @@ namespace SpecSynthAI.UI.Workflow
             sp.Children.Add(summary);
 
             // chart
-            var chart = new OptimiseChart(200);
+            var chart = new OptimiseChart(200) { XLimitLabel = ParseMaxWall() is double mwl ? MaxWallLabel(mwl) : null };
             chart.SetData(
                 _options.Select(o => new ChartPoint(o.Index, o.WallMm, o.U,
                     maxU == null ? SpecSynthTheme.Blue : PassU(o) ? SpecSynthTheme.Teal : SpecSynthTheme.Red,
@@ -445,7 +536,7 @@ namespace SpecSynthAI.UI.Workflow
                 ParseMaxWall(), maxU, "wall thickness, mm", "U-value, W/m²K", _optSelected);
             chart.PointClicked += i => { _optSelected = i; RenderOptimise(); };
             sp.Children.Add(chart);
-            sp.Children.Add(Note("Lower-left is better. ◇ = your wall now. Each dot is an option no other option beats on everything you chose.", SpecSynthTheme.TextEyebrow));
+            sp.Children.Add(Note("Lower-left is better. Red ◆ = your wall now. Each dot is an option no other option beats on everything you chose.", SpecSynthTheme.TextEyebrow));
             yield return Panel(sp);
 
             // the picks

@@ -15,6 +15,10 @@ namespace SpecSynthAI.UI
         private readonly TextBox _internalUValueBox;
         private readonly TextBox _toleranceBox;
 
+        // 2026-12-13: optional wall requirements (empty = not set). Order matters: see OptionalBoxes().
+        private readonly TextBox _extMinThicknessBox, _extMaxThicknessBox, _intMinThicknessBox, _intMaxThicknessBox;
+        private readonly TextBox _extMaxCarbonBox, _intMaxCarbonBox;
+
         private readonly TextBlock _statusText;
         private readonly Border _statusIndicator;
 
@@ -60,6 +64,13 @@ namespace SpecSynthAI.UI
                 ProjectRequirementsStore.LoadModerateTolerance()
                     .MaximumAllowedValue);
 
+            _extMinThicknessBox = CreateOptionalTextBox(OptionalRequirement.ExteriorMinThickness);
+            _extMaxThicknessBox = CreateOptionalTextBox(OptionalRequirement.ExteriorMaxThickness);
+            _intMinThicknessBox = CreateOptionalTextBox(OptionalRequirement.InteriorMinThickness);
+            _intMaxThicknessBox = CreateOptionalTextBox(OptionalRequirement.InteriorMaxThickness);
+            _extMaxCarbonBox = CreateOptionalTextBox(OptionalRequirement.ExteriorMaxCarbon);
+            _intMaxCarbonBox = CreateOptionalTextBox(OptionalRequirement.InteriorMaxCarbon);
+
             var root = new Grid();
 
             root.RowDefinitions.Add(
@@ -88,7 +99,7 @@ namespace SpecSynthAI.UI
 
             headerStack.Children.Add(new TextBlock
             {
-                Text = "Configure product and building thermal performance criteria.",
+                Text = "Configure product and building thermal performance, wall thickness and embodied carbon criteria.",
                 FontSize = 13,
                 Foreground = BrushFromHex("#D6E1EB"),
                 TextWrapping = TextWrapping.Wrap
@@ -111,7 +122,7 @@ namespace SpecSynthAI.UI
 
             content.Children.Add(new TextBlock
             {
-                Text = "THERMAL REQUIREMENT CONFIGURATION",
+                Text = "PROJECT REQUIREMENT CONFIGURATION",
                 FontSize = 11,
                 FontWeight = FontWeights.Bold,
                 Foreground = MutedText,
@@ -149,6 +160,36 @@ namespace SpecSynthAI.UI
                 "Percentage above the target allowed before classification as Poor.",
                 _toleranceBox,
                 "%"));
+
+            // WALL THICKNESS (2026-12-13, optional)
+            content.Children.Add(CreateSectionHeading(
+                "03  WALL THICKNESS"));
+
+            content.Children.Add(CreateRangeCard(
+                "External wall thickness",
+                "Total thickness of exterior wall types (Revit type Width). Leave a box empty for no limit.",
+                "mm",
+                ("Minimum", _extMinThicknessBox),
+                ("Maximum", _extMaxThicknessBox)));
+
+            content.Children.Add(CreateRangeCard(
+                "Internal wall thickness",
+                "Total thickness of interior wall types (Revit type Width). Leave a box empty for no limit.",
+                "mm",
+                ("Minimum", _intMinThicknessBox),
+                ("Maximum", _intMaxThicknessBox)));
+
+            // EMBODIED CARBON (2026-12-13, optional)
+            content.Children.Add(CreateSectionHeading(
+                "04  EMBODIED CARBON"));
+
+            content.Children.Add(CreateRangeCard(
+                "Maximum embodied carbon per m² of wall",
+                "EPD GWP-total, modules A1–A3, per m² of wall (all layers). Checked only where every layer " +
+                "has an EPD; otherwise CANNOT VERIFY. Leave a box empty for no limit.",
+                OptionalRequirement.CarbonUnit,
+                ("External walls", _extMaxCarbonBox),
+                ("Internal walls", _intMaxCarbonBox)));
 
             // INFORMATION
             var infoCard = new Border
@@ -286,6 +327,119 @@ namespace SpecSynthAI.UI
             };
         }
 
+        private static TextBox CreateOptionalTextBox(OptionalRequirement spec)
+        {
+            TextBox box = CreateTextBox(0);
+            box.Text = ProjectRequirementsStore.LoadOptional(spec) is ProjectRequirement r
+                ? r.MaximumAllowedValue.ToString("0.###", CultureInfo.InvariantCulture)
+                : "";
+            box.MinWidth = 80;
+            box.ToolTip = "Leave empty for no limit";
+            return box;
+        }
+
+        /// <summary>A requirement card with two labelled inputs side by side (2026-12-13: thickness min / max, carbon exterior / interior).</summary>
+        private static Border CreateRangeCard(
+            string title,
+            string description,
+            string unit,
+            (string Label, TextBox Input) first,
+            (string Label, TextBox Input) second)
+        {
+            var card = new Border
+            {
+                Background = SpecSynthTheme.Panel,
+                BorderBrush = BorderColor,
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(17),
+                Margin = new Thickness(0, 0, 0, 12)
+            };
+
+            var stack = new StackPanel();
+
+            stack.Children.Add(new TextBlock
+            {
+                Text = title,
+                FontSize = 15,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = MainText
+            });
+
+            stack.Children.Add(new TextBlock
+            {
+                Text = description,
+                FontSize = 11,
+                Foreground = MutedText,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 5, 0, 12)
+            });
+
+            var grid = new Grid();
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+            int col = 0;
+            foreach (var (label, input) in new[] { first, second })
+            {
+                var cell = new StackPanel { Margin = new Thickness(col == 0 ? 0 : 6, 0, col == 0 ? 6 : 0, 0) };
+                cell.Children.Add(new TextBlock
+                {
+                    Text = label.ToUpperInvariant(),
+                    FontSize = 10,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = MutedText,
+                    Margin = new Thickness(0, 0, 0, 4)
+                });
+
+                var row = new Grid();
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                row.Children.Add(new Border
+                {
+                    BorderBrush = BorderColor,
+                    BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(6),
+                    Padding = new Thickness(10, 2, 10, 2),
+                    Child = input
+                });
+                var unitBorder = new Border
+                {
+                    Background = PageBackground,
+                    CornerRadius = new CornerRadius(6),
+                    Padding = new Thickness(10, 0, 10, 0),
+                    Margin = new Thickness(7, 0, 0, 0),
+                    Child = new TextBlock
+                    {
+                        Text = unit,
+                        FontWeight = FontWeights.SemiBold,
+                        Foreground = MainText,
+                        VerticalAlignment = VerticalAlignment.Center
+                    }
+                };
+                Grid.SetColumn(unitBorder, 1);
+                row.Children.Add(unitBorder);
+                cell.Children.Add(row);
+
+                Grid.SetColumn(cell, col++);
+                grid.Children.Add(cell);
+            }
+
+            stack.Children.Add(grid);
+            card.Child = stack;
+            return card;
+        }
+
+        /// <summary>Empty = not set (null). Otherwise a positive number, like the other fields.</summary>
+        private static bool TryReadOptional(TextBox textBox, out double? value)
+        {
+            value = null;
+            if (textBox.Text.Trim() == "") return true;
+            if (!TryReadValue(textBox, out double v)) return false;
+            value = v;
+            return true;
+        }
+
         private static TextBlock CreateSectionHeading(string text)
         {
             return new TextBlock
@@ -406,12 +560,48 @@ namespace SpecSynthAI.UI
                 return;
             }
 
+            // 2026-12-13: wall thickness and embodied carbon (empty = no limit)
+            var optional = new (OptionalRequirement Spec, TextBox Box)[]
+            {
+                (OptionalRequirement.ExteriorMinThickness, _extMinThicknessBox),
+                (OptionalRequirement.ExteriorMaxThickness, _extMaxThicknessBox),
+                (OptionalRequirement.InteriorMinThickness, _intMinThicknessBox),
+                (OptionalRequirement.InteriorMaxThickness, _intMaxThicknessBox),
+                (OptionalRequirement.ExteriorMaxCarbon, _extMaxCarbonBox),
+                (OptionalRequirement.InteriorMaxCarbon, _intMaxCarbonBox)
+            };
+            var optionalValues = new (OptionalRequirement Spec, double? Value)[optional.Length];
+            for (int i = 0; i < optional.Length; i++)
+            {
+                if (!TryReadOptional(optional[i].Box, out double? v))
+                {
+                    SetStatus("Wall thickness and embodied carbon: enter a positive number, or leave the box empty for no limit.", ErrorRed);
+                    optional[i].Box.Focus();
+                    optional[i].Box.SelectAll();
+                    return;
+                }
+                optionalValues[i] = (optional[i].Spec, v);
+            }
+            if (optionalValues[0].Value is double extMin && optionalValues[1].Value is double extMax && extMin > extMax)
+            {
+                SetStatus("External wall thickness: the minimum is larger than the maximum.", ErrorRed);
+                _extMinThicknessBox.Focus();
+                return;
+            }
+            if (optionalValues[2].Value is double intMin && optionalValues[3].Value is double intMax && intMin > intMax)
+            {
+                SetStatus("Internal wall thickness: the minimum is larger than the maximum.", ErrorRed);
+                _intMinThicknessBox.Focus();
+                return;
+            }
+
             try
             {
                 ProjectRequirementsStore.SaveThermalConductivity(conductivity);
                 ProjectRequirementsStore.SaveExternalWallUValue(externalUValue);
                 ProjectRequirementsStore.SaveInternalWallUValue(internalUValue);
                 ProjectRequirementsStore.SaveModerateTolerance(tolerance);
+                ProjectRequirementsStore.SaveOptional(optionalValues);
 
                 SetStatus("All project requirements saved successfully.", Teal);
 
@@ -440,6 +630,9 @@ namespace SpecSynthAI.UI
             _externalUValueBox.Text = "0.30";
             _internalUValueBox.Text = "0.60";
             _toleranceBox.Text = "10";
+            // 2026-12-13: wall thickness and carbon have no default (not set = not checked)
+            foreach (TextBox b in new[] { _extMinThicknessBox, _extMaxThicknessBox, _intMinThicknessBox, _intMaxThicknessBox, _extMaxCarbonBox, _intMaxCarbonBox })
+                b.Text = "";
 
             SetStatus(
                 "Defaults restored in the form. Click Save Requirements to apply them.",

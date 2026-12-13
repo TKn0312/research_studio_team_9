@@ -1,4 +1,4 @@
-# Installs the prebuilt "SpecSynth AI.ver2" add-in into Revit 2027 for the current Windows user.
+# Installs the prebuilt "SpecSynth.AI" add-in into Revit 2027 for the current Windows user.
 # No Visual Studio / .NET SDK needed. Run with Revit CLOSED.
 #
 #   Double-click Install.cmd           (or)
@@ -39,7 +39,7 @@ if ($Uninstall) {
     Stop-IfRevitRunning
     if (Test-Path $manifest)   { Remove-Item $manifest -Force }
     if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
-    Write-Host 'SpecSynth AI.ver2 removed.' -ForegroundColor Green
+    Write-Host 'SpecSynth.AI removed.' -ForegroundColor Green
     exit 0
 }
 
@@ -47,7 +47,7 @@ if ($Uninstall) {
 if ($SetupAI) {
     $backend = Join-Path $installDir 'SpecSynthAI_Backend'
     if (-not (Test-Path (Join-Path $backend 'api.py'))) {
-        Write-Error "Install SpecSynth AI.ver2 first (Install.cmd), then run this again."
+        Write-Error "Install SpecSynth.AI first (Install.cmd), then run this again."
     }
     $venv  = Join-Path $backend '.venv'
     $venvPy = Join-Path $venv 'Scripts\python.exe'
@@ -176,7 +176,7 @@ $settings | ConvertTo-Json | Set-Content -Path (Join-Path $installDir 'specsynth
 <?xml version="1.0" encoding="utf-8"?>
 <RevitAddIns>
   <AddIn Type="Application">
-    <Name>SpecSynth AI.ver2</Name>
+    <Name>SpecSynth.AI</Name>
     <Assembly>SpecSynthAI_ver2\SpecSynthAI.ver2.dll</Assembly>
     <AddInId>$addinId</AddInId>
     <FullClassName>SpecSynthAI.App</FullClassName>
@@ -198,5 +198,5 @@ Write-Host ''
 if (-not (Test-Path (Join-Path $installDir 'SpecSynthAI_Backend\.venv\Scripts\python.exe'))) {
     Write-Host 'AI Spec Assistant + Companion: run Setup-AI-Assistant.cmd once (downloads the AI packages).' -ForegroundColor Yellow
 }
-Write-Host "Start Revit $revitYear and open the 'SpecSynth AI.ver2' tab."
+Write-Host "Start Revit $revitYear and open the 'SpecSynth.AI' tab."
 Write-Host "If Revit asks about loading an unsigned add-in, choose 'Always Load'."

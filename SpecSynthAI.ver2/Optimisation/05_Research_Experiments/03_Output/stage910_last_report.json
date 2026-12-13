@@ -17,7 +17,7 @@
     "u_value_W_m2K": 0.625,
     "carbon_kgCO2e_m2": 0.375
   },
-  "constraint": "fixed Revit layers (0.000 mm) + candidate insulation <= 350 mm",
+  "constraint": "fixed Revit layers (30.000 mm) + candidate insulation <= 350 mm",
   "selected_objectives": [
     "minimise_u_value",
     "minimise_carbon"
@@ -32,15 +32,21 @@
     "cost_eur_m2"
   ],
   "thermal_evaluator": "exact_layer_resistance_calculation",
-  "baseline_assembly_id": "350728",
-  "baseline_assembly_name": "EXTERIOR WALL",
-  "optimised_layer": "Gypsum Wall Board",
-  "replaceable_layer_order": 1,
-  "fixed_layer_thickness_mm": 0,
+  "baseline_assembly_id": "1265900",
+  "baseline_assembly_name": "WF_Int_IPPL-001_30",
+  "optimised_layer": "+ New insulation layer",
+  "replaceable_layer_order": 3,
+  "fixed_layer_thickness_mm": 30.0,
   "requested_max_insulation_thickness_mm": 200,
   "effective_max_insulation_thickness_mm": 200,
-  "fixed_revit_layers": [],
-  "excluded_layers_r_zero": [],
+  "fixed_revit_layers": [
+    "IPPL-001",
+    "Unassigned Material - Layer 2"
+  ],
+  "excluded_layers_r_zero": [
+    "IPPL-001",
+    "Unassigned Material - Layer 2"
+  ],
   "candidate_material_catalogue_status": "synthetic_illustrative",
   "carbon_cost_data_status": "synthetic_illustrative",
   "out_of_domain_candidate_count": 0,

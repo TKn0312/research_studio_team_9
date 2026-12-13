@@ -125,28 +125,45 @@ namespace SpecSynthAI.UI.Workflow
         }
 
         /// <summary>Wall section (cut in plan): one band per layer, width proportional to thickness, numbered.</summary>
-        public static FrameworkElement Section(AssemblyDetail d, double height = 96)
+        /// <param name="readable">2026-12-12 (user, stage 2: "make the numbers on the wall image more visible … remove [◂ layer 1 / layer N ▸]"):
+        /// each number in a dark round badge with white bold text (readable on every material colour, light and dark theme),
+        /// and no "◂ layer 1 / layer N ▸" line under the drawing. Default false = the drawing as before for every other caller.</param>
+        public static FrameworkElement Section(AssemblyDetail d, double height = 96, bool readable = false)
         {
             var grid = new Grid { Height = height };
             foreach (var (layer, share) in Shares(d))
             {
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star) });
                 MaterialKind kind = Classify(layer);
+                string num = layer.Index.ToString(CultureInfo.InvariantCulture);
+                UIElement label = readable
+                    ? new Border
+                    {
+                        Background = new SolidColorBrush(Color.FromArgb(225, 10, 10, 11)), CornerRadius = new CornerRadius(9),
+                        MinWidth = 18, Height = 18, Padding = new Thickness(4, 0, 4, 0),
+                        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+                        Child = new TextBlock
+                        {
+                            Text = num, FontSize = 12, FontWeight = FontWeights.Bold, Foreground = Brushes.White,
+                            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+                        }
+                    }
+                    : new TextBlock
+                    {
+                        Text = num, FontFamily = SpecSynthTheme.Mono,
+                        FontSize = 9.5, FontWeight = FontWeights.Bold,
+                        Foreground = kind is MaterialKind.Board or MaterialKind.Insulation or MaterialKind.Render or MaterialKind.Glass
+                            ? new SolidColorBrush(Color.FromRgb(20, 21, 25)) : SpecSynthTheme.Ink,
+                        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom,
+                        Margin = new Thickness(0, 0, 0, 4)
+                    };
                 var band = new Border
                 {
                     Background = Fill(kind),
                     BorderBrush = kind == MaterialKind.Cavity ? SpecSynthTheme.BorderStrong : SpecSynthTheme.Ground,
                     BorderThickness = new Thickness(0.5, 0, 0.5, 0),
                     ToolTip = $"{layer.Index}. {layer.Material} – {Mm(layer.ThicknessMm)}",
-                    Child = new TextBlock
-                    {
-                        Text = layer.Index.ToString(CultureInfo.InvariantCulture), FontFamily = SpecSynthTheme.Mono,
-                        FontSize = 9.5, FontWeight = FontWeights.Bold,
-                        Foreground = kind is MaterialKind.Board or MaterialKind.Insulation or MaterialKind.Render or MaterialKind.Glass
-                            ? new SolidColorBrush(Color.FromRgb(20, 21, 25)) : SpecSynthTheme.Ink,
-                        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom,
-                        Margin = new Thickness(0, 0, 0, 4)
-                    }
+                    Child = label
                 };
                 Grid.SetColumn(band, grid.ColumnDefinitions.Count - 1);
                 grid.Children.Add(band);
@@ -158,6 +175,7 @@ namespace SpecSynthAI.UI.Workflow
                 Child = grid, CornerRadius = new CornerRadius(6), ClipToBounds = true,
                 BorderBrush = SpecSynthTheme.BorderStrong, BorderThickness = new Thickness(1)
             });
+            if (readable) return box;
             var sides = new Grid { Margin = new Thickness(0, 3, 0, 0) };
             sides.Children.Add(Tiny("◂ layer 1"));
             var right = Tiny($"layer {d.Layers.Count} ▸");

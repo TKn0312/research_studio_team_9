@@ -21,6 +21,7 @@ namespace SpecSynthAI.UI.Workflow
     {
         private List<ChartPoint> _points = new();
         private (double X, double Y)? _now;
+        private double? _nowXOnly;   // 2026-12-13: your wall's thickness when it has no U-value (drawn as a red line)
         private double? _xLimit, _yLimit;
         private string _xLabel = "", _yLabel = "";
         private int? _selected;
@@ -32,6 +33,41 @@ namespace SpecSynthAI.UI.Workflow
 
         public event Action<int>? PointClicked;
 
+        /// <summary>Label of the dashed max-thickness line (default "max N"); e.g. "max 350 mm · default (no rule)".</summary>
+        public string? XLimitLabel { get; set; }
+
+        /// <summary>2026-12-13 (user: "hatch with green color to show 'pass' zone … nice and soft"): the area inside every
+        /// limit (thinner than max wall and below max U) gets a faint green hatch. On by default; no limits = no zone.</summary>
+        public bool ShowPassZone { get; set; } = true;
+
+        public static readonly Color PassZoneColour = Color.FromRgb(0x5A, 0xC7, 0x7A);
+        private static readonly Brush PassFill = Freeze(new SolidColorBrush(Color.FromArgb(0x16, 0x5A, 0xC7, 0x7A)));
+        private static readonly Brush PassHatch = MakeHatch();
+
+        private static Brush MakeHatch()
+        {
+            var pen = new Pen(new SolidColorBrush(Color.FromArgb(0x55, 0x5A, 0xC7, 0x7A)), 1);
+            var g = new GeometryGroup();
+            g.Children.Add(new LineGeometry(new Point(0, 8), new Point(8, 0)));
+            g.Children.Add(new LineGeometry(new Point(-1, 1), new Point(1, -1)));
+            g.Children.Add(new LineGeometry(new Point(7, 9), new Point(9, 7)));
+            var b = new DrawingBrush(new GeometryDrawing(null, pen, g))
+            {
+                TileMode = TileMode.Tile, Viewport = new Rect(0, 0, 8, 8), ViewportUnits = BrushMappingMode.Absolute,
+                Viewbox = new Rect(0, 0, 8, 8), ViewboxUnits = BrushMappingMode.Absolute
+            };
+            return Freeze(b);
+        }
+
+        private static Brush Freeze(Brush b) { b.Freeze(); return b; }
+
+        /// <summary>A small swatch of the pass-zone hatch, for legends.</summary>
+        public static UIElement PassZoneSwatch() => new Border
+        {
+            Width = 12, Height = 9, Background = PassHatch, BorderBrush = new SolidColorBrush(Color.FromArgb(0x70, 0x5A, 0xC7, 0x7A)),
+            BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(2), VerticalAlignment = VerticalAlignment.Center
+        };
+
         public OptimiseChart(double height = 210)
         {
             Height = height;
@@ -40,15 +76,17 @@ namespace SpecSynthAI.UI.Workflow
         }
 
         public void SetData(IEnumerable<ChartPoint> points, (double X, double Y)? now, double? xLimit, double? yLimit,
-                            string xLabel, string yLabel, int? selected)
+                            string xLabel, string yLabel, int? selected, double? nowXOnly = null)
         {
             _points = points.Where(p => double.IsFinite(p.X) && double.IsFinite(p.Y)).ToList();
             _now = now is { } n && double.IsFinite(n.X) && double.IsFinite(n.Y) ? n : null;
+            _nowXOnly = _now == null && nowXOnly is double nx && double.IsFinite(nx) && nx > 0 ? nx : null;
             _xLimit = xLimit; _yLimit = yLimit; _xLabel = xLabel; _yLabel = yLabel; _selected = selected;
 
             var xs = _points.Select(p => p.X).ToList();
             var ys = _points.Select(p => p.Y).ToList();
             if (_now is { } b) { xs.Add(b.X); ys.Add(b.Y); }
+            if (_nowXOnly is double bx) xs.Add(bx);
             if (_xLimit is double xl) xs.Add(xl);
             if (_yLimit is double yl) ys.Add(yl);
             if (xs.Count == 0) { xs.Add(0); xs.Add(1); ys.Add(0); ys.Add(1); }
@@ -58,6 +96,18 @@ namespace SpecSynthAI.UI.Workflow
         }
 
         public void Select(int? index) { _selected = index; InvalidateVisual(); }
+
+        /// <summary>2026-12-13 (user: "let users select a couple of them in the graph"): dots on the shortlist, ringed in blue.</summary>
+        public HashSet<int> Marked { get; } = new();
+
+        /// <summary>
+        /// 2026-12-13 (user: "keep circles for selected ones only"): when set, asked at every redraw whether a dot is
+        /// on the shortlist, so a dot removed from the shortlist loses its ring (and the dark focus ring) right away.
+        /// Overrides <see cref="Marked"/>.
+        /// </summary>
+        public Func<int, bool>? IsMarked { get; set; }
+
+        private bool MarkedNow(int i) => IsMarked?.Invoke(i) ?? Marked.Contains(i);
 
         private static (double, double) Range(List<double> v)
         {
@@ -98,19 +148,31 @@ namespace SpecSynthAI.UI.Workflow
             Text(dc, _xLabel + " →", ActualWidth - Right - 6 - Measure(_xLabel + " →"), ActualHeight - 13, SpecSynthTheme.Muted);
             Text(dc, "↑ " + _yLabel, Left + 4, Top - 1, SpecSynthTheme.Muted);
 
+            // pass zone: inside every limit (lower-left of the dashed lines), under the dots
+            if (ShowPassZone && (_xLimit != null || _yLimit != null))
+            {
+                double xr = _xLimit is double xz ? Math.Min(ToScreen(xz, _y0).X, ActualWidth - Right) : ActualWidth - Right;
+                double yt = _yLimit is double yz ? Math.Max(ToScreen(_x0, yz).Y, Top) : Top;
+                double yb = ActualHeight - Bottom;
+                if (xr > Left && yb > yt)
+                {
+                    var zone = new Rect(Left, yt, xr - Left, yb - yt);
+                    dc.DrawRectangle(PassFill, null, zone);
+                    dc.DrawRectangle(PassHatch, null, zone);
+                }
+            }
+
             // limits from the question
             var dash = new Pen(SpecSynthTheme.Accent, 1) { DashStyle = new DashStyle(new double[] { 4, 3 }, 0) };
             if (_yLimit is double yl)
             {
                 Point p = ToScreen(_x0, yl);
                 dc.DrawLine(dash, new Point(Left, p.Y), new Point(ActualWidth - Right, p.Y));
-                Text(dc, "your max " + Fmt(yl), Left + 4, p.Y + 2, SpecSynthTheme.Accent);
             }
             if (_xLimit is double xl)
             {
                 Point p = ToScreen(xl, _y0);
                 dc.DrawLine(dash, new Point(p.X, Top), new Point(p.X, ActualHeight - Bottom));
-                Text(dc, "max " + Fmt(xl), p.X - 4 - Measure("max " + Fmt(xl)), Top + 12, SpecSynthTheme.Accent);
             }
 
             // options
@@ -118,10 +180,39 @@ namespace SpecSynthAI.UI.Workflow
             foreach (ChartPoint p in _points)
                 dc.DrawEllipse(p.Fill, ring, ToScreen(p.X, p.Y), 4.2, 4.2);
 
-            if (_selected is int s && _points.FirstOrDefault(p => p.Index == s) is { Fill: not null } sp)
+            var markPen = new Pen(SpecSynthTheme.Blue, 2);
+            foreach (ChartPoint mp in _points.Where(p => MarkedNow(p.Index)))
+                dc.DrawEllipse(null, markPen, ToScreen(mp.X, mp.Y), 7, 7);
+
+            if (_selected is int s && (IsMarked == null || IsMarked(s)) && _points.FirstOrDefault(p => p.Index == s) is { Fill: not null } sp)
             {
                 Point c = ToScreen(sp.X, sp.Y);
                 dc.DrawEllipse(null, new Pen(SpecSynthTheme.Ink, 2), c, 8, 8);
+            }
+
+            // limit labels on a dark backing, drawn over the dots so they stay readable
+            if (_yLimit is double yl2)
+            {
+                Point p = ToScreen(_x0, yl2);
+                // 2026-12-13 (user: "move 'your max U 0.3' to the right above the dashed line"): clear of the dots
+                string sy = "your max U " + Fmt(yl2);
+                Label(dc, sy, ActualWidth - Right - 4 - Measure(sy), Math.Max(Top, p.Y - 14), SpecSynthTheme.Accent);
+            }
+            if (_xLimit is double xl2)
+            {
+                Point p = ToScreen(xl2, _y0);
+                string s2 = XLimitLabel ?? "max " + Fmt(xl2);
+                // 2026-12-13 (user: "Move the text to the right"): right of the dashed line, left of it only if no room
+                double sx = p.X + 5 + Measure(s2) < ActualWidth - Right ? p.X + 5 : Math.Max(Left + 2, p.X - 5 - Measure(s2));
+                Label(dc, s2, sx, Top + 12, SpecSynthTheme.Accent);
+            }
+
+            // 2026-12-13 (user: "Identify where the selected wall in revit sits in the graph. It could be red and say
+            // your wall"): the wall picked in Revit, red. Without a U-value it has no height, so a red line at its thickness.
+            if (_nowXOnly is double nx2)
+            {
+                Point p = ToScreen(nx2, _y0);
+                dc.DrawLine(new Pen(SpecSynthTheme.Red, 2) { DashStyle = new DashStyle(new double[] { 2, 2 }, 0) }, new Point(p.X, Top), new Point(p.X, ActualHeight - Bottom));
             }
 
             // the wall as it is now
@@ -137,8 +228,8 @@ namespace SpecSynthAI.UI.Workflow
                     ctx.LineTo(new Point(c.X - 7, c.Y), true, false);
                 }
                 g.Freeze();
-                dc.DrawGeometry(SpecSynthTheme.Ground, new Pen(SpecSynthTheme.Ink, 1.6), g);
-                Text(dc, "now", c.X + 9, c.Y - 7, SpecSynthTheme.Ink);
+                dc.DrawGeometry(SpecSynthTheme.Red, new Pen(SpecSynthTheme.Ink, 1.6), g);
+                // 2026-12-13 (user: "show only red mark in the graph, and remove the text"): no label; the legend says "your wall"
             }
         }
 
@@ -160,6 +251,9 @@ namespace SpecSynthAI.UI.Workflow
         private double Measure(string s) => Ft(s, SpecSynthTheme.Muted).Width;
         private void Text(DrawingContext dc, string s, double x, double y, Brush b) => dc.DrawText(Ft(s, b), new Point(x, y));
 
+        /// <summary>Label drawn over the dots so they don't hide it. 2026-12-13 (user: "Remove black hatch"): no dark backing box.</summary>
+        private void Label(DrawingContext dc, string s, double x, double y, Brush b) => dc.DrawText(Ft(s, b), new Point(x, y));
+
         private ChartPoint? Nearest(Point m)
         {
             ChartPoint? best = null;
@@ -180,7 +274,7 @@ namespace SpecSynthAI.UI.Workflow
             if (p?.Index == _hover) return;
             _hover = p?.Index;
             if (p is not ChartPoint q) { _tip.IsOpen = false; return; }
-            _tip.Content = q.Tip + "\nClick to open";
+            _tip.Content = q.Tip + "\nClick the dot to select it";
             _tip.IsOpen = true;
         }
 

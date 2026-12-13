@@ -59,7 +59,7 @@ namespace SpecSynthAI.UI
             _checkButton.Click += async (_, _) => await CheckAsync();
             buttons.Children.Add(_checkButton);
             _colourButton = SpecSynthTheme.CreateSecondaryButton("◐  Colour walls");
-            _colourButton.ToolTip = "Colour the walls in the active view: green PASS, red FAIL, blue CANNOT VERIFY.\n" +
+            _colourButton.ToolTip = "Colour the walls in the active view: teal PASS, red FAIL, amber CANNOT VERIFY.\n" +
                                     "Reset with Check › Compliance Mode.";
             _colourButton.IsEnabled = false;
             ToolTipService.SetShowOnDisabled(_colourButton, true);
@@ -181,7 +181,7 @@ namespace SpecSynthAI.UI
             }
             Seg(pass, SpecSynthTheme.Teal);
             Seg(fail, SpecSynthTheme.Red);
-            Seg(cv, SpecSynthTheme.Amber);
+            Seg(cv, SpecSynthTheme.CannotVerify);
             _summary.Children.Add(bar);
 
             var counts = new Grid();
@@ -200,7 +200,7 @@ namespace SpecSynthAI.UI
             }
             Count(0, pass, "PASS", SpecSynthTheme.Teal);
             Count(1, fail, "FAIL", SpecSynthTheme.Red);
-            Count(2, cv, "CANNOT VERIFY", SpecSynthTheme.Amber);
+            Count(2, cv, "CANNOT VERIFY", SpecSynthTheme.CannotVerify);
             _summary.Children.Add(counts);
             _summary.Visibility = Visibility.Visible;
         }
@@ -215,7 +215,7 @@ namespace SpecSynthAI.UI
                 {
                     Background = on ? SpecSynthTheme.Blue : SpecSynthTheme.Raised,
                     BorderBrush = on ? SpecSynthTheme.Blue : SpecSynthTheme.BorderStrong, BorderThickness = new Thickness(1),
-                    CornerRadius = new CornerRadius(999), Padding = new Thickness(9, 3, 9, 3), Margin = new Thickness(0, 0, 6, 4),
+                    CornerRadius = new CornerRadius(4), Padding = new Thickness(9, 3, 9, 3), Margin = new Thickness(0, 0, 6, 4),
                     Cursor = System.Windows.Input.Cursors.Hand,
                     Child = new TextBlock { Text = text, FontSize = 10.5, Foreground = on ? Brushes.White : SpecSynthTheme.Ink }
                 };
@@ -405,7 +405,7 @@ namespace SpecSynthAI.UI
         }
 
         private static Brush Colour(QueryCheckStatus s) =>
-            s == QueryCheckStatus.Pass ? SpecSynthTheme.Teal : s == QueryCheckStatus.Fail ? SpecSynthTheme.Red : SpecSynthTheme.Amber;
+            s == QueryCheckStatus.Pass ? SpecSynthTheme.Teal : s == QueryCheckStatus.Fail ? SpecSynthTheme.Red : SpecSynthTheme.CannotVerify;
 
         private static string Short(QueryCheckStatus s) =>
             s == QueryCheckStatus.Pass ? "PASS" : s == QueryCheckStatus.Fail ? "FAIL" : "CANNOT VERIFY";

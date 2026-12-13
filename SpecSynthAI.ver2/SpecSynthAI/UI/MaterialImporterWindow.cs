@@ -25,7 +25,12 @@ namespace SpecSynthAI.UI
     /// Eligibility comes from <see cref="ProductCatalogueWorkspace"/>; the existing
     /// RevitMaterialCreationService validation runs again before the request is sent.
     /// </summary>
-    public sealed class MaterialImporterWindow : Window
+    /// 2026-12-13 (user: "use this image as reference for our material importer, rename specsynth ai assistant to SynthIA,
+    /// use the color scheme, properties, information and style of our existing tool"): the page is now laid out like a
+    /// product catalogue: top search bar, filter sections on the left (MaterialImporterWindow.Catalogue.cs), product cards
+    /// in the middle, "View product" opens the existing detail tabs + import eligibility, and the SynthIA assistant on the
+    /// right (MaterialImporterWindow.SynthIA.cs). Filters, checks and the import path are the same as before.
+    public sealed partial class MaterialImporterWindow : Window
     {
         public event Action<Product>? ImportRequested;
 
@@ -37,7 +42,7 @@ namespace SpecSynthAI.UI
         // header / dataset card
         private readonly TextBlock _datasetLine = new() { TextWrapping = TextWrapping.Wrap };
         private readonly TextBlock _pathLine = new() { TextWrapping = TextWrapping.Wrap, FontSize = 11 };
-        private readonly TextBlock _statusLine = new() { Margin = new Thickness(0, 10, 0, 0), FontSize = 12 };
+        private readonly TextBlock _statusLine = new() { Margin = new Thickness(0, 8, 0, 0), FontSize = 11, TextWrapping = TextWrapping.Wrap };
         private readonly TextBlock _tProducts = TileValue(), _tVariants = TileValue(), _tManufacturers = TileValue(),
                                    _tEligible = TileValue(), _tIncomplete = TileValue();
         private readonly Button _exportQuality = new() { Content = "Export quality report", Margin = new Thickness(8, 0, 0, 0), IsEnabled = false };
@@ -48,14 +53,10 @@ namespace SpecSynthAI.UI
         private readonly ComboBox _category = new();
         private readonly ComboBox _dataStatus = new();
         private readonly ComboBox _readiness = new();
-        private readonly ToggleButton _propertyToggle = new() { Content = "Filter properties ▾", HorizontalContentAlignment = HorizontalAlignment.Left, Padding = new Thickness(10, 6, 10, 6) };
-        private readonly Popup _propertyPopup = new() { StaysOpen = false, Placement = PlacementMode.Bottom, AllowsTransparency = true };
-        private readonly StackPanel _propertyChecks = new();
         private readonly ComboBox _match = new();
-        private readonly ComboBox _sort = new();
-        private readonly ComboBox _direction = new();
-        private readonly TextBlock _count = new() { Margin = new Thickness(2, 8, 0, 6), FontSize = 12 };
-        private readonly ListBox _list = new() { BorderThickness = new Thickness(0), Background = Brushes.Transparent };
+        private readonly ComboBox _sort = new() { MinWidth = 210 };
+        private readonly ComboBox _direction = new() { MinWidth = 110 };
+        private readonly TextBlock _count = new() { Margin = new Thickness(0, 0, 12, 0), FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
         private readonly HashSet<string> _selectedProperties = new(StringComparer.Ordinal);
 
         // detail
@@ -93,118 +94,105 @@ namespace SpecSynthAI.UI
             root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
-            // -- header
-            var header = new Grid { Margin = new Thickness(0, 0, 0, 12) };
-            header.ColumnDefinitions.Add(new ColumnDefinition());
-            header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var titles = new StackPanel();
-            titles.Children.Add(SpecSynthTheme.Brandbar("Material Importer"));
-            titles.Children.Add(SpecSynthTheme.Heading("Construction Product", "Intelligence"));
-            titles.Children.Add(Muted("Explore products, inspect technical evidence and review strict Revit import eligibility.", 13, new Thickness(0, 4, 0, 0)));
-            header.Children.Add(titles);
-            var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 24, 0, 0) };
-            var open = new Button { Content = "Open catalogue", Background = SpecSynthTheme.Blue, Foreground = Brushes.White, FontWeight = FontWeights.SemiBold };
+            // -- top bar (reference: brand, wide search, actions)
+            var bar = new Grid { Margin = new Thickness(14, 10, 14, 10) };
+            bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            FrameworkElement brand = SpecSynthTheme.Brandbar("Material Importer");
+            brand.Margin = new Thickness(0, 0, 24, 0);
+            brand.VerticalAlignment = VerticalAlignment.Center;
+            bar.Children.Add(brand);
+
+            var searchRow = new Grid { VerticalAlignment = VerticalAlignment.Center, MaxWidth = 760, HorizontalAlignment = HorizontalAlignment.Stretch };
+            searchRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            searchRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            var searchHost = new Grid();
+            _search.Padding = new Thickness(32, 8, 10, 8);
+            _search.FontSize = 13;
+            var lens = GlyphText("", 13, SpecSynthTheme.Muted);
+            lens.Margin = new Thickness(11, 0, 0, 0); lens.VerticalAlignment = VerticalAlignment.Center; lens.HorizontalAlignment = HorizontalAlignment.Left; lens.IsHitTestVisible = false;
+            var hint = Muted("Search products, manufacturers, IDs or variants", 13, new Thickness(33, 0, 0, 0));
+            hint.VerticalAlignment = VerticalAlignment.Center; hint.IsHitTestVisible = false;
+            searchHost.Children.Add(_search); searchHost.Children.Add(lens); searchHost.Children.Add(hint);
+            _search.TextChanged += (_, _) =>
+            {
+                hint.Visibility = _search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+                if (_search.Text.Length > 0) ShowCatalogue();
+                ApplyFilters();
+            };
+            _search.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { ShowCatalogue(); ApplyFilters(); } };
+            searchRow.Children.Add(searchHost);
+            var go = SpecSynthTheme.CreatePrimaryButton("Search");
+            go.Margin = new Thickness(8, 0, 0, 0); go.Padding = new Thickness(18, 8, 18, 8);
+            go.Click += (_, _) => { ShowCatalogue(); ApplyFilters(); };
+            Grid.SetColumn(go, 1);
+            searchRow.Children.Add(go);
+            Grid.SetColumn(searchRow, 1);
+            bar.Children.Add(searchRow);
+
+            var actions = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            var open = SpecSynthTheme.CreateSecondaryButton("Open catalogue");
             open.Click += (_, _) => Browse();
             _exportQuality.Click += (_, _) => Export("SpecSynth_catalogue_quality_report", ProductCatalogueWorkspace.ExportQualityReport);
             _exportSku.Click += (_, _) => Export("SpecSynth_SKU_readiness", ProductCatalogueWorkspace.ExportSkuReadiness);
-            foreach (Button b in new[] { open, _exportQuality, _exportSku }) { b.Padding = new Thickness(14, 8, 14, 8); actions.Children.Add(b); }
-            Grid.SetColumn(actions, 1);
-            header.Children.Add(actions);
-            root.Children.Add(header);
+            _assistantToggle.Click += (_, _) => SetAssistant(_assistantHidden || _assistantMinimised ? AssistantState.Open : AssistantState.Hidden);
+            foreach (Button b in new[] { _exportQuality, _exportSku })
+            {
+                b.Background = SpecSynthTheme.Raised; b.Foreground = SpecSynthTheme.Ink; b.BorderBrush = SpecSynthTheme.BorderStrong;
+            }
+            foreach (Button b in new[] { open, _exportQuality, _exportSku, _assistantToggle }) { b.Padding = new Thickness(12, 8, 12, 8); b.Margin = new Thickness(8, 0, 0, 0); actions.Children.Add(b); }
+            Grid.SetColumn(actions, 2);
+            bar.Children.Add(actions);
+            root.Children.Add(SpecSynthTheme.Card(bar, new Thickness(0, 0, 0, 10)));
 
-            // -- dataset card
-            var ds = new StackPanel { Margin = new Thickness(12, 10, 12, 12) };
-            var dsTop = new Grid();
-            dsTop.ColumnDefinitions.Add(new ColumnDefinition());
-            dsTop.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var dsText = new StackPanel();
-            _datasetLine.Foreground = SpecSynthTheme.Ink; _datasetLine.FontSize = 12;
-            _pathLine.Foreground = SpecSynthTheme.Muted;
-            dsText.Children.Add(_datasetLine); dsText.Children.Add(_pathLine);
-            dsTop.Children.Add(dsText);
-            var badge = Badge("CATALOGUE WORKSPACE", SpecSynthTheme.Teal);
-            badge.VerticalAlignment = VerticalAlignment.Top;
-            Grid.SetColumn(badge, 1);
-            dsTop.Children.Add(badge);
-            ds.Children.Add(dsTop);
-            var tiles = new UniformGrid { Columns = 5, Margin = new Thickness(0, 10, 0, 0) };
-            tiles.Children.Add(Tile("Products", _tProducts, SpecSynthTheme.Ink));
-            tiles.Children.Add(Tile("Variants", _tVariants, SpecSynthTheme.Ink));
-            tiles.Children.Add(Tile("Manufacturers", _tManufacturers, SpecSynthTheme.Ink));
-            tiles.Children.Add(Tile("Import eligible", _tEligible, SpecSynthTheme.Teal));
-            tiles.Children.Add(Tile("Incomplete", _tIncomplete, SpecSynthTheme.Amber));
-            ds.Children.Add(tiles);
-            _statusLine.Foreground = SpecSynthTheme.Muted;
-            ds.Children.Add(_statusLine);
-            var dsCard = SpecSynthTheme.Card(ds, new Thickness(0, 0, 0, 12));
-            Grid.SetRow(dsCard, 1);
-            root.Children.Add(dsCard);
+            // -- breadcrumb + sort row
+            var crumbRow = new DockPanel { Margin = new Thickness(4, 0, 0, 10), LastChildFill = false };
+            var sortRow = new StackPanel { Orientation = Orientation.Horizontal };
+            _direction.ItemsSource = new[] { "Low → High", "High → Low" }; _direction.SelectedIndex = 0;
+            _direction.Margin = new Thickness(6, 0, 0, 0);
+            sortRow.Children.Add(_scopeChip);
+            sortRow.Children.Add(_count);
+            sortRow.Children.Add(_sort);
+            sortRow.Children.Add(_direction);
+            DockPanel.SetDock(sortRow, Dock.Right);
+            crumbRow.Children.Add(sortRow);
+            crumbRow.Children.Add(_crumbs);
+            Grid.SetRow(crumbRow, 1);
+            root.Children.Add(crumbRow);
 
-            // -- body
+            _match.ItemsSource = new[] { "Match ALL", "Match ANY" }; _match.SelectedIndex = 0;
+            _readiness.ItemsSource = new[] { "All variant readiness", "Import ready", "Has incomplete variants", "Has blocked variants", "No catalogue variants" };
+            _readiness.SelectedIndex = 0;
+            foreach (ComboBox c in new[] { _category, _dataStatus, _readiness, _match, _sort, _direction, _manufacturer, _market, _standard, _sourceType })
+                c.SelectionChanged += (_, _) => ApplyFilters();
+
+            // -- body: filters | cards or product detail | SynthIA
             var body = new Grid();
-            body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.85, GridUnitType.Star), MinWidth = 380 });
-            body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.65, GridUnitType.Star) });
-            var explorer = SpecSynthTheme.Card(BuildExplorer(), new Thickness(0, 0, 8, 0));
-            body.Children.Add(explorer);
-            var detail = BuildDetail();
-            Grid.SetColumn(detail, 1);
-            body.Children.Add(detail);
+            body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(272) });
+            body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            body.ColumnDefinitions.Add(_assistantColumn);
+
+            body.Children.Add(BuildFilterColumn());
+
+            var centre = new Grid { Margin = new Thickness(12, 0, 12, 0) };
+            _catalogueView = BuildCardArea();
+            centre.Children.Add(_catalogueView);
+            _detailView = BuildDetailView();
+            _detailView.Visibility = Visibility.Collapsed;
+            centre.Children.Add(_detailView);
+            Grid.SetColumn(centre, 1);
+            body.Children.Add(centre);
+
+            FrameworkElement assistant = BuildAssistant();
+            Grid.SetColumn(assistant, 2);
+            body.Children.Add(assistant);
+
             Grid.SetRow(body, 2);
             root.Children.Add(body);
 
             Content = root;
-        }
-
-        private UIElement BuildExplorer()
-        {
-            var dock = new DockPanel { Margin = new Thickness(12, 12, 12, 8) };
-            var top = new StackPanel();
-            top.Children.Add(SpecSynthTheme.Label("Product explorer", SpecSynthTheme.Ink));
-
-            var searchHost = new Grid { Margin = new Thickness(0, 10, 0, 0) };
-            var hint = Muted("Search products, manufacturers, IDs or variants", 12, new Thickness(10, 0, 0, 0));
-            hint.VerticalAlignment = VerticalAlignment.Center; hint.IsHitTestVisible = false;
-            searchHost.Children.Add(_search); searchHost.Children.Add(hint);
-            _search.TextChanged += (_, _) => { hint.Visibility = _search.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed; ApplyFilters(); };
-            top.Children.Add(searchHost);
-
-            top.Children.Add(TwoColumns(_category, _dataStatus, 0.5));
-            _readiness.Margin = new Thickness(0, 8, 0, 0);
-            _readiness.ItemsSource = new[] { "All variant readiness", "Import ready", "Has incomplete variants", "Has blocked variants", "No catalogue variants" };
-            _readiness.SelectedIndex = 0;
-            top.Children.Add(_readiness);
-
-            _match.ItemsSource = new[] { "Match ALL", "Match ANY" }; _match.SelectedIndex = 0;
-            var popupBorder = new Border
-            {
-                Background = SpecSynthTheme.Raised, BorderBrush = SpecSynthTheme.Line, BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(6), Padding = new Thickness(8), MinWidth = 300,
-                Child = new ScrollViewer { MaxHeight = 320, Content = _propertyChecks, VerticalScrollBarVisibility = ScrollBarVisibility.Auto }
-            };
-            _propertyPopup.Child = popupBorder;
-            _propertyPopup.PlacementTarget = _propertyToggle;
-            _propertyToggle.Checked += (_, _) => _propertyPopup.IsOpen = true;
-            _propertyPopup.Closed += (_, _) => _propertyToggle.IsChecked = false;
-            var propRow = TwoColumns(_propertyToggle, _match, 0.72);
-            top.Children.Add(propRow);
-            top.Children.Add(_propertyPopup);
-            top.Children.Add(Muted("Select multiple properties; ALL requires every selected property, ANY requires at least one.", 11, new Thickness(2, 4, 0, 0)));
-
-            _direction.ItemsSource = new[] { "Low → High", "High → Low" }; _direction.SelectedIndex = 0;
-            top.Children.Add(TwoColumns(_sort, _direction, 0.72));
-            _count.Foreground = SpecSynthTheme.Muted;
-            top.Children.Add(_count);
-
-            foreach (ComboBox c in new[] { _category, _dataStatus, _readiness, _match, _sort, _direction })
-                c.SelectionChanged += (_, _) => ApplyFilters();
-
-            DockPanel.SetDock(top, Dock.Top);
-            dock.Children.Add(top);
-            ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
-            _list.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            _list.SelectionChanged += ListSelectionHandler;
-            dock.Children.Add(_list);
-            return dock;
+            UpdateCrumbs();
         }
 
         private UIElement BuildDetail()
@@ -230,7 +218,7 @@ namespace SpecSynthAI.UI
 
             _raw.FontFamily = SpecSynthTheme.Mono;
             _tabs.Items.Add(new TabItem { Header = "RAW JSON", Content = _raw });
-            var tabsCard = SpecSynthTheme.Card(_tabs, new Thickness(8, 0, 0, 0));
+            var tabsCard = SpecSynthTheme.Card(_tabs, new Thickness(0));
             grid.Children.Add(tabsCard);
 
             var elig = new StackPanel { Margin = new Thickness(14, 12, 14, 14) };
@@ -238,7 +226,7 @@ namespace SpecSynthAI.UI
             elig.Children.Add(new ScrollViewer { Content = _eligibility, MaxHeight = 190, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
             _import.Click += (_, _) => RequestImport();
             elig.Children.Add(_import);
-            var eligCard = SpecSynthTheme.Card(elig, new Thickness(8, 10, 0, 0));
+            var eligCard = SpecSynthTheme.Card(elig, new Thickness(0, 10, 0, 0));
             Grid.SetRow(eligCard, 1);
             grid.Children.Add(eligCard);
             return grid;
@@ -274,6 +262,8 @@ namespace SpecSynthAI.UI
                 _datasetLine.Text = "No catalogue loaded.";
                 _pathLine.Text = "Click 'Open catalogue' and select the master-1.0 products.json (with variants.json and sources.json next to it).";
                 ShowEmptyDetail();
+                RebuildNav();
+                GreetAssistant();
             }
         }
 
@@ -327,23 +317,17 @@ namespace SpecSynthAI.UI
             _sort.ItemsSource = new[] { "Sort: none", "Sort: product name" }.Concat(ws.NumericProperties.Select(p => "Sort: " + p)).ToList();
             _sort.SelectedIndex = 0;
             _selectedProperties.Clear();
-            _propertyChecks.Children.Clear();
-            foreach (string name in ws.FilterProperties)
-            {
-                var cb = new CheckBox { Content = name, Margin = new Thickness(2, 3, 2, 3), Tag = name };
-                cb.Checked += (_, _) => { _selectedProperties.Add(name); UpdatePropertyToggle(); ApplyFilters(); };
-                cb.Unchecked += (_, _) => { _selectedProperties.Remove(name); UpdatePropertyToggle(); ApplyFilters(); };
-                _propertyChecks.Children.Add(cb);
-            }
-            UpdatePropertyToggle();
+            _match.SelectedIndex = 0;
+            FillFacetFilters(ws);   // MaterialImporterWindow.Catalogue.cs: manufacturer, market, standard, evidence type
+            _assistantScope = null;
             _syncing = false;
 
+            RebuildNav();
             ApplyFilters();
             SelectProduct(null);
+            ShowCatalogue();
+            GreetAssistant();
         }
-
-        private void UpdatePropertyToggle() =>
-            _propertyToggle.Content = _selectedProperties.Count == 0 ? "Filter properties ▾" : $"Filter properties ({_selectedProperties.Count}) ▾";
 
         // ================================================================== filtering
 
@@ -368,6 +352,7 @@ namespace SpecSynthAI.UI
                 4 => q.Where(p => p.Variants.Count == 0),
                 _ => q
             };
+            q = ApplyFacetFilters(q);   // MaterialImporterWindow.Catalogue.cs
             if (_selectedProperties.Count > 0)
                 q = _match.SelectedIndex == 1
                     ? q.Where(p => _selectedProperties.Any(p.HasProperty))
@@ -387,41 +372,13 @@ namespace SpecSynthAI.UI
                     .Concat(without).ToList();
             }
 
-            CatalogueProduct? keep = _product;
-            _list.SelectionChanged -= ListSelectionHandler;
-            _list.Items.Clear();
-            foreach (CatalogueProduct p in items) _list.Items.Add(new ListBoxItem { Content = ProductCard(p), Tag = p, Padding = new Thickness(0), Margin = new Thickness(0, 0, 0, 6) });
             _count.Text = $"{items.Count:N0} product{(items.Count == 1 ? "" : "s")}";
-            if (keep != null)
-                foreach (ListBoxItem li in _list.Items)
-                    if (li.Tag == keep) { li.IsSelected = true; break; }
-            _list.SelectionChanged += ListSelectionHandler;
+            RenderCards(items);   // MaterialImporterWindow.Catalogue.cs
+            UpdateCrumbs();
         }
-
-        private void ListSelectionHandler(object sender, SelectionChangedEventArgs e) =>
-            SelectProduct((_list.SelectedItem as ListBoxItem)?.Tag as CatalogueProduct);
 
         private static bool Contains(string? hay, string needle) =>
             hay != null && hay.IndexOf(needle, StringComparison.OrdinalIgnoreCase) >= 0;
-
-        private static UIElement ProductCard(CatalogueProduct p)
-        {
-            var s = new StackPanel { Margin = new Thickness(12, 9, 12, 10) };
-            var nameRow = new DockPanel();
-            if (p.IsImportReady)
-            {
-                var ready = Badge($"{p.EligibleCount} READY", SpecSynthTheme.Teal);
-                if (p.StandaloneImport != null) ((TextBlock)ready.Child).Text = "READY";
-                DockPanel.SetDock(ready, Dock.Right);
-                nameRow.Children.Add(ready);
-            }
-            nameRow.Children.Add(new TextBlock { Text = p.Name, FontWeight = FontWeights.SemiBold, FontSize = 14, Foreground = SpecSynthTheme.Ink, TextWrapping = TextWrapping.Wrap });
-            s.Children.Add(nameRow);
-            s.Children.Add(new TextBlock { Text = p.Manufacturer, Foreground = SpecSynthTheme.Muted, FontSize = 12, Margin = new Thickness(0, 2, 0, 0) });
-            s.Children.Add(new TextBlock { Text = p.Category, Foreground = SpecSynthTheme.Accent, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
-            s.Children.Add(new TextBlock { Text = p.Id, Foreground = SpecSynthTheme.Muted, FontSize = 10, FontFamily = SpecSynthTheme.Mono, Margin = new Thickness(0, 2, 0, 0) });
-            return new Border { Child = s, Background = SpecSynthTheme.Raised, BorderBrush = SpecSynthTheme.Line, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8) };
-        }
 
         // ================================================================== selection
 
@@ -499,7 +456,7 @@ namespace SpecSynthAI.UI
             idGrid.Children.Add(status);
             _overview.Children.Add(Box(idGrid));
 
-            var tiles = new UniformGrid { Columns = 3, Margin = new Thickness(0, 10, 0, 0) };
+            var tiles = new UniformGrid { Columns = 2, Margin = new Thickness(0, 10, 0, 0) };   // 2026-12-13: 2 columns (was 3), the detail column is narrower next to SynthIA
             tiles.Children.Add(SmallTile("Catalogue variants", p.Variants.Count.ToString("N0"), SpecSynthTheme.Accent));
             tiles.Children.Add(SmallTile("Import-ready variants", p.StandaloneImport != null ? "standalone record" : p.EligibleCount.ToString("N0"), SpecSynthTheme.Teal));
             tiles.Children.Add(SmallTile("Data status", Or(p.DataStatus, "not supplied"), StatusBrush(p.DataStatus)));
@@ -904,7 +861,7 @@ namespace SpecSynthAI.UI
             Text = text, FontSize = size, Foreground = SpecSynthTheme.Muted, TextWrapping = TextWrapping.Wrap, Margin = margin
         };
 
-        private static TextBlock TileValue() => new() { FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 4, 0, 0) };
+        private static TextBlock TileValue() => new() { FontSize = 18, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 4, 0, 0) };
 
         private static Border Tile(string label, TextBlock value, Brush colour)
         {
@@ -923,7 +880,9 @@ namespace SpecSynthAI.UI
         private static Border SmallTile(string label, string value, Brush colour)
         {
             var s = new StackPanel();
-            s.Children.Add(SpecSynthTheme.Label(label));
+            TextBlock head = SpecSynthTheme.Label(label);
+            head.TextWrapping = TextWrapping.Wrap;   // 2026-12-13: narrower detail column next to SynthIA; labels wrap instead of being cut
+            s.Children.Add(head);
             s.Children.Add(new TextBlock { Text = value, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = colour, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0) });
             return new Border
             {

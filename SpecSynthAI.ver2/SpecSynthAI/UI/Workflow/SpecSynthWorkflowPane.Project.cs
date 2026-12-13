@@ -124,19 +124,27 @@ namespace SpecSynthAI.UI.Workflow
             }
         }
 
-        private void ReadProject()
+        /// <param name="then">Runs after a successful reading (2026-12-11: "Show in 3D" reads the model first, then shows it).
+        /// Not run when the read failed or already timed out.</param>
+        private void ReadProject(Action? then = null)
         {
             if (_event == null) return;
             _insightsRunning = true; _insightsMessage = "";
+            _projectStageMsg = "";   // 2026-12-11: an old "Selected … wall(s)" line must not look like this reading's result
             RenderProject();
+            StartReadTimeout();   // stage 1 (2026-12-09): never stays on "Reading…" for ever
             _handler.RequestInsights((data, msg) => Dispatcher.BeginInvoke(new Action(() =>
             {
+                bool stillWaiting = _insightsRunning;   // false when the 30 s timeout already gave up
+                ReadFinished();
                 _insightsRunning = false;
                 _insightsData = data;
                 _insightsMessage = msg;
                 _typeCarbon.Clear();
                 OnInsightsRead(data);   // stages: keeps the first reading for before / after
                 if (_current == Step.Project || !_classicMode) RenderProject();
+                if (!_classicMode) RefreshStage(Stage.Fix);   // 2026-12-11: stage 2 now lists the walls (FixWallLists)
+                if (then != null && stillWaiting && data != null && data.Types.Count > 0) then();
             })));
             _event.Raise();
         }
@@ -163,6 +171,28 @@ namespace SpecSynthAI.UI.Workflow
             else
                 sp.Children.Add(Note($"CANNOT VERIFY: {linked.Count} wall type(s) have some SpecSynth materials, but none has an EPD for every layer.", SpecSynthTheme.Muted));
             sp.Children.Add(Note("A total only for wall types where every layer has an EPD. GWP-total counts carbon stored in bio-based layers as negative in A1–A3.", SpecSynthTheme.Muted));
+
+            // 2026-12-13: against the project's embodied-carbon limit (per m² of wall, by Function), when one is set
+            var byStatus = new Dictionary<QueryCheckStatus, (int Types, double Area)>();
+            foreach (InsightType t in d.Types)
+            {
+                _typeCarbon.TryGetValue(t.Facts.TypeId, out CarbonResult? c);
+                if (CarbonCheck(t.Facts.Function, c, "no EPD") is not var (s, _, _)) continue;
+                byStatus.TryGetValue(s, out var n);
+                byStatus[s] = (n.Types + 1, n.Area + t.AreaM2);
+            }
+            if (byStatus.Count > 0)
+            {
+                string Part(QueryCheckStatus s, string label) =>
+                    byStatus.TryGetValue(s, out var n) ? $"{label} {n.Types} type(s), {n.Area:0} m²" : "";
+                string text = string.Join(" · ", new[] { Part(QueryCheckStatus.Pass, "PASS"), Part(QueryCheckStatus.Fail, "FAIL"), Part(QueryCheckStatus.CannotVerify, "CANNOT VERIFY") }.Where(x => x != ""));
+                string limits = string.Join(", ", new[] { "Exterior", "Interior" }
+                    .Select(fn => RequirementBuilder.ProjectCarbonLimit(_req, fn) is SpecSynthAI.Requirements.ProjectRequirement r
+                        ? $"{fn.ToLowerInvariant()} ≤ {r.MaximumAllowedValue.ToString("0.#", CultureInfo.InvariantCulture)}" : null)
+                    .Where(x => x != null));
+                sp.Children.Add(Note($"Project carbon limit ({limits} kg CO2e/m²): {text}.",
+                    byStatus.ContainsKey(QueryCheckStatus.Fail) ? SpecSynthTheme.Red : SpecSynthTheme.Muted));
+            }
             return sp;
         }
 
@@ -177,6 +207,7 @@ namespace SpecSynthAI.UI.Workflow
             }
             _typeCarbonLoading = false;
             if (_current == Step.Project || !_classicMode) RenderProject();
+            if (_fixWin != null) RenderFixWindow();   // 2026-12-13: the Fix window shows the project carbon limit check
         }
 
         private static TextBlock Section(string text)
@@ -191,7 +222,7 @@ namespace SpecSynthAI.UI.Workflow
             double sum = by.Values.Sum();
             var sp = new StackPanel();
             var g = new Grid { Height = 12, Margin = new Thickness(0, 2, 0, 4) };
-            var parts = new[] { (QueryCheckStatus.Pass, SpecSynthTheme.Teal, "PASS"), (QueryCheckStatus.Fail, SpecSynthTheme.Red, "FAIL"), (QueryCheckStatus.CannotVerify, SpecSynthTheme.Amber, "CANNOT VERIFY") };
+            var parts = new[] { (QueryCheckStatus.Pass, SpecSynthTheme.Teal, "PASS"), (QueryCheckStatus.Fail, SpecSynthTheme.Red, "FAIL"), (QueryCheckStatus.CannotVerify, SpecSynthTheme.CannotVerify, "CANNOT VERIFY") };
             int col = 0;
             foreach (var (s, brush, _) in parts)
             {
@@ -266,6 +297,7 @@ namespace SpecSynthAI.UI.Workflow
                        $" · {u} · λ {t.LayersWithLambda}/{t.LayerCount} layers{carbon}",
                 Foreground = SpecSynthTheme.Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
             });
+            if (CarbonCheckLine(t) is UIElement carbonLine) sp.Children.Add(carbonLine);   // 2026-12-13: project carbon limit
             return new Border
             {
                 Child = sp, Background = SpecSynthTheme.PanelFlat, BorderBrush = SpecSynthTheme.Line, BorderThickness = new Thickness(1),

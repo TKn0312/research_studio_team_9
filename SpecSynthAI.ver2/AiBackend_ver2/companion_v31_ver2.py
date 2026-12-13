@@ -106,7 +106,7 @@ def carbon_table(path: str, mtime: float) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------ header
-st.markdown('<div class="ss-eyebrow">SpecSynth.AI · Technical Companion · ver2</div>', unsafe_allow_html=True)
+st.markdown('<div class="ss-eyebrow">SpecSynth.AI · Technical Companion</div>', unsafe_allow_html=True)
 st.markdown('# Catalogue v3.1, <span class="ss-accent">honestly</span> grouped', unsafe_allow_html=True)
 st.caption("Read-only view of the installed backend files. Every number below is counted from them when the page loads. "
            "The team's original companion (v3.0) is still in the sidebar.")

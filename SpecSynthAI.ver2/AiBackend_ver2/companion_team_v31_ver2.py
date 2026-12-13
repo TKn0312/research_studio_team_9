@@ -20,6 +20,7 @@ Interactive technical companion to the SpecSynth.AI Revit Plugin & v3.1 Catalogu
 
 from __future__ import annotations
 
+import html
 import io
 import json
 import sqlite3
@@ -307,17 +308,80 @@ def apply_plotly_theme(fig: go.Figure, title: str = "", height: int = 500) -> go
     return fig
 
 
+def _short_text(value, limit: int = 42) -> str:
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return "—"
+    text = str(value).strip()
+    if not text or text.lower() in ("nan", "none", "null"):
+        return "—"
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def add_compact_hover(df: pd.DataFrame) -> pd.DataFrame:
+    """Add short hover columns (name, cluster, U-value, thickness, status) for the projection scatter plots."""
+    out = df.copy()
+    name_src = out["assembly_name"] if "assembly_name" in out.columns else out.get("assembly_id", pd.Series("", index=out.index))
+    out["_hv_name"] = name_src.map(_short_text)
+    tag = out["cluster_tag"].map(_short_text) if "cluster_tag" in out.columns else "—"
+    out["_hv_cluster"] = tag
+    if "u_value_W_m2K" in out.columns:
+        u = pd.to_numeric(out["u_value_W_m2K"], errors="coerce")
+        out["_hv_u"] = u.map(lambda v: "—" if pd.isna(v) else f"{v:.2f} W/m²K")
+    else:
+        out["_hv_u"] = "—"
+    if "total_thickness_mm" in out.columns:
+        t = pd.to_numeric(out["total_thickness_mm"], errors="coerce")
+        out["_hv_t"] = t.map(lambda v: "—" if pd.isna(v) else f"{v:.0f} mm")
+    else:
+        out["_hv_t"] = "—"
+    out["_hv_status"] = out["data_status"].map(_short_text) if "data_status" in out.columns else "—"
+    return out
+
+
+COMPACT_HOVER_COLS = ["_hv_name", "_hv_cluster", "_hv_u", "_hv_t", "_hv_status"]
+COMPACT_HOVER_TEMPLATE = (
+    "<b>%{customdata[0]}</b><br>"
+    "Cluster %{customdata[1]} · U %{customdata[2]}<br>"
+    "%{customdata[3]} · %{customdata[4]}"
+    "<extra></extra>"
+)
+
+
+def apply_compact_hover(fig: go.Figure) -> go.Figure:
+    """Short hover box (name, cluster, U-value, thickness, status) in a dark label, instead of every column."""
+    fig.update_traces(hovertemplate=COMPACT_HOVER_TEMPLATE)
+    fig.update_layout(
+        hoverlabel=dict(
+            bgcolor="rgba(16, 19, 28, 0.94)",
+            bordercolor=BORDER_SUBTLE,
+            font=dict(color=TEXT_PRIMARY, size=11, family="Inter, Segoe UI, sans-serif"),
+            align="left",
+        )
+    )
+    return fig
+
+
 def render_animated_3d_plotly(
     fig: go.Figure,
     div_id: str,
     height: int = 560,
     auto_orbit: bool = True,
 ) -> None:
-    """Render a 3D Plotly scatter with smooth WebGL auto-orbit camera animation."""
+    """Render a 3D Plotly scatter with smooth WebGL auto-orbit camera animation.
+
+    The title and the orbit button sit in a header bar above the plot, so they never overlap Plotly's toolbar;
+    the legend goes below the plot.
+    """
+    HEADER_PX = 44
+    title_text = ""
+    if fig.layout.title is not None and fig.layout.title.text:
+        title_text = html.escape(str(fig.layout.title.text))
     fig.update_layout(
+        title=dict(text=""),
         autosize=True,
         height=height,
-        margin=dict(l=10, r=10, t=46, b=10),
+        margin=dict(l=10, r=10, t=34, b=10),
+        legend=dict(orientation="h", yanchor="top", y=-0.02, xanchor="center", x=0.5, title_text=""),
         scene=dict(
             bgcolor=BG_CANVAS,
             xaxis=dict(gridcolor=BORDER_SUBTLE, zerolinecolor=BORDER_SUBTLE, showbackground=False),
@@ -336,14 +400,18 @@ def render_animated_3d_plotly(
     btn_label = "⏸ Pause Orbit" if auto_orbit else "▶ Auto-Orbit"
     wrapper_html = f"""
     <div style="position:relative;background:{BG_CARD};border:1px solid {BORDER_SUBTLE};border-radius:10px;overflow:hidden;">
-      <button id="{div_id}_btn" style="
-          position:absolute;top:10px;right:12px;z-index:20;
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;
+          height:{HEADER_PX}px;box-sizing:border-box;padding:0 12px 0 16px;border-bottom:1px solid {BORDER_SUBTLE};">
+        <span style="color:{TEXT_PRIMARY};font-family:Inter,Segoe UI,sans-serif;font-size:15px;font-weight:600;
+            white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{title_text}</span>
+        <button id="{div_id}_btn" style="flex:0 0 auto;
           background:rgba(16,19,28,0.88);color:{PERIWINKLE};
           border:1px solid {COBALT};border-radius:999px;
           padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;
           font-family:Inter,Segoe UI,sans-serif;">
         {btn_label}
-      </button>
+        </button>
+      </div>
       {inner_html}
     </div>
     <script>
@@ -393,7 +461,7 @@ def render_animated_3d_plotly(
       }})();
     </script>
     """
-    components.html(wrapper_html, height=height + 14)
+    components.html(wrapper_html, height=height + HEADER_PX + 14)
 
 
 # ---------------------------------------------------------------------------
@@ -995,6 +1063,7 @@ def main() -> None:
             auto_orbit = st.checkbox("Auto-Orbit 3D", value=True)
 
         plot_df = assemblies_df[assemblies_df["cluster_tag"].isin(selected_tags)].copy()
+        plot_df = add_compact_hover(plot_df)
         if is_v31:
             st.caption(f"{n_placed:,} walls placed · {n_no_pos:,} without a U-value have no position (CANNOT VERIFY). "
                        "Positions: v3.1 features (clustering_v3_1/projections_v3_1.py), seed 42.")
@@ -1027,10 +1096,11 @@ def main() -> None:
                     color=color_by,
                     color_discrete_sequence=CLUSTER_PALETTE,
                     color_continuous_scale="Turbo",
-                    hover_data=hover_cols,
+                    custom_data=COMPACT_HOVER_COLS,
                     opacity=0.82,
                 )
                 fig_u3.update_traces(marker=dict(size=2.8))
+                apply_compact_hover(fig_u3)
                 apply_plotly_theme(fig_u3, "UMAP (3D) — Local + Global Topology", height=540)
                 render_animated_3d_plotly(fig_u3, div_id="ss_umap_3d_side", height=540, auto_orbit=auto_orbit)
             with col_t3:
@@ -1042,10 +1112,11 @@ def main() -> None:
                     color=color_by,
                     color_discrete_sequence=CLUSTER_PALETTE,
                     color_continuous_scale="Turbo",
-                    hover_data=hover_cols,
+                    custom_data=COMPACT_HOVER_COLS,
                     opacity=0.82,
                 )
                 fig_t3.update_traces(marker=dict(size=2.8))
+                apply_compact_hover(fig_t3)
                 apply_plotly_theme(fig_t3, "t-SNE (3D) — Local Neighborhoods", height=540)
                 render_animated_3d_plotly(fig_t3, div_id="ss_tsne_3d_side", height=540, auto_orbit=auto_orbit)
         elif view_mode == "UMAP vs t-SNE (Side-by-Side 2D)" and has_umap and has_tsne:
@@ -1058,10 +1129,11 @@ def main() -> None:
                     color=color_by,
                     color_discrete_sequence=CLUSTER_PALETTE,
                     color_continuous_scale="Turbo",
-                    hover_data=hover_cols,
+                    custom_data=COMPACT_HOVER_COLS,
                     opacity=0.78,
                 )
                 fig_u.update_traces(marker=dict(size=5))
+                apply_compact_hover(fig_u)
                 apply_plotly_theme(fig_u, "UMAP (2D) — Local + Global Structure", height=540)
                 st.plotly_chart(fig_u, width="stretch")
             with col_t:
@@ -1072,10 +1144,11 @@ def main() -> None:
                     color=color_by,
                     color_discrete_sequence=CLUSTER_PALETTE,
                     color_continuous_scale="Turbo",
-                    hover_data=hover_cols,
+                    custom_data=COMPACT_HOVER_COLS,
                     opacity=0.78,
                 )
                 fig_t.update_traces(marker=dict(size=5))
+                apply_compact_hover(fig_t)
                 apply_plotly_theme(fig_t, "t-SNE (2D) — Local Neighborhood Structure", height=540)
                 st.plotly_chart(fig_t, width="stretch")
         elif view_mode == "UMAP 3D Interactive" and has_umap3:
@@ -1087,10 +1160,11 @@ def main() -> None:
                 color=color_by,
                 color_discrete_sequence=CLUSTER_PALETTE,
                 color_continuous_scale="Turbo",
-                hover_data=hover_cols,
+                custom_data=COMPACT_HOVER_COLS,
                 opacity=0.80,
             )
             fig_3d.update_traces(marker=dict(size=3.2))
+            apply_compact_hover(fig_3d)
             apply_plotly_theme(fig_3d, "UMAP (3D) — Wall Assembly Feature Manifold", height=620)
             render_animated_3d_plotly(fig_3d, div_id="ss_umap_3d_solo", height=620, auto_orbit=auto_orbit)
         elif view_mode == "t-SNE 3D Interactive" and has_tsne3:
@@ -1102,10 +1176,11 @@ def main() -> None:
                 color=color_by,
                 color_discrete_sequence=CLUSTER_PALETTE,
                 color_continuous_scale="Turbo",
-                hover_data=hover_cols,
+                custom_data=COMPACT_HOVER_COLS,
                 opacity=0.80,
             )
             fig_t3s.update_traces(marker=dict(size=3.2))
+            apply_compact_hover(fig_t3s)
             apply_plotly_theme(fig_t3s, "t-SNE (3D) — Wall Assembly Feature Manifold", height=620)
             render_animated_3d_plotly(fig_t3s, div_id="ss_tsne_3d_solo", height=620, auto_orbit=auto_orbit)
         elif view_mode == "UMAP 2D" and has_umap:
@@ -1116,10 +1191,11 @@ def main() -> None:
                 color=color_by,
                 color_discrete_sequence=CLUSTER_PALETTE,
                 color_continuous_scale="Turbo",
-                hover_data=hover_cols,
+                custom_data=COMPACT_HOVER_COLS,
                 opacity=0.78,
             )
             fig_u2.update_traces(marker=dict(size=5.5))
+            apply_compact_hover(fig_u2)
             apply_plotly_theme(fig_u2, "UMAP (2D) — Wall Assembly Feature Space", height=580)
             st.plotly_chart(fig_u2, width="stretch")
         elif view_mode == "t-SNE 2D" and has_tsne:
@@ -1130,10 +1206,11 @@ def main() -> None:
                 color=color_by,
                 color_discrete_sequence=CLUSTER_PALETTE,
                 color_continuous_scale="Turbo",
-                hover_data=hover_cols,
+                custom_data=COMPACT_HOVER_COLS,
                 opacity=0.78,
             )
             fig_t2.update_traces(marker=dict(size=5.5))
+            apply_compact_hover(fig_t2)
             apply_plotly_theme(fig_t2, "t-SNE (2D) — Wall Assembly Feature Space", height=580)
             st.plotly_chart(fig_t2, width="stretch")
         elif view_mode == "PCA 3D Interactive" and {"pca_1", "pca_2", "pca_3"}.issubset(plot_df.columns):
@@ -1145,10 +1222,11 @@ def main() -> None:
                 color=color_by,
                 color_discrete_sequence=CLUSTER_PALETTE,
                 color_continuous_scale="Turbo",
-                hover_data=hover_cols,
+                custom_data=COMPACT_HOVER_COLS,
                 opacity=0.80,
             )
             fig_p3.update_traces(marker=dict(size=3.2))
+            apply_compact_hover(fig_p3)
             apply_plotly_theme(fig_p3, "PCA (3D) — Linear Variance Axes", height=620)
             render_animated_3d_plotly(fig_p3, div_id="ss_pca_3d_solo", height=620, auto_orbit=auto_orbit)
         else:
@@ -1159,10 +1237,11 @@ def main() -> None:
                 color=color_by,
                 color_discrete_sequence=CLUSTER_PALETTE,
                 color_continuous_scale="Turbo",
-                hover_data=hover_cols,
+                custom_data=COMPACT_HOVER_COLS,
                 opacity=0.78,
             )
             fig_p2.update_traces(marker=dict(size=5.5))
+            apply_compact_hover(fig_p2)
             apply_plotly_theme(fig_p2, "PCA (2D) — Linear Variance Projection", height=580)
             st.plotly_chart(fig_p2, width="stretch")
 
@@ -1731,7 +1810,7 @@ def main() -> None:
                 <code>PASS</code> / <code>PARTIALLY_VERIFIED</code> indicates preliminary rule &amp; catalogue checks, not licensed engineering certification.
                 Physics-computed layer combinations are explicitly marked <code>PRELIMINARY</code>; newly ingested datasheets remain isolated in <code>staging_extractions.db</code>.
             </div>
-            <div style="font-family:{MONO_FONT};">SpecSynth.AI &middot; {ds} Read-Only Engine &middot; ver2 companion</div>
+            <div style="font-family:{MONO_FONT};">SpecSynth.AI &middot; {ds} Read-Only Engine companion</div>
         </div>
         """
     )

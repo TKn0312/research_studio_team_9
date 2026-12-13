@@ -82,6 +82,8 @@ namespace SpecSynthAI.UI
                 ["#7D8CFF"] = "#3A4FD0", ["#2EC4B6"] = "#13867B", ["#FF5A6E"] = "#C8243A", ["#FFB547"] = "#9A6400",
                 ["#0F2A27"] = "#DDF3EF", ["#1D4D47"] = "#8CCFC6", ["#2A1216"] = "#FBE0E4", ["#5C2430"] = "#E8A1AC",
                 ["#2A2112"] = "#FFF1D6", ["#54401C"] = "#D9B26A",
+                // CANNOT VERIFY beige JPMA J19-70C (2026-12-11): text/fill, badge background, badge border
+                ["#B8A898"] = "#7A6D5E", ["#23201C"] = "#F1EDE7", ["#4D463D"] = "#CBBFAF",
             };
         }
 
@@ -110,6 +112,15 @@ namespace SpecSynthAI.UI
         public static readonly Brush Teal = Freeze(new SolidColorBrush(TealColor));
         public static readonly Brush Red = Freeze(new SolidColorBrush(RedColor));
         public static readonly Brush Amber = Freeze(new SolidColorBrush(AmberColor));
+
+        /// <summary>
+        /// CANNOT VERIFY status colour (2026-12-11, user: JPMA J19-70C = #B8A898 (from A19-70C, same colour code, earlier edition; JPMA gives no official RGB), before: grey #9A9498, at first amber #FFB547). Only the status
+        /// (badges, bars, boxes, wall colours in Revit) uses it; warning notes keep Amber.
+        /// </summary>
+        public static readonly Color CannotVerifyColor = Hex("#B8A898");
+        public static readonly Brush CannotVerify = Freeze(new SolidColorBrush(CannotVerifyColor));
+        public static readonly Brush CannotVerifyBg = Freeze(new SolidColorBrush(Hex("#23201C")));
+        public static readonly Brush CannotVerifyBorder = Freeze(new SolidColorBrush(Hex("#4D463D")));
 
         public static readonly FontFamily Sans = new("Segoe UI Variable Text, Segoe UI");
         public static readonly FontFamily Display = new("Segoe UI Variable Display, Segoe UI");
