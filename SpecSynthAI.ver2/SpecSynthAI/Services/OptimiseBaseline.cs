@@ -92,6 +92,18 @@ namespace SpecSynthAI.Services
         }
 
         /// <summary>True when the chosen layer is the wall's only layer with a thickness (the whole wall gets replaced).</summary>
+        /// <summary>
+        /// True when the wall has a layer insulation can go in: an insulation layer, a stud / cavity zone or an air gap
+        /// (the first three rules of <see cref="RecommendLayer"/>). False for a solid block, concrete or brick wall.
+        /// </summary>
+        public static bool HasInsulationZone(IEnumerable<BaselineAssemblyLayer> all)
+        {
+            static bool Has(BaselineAssemblyLayer l, params string[] words) =>
+                words.Any(w => l.MaterialName.Contains(w, StringComparison.OrdinalIgnoreCase));
+            return all.Where(l => l.ThicknessMm > 0)
+                .Any(l => Has(l, InsulationWords) || Has(l, "stud", "cavity", "frame", "framing", "batt") || Has(l, "air"));
+        }
+
         public static bool IsOnlyLayer(BaselineAssemblyContext wall, int order) =>
             !wall.Layers.Any(l => l.LayerOrder != order && l.ThicknessMm > 0);
 

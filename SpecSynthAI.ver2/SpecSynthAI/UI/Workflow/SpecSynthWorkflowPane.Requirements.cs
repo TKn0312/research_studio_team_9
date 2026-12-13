@@ -51,13 +51,32 @@ namespace SpecSynthAI.UI.Workflow
             if (!_classicMode) { RenderOptimise(); RenderProject(); }   // stages share one rules bar
         }
 
-        private UIElement RequirementsCard(bool compact)
+        /// <summary>The workflow pane offers only Project requirement / Building code (2026-12-11): a saved "My question" becomes Project.</summary>
+        private void NoQuestionSourceInWorkflow()
+        {
+            if (_classicMode || _req.Source != RequirementSource.Question) return;
+            _req.Source = RequirementSource.Project;
+            _req.Save();
+        }
+
+        /// <param name="bare">true inside the stage rules box (2026-12-11, user: "omit another grey box"): no grey panel around the card.</param>
+        private UIElement RequirementsCard(bool compact, bool bare = false)
         {
             var sp = new StackPanel();
-            sp.Children.Add(LayerVisuals.Tiny("REQUIREMENTS FROM", SpecSynthTheme.Muted));
-            sp.Children.Add(Segmented(SourceLabels, SourceLabel(_req.Source), pick =>
+            // 2026-12-11 (workflow pane, user): no "REQUIREMENTS FROM" label, no "My question", "Project" reads "Project requirement",
+            // bigger limit values and a real button to edit them. The classic 6-step view keeps the old card (all three sources).
+            bool workflow = !_classicMode;
+            NoQuestionSourceInWorkflow();
+            if (!workflow)
+                sp.Children.Add(LayerVisuals.Tiny("REQUIREMENTS FROM", SpecSynthTheme.Muted));
+            RequirementSource[] shown = workflow
+                ? new[] { RequirementSource.Project, RequirementSource.Code }
+                : new[] { RequirementSource.Question, RequirementSource.Project, RequirementSource.Code };
+            string Label(RequirementSource s) => workflow && s == RequirementSource.Project ? "Project requirement" : SourceLabel(s);
+            string[] labels = shown.Select(Label).ToArray();
+            sp.Children.Add(Segmented(labels, Label(_req.Source), pick =>
             {
-                _req.Source = (RequirementSource)Array.IndexOf(SourceLabels, pick);
+                _req.Source = shown[Array.IndexOf(labels, pick)];
                 RequirementsChanged();
             }, stretch: true));
 
@@ -78,11 +97,28 @@ namespace SpecSynthAI.UI.Workflow
                     break;
 
                 case RequirementSource.Project:
-                    if (limits != null) foreach (QueryLimit l in limits.Limits) sp.Children.Add(LimitRow(l, null));
+                {
+                    // 2026-12-13: U (large), then the optional wall thickness and embodied carbon rows, exterior first.
+                    // Carbon is not a model-check limit (see RequirementBuilder.ProjectCarbonLimit); it is shown as a row here.
+                    var rows = new List<QueryLimit>(limits?.Limits ?? new List<QueryLimit>());
+                    foreach (string fn in new[] { "Exterior", "Interior" })
+                        if (RequirementBuilder.ProjectCarbonLimit(_req, fn) is ProjectRequirement cr)
+                            rows.Add(new QueryLimit
+                            {
+                                Field = "max_gwp_kg_m2", Label = "max carbon", Operator = "<=", Number = cr.MaximumAllowedValue, Unit = cr.Unit,
+                                AppliesTo = fn, Evidence = $"Project requirement {cr.RequirementId} ({cr.Description})"
+                            });
+                    if (workflow) sp.Children.Add(FunctionBoxes(rows, null));   // 2026-12-13: one box per Function, one text size
+                    else
+                        foreach (QueryLimit l in rows.OrderBy(l => l.AppliesTo == "Interior" ? 1 : 0))
+                            sp.Children.Add(LimitRow(l, null));
+                }
+                    if (limits != null && !limits.Limits.Any(l => l.Field is "max_thickness_mm" or "min_thickness_mm") &&
+                        RequirementBuilder.ProjectCarbonLimit(_req, "Exterior") == null && RequirementBuilder.ProjectCarbonLimit(_req, "Interior") == null)
+                        sp.Children.Add(Note("Wall thickness and embodied carbon: no limit set.", SpecSynthTheme.TextEyebrow));
                     if (!System.IO.File.Exists(ProjectRequirementsStore.FilePath))
                         sp.Children.Add(Note("These are the default values: nobody has saved project requirements on this computer yet.", SpecSynthTheme.Amber));
-                    var edit = new TextBlock { Text = "Edit project requirements…", Foreground = SpecSynthTheme.Accent, FontSize = 11, Cursor = Cursors.Hand, Margin = new Thickness(0, 6, 0, 0) };
-                    edit.MouseLeftButtonUp += (_, _) =>
+                    void OpenEditor()
                     {
                         var dialog = new RequirementsDialog();
                         Window? owner = Window.GetWindow(this);
@@ -90,8 +126,34 @@ namespace SpecSynthAI.UI.Workflow
                         else dialog.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                         dialog.ShowDialog();
                         RequirementsChanged();
-                    };
-                    sp.Children.Add(edit);
+                    }
+                    if (workflow)
+                    {
+                        // 2026-12-11 (user): same text size as the switch above (11), but an outline button so it does not
+                        // look like a tab: brand-blue border and text, no fill; light blue tint under the mouse.
+                        var editText = new TextBlock
+                        {
+                            Text = "✎  Edit project requirements", FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = SpecSynthTheme.Blue
+                        };
+                        var editButton = new Border
+                        {
+                            Child = editText, Background = Brushes.Transparent, BorderBrush = SpecSynthTheme.Blue, BorderThickness = new Thickness(1.5),
+                            CornerRadius = new CornerRadius(6), Padding = new Thickness(12, 5, 12, 5), Cursor = Cursors.Hand,
+                            HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 10, 0, 2),
+                            ToolTip = "Change the maximum U-values, wall thickness and embodied carbon for exterior and interior walls"
+                        };
+                        Brush hover = new SolidColorBrush(Color.FromArgb(0x22, 0x43, 0x61, 0xEE));
+                        editButton.MouseEnter += (_, _) => editButton.Background = hover;
+                        editButton.MouseLeave += (_, _) => editButton.Background = Brushes.Transparent;
+                        OnPress(editButton, OpenEditor);
+                        sp.Children.Add(editButton);
+                    }
+                    else
+                    {
+                        var edit = new TextBlock { Text = "Edit project requirements…", Foreground = SpecSynthTheme.Accent, FontSize = 11, Cursor = Cursors.Hand, Margin = new Thickness(0, 6, 0, 0) };
+                        edit.MouseLeftButtonUp += (_, _) => OpenEditor();
+                        sp.Children.Add(edit);
+                    }
                     break;
 
                 default:
@@ -100,13 +162,14 @@ namespace SpecSynthAI.UI.Workflow
                     else
                     {
                         string url = CteData.Load(out _)?.HeSourceUrl ?? "";
-                        foreach (QueryLimit l in limits.Limits) sp.Children.Add(LimitRow(l, url));
+                        if (workflow) sp.Children.Add(FunctionBoxes(limits.Limits, url));   // 2026-12-13: same boxes as Project requirement
+                        else foreach (QueryLimit l in limits.Limits) sp.Children.Add(LimitRow(l, url));
                         sp.Children.Add(Note("Only U-values come from the code here. Fire (DB-SI) and sound (DB-HR) depend on use, height and rooms; " +
                                              "check them with the project's fire and acoustic engineer.", SpecSynthTheme.TextEyebrow));
                     }
                     break;
             }
-            return Panel(sp);
+            return bare ? sp : Panel(sp);
         }
 
         private UIElement CodeInputs(bool compact)
@@ -174,18 +237,62 @@ namespace SpecSynthAI.UI.Workflow
             return box;
         }
 
-        /// <summary>"Exterior walls  max U ≤ 0.49 W/m²K" with its source underneath (and a link to the code PDF).</summary>
-        private static UIElement LimitRow(QueryLimit l, string? url)
+        /// <summary>
+        /// 2026-12-13 (user: "Change the text size to be consistent. Use the text size for the thickness, carbon" and "make a box
+        /// to organize information for exterior and interior"): workflow pane only. One box per wall Function with an
+        /// "EXTERIOR WALLS" / "INTERIOR WALLS" label; inside, every limit (U, thickness, carbon) in the same size, without
+        /// repeating the Function. The file path stays out of the source line (it is in the tooltip).
+        /// </summary>
+        private static UIElement FunctionBoxes(IEnumerable<QueryLimit> rows, string? url)
         {
-            var sp = new StackPanel { Margin = new Thickness(0, 7, 0, 0) };
-            var top = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap };
-            top.Inlines.Add(new Run((l.AppliesTo == "" ? "All" : l.AppliesTo) + " walls  ") { Foreground = SpecSynthTheme.Ink, FontWeight = FontWeights.SemiBold });
-            top.Inlines.Add(new Run($"U ≤ {l.Number?.ToString("0.###", CultureInfo.InvariantCulture)}") { Foreground = SpecSynthTheme.Accent, FontFamily = SpecSynthTheme.Mono });
-            top.Inlines.Add(new Run(" " + l.Unit) { Foreground = SpecSynthTheme.Muted, FontSize = 10.5 });
+            var sp = new StackPanel();
+            foreach (IGrouping<string, QueryLimit> g in rows.GroupBy(l => l.AppliesTo == "" ? "All" : l.AppliesTo)
+                                                            .OrderBy(g => g.Key == "Exterior" ? 0 : g.Key == "Interior" ? 1 : 2))
+            {
+                var inner = new StackPanel();
+                inner.Children.Add(LayerVisuals.Tiny((g.Key + " walls").ToUpperInvariant(), SpecSynthTheme.Muted));
+                foreach (QueryLimit l in g) inner.Children.Add(LimitRow(l, url, shortEvidence: true, showFunction: false));
+                sp.Children.Add(new Border
+                {
+                    Child = inner, Background = Brushes.Transparent, BorderBrush = SpecSynthTheme.Line, BorderThickness = new Thickness(1),
+                    CornerRadius = new CornerRadius(8), Padding = new Thickness(10, 8, 10, 9), Margin = new Thickness(0, 8, 0, 0)
+                });
+            }
+            return sp;
+        }
+
+        /// <summary>"Exterior walls  max U ≤ 0.49 W/m²K" with its source underneath (and a link to the code PDF).</summary>
+        /// <param name="large">Workflow pane (2026-12-11): bigger name and value, and no file path under a project requirement
+        /// (the full evidence, path included, stays in the tooltip).</param>
+        /// <param name="showFunction">false inside a Function box (FunctionBoxes): no "Exterior walls" in front.</param>
+        private static UIElement LimitRow(QueryLimit l, string? url, bool large = false, bool shortEvidence = false, bool showFunction = true)
+        {
+            var sp = new StackPanel { Margin = new Thickness(0, large ? 10 : showFunction ? 7 : 6, 0, 0) };
+            var top = new TextBlock { FontSize = large ? 15 : 12, TextWrapping = TextWrapping.Wrap };
+            if (showFunction)
+                top.Inlines.Add(new Run((l.AppliesTo == "" ? "All" : l.AppliesTo) + " walls  ") { Foreground = SpecSynthTheme.Ink, FontWeight = FontWeights.SemiBold });
+            // 2026-12-13: also wall thickness (min / max) and embodied carbon rows from the project requirements
+            string what = l.Field switch
+            {
+                "max_thickness_mm" => "thickness ≤",
+                "min_thickness_mm" => "thickness ≥",
+                "max_gwp_kg_m2" => "carbon A1–A3 ≤",
+                _ => "U ≤"
+            };
+            top.Inlines.Add(new Run($"{what} {l.Number?.ToString("0.###", CultureInfo.InvariantCulture)}")
+            {
+                Foreground = SpecSynthTheme.Accent, FontFamily = SpecSynthTheme.Mono, FontSize = large ? 20 : 12, FontWeight = large ? FontWeights.Bold : FontWeights.Normal
+            });
+            top.Inlines.Add(new Run(" " + l.Unit) { Foreground = SpecSynthTheme.Muted, FontSize = large ? 13 : 10.5 });
             sp.Children.Add(top);
 
             string ev = l.Evidence;
             if (url != null && url != "") ev = ev.Replace("; " + url, "");
+            if (large || shortEvidence)
+            {
+                int path = ev.IndexOf(", saved in ", StringComparison.Ordinal);
+                if (path > 0) ev = ev[..path];
+            }
             int cut = ev.IndexOf(": “", StringComparison.Ordinal);
             var src = new TextBlock { FontSize = 10, Foreground = SpecSynthTheme.TextEyebrow, TextWrapping = TextWrapping.Wrap, ToolTip = l.Evidence };
             src.Inlines.Add(new Run(cut > 0 ? ev[..cut] : ev));
@@ -201,6 +308,54 @@ namespace SpecSynthAI.UI.Workflow
             }
             sp.Children.Add(src);
             return sp;
+        }
+
+        // ---------------------------------------------------------------- embodied carbon limit (2026-12-13)
+
+        /// <summary>
+        /// PASS / FAIL / CANNOT VERIFY of a whole-wall carbon value (kg CO2e/m², EPD GWP-total A1–A3) against the project's
+        /// carbon limit for that Function; null when no carbon limit applies. Not part of the wall type's overall status
+        /// (that is the model check: U and thickness); carbon comes later from the backend and is shown as its own line.
+        /// </summary>
+        private (QueryCheckStatus Status, string Requirement, string Value)? CarbonCheck(string function, CarbonResult? carbon, string missing)
+        {
+            if (RequirementBuilder.ProjectCarbonLimit(_req, function) is not ProjectRequirement lim) return null;
+            string req = $"carbon A1–A3 ≤ {lim.MaximumAllowedValue.ToString("0.#", CultureInfo.InvariantCulture)} {lim.Unit}" +
+                         (function == "" ? "" : $" ({function.ToLowerInvariant()} walls)");
+            if (carbon?.KgCo2eM2 is not double v)
+                return (QueryCheckStatus.CannotVerify, req,
+                    carbon == null ? missing : $"{carbon.CoveredLayers} of {carbon.TotalLayers} layers have an EPD");
+            return (v <= lim.MaximumAllowedValue + 0.05 ? QueryCheckStatus.Pass : QueryCheckStatus.Fail, req,
+                    v.ToString("0.#", CultureInfo.InvariantCulture) + " " + lim.Unit);
+        }
+
+        /// <summary>Stage 1 wall type row: "✓ carbon A1–A3 ≤ 40 kg CO2e/m² (exterior walls) · model: 35 kg CO2e/m²".</summary>
+        private UIElement? CarbonCheckLine(InsightType t)
+        {
+            string missing = t.LayerProducts.Any(p => p.VariantId != null)
+                ? (_typeCarbonLoading ? "reading EPD values…" : "EPD values not read (backend not reachable?)")
+                : "no layer uses a material imported by SpecSynth, so no EPD is linked";
+            _typeCarbon.TryGetValue(t.Facts.TypeId, out CarbonResult? c);
+            if (CarbonCheck(t.Facts.Function, c, missing) is not var (s, req, value)) return null;
+            // EPD values are normally read when stage 1's carbon section opens; with a carbon limit they are needed here too.
+            if (c == null && !_typeCarbonLoading && _insightsData != null && t.LayerProducts.Any(p => p.VariantId != null) && !_typeCarbon.ContainsKey(t.Facts.TypeId))
+            {
+                List<InsightType> linked = _insightsData.Types.Where(x => x.LayerProducts.Any(p => p.VariantId != null)).ToList();
+                _typeCarbonLoading = true;   // shows "reading EPD values…" now; LoadTypeCarbon sets it again
+                missing = "reading EPD values…";
+                (s, value) = (QueryCheckStatus.CannotVerify, missing);
+                Dispatcher.BeginInvoke(new Action(() => { _typeCarbonLoading = false; LoadTypeCarbon(linked); }));
+            }
+            Brush b = s == QueryCheckStatus.Pass ? SpecSynthTheme.Teal : s == QueryCheckStatus.Fail ? SpecSynthTheme.Red : SpecSynthTheme.CannotVerify;
+            var why = new TextBlock
+            {
+                FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0),
+                ToolTip = "Project embodied-carbon requirement. EPD GWP-total A1–A3 per m² of wall, only when every layer has an EPD (backend carbon_ver2.py). " +
+                          "Shown on its own: the wall's PASS / FAIL badge is the model check (U-value and thickness)."
+            };
+            why.Inlines.Add(new Run((s == QueryCheckStatus.Pass ? "✓ " : s == QueryCheckStatus.Fail ? "✕ " : "? ") + req) { Foreground = b });
+            why.Inlines.Add(new Run("  ·  model: " + value) { Foreground = SpecSynthTheme.Muted });
+            return why;
         }
 
         // ---------------------------------------------------------------- step 4 header

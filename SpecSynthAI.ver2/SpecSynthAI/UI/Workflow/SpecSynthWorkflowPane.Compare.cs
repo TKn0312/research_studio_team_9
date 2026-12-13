@@ -139,7 +139,7 @@ namespace SpecSynthAI.UI.Workflow
 
         /// <summary>One numeric row: both values, each with PASS / FAIL / CANNOT VERIFY (or "no limit"), its source, and the difference.</summary>
         private UIElement CompareRow(string label, string unit, string fmt, double? mineV, double? catV, List<QueryLimit> limits,
-            ModelWallFacts mine, ModelWallFacts cat, string mineSource, string catSource, bool? lowerIsBetter)
+            ModelWallFacts mine, ModelWallFacts cat, string mineSource, string catSource, bool? lowerIsBetter, string otherWord = "catalogue")
         {
             var sp = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
             sp.Children.Add(LayerVisuals.Tiny(label, SpecSynthTheme.Muted));
@@ -160,7 +160,7 @@ namespace SpecSynthAI.UI.Workflow
                 Brush c = word == "better" ? SpecSynthTheme.Teal : word == "worse" ? SpecSynthTheme.Red : SpecSynthTheme.Muted;
                 sp.Children.Add(new TextBlock
                 {
-                    Text = $"catalogue {(diff >= 0 ? "+" : "−")}{Math.Abs(diff).ToString(fmt, CultureInfo.InvariantCulture)} {unit} · {word}",
+                    Text = $"{otherWord} {(diff >= 0 ? "+" : "−")}{Math.Abs(diff).ToString(fmt, CultureInfo.InvariantCulture)} {unit} · {word}",
                     FontFamily = SpecSynthTheme.Mono, FontSize = 10, Foreground = c, Margin = new Thickness(0, 2, 0, 0)
                 });
             }
@@ -184,7 +184,8 @@ namespace SpecSynthAI.UI.Workflow
         /// <summary>
         /// Embodied carbon, EPD GWP-total A1-A3 per m² (backend carbon_ver2.py). Your wall: only layers whose Revit
         /// material was imported by SpecSynth carry a catalogue id. A total is shown only when every layer has an EPD
-        /// value; otherwise CANNOT VERIFY with "X of Y layers". There is no carbon limit, so no PASS / FAIL.
+        /// value; otherwise CANNOT VERIFY with "X of Y layers". PASS / FAIL only when the project requirements set a carbon
+        /// limit for this wall's Function (2026-12-13); otherwise there is no carbon limit, so no PASS / FAIL.
         /// </summary>
         private UIElement CarbonRow(AiAssemblyMatch a)
         {
@@ -216,8 +217,16 @@ namespace SpecSynthAI.UI.Workflow
             catch (Exception ex) { catErr = ex.Message; }
 
             g.Children.Clear();
-            CarbonCell(g, 0, mine, mineErr);
-            CarbonCell(g, 1, cat, catErr);
+            string fn = _optPick?.TypeFacts?.Function ?? "";
+            QueryCheckStatus? Limit(CarbonResult? r) => r?.KgCo2eM2 is double && CarbonCheck(fn, r, "") is var (s, _, _) ? s : null;
+            CarbonCell(g, 0, mine, mineErr, Limit(mine));
+            CarbonCell(g, 1, cat, catErr, Limit(cat));
+            if (CarbonCheck(fn, null, "") is var (_, limReq, _))
+                extra.Children.Add(new TextBlock
+                {
+                    Text = "Project requirement: " + limReq, FontFamily = SpecSynthTheme.Mono, FontSize = 10, Foreground = SpecSynthTheme.Muted,
+                    TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
+                });
             if (mine?.KgCo2eM2 is double m && cat?.KgCo2eM2 is double c)
             {
                 double diff = c - m;
@@ -241,11 +250,11 @@ namespace SpecSynthAI.UI.Workflow
             }
         }
 
-        private static void CarbonCell(Grid g, int side, CarbonResult? r, string error)
+        private static void CarbonCell(Grid g, int side, CarbonResult? r, string error, QueryCheckStatus? limitStatus = null)
         {
             if (r == null) { AddTextCell(g, side, "", QueryCheckStatus.CannotVerify, error); return; }
             if (r.KgCo2eM2 is double v)
-                AddTextCell(g, side, v.ToString("0.#", CultureInfo.InvariantCulture) + " kg CO2e/m²", null,
+                AddTextCell(g, side, v.ToString("0.#", CultureInfo.InvariantCulture) + " kg CO2e/m²", limitStatus,
                     $"all {r.TotalLayers} layers have an EPD · {r.Status.Replace('_', ' ')}");
             else
                 AddTextCell(g, side, "", QueryCheckStatus.CannotVerify,
@@ -313,16 +322,18 @@ namespace SpecSynthAI.UI.Workflow
 
         // ---------------------------------------------------------------- audit F10: where the wall is
 
-        private static UIElement WhereCard(WallGeometryFacts geo)
+        /// <param name="inBox">2026-12-12: inside the open / close box of ① Your wall (the box has the title): no own title or frame.</param>
+        private static UIElement WhereCard(WallGeometryFacts geo, bool inBox = false)
         {
             var sp = new StackPanel { Margin = new Thickness(0, 8, 0, 8) };
-            sp.Children.Add(LayerVisuals.Tiny("WHERE THIS WALL IS · READ FROM REVIT", SpecSynthTheme.Muted));
+            if (!inBox) sp.Children.Add(LayerVisuals.Tiny("WHERE THIS WALL IS · READ FROM REVIT", SpecSynthTheme.Muted));
             sp.Children.Add(WhereLine("Net area", geo.NetAreaM2 is double a ? a.ToString("0.0#", CultureInfo.InvariantCulture) + " m²" : "", geo.AreaNote));
             sp.Children.Add(WhereLine("Exterior face looks",
                 geo.AzimuthDeg is double az ? $"{geo.Compass} · {az.ToString("0", CultureInfo.InvariantCulture)}° from true north" : "", geo.AzimuthNote));
             sp.Children.Add(WhereLine("Level",
                 geo.LevelName == "" ? "" : geo.LevelName + (geo.LevelElevationM is double e ? $" ({(e >= 0 ? "+" : "")}{e.ToString("0.00", CultureInfo.InvariantCulture)} m)" : ""),
                 geo.LevelNote));
+            if (inBox) { sp.Margin = new Thickness(0); return sp; }
             return new Border
             {
                 Child = sp, Background = SpecSynthTheme.PanelFlat, BorderBrush = SpecSynthTheme.Line, BorderThickness = new Thickness(1),

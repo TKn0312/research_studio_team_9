@@ -301,7 +301,8 @@ public class ExportProjectWallAssembliesCommand : IExternalCommand
 
                 $"Calculated Assemblies: {comparisonReport.Results.Count}\n\n" +
 
-                $"Best Performing Assembly:\n" +
+                // 2026-12-09: was "Best Performing Assembly", which read like a PASS even for a failing wall
+                $"Lowest U-value wall type (not a PASS / FAIL result):\n" +
 
                 $"{comparisonReport.BestPerformingAssembly ?? "Not available"}\n\n" +
 

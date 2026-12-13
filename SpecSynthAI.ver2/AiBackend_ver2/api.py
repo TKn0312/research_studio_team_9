@@ -35,7 +35,7 @@ from starlette.routing import Route, request_response
 
 from team_api import app, v3_engine
 
-VER2_LAYER = "ver2-constraints-8"
+VER2_LAYER = "ver2-constraints-9"
 _last_query: dict = {}  # last /api/query, for the Revit model check (GET /api/last-query)
 _last_plan: contextvars.ContextVar = contextvars.ContextVar("last_plan", default=None)
 
@@ -147,7 +147,7 @@ def _manufacturer_product_route(plan, user_query):
                 plan.manufacturer_contains = wall_hit  # engine filter: substring of manufacturer_name, case-insensitive
                 if plan.route == "semantic":
                     plan.route = "hybrid"
-                plan.reasoning = (plan.reasoning or "") + f" [ver2: wall-system maker '{wall_hit}' named -> manufacturer filter]"
+                plan.reasoning = (plan.reasoning or "") + f" [wall-system maker '{wall_hit}' named -> manufacturer filter]"
             return plan
         if _ASSEMBLY_WORDS.search(ql):
             return plan
@@ -158,7 +158,7 @@ def _manufacturer_product_route(plan, user_query):
             return plan
         plan.target_entity = "product"
         plan.detected_category = "Thermal Insulation / Board"
-        plan.reasoning = (plan.reasoning or "") + f" [ver2: manufacturer '{hit}' named -> product search]"
+        plan.reasoning = (plan.reasoning or "") + f" [manufacturer '{hit}' named -> product search]"
     except Exception:
         pass  # never break the team route
     return plan
@@ -541,6 +541,42 @@ async def carbon_insulations(request: Request) -> JSONResponse:
 
 
 app.router.routes.append(Route("/api/carbon/insulations", carbon_insulations, methods=["GET"]))
+
+
+# Similar catalogue walls for one Revit wall (2026-12-09, similar_walls_ver2.py): nearest real walls (library groups R)
+# and computed walls (clusters W, PRELIMINARY) by thickness and U. Read-only.
+async def similar_walls(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import similar_walls_ver2
+    try:
+        b = await request.json()
+    except Exception:
+        return JSONResponse({"error": "Invalid JSON body."}, status_code=400)
+    folder = Path(__file__).resolve().parent / "clustering_v3_1"
+    try:
+        res = await run_in_threadpool(similar_walls_ver2.similar, folder, b.get("thickness_mm"), b.get("u_value"),
+                                      b.get("max_u"), b.get("max_thickness_mm"), int(b.get("k") or 6))
+        return JSONResponse(res)
+    except (ValueError, FileNotFoundError) as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+
+app.router.routes.append(Route("/api/similar-walls", similar_walls, methods=["POST"]))
+
+
+# Manufacturer document of one catalogue product (2026-12-13, product_source_ver2.py): for the Fix dialog's
+# "Best options" list, the clicked catalogue option's PDF / datasheet. Read-only.
+async def product_source(request: Request) -> JSONResponse:
+    from starlette.concurrency import run_in_threadpool
+    import product_source_ver2
+    pid = request.path_params["product_id"]
+    res = await run_in_threadpool(product_source_ver2.product_source, _catalogue_db(), pid)
+    if res is None:
+        return JSONResponse({"error": f"Product '{pid}' not found."}, status_code=404)
+    return JSONResponse(res)
+
+
+app.router.routes.append(Route("/api/product-source/{product_id}", product_source, methods=["GET"]))
 
 
 if __name__ == "__main__":

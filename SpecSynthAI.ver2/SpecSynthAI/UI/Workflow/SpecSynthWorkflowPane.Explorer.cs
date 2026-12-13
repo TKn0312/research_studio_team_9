@@ -60,33 +60,42 @@ namespace SpecSynthAI.UI.Workflow
             if (layer == null) return Panel(exp);
 
             // reset when the wall or the layer changes
-            string key = _optWall.AssemblyId + "#" + order;
-            if (key != _expKey) { _expKey = key; _expMaterial = LiveDesignExplorer.CurrentId; _expMm = Math.Round(layer.ThicknessMm); }
-
             if (_expGeneric == null)
                 _expGeneric = LiveDesignExplorer.LoadGeneric(
                     LiveDesignExplorer.GenericCataloguePath(SpecSynthSettings.Current.ResearchProjectRoot), out _expGenericProblem);
 
+            // 2026-12-09: an added insulation layer (Fix dialog) has no "current" material: start on a real product, else a generic one
+            bool added = IsAddedLayer(order);
+            string key = _optWall.AssemblyId + "#" + order;
+            if (key != _expKey)
+            {
+                _expKey = key;
+                _expMaterial = added ? (_expEpd?.FirstOrDefault() is EpdInsulation e0 ? EpdPrefix + e0.ProductId : _expGeneric.FirstOrDefault()?.Id ?? LiveDesignExplorer.CurrentId) : LiveDesignExplorer.CurrentId;
+                _expMm = added ? 60 : Math.Round(layer.ThicknessMm);
+            }
+
             body.Children.Add(new TextBlock
             {
-                Text = $"Layer {order}: {layer.MaterialName} (change it in “Layer to improve” above).",
+                Text = added ? $"New insulation added on the {AddedSide()} side of your wall; the existing layers stay. Choose a material, then drag the thickness."
+                             : $"Layer {order}: {layer.MaterialName} (change it in “Layer to improve” above).",
                 Foreground = SpecSynthTheme.Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap
             });
 
             // ---- material chips
-            var mats = new List<ExplorerMaterial>
-            {
-                new(LiveDesignExplorer.CurrentId, "Current material", layer.ThermalConductivityWmK,
-                    layer.ThermalConductivityWmK is > 0 ? SourceText(layer.ConductivitySource) : "no λ in Revit")
-            };
+            var mats = new List<ExplorerMaterial>();
+            if (!added)
+                mats.Add(new(LiveDesignExplorer.CurrentId, "Current material", layer.ThermalConductivityWmK,
+                    layer.ThermalConductivityWmK is > 0 ? SourceText(layer.ConductivitySource) : "no λ in Revit"));
             mats.AddRange(_expGeneric);
             if (_expEpd == null && _expOpen) LoadEpdInsulations();
             var epdMats = (_expEpd ?? new List<EpdInsulation>())
                 .Select(e => new ExplorerMaterial(EpdPrefix + e.ProductId, e.ProductName, e.LambdaWmK, "SpecSynth catalogue")).ToList();
-            ExplorerMaterial mat = mats.Concat(epdMats).FirstOrDefault(m => m.Id == _expMaterial) ?? mats[0];
+            ExplorerMaterial? found = mats.Concat(epdMats).FirstOrDefault(m => m.Id == _expMaterial) ?? mats.Concat(epdMats).FirstOrDefault();
+            if (found == null) { body.Children.Add(Note(_expGenericProblem != "" ? _expGenericProblem : "Loading materials…", SpecSynthTheme.Muted)); return Panel(exp); }
+            ExplorerMaterial mat = found;
             EpdInsulation? epd = mat.Id.StartsWith(EpdPrefix, StringComparison.Ordinal)
                 ? _expEpd?.FirstOrDefault(e => EpdPrefix + e.ProductId == mat.Id) : null;
-            var chips = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) };
+            var chips = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
             foreach (ExplorerMaterial m in mats)
             {
                 string text = m.Id == LiveDesignExplorer.CurrentId ? "Current" : ShortArchetype(m.Label);
@@ -94,10 +103,12 @@ namespace SpecSynthAI.UI.Workflow
                 ExplorerMaterial pick = m;
                 chips.Children.Add(Chip(text, m.Id == mat.Id, () => { _expMaterial = pick.Id; RenderOptimise(); }));
             }
-            body.Children.Add(chips);
+            // 2026-12-09: real catalogue products first; generic materials are illustrative (not products)
+            var genHead = LayerVisuals.Tiny(added ? "GENERIC MATERIALS · ILLUSTRATIVE λ, NOT PRODUCTS" : "CURRENT · GENERIC MATERIALS (ILLUSTRATIVE λ, NOT PRODUCTS)", SpecSynthTheme.Muted);
+            genHead.Margin = new Thickness(0, 8, 0, 0);
 
             // ---- catalogue insulations with an EPD (carbon of this layer)
-            var epdHead = LayerVisuals.Tiny("CATALOGUE PRODUCTS WITH AN EPD", SpecSynthTheme.Muted);
+            var epdHead = LayerVisuals.Tiny("REAL CATALOGUE PRODUCTS · WITH EPD", SpecSynthTheme.Muted);
             epdHead.Margin = new Thickness(0, 8, 0, 0);
             body.Children.Add(epdHead);
             if (epdMats.Count > 0)
@@ -114,7 +125,9 @@ namespace SpecSynthAI.UI.Workflow
             }
             else
                 body.Children.Add(Note(_expEpdLoading || (_expEpd == null && _expEpdProblem == "") ? "Loading catalogue products…"
-                    : _expEpdProblem != "" ? "Catalogue products not available: " + _expEpdProblem : "No catalogue insulation has both λ and an EPD per m³.", SpecSynthTheme.Muted));
+                    : _expEpdProblem != "" ? "Catalogue products not available (is the AI backend running?): " + _expEpdProblem : "No catalogue insulation has both λ and an EPD per m³.", SpecSynthTheme.Muted));
+            body.Children.Add(genHead);
+            body.Children.Add(chips);
 
             body.Children.Add(Note(mat.Id == LiveDesignExplorer.CurrentId
                 ? mat.Source
@@ -132,7 +145,7 @@ namespace SpecSynthAI.UI.Workflow
             }
 
             // ---- slider + live read-out (only the read-out updates while dragging)
-            double max = Math.Max(300, Math.Ceiling(layer.ThicknessMm * 1.5 / 10) * 10);
+            double max = added ? 300 : Math.Max(300, Math.Ceiling(layer.ThicknessMm * 1.5 / 10) * 10);
             var slider = new Slider
             {
                 Minimum = 0, Maximum = max, Value = Math.Min(_expMm, max), TickFrequency = 5, IsSnapToTickEnabled = true,
@@ -162,7 +175,8 @@ namespace SpecSynthAI.UI.Workflow
             {
                 _expMm = slider.Value;
                 double mm = slider.Value;
-                mmText.Text = $"layer {order}: {mm.ToString("0", CultureInfo.InvariantCulture)} mm (was {layer.ThicknessMm.ToString("0.#", CultureInfo.InvariantCulture)} mm)";
+                mmText.Text = added ? $"added insulation: {mm.ToString("0", CultureInfo.InvariantCulture)} mm"
+                                    : $"layer {order}: {mm.ToString("0", CultureInfo.InvariantCulture)} mm (was {layer.ThicknessMm.ToString("0.#", CultureInfo.InvariantCulture)} mm)";
                 double? u = LiveDesignExplorer.UValue(layers, order, lambda, mm);
                 uText.Text = u is double uu ? uu.ToString("0.000", CultureInfo.InvariantCulture) + " W/m²K" : "–";
                 uPill.Content = maxU is double m && u is double uv
@@ -198,8 +212,9 @@ namespace SpecSynthAI.UI.Workflow
             if (epd != null)
                 body.Children.Add(Note("Carbon of this layer only; the other layers are not counted. GWP-total counts carbon stored in bio-based materials as negative in A1–A3; it is released again at end of life.", SpecSynthTheme.Muted));
             body.Children.Add(chart);
-            body.Children.Add(LayerVisuals.Tiny("U-VALUE vs LAYER THICKNESS · DASHED = YOUR MAX U", SpecSynthTheme.Muted));
+            body.Children.Add(LayerVisuals.Tiny(added ? "U-VALUE vs ADDED INSULATION · DASHED = YOUR MAX U" : "U-VALUE vs LAYER THICKNESS · DASHED = YOUR MAX U", SpecSynthTheme.Muted));
             Update();
+            if (!_classicMode) body.Children.Add(UseExplorerChoiceButton(mat, epd, order));   // what-if → option (FixDialog.cs)
 
             // same rule as the optimiser; say so when the wall's own U came from the full thermal engine and differs
             double? here = LiveDesignExplorer.UValue(layers, order, layer.ThermalConductivityWmK, layer.ThicknessMm);
@@ -217,7 +232,9 @@ namespace SpecSynthAI.UI.Workflow
         };
 
         private static string ShortArchetype(string label) =>
-            label.Replace("Synthetic ", "", StringComparison.OrdinalIgnoreCase).Replace(" archetype", "", StringComparison.OrdinalIgnoreCase);
+            System.Text.RegularExpressions.Regex.Replace(
+                label.Replace("Synthetic ", "", StringComparison.OrdinalIgnoreCase).Replace(" archetype", "", StringComparison.OrdinalIgnoreCase),
+                @"\s+[A-Z]$", "") + " (generic)";
 
         private static void DrawCurve(Canvas c, List<BaselineAssemblyLayer> layers, int order, double lambda, double maxMm, double mm, double? maxU)
         {

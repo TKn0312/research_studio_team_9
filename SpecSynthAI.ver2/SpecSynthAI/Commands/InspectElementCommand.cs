@@ -43,11 +43,30 @@ namespace SpecSynthAI.Commands
 
                 ProductCatalog catalog = ProductCatalog.Load(catalogPath);
 
-                Reference pickedReference = uiDoc.Selection.PickObject(
-                    ObjectType.Element,
-                    "Select a wall to inspect.");
+                // 2026-12-09 (user): don't go straight into Revit's pick mode (it greys out the whole ribbon
+                // and looked broken). Use a wall that is already selected; otherwise say "Select an element"
+                // and offer the old pick as a choice.
+                Element? element = PreselectedWall(uiDoc);
+                if (element == null)
+                {
+                    var ask = new TaskDialog("SpecSynth AI")
+                    {
+                        MainInstruction = "Select an element",
+                        MainContent = "Select a wall in the model, then click Inspect Element again.\n\n" +
+                                      "Or choose \"Pick a wall now\" and click one wall (Esc cancels).",
+                        CommonButtons = TaskDialogCommonButtons.Close,
+                        DefaultButton = TaskDialogResult.Close
+                    };
+                    ask.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "Pick a wall now");
+                    if (ask.Show() != TaskDialogResult.CommandLink1)
+                        return Result.Cancelled;
 
-                Element element = uiDoc.Document.GetElement(pickedReference);
+                    Reference pickedReference = uiDoc.Selection.PickObject(
+                        ObjectType.Element,
+                        "Select a wall to inspect.");
+
+                    element = uiDoc.Document.GetElement(pickedReference);
+                }
 
                 if (element is not Wall wall)
                 {
@@ -143,6 +162,15 @@ namespace SpecSynthAI.Commands
 
                 return Result.Failed;
             }
+        }
+
+        /// <summary>The first wall in Revit's current selection, or null when no wall is selected.</summary>
+        private static Wall? PreselectedWall(UIDocument uiDoc)
+        {
+            foreach (ElementId id in uiDoc.Selection.GetElementIds())
+                if (uiDoc.Document.GetElement(id) is Wall w)
+                    return w;
+            return null;
         }
 
         private static string FormatThicknesses(Product? product)

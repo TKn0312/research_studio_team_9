@@ -288,10 +288,10 @@ namespace SpecSynthAI.Commands
                     "Compliance Heatmap Mode is now active.\n\n" +
 
                     $"Walls visualised: {results.Count}\n" +
-                    $"PASS (Green): {pass}\n" +
+                    $"PASS (Teal): {pass}\n" +
                     $"FAIL (Red): {fail}\n" +
-                    $"WARNING (Amber): {warning}\n" +
-                    $"CANNOT VERIFY (Blue): {cannotVerify}\n\n" +
+                    $"WARNING (Blue): {warning}\n" +
+                    $"CANNOT VERIFY (Amber): {cannotVerify}\n\n" +
 
                     "Classification uses the overall wall inspection result.\n\n" +
 
@@ -326,16 +326,16 @@ namespace SpecSynthAI.Commands
             return status switch
             {
                 ComplianceVisualStatus.Pass =>
-                    new Color(46, 160, 90),
+                    new Color(0x2E, 0xC4, 0xB6),
 
                 ComplianceVisualStatus.Fail =>
-                    new Color(220, 53, 69),
+                    new Color(0xFF, 0x5A, 0x6E),
 
                 ComplianceVisualStatus.Warning =>
-                    new Color(245, 166, 35),
+                    new Color(0x43, 0x61, 0xEE),
 
                 ComplianceVisualStatus.Information =>
-                    new Color(52, 120, 190),
+                    new Color(0xB8, 0xA8, 0x98),   // CANNOT VERIFY beige #B8A898 (JPMA J19-70C) (2026-12-11)
 
                 _ =>
                     new Color(150, 150, 150)

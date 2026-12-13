@@ -1,4 +1,4 @@
-﻿# Builds "SpecSynth AI.ver2" and installs it into Revit 2027 for the current Windows user.
+﻿# Builds "SpecSynth.AI" and installs it into Revit 2027 for the current Windows user.
 # It installs next to the original SpecSynth AI add-in (separate folder, tab and DLL name).
 # Usage (best with Revit closed):   powershell -ExecutionPolicy Bypass -File .\install.ps1
 
@@ -146,7 +146,7 @@ if (-not (Test-Path $manifest)) {
 <?xml version="1.0" encoding="utf-8"?>
 <RevitAddIns>
   <AddIn Type="Application">
-    <Name>SpecSynth AI.ver2</Name>
+    <Name>SpecSynth.AI</Name>
     <Assembly>SpecSynthAI_ver2\SpecSynthAI.ver2.dll</Assembly>
     <AddInId>$guid</AddInId>
     <FullClassName>SpecSynthAI.App</FullClassName>
@@ -160,5 +160,5 @@ if (-not (Test-Path $manifest)) {
 
 Write-Host ""
 Write-Host "Installed to $installDir"
-Write-Host "Start Revit $revitYear and open the 'SpecSynth AI.ver2' tab."
+Write-Host "Start Revit $revitYear and open the 'SpecSynth.AI' tab."
 Write-Host "Optional: set Python paths in $installDir\specsynth_settings.json"

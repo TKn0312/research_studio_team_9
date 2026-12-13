@@ -28,7 +28,7 @@ namespace SpecSynthAI.Commands
             catch (Exception ex)
             {
                 message = ex.ToString();
-                TaskDialog.Show("SpecSynth AI.ver2", "Could not open the Technical Companion:\n\n" + ex.Message);
+                TaskDialog.Show("SpecSynth.AI", "Could not open the Technical Companion:\n\n" + ex.Message);
                 return Result.Failed;
             }
         }
@@ -45,12 +45,12 @@ namespace SpecSynthAI.Commands
                 CompanionLauncher.OpenStartingPage();
                 string problem = await CompanionLauncher.EnsureRunningAsync(TimeSpan.FromSeconds(90));
                 if (problem != "")
-                    System.Windows.MessageBox.Show(problem, "SpecSynth AI.ver2 · Companion",
+                    System.Windows.MessageBox.Show(problem, "SpecSynth.AI · Companion",
                         System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
             }
             catch (Exception ex)
             {
-                System.Windows.MessageBox.Show("The companion could not be opened: " + ex.Message, "SpecSynth AI.ver2 · Companion");
+                System.Windows.MessageBox.Show("The companion could not be opened: " + ex.Message, "SpecSynth.AI · Companion");
             }
         }
     }

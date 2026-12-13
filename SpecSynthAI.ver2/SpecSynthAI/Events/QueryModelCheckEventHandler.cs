@@ -25,7 +25,7 @@ namespace SpecSynthAI.Events
     /// </summary>
     public partial class QueryModelCheckEventHandler : IExternalEventHandler
     {
-        public enum Mode { Check, Colour, Link, Show, OpenPane, PickWall, Insights, ReadWall, CreateType }
+        public enum Mode { Check, Colour, Link, Show, OpenPane, PickWall, Insights, ReadWall, CreateType, Show3D, Clear3D, ReadSelection, PostCommand, UpdatedCopy, OpenModel }
 
         private Mode _mode;
         private LastQuery? _query;
@@ -51,30 +51,41 @@ namespace SpecSynthAI.Events
 
         public void RequestCheck(LastQuery query, Action<List<WallTypeCheckResult>?, string> done)
         {
-            _mode = Mode.Check; _query = query; _checked = done;
+            Enqueue(Mode.Check); _query = query; _checked = done;
         }
 
         public void RequestColour(Action<string> done)
         {
-            _mode = Mode.Colour; _coloured = done;
+            Enqueue(Mode.Colour); _coloured = done; _colourInDefault3D = false;
         }
+
+        /// <summary>
+        /// 2026-12-11 (user, group "All"): open Revit's own default 3D view ("{3D}", or "{3D - user}" in a workshared
+        /// model) and colour the walls there. If the model has no such view, the active view is coloured, as RequestColour.
+        /// </summary>
+        public void RequestColourInDefault3D(Action<string> done)
+        {
+            Enqueue(Mode.Colour); _coloured = done; _colourInDefault3D = true;
+        }
+
+        private bool _colourInDefault3D;
 
         public void RequestLink(long wallTypeId, CatalogueMatch match, Action<bool, string> done)
         {
-            _mode = Mode.Link; _linkTypeId = wallTypeId; _linkMatch = match; _linked = done; _linkFromSelection = false;
+            Enqueue(Mode.Link); _linkTypeId = wallTypeId; _linkMatch = match; _linked = done; _linkFromSelection = false;
         }
 
         /// <summary>Link a catalogue wall to the type of the wall the user has selected in Revit (asks first).</summary>
         public void RequestLinkToSelection(CatalogueMatch match, LastQuery? query, Action<bool, string> done)
         {
-            _mode = Mode.Link; _linkMatch = match; _linked = done; _linkFromSelection = true;
+            Enqueue(Mode.Link); _linkMatch = match; _linked = done; _linkFromSelection = true;
             if (query != null) _query = query;
         }
 
         /// <summary>Show another SpecSynth dockable pane (e.g. OPTIMISE).</summary>
         public void RequestOpenPane(DockablePaneId id, Action<string>? done = null)
         {
-            _mode = Mode.OpenPane; _paneToOpen = id; _paneOpened = done;
+            Enqueue(Mode.OpenPane); _paneToOpen = id; _paneOpened = done;
         }
 
         private void RunOpenPane(UIApplication app)
@@ -102,7 +113,7 @@ namespace SpecSynthAI.Events
         /// <summary>Assistant step 5: the user clicks one wall; its layers come back exactly as in the Performance pane's WALL tab.</summary>
         public void RequestPickWall(Action<PerformanceWallSelectionResult, string> done)
         {
-            _mode = Mode.PickWall; _wallPicked = done;
+            Enqueue(Mode.PickWall); _wallPicked = done;
         }
 
         private void RunPickWall(UIApplication app)
@@ -141,12 +152,42 @@ namespace SpecSynthAI.Events
 
         public void RequestShow(IEnumerable<long> wallIds, Action<string> done)
         {
-            _mode = Mode.Show; _showIds = wallIds.ToList(); _shown = done;
+            Enqueue(Mode.Show); _showIds = wallIds.ToList(); _shown = done;
         }
 
-        public string GetName() => "SpecSynth AI.ver2 - Check model against query";
+        public string GetName() => "SpecSynth.AI - Check model against query";
+
+        // 2026-12-09 ("Read again" did nothing): every request used to overwrite one _mode, so a request made before
+        // Revit ran the previous one (e.g. read the project, then read a wall) silently dropped the first. Requests
+        // now wait in a queue; one Execute runs all of them in order. Each mode keeps its own fields, as before.
+        private readonly List<Mode> _pending = new();
+
+        private void Enqueue(Mode m)
+        {
+            lock (_pending) { _pending.Remove(m); _pending.Add(m); }   // the latest request of a mode wins, as before
+            _mode = m;
+        }
 
         public void Execute(UIApplication app)
+        {
+            List<Mode> todo;
+            lock (_pending) { todo = _pending.ToList(); _pending.Clear(); }
+            // Empty when an earlier Raise already ran everything (two Raises can lead to two Executes).
+            foreach (Mode m in todo)
+            {
+                _mode = m;
+                try { RunMode(app); }
+                catch (Exception ex) { LogError(m, ex); }
+            }
+        }
+
+        private static void LogError(Mode m, Exception ex)
+        {
+            try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "SpecSynth_ver2_pane.log"), $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  handler {m} failed: {ex}{Environment.NewLine}"); }
+            catch { /* logging must never break Revit */ }
+        }
+
+        private void RunMode(UIApplication app)
         {
             if (_mode == Mode.Check) RunCheck(app);
             else if (_mode == Mode.Link) RunLink(app);
@@ -156,6 +197,12 @@ namespace SpecSynthAI.Events
             else if (_mode == Mode.Insights) RunInsights(app);
             else if (_mode == Mode.ReadWall) RunReadWall(app);
             else if (_mode == Mode.CreateType) RunCreateType(app);
+            else if (_mode == Mode.Show3D) RunShow3D(app);
+            else if (_mode == Mode.Clear3D) RunClear3D(app);
+            else if (_mode == Mode.ReadSelection) RunReadSelection(app);
+            else if (_mode == Mode.PostCommand) RunPostCommand(app);
+            else if (_mode == Mode.UpdatedCopy) RunUpdatedCopy(app);
+            else if (_mode == Mode.OpenModel) RunOpenModel(app);
             else RunColour(app);
         }
 
@@ -166,7 +213,7 @@ namespace SpecSynthAI.Events
         /// <summary>Assistant step 6: every wall type with its placed walls (area, facing), U, λ completeness, layer products.</summary>
         public void RequestInsights(Action<ProjectInsightsData?, string> done)
         {
-            _mode = Mode.Insights; _insights = done;
+            Enqueue(Mode.Insights); _insights = done;
         }
 
         private void RunInsights(UIApplication app)
@@ -434,11 +481,11 @@ namespace SpecSynthAI.Events
                     ["SpecSynth_Evidence_URL"] = m.SourceUrl,
                     ["SpecSynth_Linked_Query"] =
                         $"\"{_query?.Query}\" · model check {(check == null ? "not run" : QueryCheckRules.StatusText(check.Overall))}" +
-                        $" · linked {DateTime.Now:yyyy-MM-dd HH:mm} by SpecSynth AI.ver2"
+                        $" · linked {DateTime.Now:yyyy-MM-dd HH:mm} by SpecSynth.AI"
                 };
 
                 string existing = type.get_Parameter(LinkParams[0].Guid)?.AsString() ?? "";
-                var ask = new TaskDialog("SpecSynth AI.ver2 - Link catalogue wall")
+                var ask = new TaskDialog("SpecSynth.AI - Link catalogue wall")
                 {
                     MainInstruction = $"Link {m.Id} to wall type '{type.Name}'?",
                     MainContent =
@@ -452,7 +499,7 @@ namespace SpecSynthAI.Events
                 };
                 if (ask.Show() != TaskDialogResult.Yes) { _linked?.Invoke(false, "Link cancelled."); return; }
 
-                using (var tx = new Transaction(doc, "SpecSynth AI.ver2 - Link catalogue wall to wall type"))
+                using (var tx = new Transaction(doc, "SpecSynth.AI - Link catalogue wall to wall type"))
                 {
                     tx.Start();
                     EnsureLinkParameters(app, doc);
@@ -523,13 +570,25 @@ namespace SpecSynthAI.Events
                 UIDocument? uiDoc = app.ActiveUIDocument;
                 Document? doc = uiDoc?.Document;
                 View? view = doc?.ActiveView;
+                if (_colourInDefault3D && uiDoc != null && doc != null)
+                {
+                    _colourInDefault3D = false;
+                    View3D? def3D = new FilteredElementCollector(doc).OfClass(typeof(View3D)).Cast<View3D>()
+                        .Where(v => !v.IsTemplate && !v.IsPerspective && v.Name.StartsWith("{3D", StringComparison.Ordinal))
+                        .OrderBy(v => v.Name.Length).FirstOrDefault();
+                    if (def3D != null)
+                    {
+                        if (uiDoc.ActiveView.Id != def3D.Id) uiDoc.ActiveView = def3D;
+                        view = def3D;
+                    }
+                }
                 if (doc == null || view == null || view.IsTemplate) { _coloured?.Invoke("Open a model view first."); return; }
                 if (LastResults.Count == 0) { _coloured?.Invoke("Run 'Check model' first."); return; }
 
                 if (ComplianceHeatmapSession.IsActive ||
                     PersistentHeatmapRecoveryStore.TryGetRecoveryRecord(doc, out _))
                 {
-                    _coloured?.Invoke("A heatmap is already shown. Reset it first: SpecSynth AI.ver2 tab > Check > Compliance Mode.");
+                    _coloured?.Invoke("A heatmap is already shown. Reset it first: SpecSynth.AI tab > Check > Compliance Mode.");
                     return;
                 }
 
@@ -549,7 +608,7 @@ namespace SpecSynthAI.Events
                 ComplianceHeatmapSession.BeginSession(doc, view);
                 sessionStarted = true;
 
-                using (var tx = new Transaction(doc, "SpecSynth AI.ver2 - Colour walls by query check"))
+                using (var tx = new Transaction(doc, "SpecSynth.AI - Colour walls by query check"))
                 {
                     tx.Start();
                     PersistentHeatmapRecoveryStore.CreateRecoverySnapshot(doc, view, inView.Select(w => w.Id));
@@ -557,12 +616,13 @@ namespace SpecSynthAI.Events
                     {
                         QueryCheckStatus s = statusByWall[w.Id.Value];
                         ComplianceHeatmapSession.SaveOriginalOverride(view, w.Id);
-                        // Same colours as the Compliance Heatmap legend: green PASS, red FAIL, blue CANNOT VERIFY.
+                        // 2026-12-09 (one pane, one legend): the brand status colours, the same as "Show in 3D" and the
+                        // pane: teal PASS, red FAIL, amber CANNOT VERIFY (was green / red / blue).
                         Color c = s switch
                         {
-                            QueryCheckStatus.Pass => new Color(46, 160, 90),
-                            QueryCheckStatus.Fail => new Color(220, 53, 69),
-                            _ => new Color(52, 120, 190)
+                            QueryCheckStatus.Pass => new Color(0x2E, 0xC4, 0xB6),
+                            QueryCheckStatus.Fail => new Color(0xFF, 0x5A, 0x6E),
+                            _ => new Color(0xB8, 0xA8, 0x98)   // CANNOT VERIFY beige #B8A898 (JPMA J19-70C) (2026-12-11)
                         };
                         var ogs = new OverrideGraphicSettings();
                         ogs.SetProjectionLineColor(c); ogs.SetCutLineColor(c); ogs.SetSurfaceTransparency(35);
@@ -580,8 +640,8 @@ namespace SpecSynthAI.Events
                 }
 
                 ComplianceModePaneProvider.UpdateState(true, pass, fail, 0, cv, view.Name + " · query check");
-                _coloured?.Invoke($"Coloured {inView.Count} walls in '{view.Name}': {pass} PASS (green), {fail} FAIL (red), " +
-                                  $"{cv} CANNOT VERIFY (blue). Reset with Check > Compliance Mode.");
+                _coloured?.Invoke($"Coloured {inView.Count} walls in '{view.Name}': {pass} PASS (teal), {fail} FAIL (red), " +
+                                  $"{cv} CANNOT VERIFY (amber). Reset with Check > Compliance Mode.");
             }
             catch (Exception ex)
             {

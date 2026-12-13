@@ -40,7 +40,7 @@ namespace SpecSynthAI.UI.Workflow
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Couldn't read that weather file: " + ex.Message, "SpecSynth AI.ver2", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("Couldn't read that weather file: " + ex.Message, "SpecSynth.AI", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
                 after();

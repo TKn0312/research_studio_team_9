@@ -111,22 +111,22 @@ namespace SpecSynthAI.UI
             body.Children.Add(LegendItem(
                 "PASS",
                 "Meets the checked requirements",
-                "#2EA05A"));
+                "#2EC4B6"));
 
             body.Children.Add(LegendItem(
                 "FAIL",
                 "A checked requirement is not met",
-                "#DC3545"));
+                "#FF5A6E"));
 
             body.Children.Add(LegendItem(
                 "WARNING",
                 "Product information is incomplete or unverified",
-                "#F5A623"));
+                "#4361EE"));
 
             body.Children.Add(LegendItem(
                 "CANNOT VERIFY",
                 "Insufficient information to determine compliance",
-                "#3478BE"));
+                "#B8A898"));
 
             body.Children.Add(Divider());
 
@@ -144,10 +144,10 @@ namespace SpecSynthAI.UI
 
             body.Children.Add(_summary);
 
-            _passCount = CountRow("PASS", "#2EA05A");
-            _failCount = CountRow("FAIL", "#DC3545");
-            _warningCount = CountRow("WARNING", "#F5A623");
-            _cannotVerifyCount = CountRow("CANNOT VERIFY", "#3478BE");
+            _passCount = CountRow("PASS", "#2EC4B6");
+            _failCount = CountRow("FAIL", "#FF5A6E");
+            _warningCount = CountRow("WARNING", "#4361EE");
+            _cannotVerifyCount = CountRow("CANNOT VERIFY", "#B8A898");
 
             body.Children.Add(_passCount);
             body.Children.Add(_failCount);
@@ -592,18 +592,18 @@ namespace SpecSynthAI.UI
             return status switch
             {
                 ComplianceVisualStatus.Pass =>
-                    BrushFromHex("#2EA05A"),
+                    BrushFromHex("#2EC4B6"),
 
                 ComplianceVisualStatus.Fail =>
-                    BrushFromHex("#DC3545"),
+                    BrushFromHex("#FF5A6E"),
 
                 ComplianceVisualStatus.Warning =>
-                    BrushFromHex("#F5A623"),
+                    BrushFromHex("#4361EE"),
 
                 ComplianceVisualStatus.Information =>
-                    BrushFromHex("#3478BE"),
+                    BrushFromHex("#B8A898"),
 
-                _ => BrushFromHex("#3478BE")
+                _ => BrushFromHex("#B8A898")
             };
         }
 

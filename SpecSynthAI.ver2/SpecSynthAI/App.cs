@@ -13,7 +13,7 @@ namespace SpecSynthAI
 {
     public class App : IExternalApplication
     {
-        private const string TabName = "SpecSynth AI.ver2";
+        private const string TabName = "SpecSynth.AI";
         private const string CommandNamespace = "SpecSynthAI.Commands.";
 
         private static string _assemblyPath = "";
@@ -38,24 +38,27 @@ namespace SpecSynthAI
             application.ControlledApplication.DocumentOpened +=
                 OnDocumentOpened;
 
+            // Active model title for the Workflow pane heading (2026-12-11).
+            application.ViewActivated += OnViewActivated;
+
             // Register Compliance Mode dockable pane.
             application.RegisterDockablePane(
                 ComplianceModePaneProvider.PaneId,
-                "SpecSynth AI.ver2",
+                "SpecSynth.AI",
                 new ComplianceModePaneProvider()
             );
 
             // Register the AI Spec Assistant pane (team feature from GitHub, own pane id for ver2).
             application.RegisterDockablePane(
                 AiAssistantPaneProvider.PaneId,
-                "SpecSynth AI.ver2 Assistant",
+                "SpecSynth.AI Assistant",
                 new AiAssistantPaneProvider()
             );
 
             // Technical Companion pane: the team's Streamlit app shown in WebView2 (view-only, started on demand).
             application.RegisterDockablePane(
                 CompanionPaneProvider.PaneId,
-                "SpecSynth AI.ver2 Companion",
+                "SpecSynth.AI Companion",
                 new CompanionPaneProvider()
             );
 
@@ -236,6 +239,20 @@ namespace SpecSynthAI
         // AUTOMATIC HEATMAP RECOVERY
         // ============================================================
 
+        private void OnViewActivated(object? sender, Autodesk.Revit.UI.Events.ViewActivatedEventArgs args)
+        {
+            try
+            {
+                Document? doc = args.Document;
+                if (doc != null && doc.IsValidObject)
+                    Services.ActiveModel.Set(doc.Title);
+            }
+            catch
+            {
+                // Never break Revit's view switching.
+            }
+        }
+
         private void OnDocumentOpened(
             object? sender,
             DocumentOpenedEventArgs args)
@@ -410,6 +427,7 @@ namespace SpecSynthAI
         {
             application.ControlledApplication.DocumentOpened -=
                 OnDocumentOpened;
+            application.ViewActivated -= OnViewActivated;
 
             // Stop the companion app only if this add-in started it.
             Services.CompanionLauncher.StopOurs();

@@ -18,7 +18,7 @@ namespace SpecSynthAI.Commands
             catch (System.Exception ex)
             {
                 message = ex.ToString();
-                TaskDialog.Show("SpecSynth AI.ver2", "Could not open the Technical Companion:\n\n" + ex.Message);
+                TaskDialog.Show("SpecSynth.AI", "Could not open the Technical Companion:\n\n" + ex.Message);
                 return Result.Failed;
             }
         }

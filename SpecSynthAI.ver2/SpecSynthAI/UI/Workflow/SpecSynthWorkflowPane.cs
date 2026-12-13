@@ -76,8 +76,8 @@ namespace SpecSynthAI.UI.Workflow
             var header = SpecSynthTheme.CreateBrandHeader("ASSISTANT", "From a design question to an evidence-based wall", _live);
             header.Padding = new Thickness(14, 11, 14, 11);
             ((Border)_live.Parent).Cursor = Cursors.Hand;
-            ((Border)_live.Parent).ToolTip = "AI backend status. Click to check again.";
-            ((Border)_live.Parent).MouseLeftButtonUp += async (_, _) => await RefreshBackendAsync();
+            ((Border)_live.Parent).ToolTip = "AI backend status. Click to check again (starts the backend when it is offline).";
+            ((Border)_live.Parent).MouseLeftButtonUp += async (_, _) => await LiveBadgeClickAsync();
             DockPanel.SetDock(header, Dock.Top);
             root.Children.Add(header);
 
@@ -175,7 +175,7 @@ namespace SpecSynthAI.UI.Workflow
 
             // ---- 4 Model
             _check = new QueryModelCheckPanel(_handler, _event);
-            _check.Checked += (p, f, c) => SetBadge(Step.Model, f > 0 ? SpecSynthTheme.Red : c > 0 ? SpecSynthTheme.Amber : SpecSynthTheme.Teal);
+            _check.Checked += (p, f, c) => SetBadge(Step.Model, f > 0 ? SpecSynthTheme.Red : c > 0 ? SpecSynthTheme.CannotVerify : SpecSynthTheme.Teal);
             var model = new StackPanel { Margin = new Thickness(14, 10, 14, 14) };
             model.Children.Add(SpecSynthTheme.Heading("Check the", "model", 19));
             model.Children.Add(_modelRequirements);
@@ -191,6 +191,8 @@ namespace SpecSynthAI.UI.Workflow
             AddView(host, Step.Project, _projectBody);
             AddStageViews(host);
 
+            // 2026-12-09 (look): everything 10 % larger, in proportion, so the text is easier to read
+            root.LayoutTransform = new ScaleTransform(UiScale, UiScale);
             Content = root;
             if (_classicMode) Show(Step.Ask);
             else ShowStage(Stage.Project);
@@ -303,13 +305,61 @@ namespace SpecSynthAI.UI.Workflow
 
         private async Task RefreshBackendAsync()
         {
-            _live.Text = "● checking…";
-            _live.Foreground = SpecSynthTheme.Muted;
+            SetLiveBadge("● checking…", null);
             var (ok, _) = await AiBackendClient.CheckHealthAsync();
             _backendOk = ok;
-            _live.Text = ok ? "● live" : "○ offline";
-            _live.Foreground = ok ? SpecSynthTheme.Teal : SpecSynthTheme.Red;
+            SetLiveBadge(ok ? "● live" : "○ offline", ok);
             _offline.Visibility = ok ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        private bool _badgeStarting;
+
+        /// <summary>Size of the pane and the Fix window (1.0 = the size before 2026-12-09).</summary>
+        internal const double UiScale = 1.1;
+
+        private static readonly Brush LiveGreen = ((Func<Brush>)(() => { var b = new SolidColorBrush(Color.FromRgb(0x1F, 0xA3, 0x6B)); b.Freeze(); return b; }))();
+
+        /// <summary>
+        /// Status badge look (2026-12-09): the whole badge is filled, green when live and red when offline,
+        /// with bold white text; neutral while checking / starting. Text and behaviour are unchanged.
+        /// </summary>
+        private void SetLiveBadge(string text, bool? live)
+        {
+            _live.Text = text;
+            Border? pill = _live.Parent as Border;
+            if (live is bool on)
+            {
+                Brush fill = on ? LiveGreen : SpecSynthTheme.Red;
+                _live.Foreground = Brushes.White;
+                _live.FontWeight = FontWeights.Bold;
+                if (pill != null) { pill.Background = fill; pill.BorderBrush = fill; }
+            }
+            else
+            {
+                _live.Foreground = SpecSynthTheme.Muted;
+                _live.FontWeight = FontWeights.Normal;
+                if (pill != null) { pill.Background = SpecSynthTheme.BgInput; pill.BorderBrush = SpecSynthTheme.Line; }
+            }
+        }
+
+        /// <summary>
+        /// Status badge click: check again; when still offline, start the backend (same launcher as the
+        /// "Start AI backend" button) and keep checking every 2 s for up to 30 s until it is live.
+        /// </summary>
+        private async Task LiveBadgeClickAsync()
+        {
+            if (_badgeStarting) return;
+            _badgeStarting = true;
+            try
+            {
+                await RefreshBackendAsync();
+                if (_backendOk) return;
+                bool launched = AiBackendClient.TryLaunchLocalBackend(out string msg);
+                SetLiveBadge(launched ? "● starting…" : "○ launch failed", launched ? null : false);
+                if (!launched) { MessageBox.Show(msg, "SpecSynth.AI"); return; }
+                for (int i = 0; i < 15 && !_backendOk; i++) { await Task.Delay(2000); await RefreshBackendAsync(); }
+            }
+            finally { _badgeStarting = false; }
         }
 
         private Border OfflineCard()
@@ -323,8 +373,8 @@ namespace SpecSynthAI.UI.Workflow
             {
                 start.IsEnabled = false;
                 bool launched = AiBackendClient.TryLaunchLocalBackend(out string msg);
-                _live.Text = launched ? "● starting…" : "○ launch failed";
-                if (!launched) { MessageBox.Show(msg, "SpecSynth AI.ver2"); start.IsEnabled = true; return; }
+                SetLiveBadge(launched ? "● starting…" : "○ launch failed", launched ? null : false);
+                if (!launched) { MessageBox.Show(msg, "SpecSynth.AI"); start.IsEnabled = true; return; }
                 for (int i = 0; i < 15 && !_backendOk; i++) { await Task.Delay(2000); await RefreshBackendAsync(); }
                 start.IsEnabled = true;
             };
@@ -1123,18 +1173,23 @@ namespace SpecSynthAI.UI.Workflow
 
         private static Border Tile(string label, string value, string unit, Brush? colour, string foot)
         {
+            // 2026-12-12 (user: "match the U-value now box color with 'Cannot verify' grey"): colour = SpecSynthTheme.CannotVerify
+            // gives a #B8A898 box (light fill, #B8A898 edge) with normal dark text; no caller passed it before
+            bool cv = colour == SpecSynthTheme.CannotVerify;
             var sp = new StackPanel();
             sp.Children.Add(LayerVisuals.Tiny(label, SpecSynthTheme.Muted));
             var v = new TextBlock { Margin = new Thickness(0, 3, 0, 2) };
-            v.Inlines.Add(new Run(value) { FontFamily = SpecSynthTheme.Display, FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = colour ?? SpecSynthTheme.Ink });
+            v.Inlines.Add(new Run(value) { FontFamily = SpecSynthTheme.Display, FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = cv ? SpecSynthTheme.Ink : colour ?? SpecSynthTheme.Ink });
             if (unit != "") v.Inlines.Add(new Run(" " + unit) { FontSize = 11, Foreground = SpecSynthTheme.Muted });
             sp.Children.Add(v);
-            sp.Children.Add(new TextBlock { Text = foot, FontSize = 9.5, Foreground = colour ?? SpecSynthTheme.TextEyebrow, TextWrapping = TextWrapping.Wrap });
+            sp.Children.Add(new TextBlock { Text = foot, FontSize = 9.5, Foreground = cv ? SpecSynthTheme.Muted : colour ?? SpecSynthTheme.TextEyebrow, TextWrapping = TextWrapping.Wrap });
             return new Border
             {
                 Child = sp, CornerRadius = new CornerRadius(10), Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 6, 6),
-                Background = colour == SpecSynthTheme.Teal ? SpecSynthTheme.PassBg : colour == SpecSynthTheme.Red ? SpecSynthTheme.FailBg : SpecSynthTheme.Raised,
-                BorderBrush = colour == SpecSynthTheme.Teal ? SpecSynthTheme.PassBorder : colour == SpecSynthTheme.Red ? SpecSynthTheme.FailBorder : SpecSynthTheme.Line,
+                Background = colour == SpecSynthTheme.Teal ? SpecSynthTheme.PassBg : colour == SpecSynthTheme.Red ? SpecSynthTheme.FailBg
+                           : cv ? new SolidColorBrush(Color.FromArgb(0x55, 0xB8, 0xA8, 0x98)) : SpecSynthTheme.Raised,
+                BorderBrush = colour == SpecSynthTheme.Teal ? SpecSynthTheme.PassBorder : colour == SpecSynthTheme.Red ? SpecSynthTheme.FailBorder
+                            : cv ? SpecSynthTheme.CannotVerify : SpecSynthTheme.Line,
                 BorderThickness = new Thickness(1)
             };
         }
@@ -1144,6 +1199,8 @@ namespace SpecSynthAI.UI.Workflow
         {
             private readonly List<Border> _tiles = new();
             public void Add(Border b) => _tiles.Add(b);
+            /// <summary>2026-12-13: restyle every tile already added (1 · Project headline boxes, Stages.HeadlineBox).</summary>
+            public void Recolour(Func<Border, Border> f) { foreach (Border b in _tiles) f(b); }
             public UIElement Build()
             {
                 var g = new System.Windows.Controls.Primitives.UniformGrid { Columns = 2, Margin = new Thickness(0, 10, -6, 4) };
@@ -1166,7 +1223,7 @@ namespace SpecSynthAI.UI.Workflow
 
         private static Border Pill(string text, Brush colour) => new()
         {
-            BorderBrush = colour, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(999),
+            BorderBrush = colour, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4),
             Padding = new Thickness(8, 2, 8, 3), Margin = new Thickness(0, 0, 5, 5),
             Child = new TextBlock { Text = text, Foreground = colour, FontSize = 10.5 }
         };
@@ -1176,7 +1233,7 @@ namespace SpecSynthAI.UI.Workflow
             var chip = new Border
             {
                 Background = on ? SpecSynthTheme.Blue : SpecSynthTheme.Raised, BorderBrush = on ? SpecSynthTheme.Blue : SpecSynthTheme.BorderStrong,
-                BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(999), Padding = new Thickness(9, 2, 9, 3),
+                BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4), Padding = new Thickness(9, 2, 9, 3),
                 Margin = new Thickness(0, 0, 5, 0), Cursor = Cursors.Hand,
                 Child = new TextBlock { Text = text, FontSize = 10.5, Foreground = on ? Brushes.White : SpecSynthTheme.Ink }
             };

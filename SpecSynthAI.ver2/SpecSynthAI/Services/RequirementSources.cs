@@ -178,6 +178,21 @@ namespace SpecSynthAI.Services
                         ULimit(ext.MaximumAllowedValue, "Exterior", $"Project requirement {ext.RequirementId} ({ext.Description}), {where}"),
                         ULimit(inn.MaximumAllowedValue, "Interior", $"Project requirement {inn.RequirementId} ({inn.Description}), {where}")
                     };
+                    // 2026-12-13: optional wall thickness (min / max, mm) from the same file. The model check
+                    // (QueryCheckRules) and the Fix options (OptimiserHandOff max wall) already understand these fields.
+                    // Embodied carbon is not added here: the model check cannot read carbon, it is compared where the
+                    // whole-wall EPD carbon is known (see ProjectCarbonLimit).
+                    foreach (var (function, max, min) in new[]
+                    {
+                        ("Exterior", OptionalRequirement.ExteriorMaxThickness, OptionalRequirement.ExteriorMinThickness),
+                        ("Interior", OptionalRequirement.InteriorMaxThickness, OptionalRequirement.InteriorMinThickness)
+                    })
+                    {
+                        if (ProjectRequirementsStore.LoadOptional(min) is ProjectRequirement lo)
+                            limits.Add(ThicknessLimit("min_thickness_mm", "min thickness", ">=", lo, function, where));
+                        if (ProjectRequirementsStore.LoadOptional(max) is ProjectRequirement hi)
+                            limits.Add(ThicknessLimit("max_thickness_mm", "max thickness", "<=", hi, function, where));
+                    }
                     return (Wrap("Project requirements", limits, question), "", "Project requirements" + (saved ? "" : " (defaults)"));
                 }
 
@@ -207,6 +222,23 @@ namespace SpecSynthAI.Services
         private static string Evidence(CteData cte, CteParameter p, string zoneText) =>
             $"CTE {p.Doc} ({cte.HeVersion}) {p.Table}, p. {p.Page}, {p.Id}: “{p.Condition}” ≤ {p.Value.ToString("0.###", CultureInfo.InvariantCulture)} {p.Unit}; " +
             $"{zoneText}; {cte.HeSourceUrl}";
+
+        private static QueryLimit ThicknessLimit(string field, string label, string op, ProjectRequirement r, string appliesTo, string where) => new()
+        {
+            Field = field, Label = label, Operator = op, Number = r.MaximumAllowedValue, Unit = "mm",
+            AppliesTo = appliesTo, Evidence = $"Project requirement {r.RequirementId} ({r.Description}), {where}"
+        };
+
+        /// <summary>
+        /// 2026-12-13: the project's embodied-carbon limit (kg CO2e/m², EPD GWP-total A1–A3) for a wall Function, or null
+        /// when the rules are not the project requirements, the Function is not Exterior / Interior, or no limit is set.
+        /// </summary>
+        public static ProjectRequirement? ProjectCarbonLimit(RequirementChoice c, string function)
+        {
+            if (c.Source != RequirementSource.Project || OptionalRequirement.Carbon(function) is not OptionalRequirement spec) return null;
+            try { return ProjectRequirementsStore.LoadOptional(spec); }
+            catch { return null; }   // unreadable file: Build reports it through the U-value rows
+        }
 
         private static QueryLimit ULimit(double value, string appliesTo, string evidence) => new()
         {

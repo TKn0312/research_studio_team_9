@@ -73,14 +73,15 @@ namespace SpecSynthAI.UI
             row.Children.Add(logo);
 
             var titles = new StackPanel { Margin = new Thickness(10, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
-            var brand = new StackPanel { Orientation = Orientation.Horizontal };
+            var brand = new WrapPanel { Orientation = Orientation.Horizontal };   // 2026-12-09: badge wraps below the name in a narrow pane
             brand.Children.Add(new TextBlock
             {
-                Text = "SpecSynth.AI", FontFamily = Display, FontWeight = FontWeights.SemiBold, FontSize = 15,
+                Text = "SpecSynth.AI", FontFamily = Display, FontWeight = FontWeights.Bold, FontSize = 17,
                 Foreground = BrandHeaderInk, VerticalAlignment = VerticalAlignment.Center
             });
             var badge = Label(sectionTitle, BrandHeaderAccent);
-            badge.FontSize = 9.5;
+            badge.FontSize = 10.5;
+            badge.FontWeight = FontWeights.Bold;
             brand.Children.Add(new Border
             {
                 Background = BrandHeaderRaised, BorderBrush = BrandHeaderLine, BorderThickness = new Thickness(1),
@@ -90,7 +91,7 @@ namespace SpecSynthAI.UI
             titles.Children.Add(brand);
             titles.Children.Add(new TextBlock
             {
-                Text = subtitle ?? "The AI-Empowered Enterprise Data Engine", Foreground = BrandHeaderMuted, FontSize = 10.5,
+                Text = subtitle ?? "The AI-Empowered Enterprise Data Engine", Foreground = BrandHeaderInk, FontSize = 11,
                 Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis
             });
             Grid.SetColumn(titles, 1);
@@ -101,7 +102,7 @@ namespace SpecSynthAI.UI
                 var pill = new Border
                 {
                     Background = BgInput, BorderBrush = Line, BorderThickness = new Thickness(1),
-                    CornerRadius = new CornerRadius(999), Padding = new Thickness(8, 3, 8, 3),
+                    CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 3, 8, 3),
                     VerticalAlignment = VerticalAlignment.Center, Child = liveStatusTarget
                 };
                 Grid.SetColumn(pill, 2);
@@ -122,41 +123,73 @@ namespace SpecSynthAI.UI
         /// </summary>
         public static FrameworkElement CreateThemeSwitch(double rightInset)
         {
-            var light = new Run("LIGHT");
-            var dark = new Run("DARK");
-            var toggle = new TextBlock
+            // 2026-12-11 later (user): text 10 pt like the "live" badge in the title bar, no check mark: the blue fill shows the choice.
+            // 2026-12-11 (user: "enlarge … easier to understand which mode"): two buttons in one pill, the chosen one
+            // filled brand blue with white text and a ✓ (was 9.5 pt mono text where only bold showed the choice).
+            var label = new TextBlock
             {
-                FontFamily = Mono, FontSize = 9.5, Foreground = Muted, Cursor = System.Windows.Input.Cursors.Hand,
-                VerticalAlignment = VerticalAlignment.Center, Tag = "ThemeSwitch",
-                ToolTip = "Window background: light grey or dark. Click to switch. Applies the next time Revit starts."
+                Text = "Background", FontSize = 10, FontWeight = FontWeights.SemiBold, Foreground = Muted,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0)
             };
-            toggle.Inlines.Add(new Run("Background: "));
-            toggle.Inlines.Add(light);
-            toggle.Inlines.Add(new Run(" / "));
-            toggle.Inlines.Add(dark);
             var note = new TextBlock
             {
-                FontSize = 9, Foreground = Accent, VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(0, 0, 8, 0), Text = "restart Revit to apply"
+                FontSize = 10, Foreground = Accent, VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 0, 10, 0), Text = "restart Revit to apply"
             };
+
+            var lightText = new TextBlock { FontSize = 10, VerticalAlignment = VerticalAlignment.Center };
+            var darkText = new TextBlock { FontSize = 10, VerticalAlignment = VerticalAlignment.Center };
+            Border Segment(TextBlock text, CornerRadius radius) => new()
+            {
+                Child = text, CornerRadius = radius, Padding = new Thickness(10, 3, 10, 3), MinWidth = 52,
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            Border light = Segment(lightText, new CornerRadius(7, 0, 0, 7));
+            Border dark = Segment(darkText, new CornerRadius(0, 7, 7, 0));
+            lightText.HorizontalAlignment = HorizontalAlignment.Center;
+            darkText.HorizontalAlignment = HorizontalAlignment.Center;
+
+            void Paint(Border seg, TextBlock text, string name, bool on)
+            {
+                seg.Background = on ? Blue : Brushes.Transparent;
+                text.Text = name;
+                text.Foreground = on ? Brushes.White : Muted;
+                text.FontWeight = on ? FontWeights.Bold : FontWeights.Normal;
+            }
 
             void Refresh()
             {
                 bool saved = SavedLightTheme;
-                light.Foreground = saved ? Ink : Muted;
-                light.FontWeight = saved ? FontWeights.Bold : FontWeights.Normal;
-                dark.Foreground = saved ? Muted : Ink;
-                dark.FontWeight = saved ? FontWeights.Normal : FontWeights.Bold;
+                Paint(light, lightText, "Light", saved);
+                Paint(dark, darkText, "Dark", !saved);
                 note.Visibility = saved == UseLightTheme ? Visibility.Collapsed : Visibility.Visible;
             }
 
-            toggle.MouseLeftButtonUp += (_, _) =>
+            void Choose(bool wantLight)
             {
-                if (!SaveThemeChoice(!SavedLightTheme))
+                if (wantLight == SavedLightTheme) return;
+                if (!SaveThemeChoice(wantLight))
                     note.Text = "could not save the choice";
                 Refresh();
-            };
+            }
+
+            // On press, like the pane's links: mouse-up does not always arrive in the Revit dock.
+            light.PreviewMouseLeftButtonDown += (_, e) => { e.Handled = true; Choose(true); };
+            dark.PreviewMouseLeftButtonDown += (_, e) => { e.Handled = true; Choose(false); };
             Refresh();
+
+            var pair = new StackPanel { Orientation = Orientation.Horizontal };
+            pair.Children.Add(light);
+            pair.Children.Add(dark);
+            var toggle = new Border
+            {
+                Child = pair, BorderBrush = Blue, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
+                VerticalAlignment = VerticalAlignment.Center, Tag = "ThemeSwitch",
+                ToolTip = "Window background: light grey or dark. Click one to choose it. Applies the next time Revit starts."
+            };
+            var labelled = new StackPanel { Orientation = Orientation.Horizontal };
+            labelled.Children.Add(label);
+            labelled.Children.Add(toggle);
 
             var stack = new StackPanel
             {
@@ -164,7 +197,7 @@ namespace SpecSynthAI.UI
                 Margin = new Thickness(0, 6, rightInset, 0)
             };
             stack.Children.Add(note);
-            stack.Children.Add(toggle);
+            stack.Children.Add(labelled);
             return stack;
         }
 
@@ -199,14 +232,73 @@ namespace SpecSynthAI.UI
             Padding = new Thickness(12, 7, 12, 7), Cursor = System.Windows.Input.Cursors.Hand
         };
 
-        /// <summary>Small status badge. statusKind: PASS, FAIL, anything else = CANNOT VERIFY (amber).</summary>
+        /// <summary>
+        /// Pill button, Apple style (2026-12-11, user: "Check compliance" / "Show all" like Apple's "Learn more" / "Shop iPhone").
+        /// filled = solid brand blue, white text; outline = white background, blue border, blue text. New helper: the
+        /// existing CreatePrimaryButton / CreateSecondaryButton and the global Button style are unchanged.
+        /// </summary>
+        public static Button CreatePillButton(string text, bool filled)
+        {
+            var border = new FrameworkElementFactory(typeof(Border), "b");
+            // 2026-12-11 (user): back to the previous shape, a rectangle with rounded corners (8, as the global Button style)
+            border.SetValue(Border.CornerRadiusProperty, new CornerRadius(8));
+            border.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(Control.BackgroundProperty));
+            border.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(Control.BorderBrushProperty));
+            border.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Control.BorderThicknessProperty));
+            border.SetValue(Border.PaddingProperty, new TemplateBindingExtension(Control.PaddingProperty));
+            // named "c": hover / disabled set the text colour here (TextElement.Foreground), because a trigger setter on the
+            // Button's own Foreground loses to the colour set on the Button → the white hover text never showed (user, 2026-12-11)
+            var content = new FrameworkElementFactory(typeof(ContentPresenter), "c");
+            content.SetValue(FrameworkElement.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+            content.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+            border.AppendChild(content);
+
+            var template = new ControlTemplate(typeof(Button)) { VisualTree = border };
+            // hover (user: "the button should change colour when the cursor is on it, so you know which you are selecting"):
+            // filled → clearly lighter blue (#7D8CFF) with a white edge; outline → fills solid blue, text turns white
+            var over = new Trigger { Property = UIElement.IsMouseOverProperty, Value = true };
+            if (filled)
+            {
+                over.Setters.Add(new Setter(Border.BackgroundProperty, Accent, "b"));
+                over.Setters.Add(new Setter(Border.BorderBrushProperty, Brushes.White, "b"));
+            }
+            else
+            {
+                over.Setters.Add(new Setter(Border.BackgroundProperty, Blue, "b"));
+                over.Setters.Add(new Setter(System.Windows.Documents.TextElement.ForegroundProperty, Brushes.White, "c"));
+            }
+            var pressed = new Trigger { Property = System.Windows.Controls.Primitives.ButtonBase.IsPressedProperty, Value = true };
+            pressed.Setters.Add(new Setter(UIElement.OpacityProperty, 0.75, "b"));
+            var disabled = new Trigger { Property = UIElement.IsEnabledProperty, Value = false };
+            disabled.Setters.Add(new Setter(Border.BackgroundProperty, filled ? Hex2("#1C1E25") : Brushes.Transparent, "b"));
+            disabled.Setters.Add(new Setter(Border.BorderBrushProperty, Hex2("#262830"), "b"));
+            disabled.Setters.Add(new Setter(System.Windows.Documents.TextElement.ForegroundProperty, Hex2("#5C627A"), "c"));
+            template.Triggers.Add(over);
+            template.Triggers.Add(pressed);
+            template.Triggers.Add(disabled);
+
+            return new Button
+            {
+                Content = text, Template = template,
+                // outline (user, 2026-12-11): white background, blue text; on hover blue with white text (trigger above)
+                Background = filled ? Blue : Brushes.White,
+                Foreground = filled ? Brushes.White : Blue,
+                BorderBrush = Blue,
+                BorderThickness = new Thickness(1), FontWeight = FontWeights.Medium, FontSize = 12.5,
+                Padding = new Thickness(18, 7, 18, 7), Cursor = System.Windows.Input.Cursors.Hand
+            };
+
+            static Brush Hex2(string hex) => Freeze(new SolidColorBrush(Hex(hex)));
+        }
+
+        /// <summary>Small status badge. statusKind: PASS, FAIL, anything else = CANNOT VERIFY (beige #B8A898 (JPMA J19-70C) since 2026-12-11, was amber).</summary>
         public static Border CreateStatusPill(string text, string statusKind)
         {
             var (fg, bg, br) = statusKind.ToUpperInvariant() switch
             {
                 "PASS" => (PassText, PassBg, PassBorder),
                 "FAIL" => (FailText, FailBg, FailBorder),
-                _ => (CvText, CvBg, CvBorder)
+                _ => (CannotVerify, CannotVerifyBg, CannotVerifyBorder)
             };
             return new Border
             {

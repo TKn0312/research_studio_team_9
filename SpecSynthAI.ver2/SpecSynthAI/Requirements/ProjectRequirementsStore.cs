@@ -205,6 +205,41 @@ namespace SpecSynthAI.Requirements
             requirement.Unit = unit;
             requirement.Description = description;
 
+            Write(config);
+        }
+
+        // ------------------------------------------------------------ optional wall requirements (2026-12-13)
+        // Wall thickness and embodied carbon, entered by the user in the Project Requirements window. They are
+        // optional: no row in the file means "not set" (nothing is checked). Same file and row shape as above, so the
+        // Team9 / ver1 add-in, which reads the same file, simply ignores the extra rows.
+
+        /// <summary>The saved value, or null when the user has not set this requirement.</summary>
+        public static ProjectRequirement? LoadOptional(OptionalRequirement spec)
+        {
+            ProjectRequirement? r = Load().Requirements.FirstOrDefault(item =>
+                string.Equals(item.PropertyName?.Trim(), spec.PropertyName, StringComparison.OrdinalIgnoreCase));
+            if (r == null || double.IsNaN(r.MaximumAllowedValue) || double.IsInfinity(r.MaximumAllowedValue) || r.MaximumAllowedValue <= 0)
+                return null;
+            return r;
+        }
+
+        /// <summary>Saves several optional requirements in one write. A null value removes the row ("not set").</summary>
+        public static void SaveOptional(params (OptionalRequirement Spec, double? Value)[] values)
+        {
+            ProjectRequirementsConfig config = Load();
+            foreach (var (spec, value) in values)
+            {
+                config.Requirements.RemoveAll(item =>
+                    string.Equals(item.PropertyName?.Trim(), spec.PropertyName, StringComparison.OrdinalIgnoreCase));
+                if (value is not double v) continue;
+                ValidateValue(v, spec.PropertyName);
+                config.Requirements.Add(CreateRequirement(spec.RequirementId, spec.PropertyName, v, spec.Unit, spec.Description));
+            }
+            Write(config);
+        }
+
+        private static void Write(ProjectRequirementsConfig config)
+        {
             string? directory = Path.GetDirectoryName(FilePath);
 
             if (!string.IsNullOrWhiteSpace(directory))
