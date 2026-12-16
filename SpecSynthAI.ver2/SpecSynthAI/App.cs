@@ -79,6 +79,20 @@ namespace SpecSynthAI
 
         private static void BuildRibbon(UIControlledApplication application)
         {
+            // 2026-12-15 (user: "update the ribbon according to the updates for the SpecSynth.AI assistant … compliance mode and
+            // performance dashboard are now integrated into the assistant so that it is not necessary to open another pane"):
+            // the assistant comes first and is named after it; Compliance Mode and Performance Dashboard moved into the
+            // Developer Tools drop-down (user's choice: "Move under Developer Tools"), so both still work. Panel and button
+            // names are unchanged, so the pane's links (RibbonCommandId) keep finding them.
+            // ---------------- 0. AI (first) ----------------
+            RibbonPanel ai = application.CreateRibbonPanel(TabName, "AI");
+
+            ai.AddItem(Button(
+                "OpenAiAssistant", "SpecSynth.AI\nAssistant", "OpenAiAssistantCommand",
+                "Open the SpecSynth.AI Assistant: check the project, fix a wall, see the results.",
+                "Needs the local AI backend (http://127.0.0.1:8000) for the catalogue. Use 'Start AI Backend' in the pane. " +
+                "PDF extraction also needs a Gemini API key. Extracted products are staged for review, not verified."));
+
             // ---------------- 1. CHECK ----------------
             RibbonPanel check = application.CreateRibbonPanel(TabName, "Check");
 
@@ -93,13 +107,6 @@ namespace SpecSynthAI
                 "CalculateWallPerformance", "Wall\nPerformance", "CalculateWallPerformanceCommand",
                 "Select a wall and calculate its thermal performance (U-value) layer by layer."));
 
-            check.AddItem(Button(
-                "ToggleComplianceMode", "Compliance\nMode", "ToggleComplianceModeCommand",
-                "Open the SpecSynth AI pane and colour walls in the active view by compliance status."));
-
-            check.AddItem(Button(
-                "PerformanceDashboard", "Performance\nDashboard", "OpenPerformanceDashboardCommand",
-                "Open the performance dashboard for the walls in this project."));
 
             // ---------------- 2. PROJECT ----------------
             RibbonPanel project = application.CreateRibbonPanel(TabName, "Project");
@@ -125,15 +132,7 @@ namespace SpecSynthAI
                 "ExportProjectWallAssemblies", "Project\nWalls", "ExportProjectWallAssembliesCommand",
                 "Export thermal performance for every placed wall to a JSON file."));
 
-            // ---------------- 4. AI ----------------
-            RibbonPanel ai = application.CreateRibbonPanel(TabName, "AI");
-
-            ai.AddItem(Button(
-                "OpenAiAssistant", "AI Spec\nAssistant", "OpenAiAssistantCommand",
-                "Ask the v3.0 catalogue in plain language, or extract a product from a PDF cutsheet.",
-                "Needs the local AI backend (http://127.0.0.1:8000). Use 'Start AI Backend' in the pane. " +
-                "PDF extraction also needs a Gemini API key. Extracted products are staged for review, not verified."));
-
+            // ---------------- 4. COMPANION ----------------
             // Companion: click = the website in the web browser; the drop-down keeps the in-Revit panel.
             var companionData = new SplitButtonData("CompanionSplit", "Companion");
             if (ai.AddItem(companionData) is SplitButton companion)
@@ -163,6 +162,17 @@ namespace SpecSynthAI
 
             if (developer.AddItem(devData) is PulldownButton devTools)
             {
+                // 2026-12-15: moved here from the Check panel (now part of the SpecSynth.AI Assistant)
+                devTools.AddPushButton(Button(
+                    "ToggleComplianceMode", "Compliance Mode", "ToggleComplianceModeCommand",
+                    "Open the SpecSynth AI pane and colour walls in the active view by compliance status."));
+
+                devTools.AddPushButton(Button(
+                    "PerformanceDashboard", "Performance Dashboard", "OpenPerformanceDashboardCommand",
+                    "Open the performance dashboard for the walls in this project."));
+
+                devTools.AddSeparator();
+
                 devTools.AddPushButton(Button(
                     "ThermalExtractionTest", "Thermal Extraction Test", "TestThermalExtractionCommand",
                     "Validate thermal data extraction from a selected wall (T01)."));

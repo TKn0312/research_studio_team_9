@@ -74,13 +74,21 @@ namespace SpecSynthAI.UI
         private readonly TextBlock _eligibility = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 10) };
         private readonly Button _import = new() { Content = "Import into Revit", IsEnabled = false, HorizontalAlignment = HorizontalAlignment.Left, Padding = new Thickness(16, 7, 16, 7) };
 
+        /// <summary>2026-12-15: set by the SpecSynth.AI Assistant's SynthIA icon before it opens this window (read once on Loaded).</summary>
+        public static bool OpenWithSynthIA;
+
         public MaterialImporterWindow()
         {
             Title = "SpecSynth AI | Material Importer";
             Width = 1500; Height = 940; MinWidth = 1150; MinHeight = 700;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             Background = SpecSynthTheme.Ground;
-            Loaded += (_, _) => SpecSynthTheme.Apply(this);
+            Loaded += (_, _) =>
+            {
+                SpecSynthTheme.Apply(this);
+                // 2026-12-15: opened from the SynthIA icon in the SpecSynth.AI Assistant: SynthIA open, the question box ready
+                if (OpenWithSynthIA) { OpenWithSynthIA = false; SetAssistant(AssistantState.Open); }
+            };
             BuildUi();
             LoadDefault();
         }

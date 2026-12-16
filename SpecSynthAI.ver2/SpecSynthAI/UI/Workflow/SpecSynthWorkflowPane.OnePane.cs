@@ -297,8 +297,8 @@ namespace SpecSynthAI.UI.Workflow
             sp.Children.Add(ToolLink("Inspect element  ›", "Ribbon › Check › Inspect Element: pick a wall, check its insulation product.", () => RunRibbonTool("Check", "InspectElement")));
             sp.Children.Add(ToolLink("Wall performance (U layer by layer)  ›", "Ribbon › Check › Wall Performance: pick a wall.", () => RunRibbonTool("Check", "CalculateWallPerformance")));
             sp.Children.Add(ToolGroup("WHOLE PROJECT"));
-            sp.Children.Add(ToolLink("Compliance mode (colour the view, on / off)  ›", "Ribbon › Check › Compliance Mode.", () => RunRibbonTool("Check", "ToggleComplianceMode")));
-            sp.Children.Add(ToolLink("Performance dashboard  ›", "Ribbon › Check › Performance Dashboard.", () => RunRibbonTool("Check", "PerformanceDashboard")));
+            sp.Children.Add(ToolLink("Compliance mode (colour the view, on / off)  ›", "Ribbon › Developer Tools › Compliance Mode.", () => RunRibbonTool("Developer%DeveloperTools", "ToggleComplianceMode")));
+            sp.Children.Add(ToolLink("Performance dashboard  ›", "Ribbon › Developer Tools › Performance Dashboard.", () => RunRibbonTool("Developer%DeveloperTools", "PerformanceDashboard")));
             sp.Children.Add(ToolLink("Project requirements form  ›", "Ribbon › Project › Project Requirements (the project's own limits).", () => RunRibbonTool("Project", "ProjectRequirements")));
             sp.Children.Add(ToolLink("Material importer (product library)  ›", "Ribbon › Project › Material Importer.", () => RunRibbonTool("Project", "MaterialImporter")));
             sp.Children.Add(ToolGroup("EXPORT"));
@@ -330,10 +330,36 @@ namespace SpecSynthAI.UI.Workflow
 
         private void RenderFixSteps(StackPanel body)
         {
-            body.Children.Add(BackToWallListButton());   // 2026-12-12 (user): "Back" to the wall lists (Stages.cs)
-            body.Children.Add(FixHeader(inPane: true));
-            body.Children.Add(FixStepBar());
-            AddFixStepCards(body, withRules: false);
+            // 2026-12-14 (user: "it is difficult to see which tab you are on when scrolling down"): ‹ Back and the
+            // Your wall · Options · Fine-tune · Create tabs stay above the scrolling page (_fixSticky, Stages.cs);
+            // the cards sit in the box the picked tab runs into.
+            // Later the same day (user: "move the back button inside each box of each tab. back button brings back to the
+            // previous pane"): ‹ Back is the first thing in the tab's box; from ① it returns to the wall lists, from ② ③ ④ to
+            // the step before. Only the tabs stay fixed above the page.
+            // 2026-12-15: on ② Options the Similar walls · Optimised · Compare tabs stay fixed too, under the step tabs
+            if (_fixStep == 2)
+            {
+                var top = new StackPanel();
+                top.Children.Add(FixStepBar());
+                top.Children.Add(new Border { Child = OptionTabs(), Background = SpecSynthTheme.PanelFlat, Padding = new Thickness(8, 6, 8, 4) });
+                _fixSticky.Content = top;
+            }
+            else _fixSticky.Content = FixStepBar();
+            _fixSticky.Visibility = Visibility.Visible;
+            body.Children.Add(FixHeader(inPane: true));   // empty since 2026-12-14 (no "Chosen: …")
+            var cards = new StackPanel();
+            // 2026-12-15 (user sketch: "Next button, Back button, make them simple icons, add them in every tab"): ‹ › round
+            // icons. ‹ from ① returns to the wall lists (as "‹ Back" did), from ② ③ ④ to the step before; › opens the next
+            // step, from ④ the 3 · Results stage. Before: a "‹ Back" pill only.
+            cards.Children.Add(BackNextIcons(
+                _fixStep <= 1 ? BackToWallLists : () => GoStep(_fixStep - 1),
+                _fixStep <= 1 ? "Back to the wall lists" : "Back to the step before",
+                _fixStep < 4 ? () => GoStep(_fixStep + 1) : () => ShowStage(Stage.Results),
+                _fixStep < 4 ? "Next step" : "See the results (3 · Results)"));
+            _optTabsSticky = true;
+            try { AddFixStepCards(cards, withRules: false); }
+            finally { _optTabsSticky = false; }
+            body.Children.Add(FixTabBox(cards));
             // 2026-12-12 (user: "remove the attached" = "‹ Project" / "Next: …" buttons): no Back / Next pair in the pane; the
             // ① ② ③ ④ step tabs and the 1 · 2 · 3 stage tabs move between pages. The separate Fix window keeps FixNav.
             // 2026-12-12 (user: "remove attached"): no "Open in a separate window ↗" / "Show all on one page" links under the

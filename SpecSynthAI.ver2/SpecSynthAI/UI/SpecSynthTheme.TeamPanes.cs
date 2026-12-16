@@ -63,6 +63,13 @@ namespace SpecSynthAI.UI
         /// <summary>Pane header: ver2 logo, "SpecSynth.AI" wordmark, module badge, subtitle and an optional status pill.</summary>
         public static Border CreateBrandHeader(string sectionTitle, string? subtitle = null, TextBlock? liveStatusTarget = null)
         {
+            // 2026-12-14 (user: "for the light mode, let's omit the black title bar"): in the light look the bar is white with
+            // dark text (the light palette's card colours); the dark look keeps the exact black bar as before.
+            bool light = UseLightTheme;
+            // Later the same day (user: "continue the blue/grey gradient background instead of white strip"): in the light look
+            // the bar is see-through (no fill, no line), so the window's grey ground and blue glow run under the title.
+            Brush hdrBg = light ? Brushes.Transparent : BrandHeaderBg, hdrInk = light ? Ink : BrandHeaderInk, hdrAccent = light ? Accent : BrandHeaderAccent,
+                  hdrRaised = light ? Raised : BrandHeaderRaised, hdrLine = light ? Line : BrandHeaderLine;
             var row = new Grid();
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -77,21 +84,22 @@ namespace SpecSynthAI.UI
             brand.Children.Add(new TextBlock
             {
                 Text = "SpecSynth.AI", FontFamily = Display, FontWeight = FontWeights.Bold, FontSize = 17,
-                Foreground = BrandHeaderInk, VerticalAlignment = VerticalAlignment.Center
+                Foreground = hdrInk, VerticalAlignment = VerticalAlignment.Center
             });
-            var badge = Label(sectionTitle, BrandHeaderAccent);
+            var badge = Label(sectionTitle, hdrAccent);
             badge.FontSize = 10.5;
             badge.FontWeight = FontWeights.Bold;
             brand.Children.Add(new Border
             {
-                Background = BrandHeaderRaised, BorderBrush = BrandHeaderLine, BorderThickness = new Thickness(1),
+                // 2026-12-14 (user: "no white hatch for 'ASSISTANT'"): light look = no fill, no edge
+                Background = light ? Brushes.Transparent : hdrRaised, BorderBrush = hdrLine, BorderThickness = light ? new Thickness(0) : new Thickness(1),
                 CornerRadius = new CornerRadius(4), Padding = new Thickness(5, 1, 5, 1),
                 Margin = new Thickness(8, 1, 0, 0), VerticalAlignment = VerticalAlignment.Center, Child = badge
             });
             titles.Children.Add(brand);
             titles.Children.Add(new TextBlock
             {
-                Text = subtitle ?? "The AI-Empowered Enterprise Data Engine", Foreground = BrandHeaderInk, FontSize = 11,
+                Text = subtitle ?? "The AI-Empowered Enterprise Data Engine", Foreground = hdrInk, FontSize = 11,
                 Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis
             });
             Grid.SetColumn(titles, 1);
@@ -111,7 +119,7 @@ namespace SpecSynthAI.UI
 
             return new Border
             {
-                Background = BrandHeaderBg, BorderBrush = BrandHeaderLine, BorderThickness = new Thickness(0, 0, 0, 1),
+                Background = hdrBg, BorderBrush = hdrLine, BorderThickness = light ? new Thickness(0) : new Thickness(0, 0, 0, 1),
                 Padding = new Thickness(16, 14, 16, 14), Child = row
             };
         }
@@ -291,15 +299,26 @@ namespace SpecSynthAI.UI
             static Brush Hex2(string hex) => Freeze(new SolidColorBrush(Hex(hex)));
         }
 
+        /// <summary>
+        /// 2026-12-15 (user: "through out the app, Text and hatch color for Pass, cannot verify, fail should be consistent …
+        /// should match with the color pallet of 'CANNOT VERIFY' on the top right"): the one look of a status, the same as
+        /// the status badge: text colour, fill, edge. statusKind: PASS, FAIL, anything else = CANNOT VERIFY.
+        /// </summary>
+        public static (Brush Text, Brush Fill, Brush Edge) StatusLook(string statusKind) => statusKind.ToUpperInvariant() switch
+        {
+            "PASS" => (PassText, PassBg, PassBorder),
+            "FAIL" => (FailText, FailBg, FailBorder),
+            _ => (CannotVerify, CannotVerifyBg, CannotVerifyBorder)
+        };
+
+        /// <summary>The status look for a status colour (Teal = PASS, Red = FAIL, CannotVerify = CANNOT VERIFY); null for any other colour.</summary>
+        public static (Brush Text, Brush Fill, Brush Edge)? StatusLookFor(Brush? colour) =>
+            colour == Teal ? StatusLook("PASS") : colour == Red ? StatusLook("FAIL") : colour == CannotVerify ? StatusLook("CV") : null;
+
         /// <summary>Small status badge. statusKind: PASS, FAIL, anything else = CANNOT VERIFY (beige #B8A898 (JPMA J19-70C) since 2026-12-11, was amber).</summary>
         public static Border CreateStatusPill(string text, string statusKind)
         {
-            var (fg, bg, br) = statusKind.ToUpperInvariant() switch
-            {
-                "PASS" => (PassText, PassBg, PassBorder),
-                "FAIL" => (FailText, FailBg, FailBorder),
-                _ => (CannotVerify, CannotVerifyBg, CannotVerifyBorder)
-            };
+            var (fg, bg, br) = StatusLook(statusKind);
             return new Border
             {
                 Background = bg, BorderBrush = br, BorderThickness = new Thickness(1),

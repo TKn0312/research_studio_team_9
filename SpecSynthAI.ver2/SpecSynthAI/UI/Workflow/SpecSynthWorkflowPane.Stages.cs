@@ -31,7 +31,11 @@ namespace SpecSynthAI.UI.Workflow
         private Stage _stage = Stage.Project;
         private readonly Dictionary<Stage, ScrollViewer> _stageViews = new();
         private readonly Dictionary<Stage, StackPanel> _stageBodies = new();
-        private readonly ContentControl _stageBar = new() { Margin = new Thickness(14, 10, 14, 4) };
+        private readonly ContentControl _stageBar = new() { Margin = new Thickness(14, 4, 14, 0) };   // 2026-12-14: was 10 / 4; 2026-12-15: joins the blue box (was bottom 2)
+        /// <summary>2026-12-14: ‹ Back + the fix-step tabs of stage 2, above the scrolling page (RenderFixSteps fills it).</summary>
+        private readonly ContentControl _fixSticky = new() { Margin = new Thickness(0), Visibility = Visibility.Collapsed };
+        /// <summary>2026-12-15: the blue box's side lines around the fixed step tabs (shown with them).</summary>
+        private Border? _fixStickyBox;
         private readonly TextBlock _classicBack = new()
         {
             Text = "‹  Back to the 3-stage view", Foreground = SpecSynthTheme.Accent, FontSize = 11, Cursor = Cursors.Hand,
@@ -57,13 +61,23 @@ namespace SpecSynthAI.UI.Workflow
             root.Children.Add(_rulesLine);
             DockPanel.SetDock(_stageBar, Dock.Top);
             root.Children.Add(_stageBar);
+            // 2026-12-15 (user sketch: the 1 · 2 · 3 tabs and the page under them in one "blue box line"): the fixed step tabs
+            // sit inside the box's side lines; the stage pages are framed the same way (AddStageViews).
+            _fixStickyBox = new Border
+            {
+                Child = _fixSticky, BorderBrush = SpecSynthTheme.Blue, BorderThickness = new Thickness(1, 0, 1, 0),
+                Margin = new Thickness(14, 0, 14, 0), Padding = new Thickness(10, 4, 10, 0), Background = SpecSynthTheme.Ground
+            };
+            _fixStickyBox.SetBinding(VisibilityProperty, new System.Windows.Data.Binding("Visibility") { Source = _fixSticky });
+            DockPanel.SetDock(_fixStickyBox, Dock.Top);
+            root.Children.Add(_fixStickyBox);
         }
 
         private void AddStageViews(Grid host)
         {
             foreach (Stage s in new[] { Stage.Project, Stage.Fix, Stage.Results })
             {
-                var body = new StackPanel { Margin = new Thickness(14, 6, 14, 14) };
+                var body = new StackPanel { Margin = new Thickness(10, 6, 10, 12) };   // 2026-12-15: inside the blue box (was 14, 6, 14, 14)
                 var sv = new ScrollViewer
                 {
                     Content = body, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -71,7 +85,21 @@ namespace SpecSynthAI.UI.Workflow
                 };
                 _stageBodies[s] = body;
                 _stageViews[s] = sv;
-                host.Children.Add(sv);
+                // 2026-12-14: the fixed step tabs above stage 2 keep the width of the page under them (less the scroll bar)
+                if (s == Stage.Fix)
+                    sv.ScrollChanged += (_, _) =>
+                    {
+                        double bar = sv.ComputedVerticalScrollBarVisibility == Visibility.Visible ? Math.Max(0, sv.ActualWidth - sv.ViewportWidth) : 0;
+                        if (Math.Abs(_fixSticky.Margin.Right - bar) > 0.5) _fixSticky.Margin = new Thickness(0, 0, bar, 0);
+                    };
+                // 2026-12-15 (user sketch: "blue box line"): each stage page in the box the picked 1 · 2 · 3 tab opens into
+                var frame = new Border
+                {
+                    Child = sv, BorderBrush = SpecSynthTheme.Blue, BorderThickness = new Thickness(1, s == Stage.Fix ? 0 : 0, 1, 1),
+                    CornerRadius = new CornerRadius(0, 0, 10, 10), Margin = new Thickness(14, 0, 14, 10), ClipToBounds = true
+                };
+                frame.SetBinding(VisibilityProperty, new System.Windows.Data.Binding("Visibility") { Source = sv });
+                host.Children.Add(frame);
             }
         }
 
@@ -83,6 +111,7 @@ namespace SpecSynthAI.UI.Workflow
             _classicBack.Visibility = _classicMode ? Visibility.Visible : Visibility.Collapsed;
             _stageBar.Visibility = _classicMode ? Visibility.Collapsed : Visibility.Visible;
             _stageBar.Content = StageTabs();
+            _fixSticky.Visibility = !_classicMode && _stage == Stage.Fix && _fixSticky.Content != null ? Visibility.Visible : Visibility.Collapsed;
             PaintRulesLine();
         }
 
@@ -97,11 +126,12 @@ namespace SpecSynthAI.UI.Workflow
             // tab with rounded top corners and a dark line under its label, joined to a white base line. Other tabs sit on
             // the strip and light up on hover. Before: a blue pill on a bordered strip.
             var g = new Grid();
+            // 2026-12-15 (user sketch: "blue box line, current color"): the picked tab has blue top and side lines and runs into
+            // the blue box of the page; the others sit on the box's blue top line. Before: grey strip, white base line.
             var outer = new Border
             {
-                Background = SpecSynthTheme.Raised, BorderBrush = SpecSynthTheme.PanelFlat, BorderThickness = new Thickness(0, 0, 0, 2),
-                CornerRadius = new CornerRadius(10, 10, 0, 0), Padding = new Thickness(4, 4, 4, 0), Child = g,
-                HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 6, 0, 0)
+                Background = Brushes.Transparent, CornerRadius = new CornerRadius(8, 8, 0, 0), Padding = new Thickness(0), Child = g,
+                HorizontalAlignment = HorizontalAlignment.Stretch, Margin = new Thickness(0, 2, 0, 0)
             };
             Stage[] stages = { Stage.Project, Stage.Fix, Stage.Results };
             for (int i = 0; i < stages.Length; i++)
@@ -110,21 +140,22 @@ namespace SpecSynthAI.UI.Workflow
                 bool on = s == _stage;
                 g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 var label = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, IsHitTestVisible = false };
-                label.Children.Add(new TextBlock { Text = StageLabel(s), FontSize = 11.5, Foreground = SpecSynthTheme.Ink, TextAlignment = TextAlignment.Center, FontWeight = FontWeights.Bold });   // all three bold (user, 2026-12-11)
+                label.Children.Add(new TextBlock { Text = StageLabel(s), FontSize = 11, Foreground = SpecSynthTheme.Ink, TextAlignment = TextAlignment.Center, FontWeight = FontWeights.Bold });   // all three bold (user, 2026-12-11)
                 label.Children.Add(new Border
                 {
-                    Height = 2.5, CornerRadius = new CornerRadius(1.25), Margin = new Thickness(0, 4, 0, 0),
+                    Height = 2, CornerRadius = new CornerRadius(1), Margin = new Thickness(0, 1, 0, 0),
                     Background = on ? SpecSynthTheme.Ink : Brushes.Transparent
                 });
                 var b = new Border
                 {
-                    Background = on ? SpecSynthTheme.PanelFlat : Brushes.Transparent, CornerRadius = new CornerRadius(8, 8, 0, 0),
-                    Padding = new Thickness(6, 7, 6, 4), Cursor = Cursors.Hand, Child = label, Opacity = on ? 1 : 0.8
+                    Background = on ? SpecSynthTheme.Ground : SpecSynthTheme.Raised, CornerRadius = new CornerRadius(8, 8, 0, 0),
+                    BorderBrush = SpecSynthTheme.Blue, BorderThickness = on ? new Thickness(1, 1, 1, 0) : new Thickness(0, 0, 0, 1),
+                    Padding = new Thickness(6, 3, 6, on ? 3 : 2), Cursor = Cursors.Hand, Child = label, Opacity = on ? 1 : 0.8
                 };
                 if (!on)
                 {
                     b.MouseEnter += (_, _) => { b.Opacity = 1; b.Background = SpecSynthTheme.Ground; };
-                    b.MouseLeave += (_, _) => { b.Opacity = 0.8; b.Background = Brushes.Transparent; };
+                    b.MouseLeave += (_, _) => { b.Opacity = 0.8; b.Background = SpecSynthTheme.Raised; };
                 }
                 b.PreviewMouseLeftButtonDown += (_, e) =>
                 {
@@ -221,7 +252,9 @@ namespace SpecSynthAI.UI.Workflow
         {
             // 2026-12-09 (one pane): every ribbon tool, the Companion and the classic view, folded at the end of each stage
             var sp = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
-            Fold(sp, FoldTools, "MORE TOOLS", MoreTools, "inspect · export · importer · classic");
+            // 2026-12-14 (user: "Hide 'carbon facing climate' etc … keep the data"): hidden; ShowFoldedExtras = true brings
+            // MORE TOOLS (and CARBON · FACING · CLIMATE in 1 · Project) back. The ribbon still has every tool.
+            if (ShowFoldedExtras) Fold(sp, FoldTools, "MORE TOOLS", MoreTools, "inspect · export · importer · classic");
             return sp;
         }
 
@@ -240,8 +273,12 @@ namespace SpecSynthAI.UI.Workflow
         /// </summary>
         private static Border HeadlineBox(Border b)
         {
-            b.Background = new SolidColorBrush(Color.FromArgb(0x55, 0xB8, 0xA8, 0x98));
-            b.BorderBrush = SpecSynthTheme.CannotVerify;
+            // 2026-12-15: the CANNOT VERIFY badge's fill and edge (was a see-through #B8A898 fill, #B8A898 edge). A box that
+            // shows a PASS or FAIL result keeps its own status colours, so text and fill always tell the same status.
+            if (b.Background != SpecSynthTheme.Raised) return b;
+            var (_, bg, edge) = SpecSynthTheme.StatusLook("CV");
+            b.Background = bg;
+            b.BorderBrush = edge;
             return b;
         }
 
@@ -289,6 +326,7 @@ namespace SpecSynthAI.UI.Workflow
         {
             StackPanel body = _stageBodies[Stage.Project];
             body.Children.Clear();
+            body.Children.Add(BackNextIcons(null, "This is the first page", () => ShowStage(Stage.Fix), "Next: 2 · Fix a wall"));   // 2026-12-15 (user sketch)
             // 2026-12-09 (look): "Your project: Villa62", the model name once the walls were read (was a grey line above WALLS)
             // 2026-12-11 (user): "Your project:" in plain ink (black in the light theme), the model name blue, bold and italic,
             // and the name follows the model that is active in Revit now (ActiveModel, from Revit's ViewActivated).
@@ -299,7 +337,7 @@ namespace SpecSynthAI.UI.Workflow
             string projName = ProjectName(ActiveModel.Title) is { Length: > 0 } live ? live : readName;
             projHead.Inlines.Add(new Run(projName == "" ? "Your project" : "Your project: "));
             if (projName != "")
-                projHead.Inlines.Add(new Run(projName) { Foreground = SpecSynthTheme.Blue, FontWeight = FontWeights.Bold, FontStyle = FontStyles.Italic });
+                projHead.Inlines.Add(new Run(projName) { Foreground = SpecSynthTheme.Blue, FontWeight = FontWeights.Bold });   // 2026-12-14: no italic
             // 2026-12-12 (user: "Remove 'Your project: Villa62'"): the heading is no longer added (ShowProjectHeading = true brings it back)
             if (ShowProjectHeading) body.Children.Add(projHead);
             if (readName != "" && projName != readName && !_insightsRunning)
@@ -369,14 +407,15 @@ namespace SpecSynthAI.UI.Workflow
             model.Children.Add(FullWidthTile(HeadlineBox(ProjectCarbonTile(d))));   // 2026-12-13 (user): embodied carbon box under the headline boxes (CarbonTiles.cs)
 
             // PASS / FAIL / CANNOT VERIFY by area (U limit, as in the classic step)
+            // 2026-12-14 (user: "the Revit model shows FAIL walls in red but the % of FAIL says 0%"): the bar used only the
+            // max-U rule, while Check compliance colours each wall type by ALL its rules (CheckType: U, thickness, fire, …).
+            // A wall with no λ was CANNOT VERIFY here but FAIL in 3D (it failed another rule). The bar now uses the same
+            // CheckType(...).Overall as the 3D view, so its areas and the coloured walls agree.
             var uChecks = new List<(InsightType, QueryCheckStatus)>();
             foreach (InsightType t in d.Types)
-            {
-                List<QueryLimit> lim = req == null ? new() : RequirementBuilder.ForFunction(req, t.Facts.Function).Limits.Where(x => x.Field == "max_u_value").ToList();
-                if (lim.Count > 0) uChecks.Add((t, QueryCheckRules.Check(t.Facts, lim).Overall));
-            }
-            model.Children.Add(Section("U-VALUE CHECK BY AREA"));
-            if (uChecks.Count == 0) model.Children.Add(Note(req == null ? "Choose the rules above to check the walls." : "No U limit applies to these walls' Function.", SpecSynthTheme.Muted));
+                if (ColourStatus(t.Facts, req) is QueryCheckStatus cs) uChecks.Add((t, cs));   // 2026-12-16: same status as the 3D colours (U-value rule)
+            model.Children.Add(Section("CHECK BY AREA · U-VALUE RULE"));
+            if (uChecks.Count == 0) model.Children.Add(Note(req == null ? "Choose the rules above to check the walls." : "No rule applies to these walls' Function.", SpecSynthTheme.Muted));
             else
             {
                 // 2026-12-11 (user): filled boxes with white bold text are the only PASS / FAIL / CANNOT VERIFY row; they also
@@ -395,7 +434,7 @@ namespace SpecSynthAI.UI.Workflow
             // in stage 2 (FixWallLists, below); they still follow the group chosen here.
 
             // carbon (EPD) and orientation / climate: closed until opened
-            Fold(body, FoldClimate, "CARBON · FACING · CLIMATE", () => ClimateSection(d, ext), "EPD · compass · weather");
+            if (ShowFoldedExtras) Fold(body, FoldClimate, "CARBON · FACING · CLIMATE", () => ClimateSection(d, ext), "EPD · compass · weather");
             body.Children.Add(StageFooter());
         }
 
@@ -439,6 +478,13 @@ namespace SpecSynthAI.UI.Workflow
                        $"{(t.Facts.ThicknessMm is double mm ? mm.ToString("0", CultureInfo.InvariantCulture) + " mm · " : "")}{u}{carbon}",
                 Foreground = SpecSynthTheme.Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
             });
+            // 2026-12-14 (user: "pick up the basic wall as well"): core + finish walls checked as one wall
+            if (t.Facts.CombinedWith != "")
+                sp.Children.Add(new TextBlock
+                {
+                    Text = $"+ finish walls: {t.Facts.CombinedWith} · whole wall {t.Facts.ThicknessMm:0} mm (this type {t.Facts.CoreThicknessMm:0} mm)",
+                    Foreground = SpecSynthTheme.Accent, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
+                });
 
             if (r == null) { if (haveRules) sp.Children.Add(Note("No rule applies to this wall's Function.", SpecSynthTheme.TextEyebrow)); }
             else
@@ -455,7 +501,7 @@ namespace SpecSynthAI.UI.Workflow
 
             // 2026-12-12 (user): filled "Show in model" first, then "Fix this wall" in the same design (RowButton)
             var links = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) };
-            links.Children.Add(RowButton("Show in model", () => ShowRowWalls(t.Walls.Select(w => w.Id), r?.Overall, $"type:{t.Facts.TypeId}"), r?.Overall));
+            links.Children.Add(RowButton("Show in model", () => ShowRowWalls(t.Walls.Select(w => w.Id), ColourStatus(t.Facts, CurrentLimits().Limits) ?? r?.Overall, $"type:{t.Facts.TypeId}"), r?.Overall));
             if (!t.Facts.IsCurtainOrStacked && t.Walls.Count > 0)
                 links.Children.Add(RowButton(r?.Overall == QueryCheckStatus.Pass ? "Improve this wall" : "Fix this wall", () => FixType(t), r?.Overall));
             sp.Children.Add(links);
@@ -510,9 +556,32 @@ namespace SpecSynthAI.UI.Workflow
             public AiAssemblyMatch? Wall { get; init; }        // whole catalogue wall
             public string ProductId { get; init; } = "";      // catalogue product of a "cat:" option (its manufacturer document, 2026-12-13)
             public string Key { get; init; } = "";
+            /// <summary>2026-12-14: what a whole catalogue wall is for (WallUseRule: interior / exterior / both / ""); "" for layer options.</summary>
+            public string Use { get; init; } = "";
         }
 
-        private sealed record CreatedType(string Name, long? TypeId, string From, string Kind, double? U, double WallMm, string Evidence, string Label, long? SourceTypeId = null);
+        /// <summary>
+        /// 2026-12-14 (user: an exterior wall got an interior partition system as ★ RECOMMENDED): the use of the wall being
+        /// fixed, from its type's Function or its name (WS_Ext_ / WF_Ext_ / CW_ = exterior). "" = not known (no filter).
+        /// </summary>
+        private string WallUseNow => WallUseRule.OfWall(_optWallFunction, _optPick?.WallTypeName ?? _optWall?.AssemblyName);
+
+        /// <summary>Whole catalogue walls of the catalogue answers that are left out because they are made for the other use.</summary>
+        private int HiddenByUseCount() =>
+            (_fixResponse?.Assemblies ?? new()).Where(a => !IsProduct(a)).Select(a => (a.AssemblyId, a.AssemblyName)).Distinct()
+                .Count(a => !WallUseRule.Fits(WallUseRule.OfCatalogueWall(a.AssemblyId, a.AssemblyName, ""), WallUseNow));
+
+        private UIElement? HiddenByUseNote()
+        {
+            int n = HiddenByUseCount();
+            if (n == 0) return null;
+            string other = WallUseNow == WallUseRule.Exterior ? "interior" : "exterior";
+            return Note($"{n} catalogue wall{(n == 1 ? "" : "s")} for {other} use left out: this is {(WallUseNow == WallUseRule.Exterior ? "an exterior" : "an interior")} wall (Revit Function / type name).",
+                SpecSynthTheme.TextEyebrow);
+        }
+
+        /// <param name="Detail">2026-12-15: the new type's layers (exterior first, numbered 1..n), drawn in 3 · Results.</param>
+        private sealed record CreatedType(string Name, long? TypeId, string From, string Kind, double? U, double WallMm, string Evidence, string Label, long? SourceTypeId = null, AssemblyDetail? Detail = null);
 
         private bool _fixReading, _fixSearching, _fixRunning, _fixApplying, _fixShowAll;
         private bool _showReal = true, _showComputed = true, _showWeb = true;
@@ -524,9 +593,13 @@ namespace SpecSynthAI.UI.Workflow
         private int _fixToken;
         private readonly List<CreatedType> _createdTypes = new();
 
-        private void FixType(InsightType t)
+        /// <param name="ids">2026-12-16: the walls of the row chosen (e.g. this type's walls facing W); Change the wall changes
+        /// only these. Null or every wall of the type = all walls of the type, as before.</param>
+        private void FixType(InsightType t, List<long>? ids = null, string label = "")
         {
             if (_event == null || t.Walls.Count == 0) return;
+            _pendingFixIds = ids != null && ids.Count > 0 && ids.Count < t.Walls.Count ? ids.ToList() : null;
+            _pendingFixLabel = _pendingFixIds != null ? label : "";
             _fixReading = true;
             _optWall = null; _optPick = null;
             _fixStep = 1;
@@ -535,13 +608,17 @@ namespace SpecSynthAI.UI.Workflow
             // Fix window earlier, it is used instead (FixDialog.cs).
             if (_fixWin != null) { _fixWin.Activate(); RenderFixWindow(); }
             else ShowStage(Stage.Fix);
-            _handler.RequestReadWall(t.Walls[0].Id, (r, fn) => Dispatcher.BeginInvoke(new Action(() => UseWall(r, fn))));
+            // 2026-12-14: a wall with finish walls on it, when the type has one (its layers are the whole wall's)
+            // (later the same day: the wall the type's U was read from, so ① shows the same build-up as the check)
+            long readId = (t.Walls.FirstOrDefault(w => w.Representative) ?? t.Walls[0]).Id;
+            _handler.RequestReadWall(readId, (r, fn) => Dispatcher.BeginInvoke(new Action(() => UseWall(r, fn))));
             _event.Raise();
         }
 
         private string DefaultAsk()
         {
-            string what = _optWallFunction == "Exterior" ? "External wall" : _optWallFunction == "Interior" ? "Interior partition" : "Wall";
+            // 2026-12-14: the same wall use as the filters (Function, or the WS_Ext_ / WF_Ext_ / CW_ name)
+            string what = WallUseNow == WallUseRule.Exterior ? "External wall" : WallUseNow == WallUseRule.Interior ? "Interior partition" : "Wall";
             string s = what;
             if (_optHandOff?.MaxUValue is double mu) s += " U-value below " + mu.ToString("0.###", CultureInfo.InvariantCulture);
             if (ParseMaxWall() is double mw) s += $" under {mw:0} mm";
@@ -626,6 +703,8 @@ namespace SpecSynthAI.UI.Workflow
         {
             StackPanel body = _stageBodies[Stage.Fix];
             body.Children.Clear();
+            _fixSticky.Content = null;   // RenderFixSteps fills it again when a wall is open
+            _fixSticky.Visibility = Visibility.Collapsed;
             if (RenderFixStagePointer(body)) return;   // the Fix window is open (FixDialog.cs)
             // 2026-12-12 (user: "remove this"): no "Fix a wall" heading; the tab "2 · Fix a wall" already says it
             AddRulesCard(body);
@@ -643,6 +722,7 @@ namespace SpecSynthAI.UI.Workflow
                 // 2026-12-12 (user): no "Choose a wall type below (Fix this wall)." line
                 // 2026-12-12 (user: "Remove 'Pick a wall in Revit' … it is redundant"): no big pick button here;
                 // the classic Optimise step and the Fix window keep theirs
+                body.Children.Insert(0, BackNextIcons(() => ShowStage(Stage.Project), "Back: 1 · Project", () => ShowStage(Stage.Results), "Next: 3 · Results"));   // 2026-12-15 (user sketch)
                 if (_optMessage != "") body.Children.Add(Note(_optMessage, _optMessageColour));
                 // 2026-12-12 (user: "for the failing wall types, it is already shown in 'Fix interior walls' and it is
                 // redundant"): the FAILING WALL TYPES chips are removed; the Fix exterior / interior walls box lists them.
@@ -681,9 +761,12 @@ namespace SpecSynthAI.UI.Workflow
             if (_fixApplyMsg != "") body.Children.Add(Note(_fixApplyMsg, _fixApplyColour));
 
             // more tools for this wall (same cards as the classic Optimise step)
-            body.Children.Add(Section("MORE FOR THIS WALL"));
-            body.Children.Add(ExplorerCard());
-            body.Children.Add(ClimateCard());
+            if (ShowWhatIfCards)   // hidden 2026-12-14 (FixDialog.cs)
+            {
+                body.Children.Add(Section("MORE FOR THIS WALL"));
+                body.Children.Add(ExplorerCard());
+                body.Children.Add(ClimateCard());
+            }
             body.Children.Add(StageFooter());   // 2026-12-12: no wall lists while a wall is open (as the four steps)
         }
 
@@ -784,18 +867,38 @@ namespace SpecSynthAI.UI.Workflow
         /// </summary>
         private UIElement BackToWallListButton()
         {
-            var b = SpecSynthTheme.CreateSecondaryButton("‹  Back");
-            b.HorizontalAlignment = HorizontalAlignment.Left;
-            b.Margin = new Thickness(0, 0, 0, 8);
-            b.ToolTip = "Back to the wall lists (Fix exterior walls, Wall types · why · fix).";
-            b.Click += (_, _) =>
+            var b = SmallBackButton("Back to the wall lists (Fix exterior walls, Wall types · why · fix).", BackToWallLists);
+            b.Margin = new Thickness(0, 0, 0, 4);
+            return b;
+        }
+
+        /// <summary>Back to the wall lists of stage 2 (shared by the "‹ Back" pill and the ‹ icon, 2026-12-15).</summary>
+        private void BackToWallLists()
+        {
+            _optWall = null; _optPick = null;
+            _fixStep = 1;
+            _fixOnePage = false;
+            _pickPassOpen = false;
+            RefreshStage(Stage.Fix);
+        }
+
+        /// <summary>
+        /// 2026-12-14 (user: "make the back button as the same size as the Light/Dark button"): "‹ Back" drawn like one
+        /// half of the Background Light / Dark switch (10 pt, padding 10 × 3, min width 52, blue outline); fills blue
+        /// with white text under the mouse. Acts on press, like the pane's other links.
+        /// </summary>
+        private static Border SmallBackButton(string tip, Action act)
+        {
+            var text = new TextBlock { Text = "‹  Back", FontSize = 10, FontWeight = FontWeights.Bold, Foreground = SpecSynthTheme.Blue, HorizontalAlignment = HorizontalAlignment.Center, IsHitTestVisible = false };
+            var b = new Border
             {
-                _optWall = null; _optPick = null;
-                _fixStep = 1;
-                _fixOnePage = false;
-                _pickPassOpen = false;
-                RefreshStage(Stage.Fix);
+                Child = text, BorderBrush = SpecSynthTheme.Blue, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
+                Padding = new Thickness(10, 3, 10, 3), MinWidth = 52, Background = Brushes.Transparent, Cursor = Cursors.Hand,
+                HorizontalAlignment = HorizontalAlignment.Left, ToolTip = tip
             };
+            b.MouseEnter += (_, _) => { b.Background = SpecSynthTheme.Blue; text.Foreground = Brushes.White; };
+            b.MouseLeave += (_, _) => { b.Background = Brushes.Transparent; text.Foreground = SpecSynthTheme.Blue; };
+            OnPress(b, act);
             return b;
         }
 
@@ -807,11 +910,8 @@ namespace SpecSynthAI.UI.Workflow
         /// </summary>
         private UIElement BackFromPickButton()
         {
-            var b = SpecSynthTheme.CreateSecondaryButton("‹  Back");
-            b.HorizontalAlignment = HorizontalAlignment.Left;
+            var b = SmallBackButton("Stop picking and go back to the page you were on (same as Esc in Revit).", CancelPick);   // 2026-12-14: small
             b.Margin = new Thickness(0, 8, 0, 0);
-            b.ToolTip = "Stop picking and go back to the page you were on (same as Esc in Revit).";
-            b.Click += (_, _) => CancelPick();
             return b;
         }
 
@@ -994,14 +1094,21 @@ namespace SpecSynthAI.UI.Workflow
         private UIElement AgainstLine(QueryCheckStatus? overall)
         {
             var (req, problem, summary) = CurrentLimits();
-            Brush c = overall is QueryCheckStatus s ? StatusBrush(s) : SpecSynthTheme.Line;
-            Color fill = c is SolidColorBrush sc ? Color.FromArgb(0x33, sc.Color.R, sc.Color.G, sc.Color.B) : Colors.Transparent;
-            var t = new TextBlock { FontSize = 11.5, TextWrapping = TextWrapping.Wrap };
-            t.Inlines.Add(new Run("Against  ") { Foreground = SpecSynthTheme.Muted, FontFamily = SpecSynthTheme.Mono, FontSize = 10 });
-            t.Inlines.Add(new Run(req == null ? problem : summary) { Foreground = SpecSynthTheme.Ink, FontWeight = FontWeights.SemiBold });
+            // 2026-12-14 (user: "Use 'CANNOT VERIFY' color pallet for 'Against Project requirements'"): always the CANNOT
+            // VERIFY beige box (same fill and edge as a CANNOT VERIFY tile), whatever the wall's result; the result is the
+            // pill next to "Your wall". Before: the wall's status colour.
+            // Later the same day (user: "match the hatch and text color … with 'CANNOT VERIFY'. Change 'Against' to match with
+            // 'Project requirements'"): filled like the CANNOT VERIFY box of the status bar (solid #B8A898, white bold text),
+            // and "Against" in the same style as the rules after it.
+            // 2026-12-15 (user: "should match with the color pallet of 'CANNOT VERIFY' on the top right"): the CANNOT VERIFY
+            // badge's own colours (beige text, light fill, beige edge), SpecSynthTheme.StatusLook. Before: solid #B8A898, white text.
+            var (fg, bg, edge) = SpecSynthTheme.StatusLook("CV");
+            var t = new TextBlock { FontSize = 11.5, TextWrapping = TextWrapping.Wrap, Foreground = fg, FontWeight = FontWeights.Bold };
+            t.Inlines.Add(new Run("Against "));
+            t.Inlines.Add(new Run(req == null ? problem : summary));
             return new Border
             {
-                Child = t, Background = new SolidColorBrush(fill), BorderBrush = c, BorderThickness = new Thickness(1),
+                Child = t, Background = bg, BorderBrush = edge, BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 4, 8, 4), Margin = new Thickness(0, 0, 0, 8)
             };
         }
@@ -1020,6 +1127,7 @@ namespace SpecSynthAI.UI.Workflow
             InsightType? pickedType = _optPick?.TypeFacts is ModelWallFacts pf ? _insightsData?.Types.FirstOrDefault(x => x.Facts.TypeId == pf.TypeId) : null;
             UIElement? carbonLine = pickedType != null ? CarbonCheckLine(pickedType) : null;
             if (rest.Count == 0 && carbonLine == null) return sp;
+            if (!ShowWhyInWallCard) return new StackPanel();   // 2026-12-14 (user: "Hide 'Why'"); code kept
             sp.Children.Add(StepTitle("?", "Why", false, filled: true));
             foreach (QueryCheckItem i in rest)
             {
@@ -1143,11 +1251,14 @@ namespace SpecSynthAI.UI.Workflow
                 }
                 else
                 {
+                    // 2026-12-14: a whole wall made for the other use (e.g. an interior partition for an exterior wall) is not offered
+                    string use = WallUseRule.OfCatalogueWall(a.AssemblyId, a.AssemblyName, "");
+                    if (!WallUseRule.Fits(use, WallUseNow)) continue;
                     AssemblyDetail? d = Cached(a.AssemblyId);
                     string src = d is { HasSource: true } ? $"; source: {(d.SourceTitle != "" ? d.SourceTitle : d.SourceName)} {d.SourceUrl}" : "; no manufacturer document";
                     rows.Add((new FixChoice
                     {
-                        Kind = kind, Title = Pretty(a.AssemblyName), Wall = a, Label = ev,
+                        Kind = kind, Title = Pretty(a.AssemblyName), Wall = a, Label = ev, Use = use,
                         Evidence = $"Catalogue wall {a.AssemblyId} '{a.AssemblyName}' ({a.Manufacturer}), status {a.DataStatus}{src}", Key = "wall:" + a.AssemblyId
                     }, a.UValue, a.TotalThicknessMm, Pass(a.UValue, a.TotalThicknessMm), $"whole wall · {a.Manufacturer}"));
                 }
@@ -1169,6 +1280,7 @@ namespace SpecSynthAI.UI.Workflow
             if (_fixRunning) sp.Children.Add(Note("Calculating options… (about 10–30 s)", SpecSynthTheme.Accent));
             if (_fixSearching) sp.Children.Add(Note("Searching the catalogue…", SpecSynthTheme.Accent));
             if (_fixRunMsg != "") sp.Children.Add(Note(_fixRunMsg, SpecSynthTheme.Amber));
+            if (HiddenByUseNote() is UIElement hidden) sp.Children.Add(hidden);
 
             var shown = rows.Where(r => (r.C.Kind == KindReal && _showReal) || (r.C.Kind == KindComputed && _showComputed))
                 .OrderBy(r => r.Pass == true ? 0 : r.Pass == null ? 1 : 2).ThenBy(r => r.WallMm ?? double.MaxValue).ThenBy(r => r.U ?? double.MaxValue).ToList();
@@ -1242,7 +1354,10 @@ namespace SpecSynthAI.UI.Workflow
         }
 
         /// <param name="tuneOnly">Fix dialog step ③: without the name box and the create button (those are step ④).</param>
-        private UIElement PersonaliseCard(FixChoice c, bool tuneOnly = false)
+        /// <param name="finalCheck">2026-12-15 (user: "Omit the bar for 'Thickness of layer 6' because you have already tuned the
+        /// thickness under 'Fine-tune', so Create tab should only show the final wall for the final check only" + "omit 'Create
+        /// wall type in Revit'"): ④ Create shows the wall, its checks and the name only; no slider, no Create button.</param>
+        private UIElement PersonaliseCard(FixChoice c, bool tuneOnly = false, bool finalCheck = false)
         {
             var sp = new StackPanel();
             sp.Children.Add(StepTitle("✓", tuneOnly ? "Fine-tune your choice" : "Your new wall", true));
@@ -1258,12 +1373,18 @@ namespace SpecSynthAI.UI.Workflow
                 wallMm = LiveDesignExplorer.WallThickness(_optWall.Layers, order, c.LayerMm);
                 sp.Children.Add(LayerVisuals.Section(AsDetail(new BaselineAssemblyContext { AssemblyName = _fixName, TotalThicknessMm = wallMm, Layers = layers }, order), 58, readable: true));
 
-                // thickness of the new layer: −10 / box / +10, U updates at once (same rule as the optimiser)
-                sp.Children.Add(new TextBlock { Text = $"Layer {order}: {c.Material}" + (c.Lambda is double cl ? $" · λ {cl.ToString("0.###", CultureInfo.InvariantCulture)} W/mK" : ""), Foreground = SpecSynthTheme.Ink, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 4) });
-                var row = new StackPanel { Orientation = Orientation.Horizontal };
-                row.Children.Add(new TextBlock { Text = "Thickness  ", Foreground = SpecSynthTheme.Muted, FontSize = 11, VerticalAlignment = VerticalAlignment.Center });
-                var minus = SpecSynthTheme.CreateSecondaryButton("−10");
-                var plus = SpecSynthTheme.CreateSecondaryButton("+10");
+                // 2026-12-14 (user: "list the spec of each items marked with numbers in the drawing … only layer 6 is listed"):
+                // every numbered layer of the drawing, same line format as the catalogue walls below; the changed layer in
+                // bold blue. Thickness and λ are the ones the U-value above is calculated with.
+                sp.Children.Add(new Border { Height = 6 });
+                foreach (BaselineAssemblyLayer l in layers)
+                    sp.Children.Add(NumberedLayerRow(l.LayerOrder, l.MaterialName, l.ThicknessMm, l.ThermalConductivityWmK, l.LayerOrder == order));
+
+                // thickness of the new layer: slider (2026-12-14, user: "make a slider … instead of −10, +10") + box,
+                // U updates when the slider is let go (same rule as the optimiser). 10–400 mm in 5 mm steps, as before.
+                if (!finalCheck) {
+                sp.Children.Add(new TextBlock { Text = $"Thickness of layer {order}", Foreground = SpecSynthTheme.Muted, FontSize = 11, Margin = new Thickness(0, 10, 0, 2) });
+                var row = new DockPanel { LastChildFill = true };
                 var mmBox = new TextBox
                 {
                     Text = c.LayerMm.ToString("0", CultureInfo.InvariantCulture), Width = 44, FontFamily = SpecSynthTheme.Mono, Background = SpecSynthTheme.BgInput,
@@ -1271,12 +1392,30 @@ namespace SpecSynthAI.UI.Workflow
                     HorizontalContentAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center
                 };
                 void SetMm(double mm) { c.SourceMm ??= c.LayerMm; c.LayerMm = Math.Max(10, Math.Min(400, mm)); _fixName = DefaultTypeName(c); RenderOptimise(); }
-                minus.Click += (_, _) => SetMm(c.LayerMm - 10);
-                plus.Click += (_, _) => SetMm(c.LayerMm + 10);
                 mmBox.KeyDown += (_, e) => { if (e.Key == Key.Enter && double.TryParse(mmBox.Text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double v)) SetMm(v); };
-                row.Children.Add(minus); row.Children.Add(mmBox); row.Children.Add(plus);
-                row.Children.Add(new TextBlock { Text = " mm", Foreground = SpecSynthTheme.Muted, FontSize = 11, VerticalAlignment = VerticalAlignment.Center });
+                var slider = new Slider
+                {
+                    Minimum = 10, Maximum = 400, Value = Math.Max(10, Math.Min(400, c.LayerMm)), SmallChange = 5, LargeChange = 10, TickFrequency = 5,
+                    IsSnapToTickEnabled = true, IsMoveToPointEnabled = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0),
+                    ToolTip = "Drag to change the thickness (10–400 mm). The U-value updates when you let go."
+                };
+                bool dragging = false;
+                slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent, new System.Windows.Controls.Primitives.DragStartedEventHandler((_, _) => dragging = true));
+                slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent, new System.Windows.Controls.Primitives.DragCompletedEventHandler((_, _) =>
+                {
+                    dragging = false;
+                    if (Math.Abs(slider.Value - c.LayerMm) > 0.01) Dispatcher.BeginInvoke(new Action(() => SetMm(slider.Value)));
+                }));
+                slider.ValueChanged += (_, e) =>
+                {
+                    mmBox.Text = e.NewValue.ToString("0", CultureInfo.InvariantCulture);
+                    if (!dragging && Math.Abs(e.NewValue - c.LayerMm) > 0.01) Dispatcher.BeginInvoke(new Action(() => SetMm(e.NewValue)));   // click on the track / arrow keys
+                };
+                var unit = new TextBlock { Text = " mm", Foreground = SpecSynthTheme.Muted, FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+                DockPanel.SetDock(unit, Dock.Right); DockPanel.SetDock(mmBox, Dock.Right);
+                row.Children.Add(unit); row.Children.Add(mmBox); row.Children.Add(slider);
                 sp.Children.Add(row);
+                }
                 if (c.Lambda == null) sp.Children.Add(Note("CANNOT VERIFY: this option has no λ, so its U can't be calculated.", SpecSynthTheme.Amber));
             }
             else if (c.Wall != null)
@@ -1287,12 +1426,8 @@ namespace SpecSynthAI.UI.Workflow
                 else
                 {
                     sp.Children.Add(LayerVisuals.Section(d, readable: true));
-                    foreach (AssemblyLayer l in d.Layers)
-                        sp.Children.Add(new TextBlock
-                        {
-                            Text = $"{l.Index}. {l.Material} · {LayerVisuals.Mm(l.ThicknessMm)} · " + (l.LambdaWmK is double lw ? $"λ {lw.ToString("0.###", CultureInfo.InvariantCulture)}" : "no λ"),
-                            Foreground = l.LambdaWmK == null ? SpecSynthTheme.Amber : SpecSynthTheme.Ink, FontSize = 10.5, TextTrimming = TextTrimming.CharacterEllipsis
-                        });
+                    foreach (AssemblyLayer l in d.Layers)   // 2026-12-14: numbered rows, as in ① Your wall
+                        sp.Children.Add(NumberedLayerRow(l.Index, l.Material, l.ThicknessMm, l.LambdaWmK, false));
                     sp.Children.Add(Note("The catalogue build-up is kept as published (no thickness change here).", SpecSynthTheme.TextEyebrow));
                 }
             }
@@ -1301,11 +1436,11 @@ namespace SpecSynthAI.UI.Workflow
             var tiles = new UniformGrid2();
             Brush? uCol = maxU is double mu && u is double uu ? (uu <= mu + 0.0005 ? SpecSynthTheme.Teal : SpecSynthTheme.Red) : null;
             tiles.Add(Tile("U-VALUE NEW", u is double u2 ? u2.ToString("0.000", CultureInfo.InvariantCulture) : "–", "W/m²K", uCol,
-                u == null ? "CANNOT VERIFY" : maxU is double m1 ? $"{(uCol == SpecSynthTheme.Teal ? "PASS" : "FAIL")} · max {m1.ToString("0.###", CultureInfo.InvariantCulture)}" +
+                u == null ? "CANNOT VERIFY" : maxU is double m1 && u is double u3 ? $"{VsLimit(u3, m1, "0.000")} W/m²K" +   // 2026-12-16: "0.247 < 0.3", was "PASS · max 0.3"
                     (_optWallU is double now ? $" · now {now:0.000}" : "") : "calculated (EN ISO 6946)"));
             Brush? tCol = maxWall is double mw && wallMm > 0 ? (wallMm <= mw + 0.05 ? SpecSynthTheme.Teal : SpecSynthTheme.Red) : null;
             tiles.Add(Tile("WALL", wallMm > 0 ? wallMm.ToString("0", CultureInfo.InvariantCulture) : "–", "mm", tCol,
-                maxWall is double m2 ? $"{(tCol == SpecSynthTheme.Teal ? "PASS" : "FAIL")} · max {m2:0}" + (_optWall?.TotalThicknessMm is double tn ? $" · now {tn:0}" : "") : ""));
+                maxWall is double m2 && wallMm > 0 ? $"{VsLimit(wallMm, m2, "0")} mm" + (_optWall?.TotalThicknessMm is double tn ? $" · now {tn:0}" : "") : ""));   // 2026-12-16: "340 < 350 mm"
             sp.Children.Add(tiles.Build());
             if (!_classicMode) sp.Children.Add(FullWidthTile(NewWallCarbonTile(c)));   // 2026-12-13 (user): embodied carbon box in Fine-tune and Create (CarbonTiles.cs)
             sp.Children.Add(new TextBlock
@@ -1328,6 +1463,12 @@ namespace SpecSynthAI.UI.Workflow
             };
             name.TextChanged += (_, _) => _fixName = name.Text;
             sp.Children.Add(name);
+            if (finalCheck)
+            {
+                var fin = Panel(sp);
+                fin.BorderBrush = SpecSynthTheme.Blue;
+                return fin;
+            }
 
             bool canApply = _event != null && !_fixApplying && long.TryParse(_optPick?.WallTypeId, out _) && (c.Wall == null || d is { Layers.Count: > 0 });
             var apply = SpecSynthTheme.CreatePrimaryButton(_fixApplying ? "Waiting for Revit…" : "Create wall type in Revit  ›");
@@ -1345,6 +1486,29 @@ namespace SpecSynthAI.UI.Workflow
         private void ApplyChoice(FixChoice c, double? u, double wallMm, AssemblyDetail? d)
         {
             if (_event == null || _optPick == null || !long.TryParse(_optPick.WallTypeId, out long typeId)) return;
+            if (BuildSpec(c, d, typeId) is not NewWallTypeSpec spec) return;
+
+            _fixApplying = true; _fixApplyMsg = "";
+            RenderOptimise();
+            _handler.RequestCreateType(spec, (ok, msg, id) => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                _fixApplying = false;
+                _fixApplyMsg = msg;
+                _fixApplyColour = ok ? SpecSynthTheme.Teal : SpecSynthTheme.Amber;
+                if (ok)
+                {
+                    _createdTypes.Add(new CreatedType(spec.Name, id, _optWall?.AssemblyName ?? "", c.Kind, u, wallMm, c.EvidenceNow, c.Label, typeId, NewTypeDetail(c, d)));
+                    _insightsFirst ??= _insightsData;
+                }
+                RenderOptimise();
+                RefreshStage(Stage.Results);   // the pane may show 3 · Results while the Fix window creates the type
+            })));
+            _event.Raise();
+        }
+
+        /// <summary>The new wall type for a choice (2026-12-15: out of ApplyChoice, shared with "Change the wall"; same spec).</summary>
+        private NewWallTypeSpec? BuildSpec(FixChoice c, AssemblyDetail? d, long typeId)
+        {
             NewWallTypeSpec spec;
             if (c.Wall != null && d != null)
                 spec = new NewWallTypeSpec
@@ -1366,26 +1530,10 @@ namespace SpecSynthAI.UI.Workflow
                 spec = new NewWallTypeSpec
                 {
                     SourceTypeId = typeId, Name = _fixName, Evidence = c.EvidenceNow,
-                    ReplaceLayers = new() { new NewLayerSpec { Index = order - 1, ThicknessMm = c.LayerMm, MaterialName = c.Material, LambdaWmK = c.Lambda, Source = c.EvidenceNow } }
+                    ReplaceLayers = new() { new NewLayerSpec { Index = RevitLayerIndex(order), ThicknessMm = c.LayerMm, MaterialName = c.Material, LambdaWmK = c.Lambda, Source = c.EvidenceNow } }
                 };
-            else return;
-
-            _fixApplying = true; _fixApplyMsg = "";
-            RenderOptimise();
-            _handler.RequestCreateType(spec, (ok, msg, id) => Dispatcher.BeginInvoke(new Action(() =>
-            {
-                _fixApplying = false;
-                _fixApplyMsg = msg;
-                _fixApplyColour = ok ? SpecSynthTheme.Teal : SpecSynthTheme.Amber;
-                if (ok)
-                {
-                    _createdTypes.Add(new CreatedType(spec.Name, id, _optWall?.AssemblyName ?? "", c.Kind, u, wallMm, c.EvidenceNow, c.Label, typeId));
-                    _insightsFirst ??= _insightsData;
-                }
-                RenderOptimise();
-                RefreshStage(Stage.Results);   // the pane may show 3 · Results while the Fix window creates the type
-            })));
-            _event.Raise();
+            else return null;
+            return spec;
         }
 
         // ================================================================ 3 results
@@ -1394,6 +1542,7 @@ namespace SpecSynthAI.UI.Workflow
         {
             StackPanel body = _stageBodies[Stage.Results];
             body.Children.Clear();
+            body.Children.Add(BackNextIcons(() => ShowStage(Stage.Fix), "Back: 2 · Fix a wall", null, "This is the last page"));   // 2026-12-15 (user sketch)
             body.Children.Add(SpecSynthTheme.Heading("Your", "results", 19));
             AddRulesCard(body);
 
@@ -1403,72 +1552,75 @@ namespace SpecSynthAI.UI.Workflow
             else
             {
                 ProjectInsightsData now = _insightsData, before = _insightsFirst ?? _insightsData;
-                body.Children.Add(Section(ReferenceEquals(now, before) ? "PROJECT NOW" : "BEFORE  →  NOW"));
-                var tiles = new UniformGrid2();
-                // 2026-12-09: mean U over exterior walls, or over all walls when the model has no exterior wall with a U
-                bool extOnly = before.Types.Concat(now.Types).Any(t => t.Facts.Function == "Exterior" && t.Facts.UValue != null && t.AreaM2 > 0);
-                var (pb, ub) = Snapshot(before, req, extOnly);
-                var (pn, un) = Snapshot(now, req, extOnly);
+                // 2026-12-15 (user: "List Before on the left, and Now on the right, vertically instead of horizontally. omit the
+                // explanation of 'Now=…' and 'Before=…'. omit 'Read the project again'"): two columns, BEFORE | NOW, each a
+                // stack of boxes. Before: one row per measure (now, before in the foot) and the "If you swap" predictions.
+                // 2026-12-16 (user: "it is difficult to compare Before and Now. enlarge the text, and divide each one so that
+                // visually it is more clear which row is before and which row is for now"; "omit BEFORE->NOW"; "Remove 'IF YOU SWAP
+                // PASSES U' and 'IF YOU SWAP MEAN U'"; "write U-value, not only 'U'"): one card per measure, BEFORE box on the left,
+                // NOW box on the right, larger text. Walls whose exact U-value can't be calculated (a layer has no λ) count with
+                // their safe-side U-value, as in ② Fix a wall; the mean then shows "≤".
+                bool extOnly = before.Types.Concat(now.Types).Any(t => t.Facts.Function == "Exterior" && (t.Facts.UValue ?? t.Facts.UValueUpperBound) != null && t.AreaM2 > 0);
+                var (pb, ub, sb) = Snapshot(before, req, extOnly);
+                var (pn, un, sn) = Snapshot(now, req, extOnly);
                 string Pct(double? p) => p is double x ? (x * 100).ToString("0", CultureInfo.InvariantCulture) : "–";
-                string U3(double? x) => x is double v ? v.ToString("0.###", CultureInfo.InvariantCulture) : "–";
-                tiles.Add(Tile("AREA THAT PASSES U", Pct(pn), "%", pn is double a && pb is double b2 && a > b2 + 1e-9 ? SpecSynthTheme.Teal : null,
-                    ReferenceEquals(now, before) ? "of walls with a U rule" : $"before {Pct(pb)} %"));
-                tiles.Add(Tile(extOnly ? "MEAN U · EXTERIOR" : "MEAN U · ALL WALLS", U3(un), "W/m²K", un is double x1 && ub is double x2 && x1 < x2 - 1e-9 ? SpecSynthTheme.Teal : null,
-                    ReferenceEquals(now, before) ? "area-weighted" : $"before {U3(ub)}"));
-                // what the model would score once the placed walls use the new types (SpecSynth never swaps them itself)
-                if (Projected(now) is ProjectInsightsData proj)
-                {
-                    var (pp, up) = Snapshot(proj, req, extOnly);
-                    tiles.Add(Tile("IF YOU SWAP · PASSES U", Pct(pp), "%", pp is double c && pn is double d0 && c > d0 + 1e-9 ? SpecSynthTheme.Teal : null, "predicted, new types on their walls"));
-                    tiles.Add(Tile("IF YOU SWAP · MEAN U", U3(up), "W/m²K", up is double e && un is double f0 && e < f0 - 1e-9 ? SpecSynthTheme.Teal : null, "predicted (SpecSynth's U)"));
-                }
-                body.Children.Add(tiles.Build());
-                if (Projected(now) != null)
-                    body.Children.Add(Note("Now = what Revit says today. Your new types are not on any wall yet: select the walls, choose the new type in the Type Selector, then Read the project again.", SpecSynthTheme.Muted));
-                body.Children.Add(Note((ReferenceEquals(now, before)
-                    ? "After you swap walls to new types in Revit, press “Read the project again” below to see the change."
-                    : "Before = the first reading in this session."), SpecSynthTheme.Muted));
-                var again = SpecSynthTheme.CreateSecondaryButton(_insightsRunning ? "Reading…" : "Read the project again");
-                again.HorizontalAlignment = HorizontalAlignment.Left;
-                again.IsEnabled = !_insightsRunning && _event != null;
-                again.Click += (_, _) => ReadProject();
-                body.Children.Add(again);
+                string U3(double? x, bool safe = false) => x is double v ? (safe ? "≤ " : "") + v.ToString("0.###", CultureInfo.InvariantCulture) : "–";
+                // 2026-12-16 (user: "for the result for the u-value, can you show less than the requirement of 0.3?"): the mean is
+                // compared with the U-value requirement of these walls (exterior: the exterior limit), in the title and in each box.
+                double? limU = req == null ? null : MaxU(req, extOnly ? "Exterior" : "Interior") is double lu && (extOnly || MaxU(req, "Exterior") == lu) ? lu : null;
+                string LimText(double l) => l.ToString("0.###", CultureInfo.InvariantCulture);
+                string UVsLimit(double? x, bool safe) => x is not double v || limU is not double l ? ""
+                    : $"{VsLimit(v, l, "0.###")} W/m²K" + (safe && v > l ? " (safe side; the real value may be lower)" : "") + " · ";
+                string UFoot(double? x, bool safe) => x == null ? "CANNOT VERIFY: no wall has a U-value (no layer with λ)"
+                    : UVsLimit(x, safe) + (safe ? "area-weighted · safe side (layers without λ counted as 0)" : "area-weighted");
+                string PFoot(double? p) => p == null ? "CANNOT VERIFY: no wall has a U-value rule" : "of the wall area with a U-value rule";
+                body.Children.Add(CompareCard("AREA THAT PASSES THE U-VALUE RULE",
+                    Pct(pb), "%", PFoot(pb), null,
+                    Pct(pn), "%", PFoot(pn), pn is double a && pb is double b2 && a > b2 + 1e-9 || pn is double a1 && pb == null && a1 > 0 ? SpecSynthTheme.Teal : null));
+                string uTitle = (extOnly ? "MEAN U-VALUE · EXTERIOR WALLS" : "MEAN U-VALUE · ALL WALLS") + (limU is double lt ? $"  ·  REQUIREMENT ≤ {LimText(lt)} W/m²K" : "");
+                body.Children.Add(CompareCard(uTitle,
+                    U3(ub, sb), "W/m²K", UFoot(ub, sb), null,
+                    U3(un, sn), "W/m²K", UFoot(un, sn), un is double x1 && (limU is double l1 ? x1 <= l1 : ub == null || ub is double x2 && x1 < x2 - 1e-9) ? SpecSynthTheme.Teal
+                        : un is double x3 && limU is double l3 && x3 > l3 ? SpecSynthTheme.Red : null));   // 2026-12-16: above the requirement = FAIL look
                 body.Children.Add(Section("EMBODIED CARBON · EPD A1–A3"));
                 body.Children.Add(CarbonSummary(now));
             }
 
+            // 2026-12-15 (user: "organize the 'New Wall types' description by using wall section drawings … easier for user to read
+            // in drawings than a lot of small texts. omit 'Predicted U is …'"): each new type as its drawing + numbered layers.
             body.Children.Add(Section("NEW WALL TYPES (THIS SESSION)"));
-            if (_createdTypes.Count == 0) body.Children.Add(Note("None yet. Create one in 2 · Fix a wall.", SpecSynthTheme.Muted));
+            if (_createdTypes.Count == 0) body.Children.Add(Note("None yet. Make one in 2 · Fix a wall.", SpecSynthTheme.Muted));
             foreach (CreatedType t in _createdTypes)
             {
                 var sp = new StackPanel();
                 sp.Children.Add(new TextBlock { Text = t.Name, Foreground = SpecSynthTheme.Ink, FontWeight = FontWeights.SemiBold, FontSize = 12, TextWrapping = TextWrapping.Wrap });
                 sp.Children.Add(new TextBlock
                 {
-                    Text = $"from {t.From} · {(t.Kind == KindReal ? "real product" : "computed, PRELIMINARY")} · U {(t.U is double u ? u.ToString("0.000", CultureInfo.InvariantCulture) : "CANNOT VERIFY")} W/m²K (predicted) · wall {t.WallMm:0} mm",
-                    Foreground = SpecSynthTheme.Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap
+                    Text = $"from {t.From} · {(t.Kind == KindReal ? "real product" : "generic, PRELIMINARY")} · wall {t.WallMm:0} mm · U {(t.U is double u ? u.ToString("0.000", CultureInfo.InvariantCulture) + " W/m²K" : "CANNOT VERIFY")}",
+                    Foreground = SpecSynthTheme.Muted, FontSize = 10.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6)
                 });
-                sp.Children.Add(new TextBlock { Text = t.Evidence, Foreground = SpecSynthTheme.TextEyebrow, FontSize = 10, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+                if (t.Detail is AssemblyDetail det && det.Layers.Count > 0)
+                {
+                    sp.Children.Add(LayerVisuals.Section(det, 46, readable: true));
+                    sp.Children.Add(new Border { Height = 4 });
+                    foreach (AssemblyLayer l in det.Layers)
+                        sp.Children.Add(NumberedLayerRow(l.Index, l.Product != "" && l.Product != l.Material ? l.Product : l.Material, l.ThicknessMm, l.LambdaWmK, false));
+                }
+                else sp.Children.Add(new TextBlock { Text = t.Evidence, Foreground = SpecSynthTheme.TextEyebrow, FontSize = 10, TextWrapping = TextWrapping.Wrap });
                 body.Children.Add(Panel(sp));
             }
-            body.Children.Add(Note("Predicted U is SpecSynth's calculation. After you swap walls, read the project again: the project check then reads the new type from Revit.", SpecSynthTheme.TextEyebrow));
 
+            // 2026-12-15 (user: "Change 'Thermal schedule, excel' to 'Schedule'. omit Project walls, JSON. After clicking 'Schedule',
+            // create a wall schedule in excel and open it"): one button (Schedule.cs). The thermal schedule and the JSON export
+            // stay on the ribbon (Export panel).
             body.Children.Add(Section("EXPORT"));
-            // 2026-12-09 (one pane): the export buttons are here (the same commands as Ribbon › Export)
-            var exports = new Grid();
-            exports.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            exports.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
-            exports.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            var xls = SpecSynthTheme.CreateSecondaryButton("Thermal schedule · Excel");
-            xls.IsEnabled = _event != null;
-            xls.Click += (_, _) => RunRibbonTool("Export", "ExportThermalSchedule");
-            exports.Children.Add(xls);
-            var json = SpecSynthTheme.CreateSecondaryButton("Project walls · JSON");
-            json.IsEnabled = _event != null;
-            json.Click += (_, _) => RunRibbonTool("Export", "ExportProjectWallAssemblies");
-            Grid.SetColumn(json, 2);
-            exports.Children.Add(json);
-            body.Children.Add(exports);
+            var xls = SpecSynthTheme.CreatePrimaryButton(_scheduleBusy ? "Making the schedule…" : "Schedule");
+            xls.HorizontalAlignment = HorizontalAlignment.Stretch;
+            xls.IsEnabled = _event != null && !_scheduleBusy;
+            xls.ToolTip = "Wall schedule of every wall type in the model (layers exterior to interior, section, U, check, fire rating, depth, comments). Opens in Excel.";
+            xls.Click += (_, _) => MakeWallSchedule();
+            body.Children.Add(xls);
+            if (_scheduleMsg != "") body.Children.Add(Note(_scheduleMsg, _scheduleColour));
             if (_toolMsg != "") body.Children.Add(Note(_toolMsg, SpecSynthTheme.Amber));
 
             body.Children.Add(Section("VISUALISE · COMPANION"));
@@ -1486,6 +1638,56 @@ namespace SpecSynthAI.UI.Workflow
             body.Children.Add(inRevit);
             body.Children.Add(Note("Catalogue cluster maps (UMAP / t-SNE / PCA), Pareto and EPD carbon. View-only: it does not see or change the model.", SpecSynthTheme.TextEyebrow));
             body.Children.Add(StageFooter());
+        }
+
+        /// <summary>
+        /// 2026-12-16: one measure of 3 · Results as a card: its name, then a BEFORE box (left) and a NOW box (right), each with a
+        /// large value. A box whose value is missing reads CANNOT VERIFY in the CANNOT VERIFY badge look (Tile's rule);
+        /// nowColour = Teal gives the NOW box the PASS look (better than before).
+        /// </summary>
+        private static Border CompareCard(string title, string bVal, string bUnit, string bFoot, Brush? bColour,
+                                          string nVal, string nUnit, string nFoot, Brush? nColour)
+        {
+            UIElement Half(string head, string value, string unit, string foot, Brush? colour)
+            {
+                bool unknown = (value == "–" || value == "") && foot.StartsWith("CANNOT VERIFY", StringComparison.Ordinal);
+                if (unknown)
+                {
+                    value = "CANNOT VERIFY"; unit = "";
+                    foot = System.Text.RegularExpressions.Regex.Replace(foot, @"^\s*CANNOT VERIFY\s*[:·]?\s*", "");
+                    if (foot.Length > 0) foot = char.ToUpperInvariant(foot[0]) + foot[1..];
+                }
+                var look = SpecSynthTheme.StatusLookFor(colour) ?? (unknown ? SpecSynthTheme.StatusLook("CANNOT VERIFY") : null);
+                var sp = new StackPanel();
+                // 2026-12-16 (user: "Text is bit too large. keep the same text size as shown in Fine-tune, create tab"): Tile's sizes
+                sp.Children.Add(LayerVisuals.Tiny(head, look?.Text ?? SpecSynthTheme.Muted));
+                var v = new TextBlock { Margin = new Thickness(0, 3, 0, 2), TextWrapping = TextWrapping.Wrap };
+                v.Inlines.Add(new Run(value) { FontFamily = SpecSynthTheme.Display, FontSize = unknown ? 15 : 20, FontWeight = FontWeights.SemiBold, Foreground = look?.Text ?? SpecSynthTheme.Ink });
+                if (unit != "") v.Inlines.Add(new Run(" " + unit) { FontSize = 11, Foreground = look?.Text ?? SpecSynthTheme.Muted });
+                sp.Children.Add(v);
+                sp.Children.Add(new TextBlock { Text = foot, FontSize = 9.5, Foreground = look?.Text ?? SpecSynthTheme.Muted, TextWrapping = TextWrapping.Wrap });
+                return new Border
+                {
+                    Child = sp, CornerRadius = new CornerRadius(10), Padding = new Thickness(10, 8, 10, 8),
+                    Background = look?.Fill ?? SpecSynthTheme.Raised, BorderBrush = look?.Edge ?? SpecSynthTheme.Line, BorderThickness = new Thickness(1)
+                };
+            }
+
+            var g = new Grid();
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            UIElement left = Half("BEFORE", bVal, bUnit, bFoot, bColour), right = Half("NOW", nVal, nUnit, nFoot, nColour);
+            var arrow = new TextBlock { Text = "→", FontSize = 14, Foreground = SpecSynthTheme.Muted, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 6, 0) };
+            Grid.SetColumn(arrow, 1); Grid.SetColumn(right, 2);
+            g.Children.Add(left); g.Children.Add(arrow); g.Children.Add(right);
+
+            var sp2 = new StackPanel();
+            sp2.Children.Add(new TextBlock { Text = title, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = SpecSynthTheme.Ink, Margin = new Thickness(0, 0, 0, 6), TextWrapping = TextWrapping.Wrap });
+            sp2.Children.Add(g);
+            var card = Panel(sp2);
+            card.Margin = new Thickness(0, 0, 0, 10);
+            return card;
         }
 
         /// <summary>Share of U-checked area that passes, and the area-weighted exterior U (same calculations as the Project step).</summary>
@@ -1512,7 +1714,7 @@ namespace SpecSynthAI.UI.Workflow
             };
         }
 
-        private static (double? PassShare, double? MeanU) Snapshot(ProjectInsightsData d, LastQuery? req, bool exteriorOnly = true)
+        private static (double? PassShare, double? MeanU, bool SafeSide) Snapshot(ProjectInsightsData d, LastQuery? req, bool exteriorOnly = true)
         {
             var checks = new List<(InsightType, QueryCheckStatus)>();
             if (req != null)
@@ -1528,8 +1730,8 @@ namespace SpecSynthAI.UI.Workflow
                 double sum = by.Values.Sum();
                 share = sum > 0 ? by[QueryCheckStatus.Pass] / sum : null;
             }
-            var (u, _, _) = ProjectInsightsCalc.AreaWeightedU(exteriorOnly ? d.Types.Where(t => t.Facts.Function == "Exterior") : d.Types);
-            return (share, u);
+            var (u, _, _, safe) = ProjectInsightsCalc.AreaWeightedUSafeSide(exteriorOnly ? d.Types.Where(t => t.Facts.Function == "Exterior") : d.Types);
+            return (share, u, safe);
         }
     }
 }

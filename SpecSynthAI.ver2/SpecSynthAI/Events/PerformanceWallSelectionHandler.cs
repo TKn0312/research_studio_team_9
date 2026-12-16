@@ -222,6 +222,15 @@ namespace SpecSynthAI.Events
         /// <summary>Each layer's catalogue variant id stored by the Material Importer (embodied carbon). Assistant pick only.</summary>
         public System.Collections.Generic.List<SpecSynthAI.Services.WallLayerProduct>? LayerProducts { get; set; }
 
+        /// <summary>
+        /// 2026-12-14: when finish walls sit on this wall's faces, <see cref="Assembly"/> holds the whole wall (finish
+        /// walls included). Layers CoreFirstLayer … CoreFirstLayer + CoreLayerCount − 1 are this wall type's own; the
+        /// others belong to the finish walls and are never changed. CoreLayerCount −1 = every layer is the type's own.
+        /// </summary>
+        public int CoreFirstLayer { get; set; } = 1;
+        public int CoreLayerCount { get; set; } = -1;
+        public string AttachedNote { get; set; } = "";
+
 
         public static PerformanceWallSelectionResult Failed(
             string message)

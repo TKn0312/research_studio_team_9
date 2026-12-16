@@ -51,7 +51,7 @@ namespace SpecSynthAI.UI
             title.Children.Add(spark);
             var name = new TextBlock { FontSize = 17, FontWeight = FontWeights.SemiBold, FontFamily = SpecSynthTheme.Display, Foreground = SpecSynthTheme.Ink, VerticalAlignment = VerticalAlignment.Center };
             name.Inlines.Add(new Run("Synth"));
-            name.Inlines.Add(new Run("IA") { FontFamily = SpecSynthTheme.Serif, FontStyle = FontStyles.Italic, FontWeight = FontWeights.Normal, Foreground = SpecSynthTheme.Accent });
+            name.Inlines.Add(new Run("IA") { FontFamily = SpecSynthTheme.Serif, FontWeight = FontWeights.Normal, Foreground = SpecSynthTheme.Accent });
             Grid.SetColumn(name, 1);
             title.Children.Add(name);
             var min = HeadButton("", "Minimise SynthIA", () => SetAssistant(AssistantState.Minimised));

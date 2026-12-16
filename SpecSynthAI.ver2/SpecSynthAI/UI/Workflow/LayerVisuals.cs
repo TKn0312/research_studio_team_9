@@ -137,17 +137,7 @@ namespace SpecSynthAI.UI.Workflow
                 MaterialKind kind = Classify(layer);
                 string num = layer.Index.ToString(CultureInfo.InvariantCulture);
                 UIElement label = readable
-                    ? new Border
-                    {
-                        Background = new SolidColorBrush(Color.FromArgb(225, 10, 10, 11)), CornerRadius = new CornerRadius(9),
-                        MinWidth = 18, Height = 18, Padding = new Thickness(4, 0, 4, 0),
-                        HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-                        Child = new TextBlock
-                        {
-                            Text = num, FontSize = 12, FontWeight = FontWeights.Bold, Foreground = Brushes.White,
-                            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
-                        }
-                    }
+                    ? NumberBadge(layer.Index)
                     : new TextBlock
                     {
                         Text = num, FontFamily = SpecSynthTheme.Mono,
@@ -185,12 +175,31 @@ namespace SpecSynthAI.UI.Workflow
             return box;
         }
 
-        public static FrameworkElement Swatch(AssemblyLayer l) => new Border
+        /// <summary>The layer number in a dark circle, white bold (the readable drawing's label; 2026-12-14 also the lists).</summary>
+        /// <param name="inList">a list row: in the dark look the circle is mid grey, so it shows on the dark rows.</param>
+        public static Border NumberBadge(int index, bool inList = false) => new()
         {
-            Width = 12, Height = 12, CornerRadius = new CornerRadius(3), Background = Fill(Classify(l)),
-            BorderBrush = SpecSynthTheme.BorderStrong, BorderThickness = new Thickness(1),
-            VerticalAlignment = VerticalAlignment.Center, ToolTip = Name(Classify(l))
+            Background = inList && !SpecSynthTheme.UseLightTheme ? new SolidColorBrush(Color.FromRgb(0x4A, 0x4F, 0x63)) : new SolidColorBrush(Color.FromArgb(225, 10, 10, 11)), CornerRadius = new CornerRadius(9),
+            MinWidth = 18, Height = 18, Padding = new Thickness(4, 0, 4, 0),
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock
+            {
+                Text = index.ToString(CultureInfo.InvariantCulture), FontSize = 12, FontWeight = FontWeights.Bold, Foreground = Brushes.White,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center
+            }
         };
+
+        /// <summary>
+        /// Row marker of a layer list. 2026-12-14 (user: "for the list of materials, remove square colors. Use the same number
+        /// style, number in circle"): the layer number in a circle (<see cref="NumberBadge"/>), with the material kind as tooltip.
+        /// Before: a 12 px square in the material colour.
+        /// </summary>
+        public static FrameworkElement Swatch(AssemblyLayer l)
+        {
+            var b = NumberBadge(l.Index, inList: true);
+            b.ToolTip = Name(Classify(l));
+            return b;
+        }
 
         public static string Mm(double? v) => v.HasValue ? v.Value.ToString("0.#", CultureInfo.InvariantCulture) + " mm" : "– mm";
 

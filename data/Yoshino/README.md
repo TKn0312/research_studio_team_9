@@ -69,3 +69,39 @@ $env:PYTHONIOENCODING="utf-8"; %USERPROFILE%/anaconda/python.exe -I build_yoshin
 ```powershell
 $env:PYTHONIOENCODING="utf-8"; %USERPROFILE%/anaconda/python.exe -I make_section_drawings.py
 ```
+
+## v1.1 (2026-12-14): exterior catalogue Tiger EX Progre / Tiger EX Hyper
+
+Added because ver2's Fix a wall recommended an interior partition (Tiger Dreamy 65) for an exterior wall in Villa62.
+
+Source: Yoshino Gypsum, 快適空間ガイド 外壁下地用耐力面材 タイガーEXプログレ・タイガーEXハイパー, edition 2026-07 (118-page PDF,
+copy in `..\..\..\dataset\`). SpecSynth ID `YG-TIGER-EX-2026-07`. Pages are printed page numbers (PDF page = printed + 1).
+The transcribed data is in `tiger_ex_exterior.py` (edit that file); the builder imports it.
+
+| Output | What was added |
+|---|---|
+| `yoshino_partition_systems.json` | Schema 1.1. New keys `exterior_source`, `exterior_boards` (2), `bearing_walls` (7), `exterior_wall_systems` (132). Each of the 46 partition systems gets `application` = "interior partition" and `use` = "interior". Nothing else changed (checked: boards, source and systems identical apart from the two new fields). |
+| `yoshino_boards.csv` | 2 rows (TEXP, TEXH) and 7 columns at the end: use, λ, R, weight per sheet, fire-material certificate, source, page. The 11 old rows keep their values. |
+| `yoshino_partition_systems.csv` | Column `application` at the end. |
+| `yoshino_exterior_wall_systems.csv` | New: one row per certified exterior wall system, with certificates, cladding, insulation types, interior lining, page and the row's own Japanese text (`spec_ja`). |
+
+Boards (p.9): Tiger EX Progre λ 0.20 W/(m·K), R 0.049 m²K/W, 9.5 mm, 910 × 3030 mm, 19.5 kg/sheet, fire material RM-0059, no JIS;
+Tiger EX Hyper λ 0.21 W/(m·K), R 0.046 m²K/W, 9.5 mm, 21 kg/sheet, QM-0954-1, JIS A 6901 GB-R. Both: water absorption 5 %,
+vapour resistance 0.58 / 0.65 × 10⁻³ m²·s·Pa/ng. Measured values, not guaranteed ones (catalogue note).
+Bearing walls: wall multiplier 2.2–2.7, FRM-0678 … FRM-0734 (pp.9, 11–12, 52–54).
+Wall systems: 52 with Progre (pp.13–18), 80 with Hyper (pp.55–62); 114 防火構造 (PC030BE) and 18 45-min 準耐火構造 (QF045BE),
+cavity or cavity + external insulation, by cladding (fibre-cement siding, metal siding, steel sheet, mortar, timber, ALC, coating).
+
+Not in the catalogue, so left empty (never guessed): **total wall thickness, U-value, insulation thickness, board density**.
+The systems are fire certifications; their U depends on the insulation the designer picks, so SpecSynth shows them as
+CANNOT VERIFY. The lineup rows were split by a script from the PDF text layer; 5 mis-split rows were fixed by hand
+(EXP-22/23a, EXH-67/68a, EXH-70a, EXH-106/107a). Spot-check others against `spec_ja` and the page.
+
+New checks in the builder: R = d/λ within 5 % (Progre 3.1 %, Hyper 1.7 %: PASS), λ in 0.1–0.4 W/(m·K), wall multiplier
+1–5 with FRM- certificate, every system has a certificate whose prefix matches its rating, and its page lies in its board's
+section. v1.1 result: 0 errors, 0 warnings.
+
+Who uses it: ver2's `install.ps1` copies `yoshino_partition_systems.json` into the AI backend, and Similar walls names the
+Tiger EX systems for exterior walls. The ver4 page is unchanged: `embed_in_ver4.py` still embeds only the 46 partition
+systems and 6 boards (page checked byte-identical after the rebuild). The Tiger EX data is **not** in the Production
+Catalogue v3.0 SQLite, so the AI search and the optimisers don't see it yet.

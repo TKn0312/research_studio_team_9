@@ -287,7 +287,9 @@ namespace SpecSynthAI.UI.Workflow
             }
             head.Children.Add(new TextBlock { Text = t.Facts.TypeName, Foreground = SpecSynthTheme.Ink, FontSize = 12, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });
             sp.Children.Add(head);
-            string u = t.Facts.UValue is double uv ? $"U {uv:0.###} W/m²K" : "U: CANNOT VERIFY" + (t.Facts.UProblem == "" ? "" : $" ({t.Facts.UProblem})");
+            string u = t.Facts.UValue is double uv ? $"U {uv:0.###} W/m²K"
+                : t.Facts.UValueUpperBound is double ub ? $"U ≤ {ub:0.###} W/m²K (safe side: layers without λ counted as 0)"   // 2026-12-16
+                : "U: CANNOT VERIFY" + (t.Facts.UProblem == "" ? "" : $" ({t.Facts.UProblem})");
             string carbon = _typeCarbon.TryGetValue(t.Facts.TypeId, out CarbonResult? c) && c != null
                 ? c.KgCo2eM2 is double k ? $" · {k:0.#} kg CO2e/m²" : $" · carbon {c.CoveredLayers}/{c.TotalLayers} layers"
                 : "";
