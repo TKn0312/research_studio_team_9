@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/assets/specsynth_header.svg" alt="SpecSynth.AI: AI-Native Wall Specification &amp; Revit BIM Intelligence" width="100%">
+  <img src="docs/assets/specsynth_header_light.svg" alt="SpecSynth.AI: Build with absolute certainty. AI-Native Wall Specification &amp; Revit BIM Intelligence" width="100%">
 </h1>
 
 **Team 9:** Fawad Saleem · Soumyajyoti Datta · Kazuko Nakao<br>
@@ -77,10 +77,10 @@ The **Companion website** (shown above) lets the team explore the products, clus
 
 <table align="center">
   <tr>
-    <td align="center" valign="top"><img src="docs/assets/assistant_project.png" alt="Assistant step 1, Project: Check compliance, exterior filter, walls, wall area, mean U, layers with λ, PASS / FAIL / CANNOT VERIFY by area" width="200"></td>
-    <td align="center" valign="top"><img src="docs/assets/assistant_fix_a_wall.png" alt="Assistant step 2, Fix a wall, Your wall tab: FAIL, wall section and layers with thickness and λ, U-value CANNOT VERIFY, thickness 260 mm" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_1_project_2026-12-16.png" alt="Assistant step 1, Project: Check compliance, exterior filter, walls, wall area, mean U, layers with λ, PASS / FAIL / CANNOT VERIFY by area" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_2_fix_a_wall_your_wall_2026-12-16.png" alt="Assistant step 2, Fix a wall, Your wall tab: FAIL, wall section and layers with thickness and λ, U-value CANNOT VERIFY, thickness 260 mm" width="200"></td>
     <td align="center" valign="top"><img src="docs/assets/assistant_fix_a_wall_options.png" alt="Assistant step 2, Fix a wall, Options tab: similar walls on a U-value / wall-thickness graph with your limits, and your shortlist" width="200"></td>
-    <td align="center" valign="top"><img src="docs/assets/assistant_results.png" alt="Assistant step 3, Results: wall area passing the U-value rule and mean U of exterior walls, before and now; new wall types" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_3_results_2026-12-16.png" alt="Assistant step 3, Results: wall area passing the U-value rule and mean U of exterior walls, before and now; new wall types" width="200"></td>
   </tr>
   <tr>
     <td align="center"><sub>1 · Project</sub></td>
