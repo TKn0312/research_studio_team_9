@@ -15,7 +15,7 @@ How this repository is laid out, for people and for coding agents. Read this bef
 | `SpecSynthAI_Backend/` | Python AI backend (`api.py`, port 8000) and Streamlit Companion (`companion_app.py`, port 8501) | Copied to the install folder by `install.ps1` |
 | `data/CTE_Dataset/` | Spanish building code (CTE DB-HE) tables | Read for "Requirements from: Building code" |
 | `data/Yoshino/` | Yoshino wall data and `section_drawings/` | Drawings installed next to the add-in |
-| `docs/` | `GIT_WORKFLOW.md` and the README images in `assets/` | |
+| `docs/` | `GIT_WORKFLOW.md`, the README images in `assets/`, presentations in `presentation/` (final deck: `final_2026-12-16/`) | Large files (`.pptx`, `.mp4`); don't edit, add a new dated folder |
 | `tools/validate_repo.ps1` | Read-only PASS / WARNING / FAIL check | Run before every pull request |
 | `requirements.txt` | Points to `SpecSynthAI_Backend/requirements.txt` | |
 

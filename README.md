@@ -58,23 +58,34 @@ The outcome is a wall that goes **from FAIL to PASS**: a compliant, optimised, e
 
 The **AI Spec Assistant** is a dockable pane in Revit, in three steps: **1 · Project**, **2 · Fix a wall**, **3 · Results**.
 
-**1 · Project.** Pick the rules to check against (project requirements or the building code) and read the model. The pane shows the number of walls, the wall area, the area-weighted mean U-value and how many layers have a conductivity (λ). A bar shows PASS / FAIL / CANNOT VERIFY by area. Below it, each wall type is listed with the reason it fails and two actions: **Fix this wall** and **Show in model**, which colours the walls in the view. Embodied carbon (EPD A1-A3) is reported only when a layer uses an imported material; otherwise it says CANNOT VERIFY.
+The rules to check against (project requirements or the building code) are chosen once, at the top of the pane. A **Light / Dark** switch sets the background, and the **Material Importer** opens from the header.
 
-**2 · Fix a wall.** Choose a failing wall type from step 1, or click **Pick a wall in Revit** and select one in the view. From here the Assistant discovers products, evaluates the assembly and optimises it. The advanced view keeps the classic 6-step flow (ask a question, cluster map, PDF cut sheet, model check), run history and run comparison.
+**1 · Project.** Press **Check compliance** to read the model and colour the walls in the view (**Show all** clears the colours). Filter by **All**, **Exterior**, **Interior** or **Selected in Revit**. The pane shows the number of walls and wall types, the wall area, the area-weighted mean U-value and the share of layers that have a conductivity (λ). A bar shows PASS / FAIL / CANNOT VERIFY by area. Below it, each wall type is listed with the reason it fails and **Fix this wall**. Embodied carbon (EPD A1-A3) is reported only when a layer uses a material imported by SpecSynth; otherwise it says CANNOT VERIFY.
 
-**3 · Results.** See where the project stands now: the share of wall area that passes the U-value rule and the area-weighted mean U-value. After you swap walls to the new types in Revit, press **Read the project again** to see the change. The pane also lists the new wall types created in this session (the predicted U-value is SpecSynth's calculation; the project check then reads the new type from Revit) and the embodied carbon (EPD A1-A3). Export the thermal schedule or project walls from the ribbon, or open the Companion website, or show it inside Revit.
+**2 · Fix a wall.** Four tabs:
+
+- **Your wall:** the wall type with its PASS / FAIL / CANNOT VERIFY result, a section of its layers, and each layer with thickness and λ. A layer without λ in Revit makes the U-value CANNOT VERIFY. The wall thickness is checked against the maximum.
+- **Options:** **Similar walls** (catalogue walls on a U-value / wall-thickness graph: real-wall groups R0-R2, computed clusters W0-W2, your limits and a pass zone), **Optimised** (options from the optimisers) and **Compare** (side by side). Ticked options go to **Your shortlist**, each with its manufacturer document.
+- **Fine-tune:** change the insulation thickness and see the U-value and wall thickness PASS / FAIL at once.
+- **Create:** **Create wall type** makes a new wall type with the chosen layers and their evidence, and changes no placed wall. **Change the wall** also swaps the walls of the chosen row to the new type, after one confirmation: in the open model (undo with Ctrl+Z) or in a Save As copy.
+
+The advanced view keeps the classic 6-step flow (ask a question, cluster map, PDF cut sheet, model check), run history and run comparison.
+
+**3 · Results.** **Before → Now**: the share of wall area that passes the U-value rule and the area-weighted mean U-value of the exterior walls against the requirement. The pane also lists the new wall types created in this session with their layers (the predicted U-value is SpecSynth's calculation; the project check then reads the new type from Revit) and the embodied carbon (EPD A1-A3). Export the wall schedule to Excel, or open the Companion website, or show it inside Revit.
 
 The **Companion website** (shown above) lets the team explore the products, cluster maps and detailed results outside Revit.
 
 <table align="center">
   <tr>
-    <td align="center" valign="top"><img src="docs/assets/assistant_project.png" alt="Assistant step 1, Project: wall statistics, U-value check by area, failing wall types" width="200"></td>
-    <td align="center" valign="top"><img src="docs/assets/assistant_fix_a_wall.png" alt="Assistant step 2, Fix a wall: pick a wall in Revit or choose a failing wall type" width="200"></td>
-    <td align="center" valign="top"><img src="docs/assets/assistant_results.png" alt="Assistant step 3, Results: project now, new wall types, export, Companion" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_project.png" alt="Assistant step 1, Project: Check compliance, exterior filter, walls, wall area, mean U, layers with λ, PASS / FAIL / CANNOT VERIFY by area" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_fix_a_wall.png" alt="Assistant step 2, Fix a wall, Your wall tab: FAIL, wall section and layers with thickness and λ, U-value CANNOT VERIFY, thickness 260 mm" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_fix_a_wall_options.png" alt="Assistant step 2, Fix a wall, Options tab: similar walls on a U-value / wall-thickness graph with your limits, and your shortlist" width="200"></td>
+    <td align="center" valign="top"><img src="docs/assets/assistant_results.png" alt="Assistant step 3, Results: wall area passing the U-value rule and mean U of exterior walls, before and now; new wall types" width="200"></td>
   </tr>
   <tr>
     <td align="center"><sub>1 · Project</sub></td>
-    <td align="center"><sub>2 · Fix a wall</sub></td>
+    <td align="center"><sub>2 · Fix a wall: Your wall</sub></td>
+    <td align="center"><sub>2 · Fix a wall: Options</sub></td>
     <td align="center"><sub>3 · Results</sub></td>
   </tr>
 </table>
@@ -89,6 +100,28 @@ Tab **SpecSynth AI.ver2** in Revit:
 | Project | Project Requirements · Material Importer |
 | Export | Thermal Schedule · Project Walls |
 | AI | AI Spec Assistant · Companion (website or inside Revit) |
+
+## Result on the test model (final presentation, 16 Dec 2026)
+
+Shown in the final 6-minute presentation: deck, narration, evidence and the demo clips are in
+[`docs/presentation/final_2026-12-16/`](docs/presentation/final_2026-12-16/).
+
+<p align="center">
+  <img src="docs/presentation/final_2026-12-16/slides/03_check.png" alt="Villa62 test model after the check: failing walls in red; 74 % of wall area cannot verify, 213 m² fails, 0 walls pass" width="70%">
+</p>
+
+Revit 2027.4 + SpecSynth ver2 on the test model Villa62 (238 walls, 834 m² of wall area), project limit U ≤ 0.3 W/m²K:
+
+| Step | Result |
+|---|---|
+| **Check** | PASS 0 m² · FAIL 213 m² (26 %) · CANNOT VERIFY 613 m² (74 %, a layer has no λ in Revit) |
+| **Fix first** | WS_Ext_Con_150, west face, 22 walls, 172.9 m²: U ≤ 0.743 W/m²K → FAIL |
+| **Optimise** | Recommended real product URSA PUREONE 34 glass wool (λ 0.034 W/(m·K), EPD S-P-08686); fine-tuned to 160 mm → U 0.205 W/m²K PASS, wall 380 mm ≤ 400 mm PASS. Embodied carbon CANNOT VERIFY (other layers have no EPD) |
+| **Commit** | New wall type created; the 22 walls changed in an updated copy of the model (original `.rvt` unchanged) |
+| **Read again** | Wall area that passes the U-value rule 0 % → 22 %; mean U of the exterior walls ≤ 0.743 → ≤ 0.206 W/m²K |
+
+U-values are 1-D layer calculations (no thermal bridges, no moisture); layers without λ count as 0 resistance
+("≤", safe side). These are results on our own test model, not a benchmark.
 
 ## How SpecSynth.AI works
 
@@ -193,7 +226,7 @@ One git repository, one root: no repository inside it, and no submodules.
 | [`SpecSynthAI_Backend/`](SpecSynthAI_Backend/) | the Python AI backend: RAG API, v3 catalogue query, clustering and the Streamlit Companion website (deployed by `install.ps1`) |
 | [`data/`](data/) | shared datasets read by ver2: `CTE_Dataset/` (Spanish building code) and `Yoshino/` (wall-section drawings) |
 | [`tools/`](tools/) | `validate_repo.ps1`, a read-only PASS / WARNING / FAIL check to run before every PR |
-| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR) and the images used in this README |
+| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR), the images used in this README, and the presentations in `presentation/` (final 6-min deck: [`final_2026-12-16/`](docs/presentation/final_2026-12-16/)) |
 | [`AGENTS.md`](AGENTS.md) | map of the repository and the rules for changing it |
 | [`requirements.txt`](requirements.txt) | Python packages (points to `SpecSynthAI_Backend/requirements.txt`) |
 
@@ -223,7 +256,9 @@ backups were removed in the December 2026 cleanup. They are still in the git his
 -   Embodied carbon (EPD A1-A3) appears only for materials imported with the Material Importer.
 -   Not tested yet: the interior-wall CTE limit in Revit (the test model has no interior walls). The AI parts have no
     accuracy benchmark yet.
--   SpecSynth does not draw or change model geometry. Wall types it creates are applied by the designer in Revit.
+-   SpecSynth does not draw or change model geometry. "Create wall type" changes no placed wall. "Change the wall"
+    swaps only the walls of the chosen wall type to the new type, after one confirmation: in the open model (undo
+    with Ctrl+Z) or in a Save As copy, so the original `.rvt` stays unchanged. Not for workshared or cloud models.
 -   Excel-to-Revit updates are not implemented.
 
 ## Roadmap
