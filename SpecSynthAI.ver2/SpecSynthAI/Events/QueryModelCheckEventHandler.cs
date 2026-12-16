@@ -25,7 +25,7 @@ namespace SpecSynthAI.Events
     /// </summary>
     public partial class QueryModelCheckEventHandler : IExternalEventHandler
     {
-        public enum Mode { Check, Colour, Link, Show, OpenPane, PickWall, Insights, ReadWall, CreateType, Show3D, Clear3D, ReadSelection, PostCommand, UpdatedCopy, OpenModel }
+        public enum Mode { Check, Colour, Link, Show, OpenPane, PickWall, Insights, ReadWall, CreateType, Show3D, Clear3D, ReadSelection, PostCommand, UpdatedCopy, OpenModel, ChangeWalls, WallSchedule }
 
         private Mode _mode;
         private LastQuery? _query;
@@ -137,9 +137,30 @@ namespace SpecSynthAI.Events
                 Document? doc = app.ActiveUIDocument?.Document;
                 if (doc != null && long.TryParse(r.WallId, out long id) && doc.GetElement(new ElementId(id)) is Wall w)
                 {
+                    // 2026-12-14 (user: "pick up the basic wall as well"): a finish wall stands for its core wall, and a
+                    // core wall's layers include the finish walls on its faces (LayeredWallFinder.cs)
+                    LayeredWallIndex? layered = Layered(doc, null);
+                    ProductCatalog? cat = LoadCatalog();
+                    if (layered?.CoreOf(w.Id.Value) is long coreId && doc.GetElement(new ElementId(coreId)) is Wall core)
+                    {
+                        w = core;
+                        r.WallId = core.Id.Value.ToString(CultureInfo.InvariantCulture);
+                        r.WallTypeId = core.WallType.Id.Value.ToString(CultureInfo.InvariantCulture);
+                        r.WallName = core.Name; r.WallTypeName = core.WallType.Name;
+                        try { r.Assembly = _extraction.ExtractAssembly(doc, core, cat); } catch { }
+                    }
+                    if (layered?.ForCore(w.Id.Value) != null)
+                    {
+                        try
+                        {
+                            r.Assembly = CombinedAssembly(doc, w, layered, cat, out int first, out int count, out string note);
+                            r.CoreFirstLayer = first; r.CoreLayerCount = count; r.AttachedNote = note;
+                        }
+                        catch { /* keeps the core's own layers */ }
+                    }
                     function = w.WallType.Function.ToString();
                     try { r.Geometry = WallGeometryReader.Read(doc, w); } catch { r.Geometry = null; }
-                    try { r.TypeFacts = ReadFacts(doc, w, new List<long> { w.Id.Value }, LoadCatalog()); } catch { r.TypeFacts = null; }
+                    try { r.TypeFacts = ReadFacts(doc, w, new List<long> { w.Id.Value }, cat, layered); } catch { r.TypeFacts = null; }
                     try { r.LayerProducts = WallLayerProductReader.Read(doc, w); } catch { r.LayerProducts = null; }
                 }
             }
@@ -202,6 +223,8 @@ namespace SpecSynthAI.Events
             else if (_mode == Mode.ReadSelection) RunReadSelection(app);
             else if (_mode == Mode.PostCommand) RunPostCommand(app);
             else if (_mode == Mode.UpdatedCopy) RunUpdatedCopy(app);
+            else if (_mode == Mode.ChangeWalls) RunChangeWalls(app);   // 2026-12-15 (QueryModelCheckEventHandler.Stages.cs)
+            else if (_mode == Mode.WallSchedule) RunWallSchedule(app);   // 2026-12-15 (QueryModelCheckEventHandler.Schedule.cs)
             else if (_mode == Mode.OpenModel) RunOpenModel(app);
             else RunColour(app);
         }
@@ -223,21 +246,24 @@ namespace SpecSynthAI.Events
                 Document? doc = app.ActiveUIDocument?.Document;
                 if (doc == null) { _insights?.Invoke(null, "Open a Revit project first."); return; }
                 ProductCatalog? catalog = LoadCatalog();
-                List<Wall> walls = new FilteredElementCollector(doc)
+                List<Wall> allWalls = new FilteredElementCollector(doc)
                     .OfClass(typeof(Wall)).WhereElementIsNotElementType()
                     .Cast<Wall>().Where(w => w.WallType != null).ToList();
+                // 2026-12-14: finish walls on a core wall are part of that wall (LayeredWallFinder.cs), not types of their own
+                LayeredWallIndex? layered = Layered(doc, allWalls);
+                List<Wall> walls = allWalls.Where(w => layered == null || !layered.IsAttached(w.Id.Value)).ToList();
                 var types = new List<InsightType>();
                 foreach (var group in walls.GroupBy(w => w.WallType.Id.Value))
                 {
-                    Wall rep = group.First();
-                    ModelWallFacts facts = ReadFacts(doc, rep, group.Select(w => w.Id.Value).ToList(), catalog);
+                    Wall rep = Representative(group, layered);
+                    ModelWallFacts facts = ReadFacts(doc, rep, group.Select(w => w.Id.Value).ToList(), catalog, layered);
                     int layers = 0, withLambda = 0;
                     var products = new List<WallLayerProduct>();
                     if (!facts.IsCurtainOrStacked)
                     {
                         try
                         {
-                            WallAssembly asm = _extraction.ExtractAssembly(doc, rep, catalog);
+                            WallAssembly asm = AssemblyFor(doc, rep, catalog, layered);
                             layers = asm.Layers.Count;
                             withLambda = asm.Layers.Count(l => l.ThermalConductivityWmK is > 0);
                         }
@@ -249,12 +275,17 @@ namespace SpecSynthAI.Events
                     {
                         WallGeometryFacts? g = null;
                         try { g = WallGeometryReader.Read(doc, w); } catch { }
-                        placed.Add(new InsightWall { Id = w.Id.Value, AreaM2 = g?.NetAreaM2, AzimuthDeg = g?.AzimuthDeg, Compass = g?.Compass ?? "" });
+                        List<long> attached = layered?.AllAttached(w.Id.Value) ?? new List<long>();
+                        placed.Add(new InsightWall
+                        {
+                            Id = w.Id.Value, AreaM2 = g?.NetAreaM2, AzimuthDeg = g?.AzimuthDeg, Compass = g?.Compass ?? "", AttachedIds = attached,
+                            BuildUp = layered?.Signature(w.Id.Value) ?? "", Representative = w.Id == rep.Id
+                        });
                     }
                     types.Add(new InsightType { Facts = facts, Walls = placed, LayerCount = layers, LayersWithLambda = withLambda, LayerProducts = products });
                 }
                 _insights?.Invoke(new ProjectInsightsData { DocumentTitle = doc.Title, Types = types },
-                    walls.Count == 0 ? "No walls are placed in this project." : "");
+                    allWalls.Count == 0 ? "No walls are placed in this project." : "");
             }
             catch (Exception ex)
             {
@@ -274,15 +305,17 @@ namespace SpecSynthAI.Events
 
                 ProductCatalog? catalog = LoadCatalog();
 
-                List<Wall> walls = new FilteredElementCollector(doc)
+                List<Wall> allWalls = new FilteredElementCollector(doc)
                     .OfClass(typeof(Wall)).WhereElementIsNotElementType()
                     .Cast<Wall>().Where(w => w.WallType != null).ToList();
+                LayeredWallIndex? layered = Layered(doc, allWalls);   // 2026-12-14: core + finish walls as one wall
+                List<Wall> walls = allWalls.Where(w => layered == null || !layered.IsAttached(w.Id.Value)).ToList();
 
                 var results = new List<WallTypeCheckResult>();
                 foreach (var group in walls.GroupBy(w => w.WallType.Id.Value))
                 {
-                    Wall rep = group.First();
-                    ModelWallFacts facts = ReadFacts(doc, rep, group.Select(w => w.Id.Value).ToList(), catalog);
+                    Wall rep = Representative(group, layered);
+                    ModelWallFacts facts = ReadFacts(doc, rep, group.Select(w => w.Id.Value).ToList(), catalog, layered);
                     results.Add(QueryCheckRules.Check(facts, _query.Limits));
                 }
 
@@ -293,7 +326,7 @@ namespace SpecSynthAI.Events
                     .ToList();
 
                 ListenToSelection(app);
-                _checked?.Invoke(LastResults, walls.Count == 0 ? "No walls are placed in this project." : "");
+                _checked?.Invoke(LastResults, allWalls.Count == 0 ? "No walls are placed in this project." : "");
             }
             catch (Exception ex)
             {
@@ -309,23 +342,94 @@ namespace SpecSynthAI.Events
             return File.Exists(catalogPath) ? ProductCatalog.Load(catalogPath) : null;
         }
 
-        private ModelWallFacts ReadFacts(Document doc, Wall rep, List<long> ids, ProductCatalog? catalog)
+        // ------------------------------------------------------------------ core + finish walls (2026-12-14)
+
+        /// <summary>The finish walls of the model (null when they can't be worked out: then every wall stands alone, as before).</summary>
+        private static LayeredWallIndex? Layered(Document doc, List<Wall>? walls)
+        {
+            try
+            {
+                walls ??= new FilteredElementCollector(doc).OfClass(typeof(Wall)).WhereElementIsNotElementType().Cast<Wall>().Where(w => w.WallType != null).ToList();
+                return LayeredWallIndex.Build(doc, walls);
+            }
+            catch (Exception ex) { LogError(Mode.Insights, ex); return null; }
+        }
+
+        /// <summary>The wall that stands for its type: one with the most common set of finish walls (the first wall when none).</summary>
+        private static Wall Representative(IEnumerable<Wall> group, LayeredWallIndex? layered)
+        {
+            List<Wall> list = group.ToList();
+            if (layered == null) return list[0];
+            string sig = list.GroupBy(w => layered.Signature(w.Id.Value)).OrderByDescending(g => g.Count()).ThenBy(g => g.Key == "" ? 1 : 0).First().Key;
+            return list.First(w => layered.Signature(w.Id.Value) == sig);
+        }
+
+        private WallAssembly AssemblyFor(Document doc, Wall w, ProductCatalog? catalog, LayeredWallIndex? layered) =>
+            layered?.ForCore(w.Id.Value) != null ? CombinedAssembly(doc, w, layered, catalog, out _, out _, out _) : _extraction.ExtractAssembly(doc, w, catalog);
+
+        /// <summary>
+        /// The whole wall, exterior to interior: the exterior finish walls (outermost first), the core's own layers, then
+        /// the interior finish walls. A finish wall that faces the other way has its layers turned round. Each finish
+        /// layer's name says which wall it belongs to. <paramref name="coreFirst"/> = order number of the core's first layer.
+        /// </summary>
+        private WallAssembly CombinedAssembly(Document doc, Wall core, LayeredWallIndex layered, ProductCatalog? catalog,
+                                              out int coreFirst, out int coreCount, out string note)
+        {
+            WallAssembly own = _extraction.ExtractAssembly(doc, core, catalog);
+            coreFirst = 1; coreCount = own.Layers.Count; note = "";
+            if (layered.ForCore(core.Id.Value) is not { } att) return own;
+            XYZ o = core.Orientation;
+            var layers = new List<ThermalLayer>();
+            var names = new List<string>();
+            List<ThermalLayer> Of(Wall f)
+            {
+                List<ThermalLayer> l = _extraction.ExtractAssembly(doc, f, catalog).Layers;
+                if (f.Orientation.DotProduct(o) < 0) l = Enumerable.Reverse(l).ToList();   // layer 1 = the core's exterior side
+                foreach (ThermalLayer x in l) x.LayerName = $"{x.LayerName} · finish wall {f.WallType.Name}";
+                return l;
+            }
+            foreach (Wall f in Enumerable.Reverse(att.Ext)) { layers.AddRange(Of(f)); names.Add($"{f.WallType.Name} (exterior side)"); }
+            coreFirst = layers.Count + 1;
+            layers.AddRange(own.Layers);
+            foreach (Wall f in att.Int) { layers.AddRange(Of(f)); names.Add($"{f.WallType.Name} (interior side)"); }
+            note = string.Join(", ", names.Distinct());
+            return new WallAssembly { AssemblyName = own.AssemblyName, Layers = layers };
+        }
+
+        private ModelWallFacts ReadFacts(Document doc, Wall rep, List<long> ids, ProductCatalog? catalog, LayeredWallIndex? layered = null)
         {
             WallType type = rep.WallType;
             bool special = type.Kind != WallKind.Basic;
 
             double? thickness = special ? null :
                 Math.Round(UnitUtils.ConvertFromInternalUnits(type.Width, UnitTypeId.Millimeters), 1);
+            double? coreThickness = thickness;
+            string combined = "";
 
-            double? u = null; string uProblem = "";
+            double? u = null, uBound = null; string uProblem = "";
             if (!special)
             {
                 try
                 {
-                    WallAssembly assembly = _extraction.ExtractAssembly(doc, rep, catalog);
+                    WallAssembly assembly = layered?.ForCore(rep.Id.Value) != null
+                        ? CombinedAssembly(doc, rep, layered, catalog, out _, out _, out combined)
+                        : _extraction.ExtractAssembly(doc, rep, catalog);
+                    if (combined != "") thickness = Math.Round(assembly.Layers.Sum(l => l.ThicknessMm), 1);   // the whole wall
                     ThermalCalculationResult calc = _calculator.CalculateAssembly(assembly.Layers);
                     if (calc.IsValid && calc.UValue.HasValue) u = Math.Round(calc.UValue.Value, 3);
                     else uProblem = calc.Errors.FirstOrDefault() ?? "Calculation incomplete.";
+                    // 2026-12-16: safe-side U (upper bound) when the exact U can't be calculated: layers without λ count as
+                    // R = 0, as in ② Fix a wall (OptimiseBaseline.ConservativeUValue). Rounded UP so a PASS is never a rounding effect.
+                    if (u == null)
+                    {
+                        List<ThermalLayer> known = assembly.Layers.Where(l => l.ThicknessMm > 0 && l.ThermalConductivityWmK is > 0).ToList();
+                        if (known.Count > 0)
+                        {
+                            double r = OptimiseBaseline.InternalSurfaceResistance + OptimiseBaseline.ExternalSurfaceResistance
+                                       + known.Sum(l => l.ThicknessMm / 1000.0 / l.ThermalConductivityWmK!.Value);
+                            uBound = Math.Ceiling(1000.0 / r) / 1000.0;
+                        }
+                    }
                 }
                 catch (Exception ex) { uProblem = ex.Message; }
             }
@@ -358,9 +462,12 @@ namespace SpecSynthAI.Events
                 ThicknessMm = thickness,
                 UValue = u,
                 UProblem = uProblem,
+                UValueUpperBound = uBound,
                 TldDb = tld,
                 TldParameter = tldName,
-                FireRating = fire.Trim()
+                FireRating = fire.Trim(),
+                CombinedWith = combined,
+                CoreThicknessMm = combined != "" ? coreThickness : null
             };
         }
 

@@ -555,7 +555,8 @@ async def similar_walls(request: Request) -> JSONResponse:
     folder = Path(__file__).resolve().parent / "clustering_v3_1"
     try:
         res = await run_in_threadpool(similar_walls_ver2.similar, folder, b.get("thickness_mm"), b.get("u_value"),
-                                      b.get("max_u"), b.get("max_thickness_mm"), int(b.get("k") or 6))
+                                      b.get("max_u"), b.get("max_thickness_mm"), int(b.get("k") or 6),
+                                      b.get("wall_use"))   # 2026-12-14: "exterior" / "interior" (optional)
         return JSONResponse(res)
     except (ValueError, FileNotFoundError) as exc:
         return JSONResponse({"error": str(exc)}, status_code=400)

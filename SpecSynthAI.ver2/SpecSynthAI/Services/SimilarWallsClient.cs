@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -20,6 +21,22 @@ namespace SpecSynthAI.Services
         public string Group { get; init; } = "";
         public double Distance { get; init; }
         public bool? Passes { get; init; }
+        /// <summary>2026-12-14: interior / exterior / both / "" (not known; older backend).</summary>
+        public string Use { get; init; } = "";
+    }
+
+    /// <summary>2026-12-14: what the backend did with the wall's use (the "function" block; empty from an older backend).</summary>
+    public sealed class SimilarFunctionInfo
+    {
+        public string WallUse { get; init; } = "";
+        public string Rule { get; init; } = "";
+        public int HiddenReal { get; init; }
+        public int HiddenComputed { get; init; }
+        /// <summary>Catalogue walls for this use that have no thickness / U, so they can't be placed or checked.</summary>
+        public int UnplacedCount { get; init; }
+        public string UnplacedNote { get; init; } = "";
+        public string UnplacedSource { get; init; } = "";
+        public List<(string Name, string Rating, string Certificates, string Evidence)> UnplacedExamples { get; } = new();
     }
 
     /// <summary>One track: real walls (library groups R) or computed walls (clusters W, PRELIMINARY).</summary>
@@ -44,6 +61,8 @@ namespace SpecSynthAI.Services
         public List<(double T, double U, string Group)> Points { get; } = new();
         /// <summary>The wall behind each point (same order as Points); null when the backend is older and sends none.</summary>
         public List<SimilarWall?> PointWalls { get; } = new();
+        /// <summary>2026-12-14: the wall-use filter the backend applied (null from an older backend).</summary>
+        public SimilarFunctionInfo? Function { get; init; }
     }
 
     /// <summary>
@@ -54,12 +73,15 @@ namespace SpecSynthAI.Services
     {
         private static readonly HttpClient Http = new() { BaseAddress = new Uri("http://127.0.0.1:8000"), Timeout = TimeSpan.FromSeconds(20) };
 
-        public static async Task<SimilarWallsResult> GetAsync(double thicknessMm, double? u, double? maxU, double? maxThicknessMm)
+        /// <param name="wallUse">2026-12-14: "exterior" / "interior" (WallUseRule.OfWall) to compare only catalogue walls for
+        /// that use; null or "" = all walls, as before.</param>
+        public static async Task<SimilarWallsResult> GetAsync(double thicknessMm, double? u, double? maxU, double? maxThicknessMm, string? wallUse = null)
         {
             var payload = new JsonObject
             {
                 ["thickness_mm"] = thicknessMm, ["u_value"] = u, ["max_u"] = maxU, ["max_thickness_mm"] = maxThicknessMm, ["k"] = 6
             };
+            if (!string.IsNullOrEmpty(wallUse)) payload["wall_use"] = wallUse;
             using var content = new StringContent(payload.ToJsonString(), Encoding.UTF8, "application/json");
             using HttpResponseMessage res = await Http.PostAsync("/api/similar-walls", content);
             string text = await res.Content.ReadAsStringAsync();
@@ -71,7 +93,8 @@ namespace SpecSynthAI.Services
             var r = new SimilarWallsResult
             {
                 Method = Str(root, "method"), UsedU = root["used_u"]?.GetValue<bool>() ?? false,
-                Real = Track(root["real"] as JsonObject), Computed = Track(root["computed"] as JsonObject)
+                Real = Track(root["real"] as JsonObject), Computed = Track(root["computed"] as JsonObject),
+                Function = FunctionInfo(root["function"] as JsonObject)
             };
             if (root["groups"] is JsonObject g) foreach (var kv in g) r.Groups[kv.Key] = kv.Value?.GetValue<string>() ?? "";
             if (root["points"] is JsonArray pts)
@@ -84,10 +107,32 @@ namespace SpecSynthAI.Services
                         {
                             Id = a[3]?.ToString() ?? "", Name = a[4]?.ToString() ?? "", Manufacturer = a[5]?.ToString() ?? "",
                             Kind = a[6]?.ToString() ?? "", Status = a[7]?.ToString() ?? "", ThicknessMm = t, U = uu,
-                            Group = a[2]?.GetValue<string>() ?? "", Passes = a[8] is JsonValue pv && pv.TryGetValue(out bool pb) ? pb : null
+                            Group = a[2]?.GetValue<string>() ?? "", Passes = a[8] is JsonValue pv && pv.TryGetValue(out bool pb) ? pb : null,
+                            Use = a.Count >= 10 ? a[9]?.ToString() ?? "" : ""
                         } : null);
                     }
             return r;
+        }
+
+        private static SimilarFunctionInfo? FunctionInfo(JsonObject? o)
+        {
+            if (o == null) return null;
+            var un = o["unplaced"] as JsonObject;
+            var f = new SimilarFunctionInfo
+            {
+                WallUse = Str(o, "wall_use"), Rule = Str(o, "rule"),
+                HiddenReal = (int)(Num(o["hidden_real"]) ?? 0), HiddenComputed = (int)(Num(o["hidden_computed"]) ?? 0),
+                UnplacedCount = un == null ? 0 : (int)(Num(un["count"]) ?? 0),
+                UnplacedNote = un == null ? "" : Str(un, "note"), UnplacedSource = un == null ? "" : Str(un, "source")
+            };
+            if (un?["examples"] is JsonArray ex)
+                foreach (JsonNode? n in ex)
+                    if (n is JsonObject e)
+                    {
+                        string certs = e["certificates"] is JsonArray ca ? string.Join(", ", ca.Select(c => c?.ToString() ?? "")) : "";
+                        f.UnplacedExamples.Add((Str(e, "name"), Str(e, "rating"), certs, Str(e, "evidence")));
+                    }
+            return f;
         }
 
         private static SimilarTrack Track(JsonObject? o)
@@ -112,7 +157,8 @@ namespace SpecSynthAI.Services
                     {
                         Id = Str(w, "id"), Name = Str(w, "name"), Manufacturer = Str(w, "manufacturer"), Kind = Str(w, "kind"),
                         ThicknessMm = Num(w["thickness_mm"]), U = Num(w["u"]), Status = Str(w, "status"), Group = Str(w, "group"),
-                        Distance = Num(w["distance"]) ?? 0, Passes = w["passes"] is JsonValue p && p.TryGetValue(out bool b) ? b : null
+                        Distance = Num(w["distance"]) ?? 0, Passes = w["passes"] is JsonValue p && p.TryGetValue(out bool b) ? b : null,
+                        Use = Str(w, "use")
                     });
         }
 

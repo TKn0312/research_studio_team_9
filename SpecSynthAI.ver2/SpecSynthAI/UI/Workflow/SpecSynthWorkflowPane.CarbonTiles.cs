@@ -43,7 +43,7 @@ namespace SpecSynthAI.UI.Workflow
             string max = "max " + lim.MaximumAllowedValue.ToString("0.#", CultureInfo.InvariantCulture);
             if (value is not double v) return (SpecSynthTheme.CannotVerify, "CANNOT VERIFY · " + max);
             bool pass = v <= lim.MaximumAllowedValue + 0.05;
-            return (pass ? SpecSynthTheme.Teal : SpecSynthTheme.Red, (pass ? "PASS · " : "FAIL · ") + max);
+            return (pass ? SpecSynthTheme.Teal : SpecSynthTheme.Red, VsLimit(v, lim.MaximumAllowedValue, "0.#"));   // 2026-12-16: "420 < 510", was "PASS · max 510"
         }
 
         private static string DotJoin(params string[] parts) => string.Join(" · ", parts.Where(p => p != ""));

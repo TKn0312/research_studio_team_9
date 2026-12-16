@@ -81,9 +81,18 @@ namespace SpecSynthAI.Services
         public double? ThicknessMm { get; init; }
         public double? UValue { get; init; }
         public string UProblem { get; init; } = "";      // why no U-value (first calculation error), if any
+        /// <summary>2026-12-16 (user: "the model still shows CANNOT VERIFY … change it to green as the selected wall is now a passing
+        /// wall"): when <see cref="UValue"/> can't be calculated because a layer has no λ, the U from the layers that DO have a λ,
+        /// the others counted as R = 0 (the same safe-side U ② Fix a wall shows). An upper bound: the real U is the same or lower.
+        /// Null when <see cref="UValue"/> is known or no layer has a λ.</summary>
+        public double? UValueUpperBound { get; init; }
         public double? TldDb { get; init; }
         public string TldParameter { get; init; } = "";  // name of the type parameter the TLD came from
         public string FireRating { get; init; } = "";    // Revit type parameter "Fire Rating" (text typed by the user)
+        /// <summary>2026-12-14: finish walls on this wall's faces, checked with it as one wall ("" = none). Then
+        /// <see cref="ThicknessMm"/> and <see cref="UValue"/> are for the whole wall and <see cref="CoreThicknessMm"/> is this type's own width.</summary>
+        public string CombinedWith { get; init; } = "";
+        public double? CoreThicknessMm { get; init; }
     }
 
     public sealed class QueryCheckItem
@@ -147,6 +156,7 @@ namespace SpecSynthAI.Services
                             ? Compare(req, f.UValue, l, "W/m²K", "0.###",
                                 $"Calculated by SpecSynth.AI ThermalEngine from the layers of {typeRef} " +
                                 "(Rsi 0.13 + Σ d/λ + Rse 0.04; λ from the product catalogue or Revit thermal assets)", "")
+                            : f.UValueUpperBound.HasValue ? UpperBound(req, f, l, typeRef)
                             : Cv(req, "no U-value",
                                 $"{typeRef}: U-value cannot be calculated. {f.UProblem}".Trim()));
                         break;
@@ -304,6 +314,32 @@ namespace SpecSynthAI.Services
             if (m.TldDb.HasValue) parts.Add($"TLD {m.TldDb.Value.ToString("0.#", CultureInfo.InvariantCulture)} dB");
             if (m.Fire != "") parts.Add(m.Fire);
             return string.Join(" · ", parts);
+        }
+
+        /// <summary>
+        /// 2026-12-16: max-U check with the safe-side U (layers without λ counted as R = 0). Upper bound ≤ limit → PASS (the real
+        /// U is the same or lower, so it passes too). Upper bound above the limit → CANNOT VERIFY (the real U may still pass).
+        /// Later the same day (user, Villa62 copy, wall changed on purpose to U ≤ 0.743: "i change the wall with failing value to
+        /// check if the wall changes to red. but it does not change to red color. please fix"): upper bound above the limit → FAIL
+        /// on the safe side: the wall is not shown to meet the limit (compliance has to be shown). The evidence says that the real U
+        /// may be lower and that giving every layer a λ gives the exact check.
+        /// </summary>
+        private static QueryCheckItem UpperBound(string req, ModelWallFacts f, QueryLimit l, string typeRef)
+        {
+            double ub = f.UValueUpperBound!.Value;
+            string ev = $"Safe-side U calculated by SpecSynth.AI ThermalEngine rule from the layers of {typeRef} that have a λ " +
+                        "(Rsi 0.13 + Σ d/λ + Rse 0.04); layers without λ counted as R = 0, so the real U is the same or lower. " + f.UProblem;
+            bool pass = l.Number.HasValue && l.Operator != ">=" && ub <= l.Number.Value;
+            bool fail = l.Number.HasValue && l.Operator != ">=" && ub > l.Number.Value;
+            return new QueryCheckItem
+            {
+                Requirement = req,
+                ModelValue = $"≤ {ub.ToString("0.###", CultureInfo.InvariantCulture)} W/m²K",
+                Status = pass ? QueryCheckStatus.Pass : fail ? QueryCheckStatus.Fail : QueryCheckStatus.CannotVerify,
+                Evidence = (pass ? ev
+                    : fail ? ev + " FAIL on the safe side: the safe-side U is above the limit, so the wall is not shown to meet it. The real U may be lower; give every layer a λ for the exact check."
+                    : ev + " The safe-side U cannot be compared with this limit.").Trim()
+            };
         }
 
         private static QueryCheckItem Cv(string req, string modelValue, string evidence) => new()

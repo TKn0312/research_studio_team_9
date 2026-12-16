@@ -78,6 +78,10 @@ if (Test-Path (Join-Path $teamBackend 'api.py')) {
             foreach ($f in 'two_tracks_v3_1.sqlite', 'assembly_clusters_v3_1.sqlite', 'projections_v3_1.sqlite', 'two_tracks_v3_1_report.json') {
                 if (Test-Path (Join-Path $clu $f)) { Copy-Item (Join-Path $clu $f) $cluDst -Force }
             }
+            # 2026-12-14: the shared Yoshino dataset (one source copy in data\Yoshino), so Similar walls can name the
+            # exterior-wall systems of the Tiger EX catalogue for exterior walls (similar_walls_ver2.py, read-only).
+            $yoshinoJson = Join-Path (Split-Path $PSScriptRoot -Parent) 'data\Yoshino\yoshino_partition_systems.json'
+            if (Test-Path $yoshinoJson) { Copy-Item $yoshinoJson $cluDst -Force }
         }
     }
     # The pane's 'Start AI Backend' button looks for SpecSynthAI_Backend\.venv\Scripts\python.exe.

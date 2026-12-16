@@ -11,6 +11,12 @@ namespace SpecSynthAI.Services
         public double? AreaM2 { get; init; }
         public double? AzimuthDeg { get; init; }
         public string Compass { get; init; } = "";
+        /// <summary>2026-12-14: finish walls on this wall's faces (part of this wall: coloured and shown with it).</summary>
+        public List<long> AttachedIds { get; init; } = new();
+        /// <summary>The finish wall types layered on this wall, "exterior|interior" ("" = none).</summary>
+        public string BuildUp { get; init; } = "";
+        /// <summary>True for the wall whose build-up the type's U-value and thickness were read from.</summary>
+        public bool Representative { get; init; }
     }
 
     /// <summary>One wall type with its placed walls, the model-check facts and layer data completeness.</summary>
@@ -49,6 +55,23 @@ namespace SpecSynthAI.Services
                 else left += t.AreaM2;
             }
             return (area > 0 ? sum / area : null, area, left);
+        }
+
+        /// <summary>
+        /// 2026-12-16 (3 · Results, user: "it should show values for before and now"): as <see cref="AreaWeightedU"/>, but a
+        /// type without an exact U uses its safe-side U (<see cref="ModelWallFacts.UValueUpperBound"/>), so the mean is an upper
+        /// bound when <c>SafeSideUsed</c>. <see cref="AreaWeightedU"/> itself is unchanged for its other callers.
+        /// </summary>
+        public static (double? U, double CountedM2, double LeftOutM2, bool SafeSideUsed) AreaWeightedUSafeSide(IEnumerable<InsightType> types)
+        {
+            double sum = 0, area = 0, left = 0; bool safe = false;
+            foreach (InsightType t in types)
+            {
+                double? u = t.Facts.UValue ?? t.Facts.UValueUpperBound;
+                if (u is double v && t.AreaM2 > 0) { sum += v * t.AreaM2; area += t.AreaM2; safe |= t.Facts.UValue == null; }
+                else left += t.AreaM2;
+            }
+            return (area > 0 ? sum / area : null, area, left, safe);
         }
 
         /// <summary>Wall area per check status (PASS / FAIL / CANNOT VERIFY) for the given per-type statuses.</summary>

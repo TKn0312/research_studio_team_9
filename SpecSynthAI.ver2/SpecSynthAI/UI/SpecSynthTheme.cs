@@ -122,10 +122,13 @@ namespace SpecSynthAI.UI
         public static readonly Brush CannotVerifyBg = Freeze(new SolidColorBrush(Hex("#23201C")));
         public static readonly Brush CannotVerifyBorder = Freeze(new SolidColorBrush(Hex("#4D463D")));
 
+        // 2026-12-14 (user: "various font styles used in app. Be consistent throughout the app. Use the font style that is
+        // used for materials"): every text uses the materials' font (Segoe UI Variable Text). The four names stay so no caller
+        // changes; before: Display = Segoe UI Variable Display, Mono = Cascadia Mono / Consolas, Serif = Georgia / Cambria.
         public static readonly FontFamily Sans = new("Segoe UI Variable Text, Segoe UI");
-        public static readonly FontFamily Display = new("Segoe UI Variable Display, Segoe UI");
-        public static readonly FontFamily Mono = new("Cascadia Mono, Consolas");
-        public static readonly FontFamily Serif = new("Georgia, Cambria");
+        public static readonly FontFamily Display = Sans;
+        public static readonly FontFamily Mono = Sans;
+        public static readonly FontFamily Serif = Sans;
 
         /// <summary>Maps the previous light-theme hex colours onto the dark promo palette.</summary>
         private static readonly Dictionary<string, string> LightToDark = new(StringComparer.OrdinalIgnoreCase)
@@ -305,7 +308,7 @@ namespace SpecSynthAI.UI
             t.Inlines.Add(new Run(plain + " "));
             t.Inlines.Add(new Run(accent)
             {
-                FontFamily = Serif, FontStyle = FontStyles.Italic, FontWeight = FontWeights.Normal, Foreground = onHeader ? BrandHeaderAccent : Accent
+                FontFamily = Serif, FontWeight = FontWeights.Normal, Foreground = onHeader ? BrandHeaderAccent : Accent   // 2026-12-14: no italic (one font style)
             });
             return t;
         }
@@ -361,6 +364,9 @@ namespace SpecSynthAI.UI
             return g;
         }
 
+        /// <summary>2026-12-15: false = light windows show the title without the black strip. true = the old black strip.</summary>
+        private static readonly bool BlackBrandbarInLight = false;
+
         /// <summary>Title bar: logo, "SpecSynth.AI" wordmark and a mono module label.</summary>
         public static FrameworkElement Brandbar(string module)
         {
@@ -377,7 +383,17 @@ namespace SpecSynthAI.UI
             if (!UseLightTheme)
                 return row;
 
-            // Light theme: the logo + title strip keeps its black background (also on grey windows).
+            // 2026-12-15 (user: "Material importer has the title in black still. change it to be consistent with light mode"):
+            // in the light look the strip is see-through with dark text and the light accent, like the assistant's header
+            // (CreateBrandHeader). All windows using Brandbar follow. Dark look unchanged.
+            if (!BlackBrandbarInLight)
+            {
+                ((TextBlock)row.Children[1]).Foreground = Ink;
+                label.Foreground = Accent;
+                return row;
+            }
+
+            // Before 2026-12-15 (BlackBrandbarInLight = true) — light theme: the logo + title strip keeps its black background.
             Thickness outer = row.Margin;
             row.Margin = new Thickness(0);
             return new Border
@@ -398,11 +414,15 @@ namespace SpecSynthAI.UI
             using (DrawingContext dc = visual.RenderOpen())
             {
                 double s = size;
-                var tile = new LinearGradientBrush(RawHex("#1B1F33"), RawHex("#0A0A0B"), 90);
-                dc.DrawRoundedRectangle(tile, new Pen(new SolidColorBrush(RawHex("#2B3466")), 1),
+                // 2026-12-15 (user: "For the light color mode, the button could have gradient blue background and the icons
+                // could be current blue color if it is readable"): light look = light-blue gradient tile, brand blue lines
+                // (teal accents in the deeper light-theme teal). Dark look unchanged (dark tile, blue lines).
+                bool light = UseLightTheme;
+                var tile = light ? new LinearGradientBrush(RawHex("#F2F5FF"), RawHex("#C9D2FA"), 90) : new LinearGradientBrush(RawHex("#1B1F33"), RawHex("#0A0A0B"), 90);
+                dc.DrawRoundedRectangle(tile, new Pen(new SolidColorBrush(RawHex(light ? "#8FA0EE" : "#2B3466")), 1),
                     new Rect(0.5, 0.5, s - 1, s - 1), s * 0.22, s * 0.22);
                 var pen = new Pen(new SolidColorBrush(BlueColor), s / 14) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
-                var teal = new Pen(new SolidColorBrush(TealColor), s / 14) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
+                var teal = new Pen(new SolidColorBrush(light ? RawHex("#13867B") : TealColor), s / 14) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
                 double u = s / 32.0;
                 Point P(double x, double y) => new(x * u, y * u);
                 switch (glyph)

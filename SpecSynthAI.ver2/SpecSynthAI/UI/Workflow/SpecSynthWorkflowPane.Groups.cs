@@ -78,11 +78,14 @@ namespace SpecSynthAI.UI.Workflow
                 g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 string o = options[i];
                 bool on = o == current;
+                // 2026-12-15 (user: "make those text bold … minimize the height of the tabs … text size for all the tabs … should be
+                // consistent. Use the text size of 'Similar walls', but in bold"): 11 pt bold on every tab ("strong" no longer
+                // changes the size), lower padding. Was 11 pt (12.5 strong), bold only when picked or strong, padding 3 / 4.
                 var b = new Border
                 {
                     Background = on ? SpecSynthTheme.Blue : Brushes.Transparent, CornerRadius = new CornerRadius(6),
-                    Padding = new Thickness(6, 3, 6, 4), Cursor = Cursors.Hand,
-                    Child = new TextBlock { Text = o, FontSize = strong ? 12.5 : 11, Foreground = on ? Brushes.White : SpecSynthTheme.Muted, HorizontalAlignment = HorizontalAlignment.Center, FontWeight = strong ? FontWeights.Bold : on ? FontWeights.SemiBold : FontWeights.Normal, TextTrimming = TextTrimming.CharacterEllipsis, IsHitTestVisible = false }
+                    Padding = new Thickness(6, 2, 6, 3), Cursor = Cursors.Hand,
+                    Child = new TextBlock { Text = o, FontSize = 11, Foreground = on ? Brushes.White : SpecSynthTheme.Muted, HorizontalAlignment = HorizontalAlignment.Center, FontWeight = FontWeights.Bold, TextTrimming = TextTrimming.CharacterEllipsis, IsHitTestVisible = false }
                 };
                 if (!on) OnPress(b, () => pick(o));
                 Grid.SetColumn(b, i);
@@ -116,6 +119,20 @@ namespace SpecSynthAI.UI.Workflow
             _insightsReadAt = DateTime.Now;
         }
 
+        /// <summary>
+        /// 2026-12-16 (user, Villa62 copy after "Change the wall": walls with U 0.248 &lt; 0.3 stayed beige; asked "Should the 3D
+        /// colours follow the U-value rule only, like 3 · Results?" → "Yes, U-value only"): the colour of a wall type in the 3D
+        /// view. Where a max-U rule applies to the type's Function: the status of that rule alone (same check as 3 · Results and
+        /// the 1 · Project U bar; safe-side U above the limit stays CANNOT VERIFY). Where none applies (e.g. interior walls): all
+        /// rules, as before (CheckType). Other rules (fire, sound, mass, thickness) are still listed per wall type.
+        /// </summary>
+        private QueryCheckStatus? ColourStatus(ModelWallFacts f, LastQuery? req)
+        {
+            if (req == null) return null;
+            List<QueryLimit> u = RequirementBuilder.ForFunction(req, f.Function).Limits.Where(l => l.Field == "max_u_value").ToList();
+            return u.Count > 0 ? QueryCheckRules.Check(f, u).Overall : CheckType(f, req)?.Overall;
+        }
+
         // ---------------------------------------------------------------- groups
 
         /// <summary>The project reading cut down to the current group (types keep only their walls in the group).</summary>
@@ -129,7 +146,7 @@ namespace SpecSynthAI.UI.Workflow
                 {
                     GroupExterior => t.Facts.Function == "Exterior" ? t.Walls : new List<InsightWall>(),
                     GroupInterior => t.Facts.Function == "Interior" ? t.Walls : new List<InsightWall>(),
-                    _ => t.Walls.Where(w => _selectedWalls.Contains(w.Id)).ToList()
+                    _ => t.Walls.Where(w => _selectedWalls.Contains(w.Id) || w.AttachedIds.Any(_selectedWalls.Contains)).ToList()   // a selected finish wall picks its core wall
                 };
                 if (walls.Count == 0) continue;
                 types.Add(new InsightType { Facts = t.Facts, Walls = walls, LayerCount = t.LayerCount, LayersWithLambda = t.LayersWithLambda, LayerProducts = t.LayerProducts });
@@ -344,7 +361,7 @@ namespace SpecSynthAI.UI.Workflow
             var map = new Dictionary<long, QueryCheckStatus?>();
             foreach (InsightType t in g.Types)
             {
-                QueryCheckStatus? s = CheckType(t.Facts, req)?.Overall;
+                QueryCheckStatus? s = ColourStatus(t.Facts, req);   // 2026-12-16: by the U-value rule, as 3 · Results
                 bool keep = s switch
                 {
                     QueryCheckStatus.Pass => _show3dPass,
@@ -353,7 +370,11 @@ namespace SpecSynthAI.UI.Workflow
                     _ => _show3dPass && _show3dFail && _show3dCv   // no rule: only when everything is shown
                 };
                 if (!keep) continue;
-                foreach (InsightWall w in t.Walls) map[w.Id] = s;
+                foreach (InsightWall w in t.Walls)
+                {
+                    map[w.Id] = s;
+                    foreach (long a in w.AttachedIds) map[a] = s;   // 2026-12-14: its finish walls in the same colour
+                }
             }
             if (map.Count == 0) { _projectStageMsg = "No walls match these ticks in this group."; RenderProject(); return; }
             // 2026-12-12 (user, screen recording: "do not show 'opening 3D view' and stabilise it"): no "Opening the 3D view…"
@@ -395,8 +416,16 @@ namespace SpecSynthAI.UI.Workflow
             if (focus.Count == 0) return;
             var map = new Dictionary<long, QueryCheckStatus?>();
             if (_insightsData != null)
+            {
+                // 2026-12-14: finish walls go with their core wall (grey context, or in colour when the core is shown)
+                var core = focus.ToHashSet();
                 foreach (InsightType t in GroupData(_insightsData).Types)
-                    foreach (InsightWall w in t.Walls) map[w.Id] = null;
+                    foreach (InsightWall w in t.Walls)
+                    {
+                        map[w.Id] = null;
+                        foreach (long a in w.AttachedIds) { map[a] = null; if (core.Contains(w.Id)) focus.Add(a); }
+                    }
+            }
             foreach (long id in focus) map[id] = status;
             _shownRow = rowKey;
             RefreshStage(_stage);
@@ -507,6 +536,8 @@ namespace SpecSynthAI.UI.Workflow
                 what = $"U {u.ToString("0.###", CultureInfo.InvariantCulture)} > {m.ToString("0.###", CultureInfo.InvariantCulture)} W/m²K  →  +{ex:0} W/K above the limit";
                 if (_epw != null) what += $" (≈ {ex * _epwHdd * 24 / 1000:0} kWh/yr)";
             }
+            else if (r.Status == QueryCheckStatus.Fail && r.U == null && r.Type.Facts.UValueUpperBound is double ubf && r.MaxU is double mf && ubf > mf)
+                what = $"U ≤ {ubf.ToString("0.###", CultureInfo.InvariantCulture)} > {mf.ToString("0.###", CultureInfo.InvariantCulture)} W/m²K (safe side: layers without λ counted as 0; the real value may be lower)";   // 2026-12-16
             else if (r.Status == QueryCheckStatus.CannotVerify) what = "CANNOT VERIFY: " + (r.U == null ? "no U-value (layers without λ)" : "a rule cannot be checked");
             else what = "FAIL on a rule other than U (see the wall list below)";
             string sun = _epw != null && r.AzimuthDeg is double az ? $" · sun {ClimateEstimator.FacadeIrradianceKWhM2(_epw, az):0} kWh/m²·yr" : "";
@@ -519,8 +550,8 @@ namespace SpecSynthAI.UI.Workflow
             // 2026-12-12 (user): filled "Show in model" first, then "Fix this wall" in the same design (RowButton, Stages.cs)
             var links = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) };
             string key = $"ff:{r.Type.Facts.TypeId}:{r.Compass}";
-            links.Children.Add(RowButton("Show in model", () => ShowRowWalls(r.WallIds, r.Status, key), r.Status));
-            links.Children.Add(RowButton("Fix this wall", () => FixType(r.Type), r.Status));
+            links.Children.Add(RowButton("Show in model", () => ShowRowWalls(r.WallIds, ColourStatus(r.Type.Facts, CurrentLimits().Limits) ?? r.Status, key), r.Status));
+            links.Children.Add(RowButton("Fix this wall", () => FixType(r.Type, r.WallIds, face), r.Status));   // 2026-12-16: only this row's walls change
             sp.Children.Add(links);
             if (key == _shownRow) sp.Children.Add(Note("● Shown in colour in the model", SpecSynthTheme.Blue));
 

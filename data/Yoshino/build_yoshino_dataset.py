@@ -8,11 +8,19 @@ Catalabo catalogue 434550000 (revision announced 2026-04-14), read on 2026-11-28
 Cross-check: Tiger Board catalogue 434540000, pp.31-32 (layer drawings, insulation spec).
 
 Values are transcribed by hand from page images. Each row keeps its catalogue page.
+
+v1.1 (2026-12-14): + the exterior-wall catalogue "Tiger EX Progre / Tiger EX Hyper" (外壁下地用耐力面材), transcribed in
+tiger_ex_exterior.py: 2 sheathing boards, 7 bearing-wall ratings, 132 certified exterior-wall systems. They go into new
+keys (exterior_source, exterior_boards, bearing_walls, exterior_wall_systems), extra rows in yoshino_boards.csv and a new
+yoshino_exterior_wall_systems.csv. Every partition system gets a new field "application" (interior partition), so a
+tool can tell interior from exterior products. The existing 46 systems and 6 boards are not changed otherwise.
 Run:  python -I build_yoshino_dataset.py   (writes JSON + CSV next to this file, then validates)
 """
 import csv, json, pathlib, sys
 
 OUT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(OUT))
+import tiger_ex_exterior as tex  # exterior catalogue (v1.1)
 
 SOURCE = {
     "publisher": "Yoshino Gypsum Co., Ltd. (吉野石膏株式会社)",
@@ -237,13 +245,40 @@ boards_out = [{"code": k, "name_ja": v[0], "name_en": v[1], "type_ja": v[2], "ty
                "sizes": [{"thickness_mm": t, "weight_kg_m2": kg, "noncombustible_cert": no} for t, kg, no in v[5]]}
               for k, v in BOARDS.items()]
 
+# v1.1: every partition system says what it is for (Yoshino Fire & Sound Partition Systems = interior partitions)
+for s in systems:
+    s["application"] = "interior partition"
+    s["use"] = "interior"
+
+RATING_EN = {"fire_protection": "防火構造 (fire-protection structure, exterior wall; certificate PC030BE)",
+             "quasi_fireproof_45": "45分準耐火構造 (45-min quasi-fire-resistant structure, exterior wall; certificate QF045BE)"}
+METHOD_EN = {"cavity": "cavity insulation between studs (充てん断熱工法)",
+             "cavity+external": "cavity + external insulation (付加断熱工法)"}
+ex_names = {b["code"]: b["name_en"] for b in tex.EX_BOARDS}
+exterior_systems = []
+for x in tex.EX_SYSTEMS:
+    exterior_systems.append({
+        **x,
+        "name_en": f"{ex_names[x['board']]} exterior wall, {x['finish_en']} ({x['id']})",
+        "application": "exterior wall, timber frame (木造軸組外壁)", "use": "exterior",
+        "rating_en": RATING_EN[x["rating"]], "insulation_method_en": METHOD_EN[x["insulation_method"]],
+        "total_thickness_mm": None, "u_value_W_m2K": None,
+        "evidence": f"{tex.SOURCE_EX['catalogue_id']} p.{x['detail_page']} ({x['detail_half']}), lineup PDF p.{x['lineup_pdf_page']}",
+    })
+
 dataset = {
-    "schema": "specsynth.yoshino.partition_systems/1.0",
+    "schema": "specsynth.yoshino.partition_systems/1.1",
     "source": SOURCE,
     "field_d_rule": "Field D estimated as TLD - 10 (Yoshino's rule of thumb); confirm on site.",
     "tld_concrete_equivalence": [{"tld": k, "concrete_mm": v} for k, v in TLD_CONCRETE],
     "boards": boards_out,
     "systems": systems,
+    # v1.1: exterior-wall catalogue (Tiger EX). Kept apart from "boards" / "systems" so the ver4 page (embed_in_ver4.py)
+    # and the section drawings, which are made for interior partitions, stay as they were.
+    "exterior_source": tex.SOURCE_EX,
+    "exterior_boards": tex.EX_BOARDS,
+    "bearing_walls": tex.BEARING_WALLS,
+    "exterior_wall_systems": exterior_systems,
 }
 
 # ---- validation ------------------------------------------------------------------
@@ -273,12 +308,37 @@ for s in systems:
     if not s["fire_cert"].startswith("FP060NP-"):
         errors.append(f"{s['id']}: bad fire cert")
 
+# v1.1 checks: exterior catalogue
+ex_ids = [x["id"] for x in exterior_systems]
+if len(ex_ids) != len(set(ex_ids)):
+    errors.append("duplicate exterior system ids")
+for b in tex.EX_BOARDS:
+    r_calc = b["thickness_mm"] / 1000 / b["lambda_W_mK"]          # R = d / λ
+    if abs(r_calc - b["thermal_resistance_m2K_W"]) / b["thermal_resistance_m2K_W"] > 0.05:
+        errors.append(f"{b['code']}: R {b['thermal_resistance_m2K_W']} vs d/λ {r_calc:.4f} (more than 5 % apart)")
+    if not (0.1 <= b["lambda_W_mK"] <= 0.4):
+        errors.append(f"{b['code']}: λ {b['lambda_W_mK']} outside gypsum-board range 0.1-0.4 W/mK")
+for w in tex.BEARING_WALLS:
+    if w["board"] not in ex_names or not (1.0 <= w["wall_multiplier"] <= 5.0) or not w["cert"].startswith("FRM-"):
+        errors.append(f"bearing wall {w}: bad board / multiplier / cert")
+for x in exterior_systems:
+    prefix = {"fire_protection": "PC030BE-", "quasi_fireproof_45": "QF045BE-"}[x["rating"]]
+    if not x["certificates"]:
+        errors.append(f"{x['id']}: no certificate")
+    for c in x["certificates"]:
+        if not c.startswith(prefix):
+            errors.append(f"{x['id']}: certificate {c} does not match rating {x['rating']}")
+    if not (20 <= x["detail_page"] <= 110):
+        errors.append(f"{x['id']}: detail page {x['detail_page']} out of the catalogue's system pages")
+    if x["board"] == "TEXP" and x["detail_page"] > 50 or x["board"] == "TEXH" and x["detail_page"] < 64:
+        errors.append(f"{x['id']}: page {x['detail_page']} is in the other board's section")
+
 (OUT / "yoshino_partition_systems.json").write_text(json.dumps(dataset, ensure_ascii=False, indent=2), encoding="utf-8")
 
 cols = ["id", "family", "series", "name_en", "name_ja", "sides", "face_board", "base_board", "alt_base_board",
         "cavity_insulation", "studs", "damping_sheet", "reveal_joint", "batten_board", "tld", "field_d_estimate",
         "concrete_equiv_mm", "min_thickness_mm", "implied_cavity_mm", "weight_kg_m2_approx", "fire_cert", "sound_cert",
-        "uses_en", "uses_ja", "catalogue_page", "lineup_page", "notes"]
+        "uses_en", "uses_ja", "catalogue_page", "lineup_page", "notes", "application"]
 with open(OUT / "yoshino_partition_systems.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=cols)
     w.writeheader()
@@ -292,15 +352,35 @@ with open(OUT / "yoshino_partition_systems.csv", "w", newline="", encoding="utf-
 
 with open(OUT / "yoshino_boards.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
-    w.writerow(["code", "name_en", "name_ja", "type_en", "jis", "thickness_mm", "weight_kg_m2", "noncombustible_cert"])
+    # v1.1: columns added at the end; the 11 interior board rows keep their values (new columns blank / "interior")
+    w.writerow(["code", "name_en", "name_ja", "type_en", "jis", "thickness_mm", "weight_kg_m2", "noncombustible_cert",
+                "use", "lambda_W_mK", "thermal_resistance_m2K_W", "weight_kg_per_sheet", "fire_material_cert", "source", "page"])
     for b in boards_out:
         for z in b["sizes"]:
-            w.writerow([b["code"], b["name_en"], b["name_ja"], b["type_en"], b["jis"], z["thickness_mm"], z["weight_kg_m2"], z["noncombustible_cert"]])
+            w.writerow([b["code"], b["name_en"], b["name_ja"], b["type_en"], b["jis"], z["thickness_mm"], z["weight_kg_m2"], z["noncombustible_cert"],
+                        "interior", "", "", "", "", SOURCE["catalabo_id"], 5])
+    for b in tex.EX_BOARDS:
+        w.writerow([b["code"], b["name_en"], b["name_ja"], b["material_en"], b["jis"] or "", b["thickness_mm"], "", "",
+                    b["use"], b["lambda_W_mK"], b["thermal_resistance_m2K_W"], b["weight_kg_per_sheet"], b["fire_material_cert"],
+                    tex.SOURCE_EX["catalogue_id"], b["page"]])
+
+ex_cols = ["id", "board", "use", "application", "rating", "rating_en", "insulation_method", "finish_en", "finish_ja", "cladding_ja",
+           "laying", "insulation_en", "interior_lining_en", "certificates", "total_thickness_mm", "u_value_W_m2K",
+           "detail_page", "detail_half", "lineup_pdf_page", "evidence", "spec_ja"]
+with open(OUT / "yoshino_exterior_wall_systems.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.DictWriter(f, fieldnames=ex_cols)
+    w.writeheader()
+    for x in exterior_systems:
+        row = {c: x.get(c) for c in ex_cols}
+        row["insulation_en"] = "; ".join(x["insulation_en"])
+        row["certificates"] = "; ".join(x["certificates"])
+        w.writerow(row)
 
 fam = {}
 for s in systems:
     fam[s["family"]] = fam.get(s["family"], 0) + 1
 print(f"systems: {len(systems)} {fam} | boards: {len(boards_out)} ({sum(len(b['sizes']) for b in boards_out)} sizes)")
+print(f"exterior (Tiger EX): boards {len(tex.EX_BOARDS)} | bearing walls {len(tex.BEARING_WALLS)} | exterior wall systems {len(exterior_systems)}")
 for wmsg in warnings:
     print("WARN", wmsg)
 for e in errors:

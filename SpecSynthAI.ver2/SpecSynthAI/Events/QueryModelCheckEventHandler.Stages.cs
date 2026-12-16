@@ -51,6 +51,9 @@ namespace SpecSynthAI.Events
     /// Placed walls of the open model are never changed or swapped (user decision 2026-12-05, CLAUDE.md); the architect
     /// swaps them with Revit's Type Selector. 2026-12-12: "Change the wall" swaps them only in a saved COPY of the model
     /// (RunUpdatedCopy), so the original file stays unchanged for comparison.
+    /// 2026-12-15 (user decision): ④ Create's "Change the wall" offers two options after one confirmation (RunChangeWalls):
+    /// change the walls in this model (one undo-able transaction: new type + placed walls of the fixed type), or in an
+    /// updated copy. "Create wall type" alone (RunCreateType) still changes no placed wall.
     /// </summary>
     public partial class QueryModelCheckEventHandler
     {
@@ -123,13 +126,8 @@ namespace SpecSynthAI.Events
                     return;
                 }
 
-                var existingTypes = new HashSet<string>(new FilteredElementCollector(doc).OfClass(typeof(WallType)).Select(e => e.Name), StringComparer.OrdinalIgnoreCase);
-                string baseName = CleanName(spec.Name == "" ? source.Name + " · SpecSynth" : spec.Name);
-                string name = baseName;
-                for (int i = 2; existingTypes.Contains(name); i++) name = $"{baseName} ({i})";
-
-                IEnumerable<NewLayerSpec> layers = spec.AllLayers ?? spec.ReplaceLayers.Concat(spec.InsertLayers);
-                string summary = string.Join("\n", layers.Select(l => $"  • {l.ThicknessMm:0.#} mm {l.MaterialName}" + (l.LambdaWmK is double lam ? $" (λ {lam.ToString("0.###", CultureInfo.InvariantCulture)} W/mK)" : " (no λ)")));
+                string name = UniqueTypeName(doc, spec, source);
+                string summary = LayerSummary(spec);
                 var ask = new TaskDialog("SpecSynth.AI · Create wall type")
                 {
                     MainInstruction = $"Create the wall type “{name}”?",
@@ -146,9 +144,48 @@ namespace SpecSynthAI.Events
                 t.Start();
                 try
                 {
+                    var notes = new List<string>();
+                    WallType newType = BuildNewType(doc, source, spec, name, notes);
+                    t.Commit();
+                    done?.Invoke(true, $"Created “{name}”. Placed walls are unchanged: select walls and pick it in the Type Selector." +
+                                       (notes.Count > 0 ? " " + string.Join(" ", notes.Distinct()) : ""), newType.Id.Value);
+                }
+                catch
+                {
+                    if (t.GetStatus() == TransactionStatus.Started) t.RollBack();
+                    throw;
+                }
+            }
+            catch (Exception ex)
+            {
+                done?.Invoke(false, "No wall type was created: " + ex.Message, null);
+            }
+        }
+
+        /// <summary>The new type's name: the user's (cleaned), or "source · SpecSynth"; " (2)", " (3)" … when it exists.</summary>
+        private static string UniqueTypeName(Document doc, NewWallTypeSpec spec, WallType source)
+        {
+            var existingTypes = new HashSet<string>(new FilteredElementCollector(doc).OfClass(typeof(WallType)).Select(e => e.Name), StringComparer.OrdinalIgnoreCase);
+            string baseName = CleanName(spec.Name == "" ? source.Name + " · SpecSynth" : spec.Name);
+            string name = baseName;
+            for (int i = 2; existingTypes.Contains(name); i++) name = $"{baseName} ({i})";
+            return name;
+        }
+
+        private static string LayerSummary(NewWallTypeSpec spec)
+        {
+            IEnumerable<NewLayerSpec> layers = spec.AllLayers ?? spec.ReplaceLayers.Concat(spec.InsertLayers);
+            return string.Join("\n", layers.Select(l => $"  • {l.ThicknessMm:0.#} mm {l.MaterialName}" + (l.LambdaWmK is double lam ? $" (λ {lam.ToString("0.###", CultureInfo.InvariantCulture)} W/mK)" : " (no λ)")));
+        }
+
+        /// <summary>
+        /// Duplicates the source type and sets the chosen layers (inside the caller's open transaction). Shared by
+        /// "Create wall type" (RunCreateType) and "Change the wall" (RunChangeWalls, 2026-12-15); same result for both.
+        /// </summary>
+        private static WallType BuildNewType(Document doc, WallType source, NewWallTypeSpec spec, string name, List<string> notes)
+        {
                     var newType = (WallType)source.Duplicate(name);
                     CompoundStructure cs;
-                    var notes = new List<string>();
                     if (spec.AllLayers != null)
                     {
                         var list = new List<CompoundStructureLayer>();
@@ -178,20 +215,7 @@ namespace SpecSynthAI.Events
                     Parameter? comments = newType.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_COMMENTS);
                     if (comments is { IsReadOnly: false })
                         comments.Set(Truncate($"SpecSynth.AI option ({DateTime.Now:yyyy-MM-dd}) from '{source.Name}'. {spec.Evidence}", 1000));
-                    t.Commit();
-                    done?.Invoke(true, $"Created “{name}”. Placed walls are unchanged: select walls and pick it in the Type Selector." +
-                                       (notes.Count > 0 ? " " + string.Join(" ", notes.Distinct()) : ""), newType.Id.Value);
-                }
-                catch
-                {
-                    if (t.GetStatus() == TransactionStatus.Started) t.RollBack();
-                    throw;
-                }
-            }
-            catch (Exception ex)
-            {
-                done?.Invoke(false, "No wall type was created: " + ex.Message, null);
-            }
+                    return newType;
         }
 
         private static string Truncate(string s, int n) => s.Length <= n ? s : s[..n];
@@ -426,6 +450,163 @@ namespace SpecSynthAI.Events
             }
         }
 
+        // ------------------------------------------------------------------ "Change the wall" (2026-12-15)
+        // User (261215_SpecSynth changes.pdf, Create tab): "User will select one of the two options, then click 'Change the
+        // wall' … when you press 'yes' in the message box, the selected material should be applied to the colored wall". Asked
+        // in chat whether SpecSynth may swap placed walls in the open model: "We made two options for users to chose from; one
+        // to change the walls in the model, and the other to make a copy and the change the walls in the copied model. Can you
+        // make those two options?" So, after ONE confirmation:
+        //   in this model: one transaction makes the new type and gives it to every placed wall of the fixed type (Ctrl+Z undoes both);
+        //   in a copy:     Save As <name>_SpecSynth_updated.rvt first, then the same transaction in the copy, then Save.
+        // Nothing is drawn, no geometry is edited. The original file on disk is never changed by the copy option.
+
+        private NewWallTypeSpec? _changeSpec;
+        private bool _changeInCopy, _changeOnlySelected;
+        private List<long>? _changeIds;
+        private Action<bool, string, string, long?>? _changed;
+
+        /// <param name="done">ok, message, the original file's path (copy option; "" otherwise), the new type's id.</param>
+        public void RequestChangeWalls(NewWallTypeSpec spec, bool inCopy, Action<bool, string, string, long?> done)
+        {
+            RequestChangeWalls(spec, inCopy, false, null, done);
+        }
+
+        /// <param name="onlySelected">2026-12-16 (user: "Yes, add that option"): only the walls of the type selected in Revit
+        /// (a selected finish wall counts for its core wall); the other walls of the type keep their type.</param>
+        /// <param name="ids">the walls the pane read from Revit's selection ("Use the walls selected in Revit"); null = read the selection now.</param>
+        public void RequestChangeWalls(NewWallTypeSpec spec, bool inCopy, bool onlySelected, List<long>? ids, Action<bool, string, string, long?> done)
+        {
+            Enqueue(Mode.ChangeWalls); _changeSpec = spec; _changeInCopy = inCopy; _changeOnlySelected = onlySelected; _changeIds = ids; _changed = done;
+        }
+
+        private void RunChangeWalls(UIApplication app)
+        {
+            NewWallTypeSpec? spec = _changeSpec;
+            bool inCopy = _changeInCopy, onlySelected = _changeOnlySelected;
+            Action<bool, string, string, long?>? done = _changed;
+            List<long>? givenIds = _changeIds;
+            _changeSpec = null; _changed = null; _changeOnlySelected = false; _changeIds = null;
+            try
+            {
+                Document? doc = app.ActiveUIDocument?.Document;
+                if (doc == null || doc.IsFamilyDocument || spec == null) { done?.Invoke(false, "Open a Revit project first.", "", null); return; }
+                if (doc.IsReadOnly) { done?.Invoke(false, "This document is read-only.", "", null); return; }
+                if (doc.GetElement(new ElementId(spec.SourceTypeId)) is not WallType from || from.Kind != WallKind.Basic)
+                { done?.Invoke(false, "The wall type to change is missing or is not a basic wall (curtain and stacked walls can't be changed here).", "", null); return; }
+                if (inCopy && (string.IsNullOrWhiteSpace(doc.PathName) || doc.IsModelInCloud))
+                { done?.Invoke(false, "CANNOT VERIFY: save this model as a local .rvt file first, so the original can be kept next to the copy. Or choose “Change the walls in the model”.", "", null); return; }
+                if (inCopy && doc.IsWorkshared)
+                { done?.Invoke(false, "CANNOT VERIFY: this is a workshared (central) model. Copies of central models are not made here; choose “Change the walls in the model”.", "", null); return; }
+
+                List<Wall> walls = new FilteredElementCollector(doc).OfClass(typeof(Wall)).Cast<Wall>().Where(w => w.GetTypeId() == from.Id).ToList();
+                if (walls.Count == 0) { done?.Invoke(false, $"No placed walls use “{from.Name}”, so there is nothing to change.", "", null); return; }
+                int ofType = walls.Count, ignored = 0;
+                if (onlySelected)
+                {
+                    // the selection is read here, before Save As: element ids stay the same in the copy
+                    IEnumerable<ElementId> selIds = givenIds is { Count: > 0 } ? givenIds.Select(v => new ElementId(v)) : app.ActiveUIDocument?.Selection.GetElementIds() ?? new List<ElementId>();
+                    List<Wall> sel = selIds.Select(id => doc.GetElement(id)).OfType<Wall>().ToList();
+                    if (sel.Count == 0)
+                    { done?.Invoke(false, $"No wall is selected in Revit. Select the walls of “{from.Name}” to change (click, Ctrl+click for more), then press Change the wall again. Nothing was changed.", "", null); return; }
+                    var keep = new HashSet<long>();
+                    SpecSynthAI.Services.LayeredWallIndex? layered = null;
+                    foreach (Wall w in sel)
+                    {
+                        if (w.GetTypeId() == from.Id) { keep.Add(w.Id.Value); continue; }
+                        // a selected finish wall counts for the core wall it sits on
+                        layered ??= SpecSynthAI.Services.LayeredWallIndex.Build(doc, new FilteredElementCollector(doc).OfClass(typeof(Wall)).Cast<Wall>());
+                        if (layered.CoreOf(w.Id.Value) is long core && doc.GetElement(new ElementId(core)) is Wall cw && cw.GetTypeId() == from.Id) keep.Add(core);
+                        else ignored++;
+                    }
+                    walls = walls.Where(w => keep.Contains(w.Id.Value)).ToList();
+                    if (walls.Count == 0)
+                    { done?.Invoke(false, $"None of the {sel.Count} selected wall(s) is a “{from.Name}” wall (or a finish wall on one). Nothing was changed.", "", null); return; }
+                }
+                string whichText = onlySelected ? $"the {walls.Count} CHOSEN wall(s) of type “{from.Name}” (of {ofType}; the others keep their type)" : $"the {walls.Count} wall(s) of type “{from.Name}”";
+                string ignoredText = ignored > 0 ? $" {ignored} chosen wall(s) of other types were left out." : "";
+
+                string name = UniqueTypeName(doc, spec, from);
+                string original = doc.PathName ?? "";
+                string copy = "";
+                if (inCopy)
+                {
+                    string dir = System.IO.Path.GetDirectoryName(original) ?? "";
+                    string stem = System.IO.Path.GetFileNameWithoutExtension(original) + "_SpecSynth_updated";
+                    copy = System.IO.Path.Combine(dir, stem + ".rvt");
+                    for (int i = 2; System.IO.File.Exists(copy); i++) copy = System.IO.Path.Combine(dir, $"{stem} ({i}).rvt");
+                }
+
+                var ask = new TaskDialog("SpecSynth.AI · Change the wall")
+                {
+                    MainInstruction = inCopy ? $"Change {walls.Count} wall(s) in an updated copy of the model?" : $"Change {walls.Count} wall(s) in this model?",
+                    MainContent =
+                        $"New wall type “{name}” (copy of “{from.Name}”):\n{LayerSummary(spec)}\n\n" +
+                        (inCopy
+                            ? $"1 · The model is saved as a COPY: {System.IO.Path.GetFileName(copy)} (same folder).\n" +
+                              $"2 · In the copy only, {whichText} get the new type.{ignoredText}\n\n" +
+                              $"The original file “{System.IO.Path.GetFileName(original)}” on disk is NOT changed."
+                            : $"In this model, {whichText} get the new type.{ignoredText}\n\n" +
+                              "Undo (Ctrl+Z) puts the walls back and removes the new type."),
+                    CommonButtons = TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No,
+                    DefaultButton = TaskDialogResult.No
+                };
+                if (ask.Show() != TaskDialogResult.Yes) { done?.Invoke(false, "Cancelled: no wall type was made and no wall was changed.", "", null); return; }
+
+                if (inCopy) doc.SaveAs(copy, new SaveAsOptions { OverwriteExistingFile = false });   // doc is now the copy
+
+                int changed = 0;
+                var failed = new List<string>();
+                var notes = new List<string>();
+                long newId;
+                var joins = new SwapFailures();
+                using (var t = new Transaction(doc, inCopy ? "SpecSynth.AI - Change the wall (updated copy)" : "SpecSynth.AI - Change the wall"))
+                {
+                    // 2026-12-15 (user: "I cannot apply a material to revit model. i get this message" = Revit's "Can't keep
+                    // elements joined", 46 errors, when the walls get thicker): SwapFailures answers those with Revit's own
+                    // resolution (Unjoin Elements) and hides warnings; any other error still shows Revit's dialog.
+                    FailureHandlingOptions fho = t.GetFailureHandlingOptions();
+                    fho.SetFailuresPreprocessor(joins);
+                    t.SetFailureHandlingOptions(fho);
+                    t.Start();
+                    try
+                    {
+                        WallType to = BuildNewType(doc, from, spec, name, notes);
+                        newId = to.Id.Value;
+                        foreach (Wall w in walls)
+                        {
+                            try { w.ChangeTypeId(to.Id); changed++; }
+                            catch (Exception ex) { failed.Add($"{w.Id.Value}: {ex.Message}"); }
+                        }
+                    }
+                    catch
+                    {
+                        if (t.GetStatus() == TransactionStatus.Started) t.RollBack();
+                        throw;
+                    }
+                    // Revit can show "Can't keep elements joined" here; Cancel there rolls the change back.
+                    if (t.Commit() != TransactionStatus.Committed)
+                    {
+                        done?.Invoke(false, "Revit cancelled the change, so no wall was changed" + (inCopy ? $" (the copy {System.IO.Path.GetFileName(copy)} was saved unchanged)" : "") +
+                                            ". Click Change the wall again and choose “Unjoin Elements” if Revit says walls can't stay joined.", inCopy ? original : "", null);
+                        return;
+                    }
+                }
+                if (inCopy) doc.Save();
+                string extra = (onlySelected ? $" Only the chosen walls: the other {ofType - walls.Count} wall(s) of “{from.Name}” keep their type." + ignoredText : "")
+                               + (failed.Count > 0 ? $" {failed.Count} wall(s) could not be changed (e.g. {failed[0]})." : "") + (notes.Count > 0 ? " " + string.Join(" ", notes.Distinct()) : "")
+                               + (joins.Resolved > 0 ? $" Revit could not keep {joins.Resolved} join(s) with the thicker walls, so they were unjoined (Revit's “Unjoin Elements”); check the corners." : "");
+                done?.Invoke(true,
+                    inCopy
+                        ? $"Updated copy saved: {copy}\n{changed} of {walls.Count} wall(s) now use “{name}”. The original “{System.IO.Path.GetFileName(original)}” is unchanged." + extra
+                        : $"{changed} of {walls.Count} wall(s) now use “{name}”. Undo (Ctrl+Z) puts them back." + extra,
+                    inCopy ? original : "", newId);
+            }
+            catch (Exception ex)
+            {
+                done?.Invoke(false, "The walls could not be changed: " + ex.Message, "", null);
+            }
+        }
+
         private void RunOpenModel(UIApplication app)
         {
             Action<string>? done = _opened;
@@ -439,6 +620,32 @@ namespace SpecSynthAI.Events
             catch (Exception ex)
             {
                 done?.Invoke("Revit could not open the original from here (" + ex.Message + "). Open it with File › Open: " + _openPath);
+            }
+        }
+
+        /// <summary>
+        /// 2026-12-15: failures while the placed walls change type. Warnings are hidden; an error Revit can fix itself (e.g.
+        /// "Can't keep elements joined" → Unjoin Elements) gets Revit's own default resolution, unless that would delete
+        /// elements. Anything else is left to Revit's dialog (Cancel there rolls the whole change back).
+        /// </summary>
+        private sealed class SwapFailures : IFailuresPreprocessor
+        {
+            public int Resolved;
+
+            public FailureProcessingResult PreprocessFailures(FailuresAccessor a)
+            {
+                bool any = false;
+                foreach (FailureMessageAccessor f in a.GetFailureMessages())
+                {
+                    if (f.GetSeverity() == FailureSeverity.Warning) { a.DeleteWarning(f); continue; }
+                    if (f.GetSeverity() == FailureSeverity.Error && f.HasResolutions()
+                        && f.GetCurrentResolutionType() != FailureResolutionType.DeleteElements)
+                    {
+                        a.ResolveFailure(f);
+                        Resolved++; any = true;
+                    }
+                }
+                return any ? FailureProcessingResult.ProceedWithCommit : FailureProcessingResult.Continue;
             }
         }
     }

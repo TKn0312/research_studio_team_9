@@ -1182,3 +1182,332 @@ User (reference image of a product catalogue page with an assistant panel): "use
 - SynthIA (`MaterialImporterWindow.SynthIA.cs`, was "SpecSynth AI Assistant" in the reference): chat panel with minimise (slim strip) and close (reopen with "✦ SynthIA"). Answers come from the loaded catalogue only: question words → products (phrase, material word such as glass = glazing products, then words), optional market (Sweden, UK …) and "import-ready"; a property word ranks on the published value (λ lowest, R highest, carbon GWP A1-A3 lowest in the most common declared unit, density, compressive strength, thickness). Every value shows its evidence ID; products without the value are left out and counted as CANNOT VERIFY. Chips: Compare options (top 5 with evidence), Show specs (opens PROPERTIES & EVIDENCE + lists declared values), Check compliance (the catalogue's Revit import check worded PASS / FAIL / CANNOT VERIFY: eligible = PASS, incomplete = CANNOT VERIFY, blocked = FAIL; not a project-rule check), Show all in the catalogue (SynthIA filter chip in the breadcrumb row, ✕ removes it), Ask the AI backend (the existing `AiBackendClient.QueryAsync` RAG search, v3.0 catalogue; offers Start AI backend when offline). This is where the catalogue search removed from "2 · Fix a wall" now lives; the old `SearchTab` / `AskCard` code in the Workflow pane is untouched.
 - Checked: build 0 errors; offline render harness (scratchpad, real master-1.0 catalogue, no Revit) for the catalogue, filter click, SynthIA answers (insulation λ, concrete carbon, glass import-ready, XPS strength, compliance) and the product detail. Line endings CRLF kept, no `\r\r`. **Not tested in Revit** (window inside Revit, Import into Revit, AI backend answers).
 - Installed with install.ps1 (2026-12-13 15:36, Revit closed, 0 errors). Still to be tested in Revit.
+
+## 2026-12-13 · Published to GitHub (PR #14)
+
+User: "I want to share the updates of our app with my team. please send pull request to github".
+- Fresh clone of the fork (scratchpad), branch `ver2-update-2026-12-13` from team/main 9834acc, commit 7e9d94c: 51 files, only inside SpecSynthAI.ver2/.
+- Left out: 614 local optimisation run logs; 374 line-ending-only differences; 5 files whose only change was a local path; README kept as on GitHub (has the "After every git pull" and Troubleshooting sections that exist only there).
+- Build from the clone: 0 errors. Scan for user name / e-mail / keys: 0 hits.
+- Pull request https://github.com/iaac-maai/research_studio_team_9/pull/14 into main; an admin merges it.
+
+## 2026-12-14 · Check compliance: core wall + finish walls checked as one wall
+
+User: "When you run the 'check compliance', pick up the basic wall as well. In case of the attached image, 'Basic Wall, WS_Ext_con_150' is an major wall. we cannot miss this element for wall. Right now only finish materials are picked up and colored as 'cannot verify'." Asked: Function of WS_Ext_Con_150 = Exterior; the problem = "Combine core + finishes" (the real wall is the concrete core plus finish walls modelled as separate Revit walls).
+
+- New `Services\LayeredWallFinder.cs` (`LayeredWallIndex`, read-only): two basic walls touch when a side face of one lies on a side face of the other (same plane with opposite normals within 15 mm, or the same cylinder for curved walls), overlapping ≥ 300 mm along the wall (or half the shorter wall) and in height. Each thinner wall hangs on the thickest wall it touches; a finish on a finish follows it to the same core. Side (exterior / interior) from the distance to the core's exterior / interior face.
+- `QueryModelCheckEventHandler.cs`:
+  - `RunInsights` / `RunCheck`: finish walls attached to a core are no longer wall types of their own; the core type's representative is a wall with the most common set of finish walls (`Representative`). `ReadFacts(…, layered)` computes U and thickness from the whole wall (`CombinedAssembly`: exterior finish walls outermost first, core layers, interior finish walls; a finish wall facing the other way has its layers turned round; each finish layer is named "… · finish wall <type>"). New facts `CombinedWith`, `CoreThicknessMm`. `InsightWall.AttachedIds` = the finish walls on each core wall.
+  - `FillAssistantExtras` (wall pick + Fix-a-wall read): a picked finish wall stands for its core wall; a core wall's `Assembly` is the whole wall, with `CoreFirstLayer` / `CoreLayerCount` / `AttachedNote` on `PerformanceWallSelectionResult`.
+  - If the finder fails, everything works as before (each wall alone).
+- Pane: 3D colouring (`Show3D`, `ShowRowWalls`) gives the finish walls their core's colour; "Selected" picks a core wall when its finish wall is selected; wall-type rows say "+ finish walls: … · whole wall N mm (this type M mm)"; ① Your wall notes the finish walls. The finish walls' layers are shown and counted in U, but are never the layer the options change (`IsAttachedLayer`, `OwnLayers`; `RecommendLayer` and add-insulation use the core's own layers), and "Create wall type" maps the changed layer back to the core type's own index (`RevitLayerIndex`).
+- Not changed: the classic Performance pane (its own wall pick), the heatmap commands, the updated-copy swap, catalogue-wall "whole build-up" options (they replace the core type's layers; finish walls stay as they are).
+- The WALLS count in 1 · Project drops by the number of finish walls (they are now part of their core wall).
+
+## 2026-12-14 · Core + finish walls: one finish per side and depth (fix "so many layers")
+
+User (Villa62, screenshot of WS_Ext_Con_260 with 25 layers): "red wall composition should be: Basic wall WF_Int_IPPL_001_30 / Basic wall WS_Ext_con_260 / Basic wall WF_Int_IPPL_001_30 but your shows so many layers. please check".
+
+- Cause: finish walls placed end to end along a long core (one per room) were all stacked as layers.
+- `LayeredWallIndex.Build` now works side by side, band by band: band 1 = finish walls touching the core on that side, band 2 = finish walls touching band 1 further out, … (up to 4). In each band only the wall that overlaps the one below it the most becomes a layer. Every wall of every band is still part of the core wall (`AllAttached`: 3D colour, "Selected" group). `Touch` now returns the overlap length.
+- A finish wall = a wall touching a thicker wall (it belongs to the thickest one); cores = the other walls.
+- `InsightWall.BuildUp` (finish types "exterior|interior") and `Representative` (the wall the type's U / thickness came from). 2 · Fix a wall opens that representative wall, so ① Your wall shows the same build-up as the check.
+
+## 2026-12-14 · Added insulation sits on the core's face, inside the finish walls
+
+User (screenshot: 120 mm URSA PUREONE drawn as layer 6 outside the finish layers 1–2): "insulation should be between 2: finish layer and 3: concrete".
+
+- `AddInsulationLayer` (AddLayer.cs): the new layer is inserted before the core's first own layer (exterior side) or after its last own layer (room side), i.e. inside the finish walls' layers, where "Create wall type" inserts it into the core type. Walls without finish walls: same as before (first / last position). U-values are unchanged (1-D sum); only the order in drawings, sections and Compare changes.
+
+## 2026-12-14 · Fix a wall respects wall function (exterior / interior)
+
+User (Villa62, a red exterior wall, 220 mm, no λ): "★ RECOMMENDED Tiger Dreamy 65" is an interior partition system
+(Yoshino Fire and Sound Insulation System). Exterior walls must get exterior products only, and the reverse.
+
+- New `Services\WallUseRule.cs`: the wall's use = exterior when the type's Function is Exterior or its name starts
+  WS_Ext_ / WF_Ext_ / CW_; interior when Function is Interior / CoreShaft or the name starts WS_Int_ / WF_Int_; otherwise
+  not known, and then nothing is filtered (as before). The use of a catalogue wall comes from the backend, or the same rule
+  in C# (Yoshino partitions and rule templates = interior, computed envelope walls = exterior, Magon Master-F exterior,
+  Master-Frigo interior, Master-Modul / Master-Basic both).
+- Backend `similar_walls_ver2.py` (+ `api.py` passes `wall_use`): every catalogue wall has a `use`; with `wall_use` the
+  walls for the other use are left out of the lists and the graph, and the answer has a `function` block (rule, how many
+  were left out, and the Tiger EX exterior systems that have no thickness / U). Without `wall_use` the answer is the same
+  as before (checked on 4 cases: identical apart from the added fields).
+- Pane: Similar walls sends the wall's use and says which walls were compared; "None of the real catalogue walls for
+  exterior walls pass your limits" when none do, plus a CANNOT VERIFY card naming the Tiger EX systems with certificate and
+  page. Catalogue answers leave out whole walls for the other use (with a note). ★ RECOMMENDED never picks an option for
+  the other use; such a compared option gets "Not for this wall … Not recommended". DefaultAsk uses the same wall use.
+- `install.ps1` copies `data\Yoshino\yoshino_partition_systems.json` into the backend's `clustering_v3_1\`.
+- Dataset: Yoshino v1.1 adds the Tiger EX Progre / Hyper exterior catalogue (see `data\Yoshino\README.md`).
+- Checked outside Revit: build 0 errors (no new warnings); console check (scratch) 21 PASS / 0 FAIL: the four Villa62
+  exterior types read as exterior, an exterior 220 mm wall (max U 0.3, max 350 mm) gets Master-F / Master-Basic panels and
+  computed envelope walls, never Tiger Dreamy, and 132 Tiger EX systems as CANNOT VERIFY; an interior wall still gets
+  Tiger Dreamy 65; an unknown wall gets the same walls as before.
+- **Not installed and not tested in Revit** (Revit was open). The running AI backend is the old one until it is restarted;
+  until then the pane says "Restart the AI backend …" and the ★ guard still works from the C# rule.
+
+### Fix a wall: Fine-tune, tabs, light title bar (2026-12-14)
+
+User list (look and flow only; no change to calculations, rules or model writing):
+- The blue "Chosen: …" line is removed (pane and Fix window); the Fine-tune card names the layer and product.
+- Your wall · Options · Fine-tune · Create are folder tabs with bold text. The picked tab runs into the box holding that
+  step's cards (`FolderTabs` / `FixTabBox`, FixDialog.cs). In the pane, ‹ Back and the tabs stay above the scrolling page
+  (`_fixSticky`, Stages.cs), with their right edge following the scroll bar. `PressTabs` is unchanged for its other uses.
+- ‹ Back (to the wall lists, and the one shown while picking a wall) has the size of one half of the Light / Dark switch
+  (`SmallBackButton`, Stages.cs).
+- Light look: the Assistant title bar is white with dark text (`CreateBrandHeader`). The dark look keeps the black bar.
+  The black strips of the other windows (Brandbar, Header) are unchanged.
+- "Explore live …" and "Climate …" are hidden everywhere (Fine-tune, the one-page layout, classic Optimise):
+  `ShowWhatIfCards = false` (FixDialog.cs). The code and data stay; set it to true to bring them back.
+- Fine-tune / Your new wall: every numbered layer of the drawing is listed (number, material, thickness, λ) with the
+  changed layer in bold blue. Thickness is a slider (10–400 mm in 5 mm steps, same limits as the old −10 / +10) plus the
+  mm box. The U-value updates when the slider is let go.
+- Under the Fine-tune card: "‹ Back" (to Options) and "Create ›" (opens Create).
+- Checked outside Revit: build 0 errors (no new warnings). Offline render (scratch harness, light and dark): pane Your wall,
+  Options, Fine-tune (also scrolled: the tabs stay), Create, title bar. The Fix window was not re-rendered.
+- Installed 2026-12-14 with `install.ps1` (0 errors) after the user closed Revit; the installed DLL has the new
+  Fine-tune text. **Not yet tested in Revit.**
+
+### Your wall / fonts / title bar (2026-12-14, later)
+
+- ① Your wall: "Why" is hidden (`ShowWhyInWallCard = false`, FixDialog.cs; WhyInCard code kept). The blue "Checked as
+  one wall with the finish walls …" note is hidden in the 3-stage view (classic view keeps it). The finish walls still count.
+- Tiles: a missing value reads "CANNOT VERIFY" instead of "?", and the foot gives only the reason (no second
+  "CANNOT VERIFY"), via `Tile` for every caller (U-value now, embodied carbon, …).
+- Layer lists: the coloured squares are replaced by the layer number in a circle, the same style as the drawing
+  (`LayerVisuals.NumberBadge`; `Swatch` now draws it, so every list that used the square changes). In the dark look the
+  circle is mid grey so it shows on dark rows. Fine-tune and Your new wall list their layers as the same rows.
+- One font in the whole add-in (user: "be consistent throughout the app", the materials' font): `Display`, `Mono` and
+  `Serif` in SpecSynthTheme now all point to Segoe UI Variable Text (`Sans`), and the heading accent word is no longer italic.
+  Spaced upper-case labels keep their spacing. Brand rule in `261122\CLAUDE.md` updated.
+- Light look: the Assistant title bar has no fill and no line, so the grey ground and blue glow run under it.
+- "Against …" line: always the CANNOT VERIFY beige palette; the result stays in the pill next to "Your wall".
+- Checked outside Revit: build 0 errors; offline render (light and dark) of Your wall and Fine-tune.
+  **Not installed yet and not tested in Revit** (Revit was open). Other windows (Material Importer, Inspection, Requirements)
+  were not re-rendered after the font change.
+- Installed 2026-12-14 with `install.ps1` (0 errors) after the user closed Revit. Not yet tested in Revit.
+
+### Project / Fix look, and the FAIL-in-3D vs 0 % FAIL mismatch (2026-12-14, evening)
+
+- **Mismatch found and fixed:** 1 · Project's status bar ("U-VALUE CHECK BY AREA") used only the max-U rule, but Check
+  compliance colours walls by `CheckType(...).Overall` (all rules for the Function: U, thickness, fire, …). Villa62's
+  exterior walls have no λ (0 % layers with λ), so U was CANNOT VERIFY (100 %) while the walls were red in 3D (they fail
+  another rule). The bar now uses the same `CheckType(...).Overall` and is titled "CHECK BY AREA · ALL RULES", so the
+  percentages and the 3D colours agree. Its PASS / FAIL / CANNOT VERIFY boxes still choose which walls Show in 3D shows.
+- Hidden (code kept): "CARBON · FACING · CLIMATE" and "MORE TOOLS" folds (`ShowFoldedExtras`), "Where this wall is · read
+  from Revit" (`ShowWhereBox`). The ribbon still has the tools.
+- Tiles: a "–" value whose foot starts with CANNOT VERIFY (e.g. MEAN U) now reads CANNOT VERIFY too, without a unit.
+- "Against …": filled like the bar's CANNOT VERIFY box (solid #B8A898, white bold), "Against" in the same style.
+- Light title bar: the ASSISTANT badge has no fill or edge; the "live" badge is brand blue (was green).
+- ‹ Back is inside each step's box (① → wall lists, ② ③ ④ → the step before). Only the step tabs stay fixed.
+- 1 · Project / 2 · Fix a wall / 3 · Results tabs are lower (smaller padding and margins).
+- Checked outside Revit: build 0 errors; offline render of 1 · Project and Your wall (light). Not yet tested in Revit;
+  the mismatch fix is not yet checked against Villa62 in Revit.
+- Installed 2026-12-14 21:20 with `install.ps1` (0 errors) after the user closed Revit. Not yet tested in Revit.
+
+## 2026-12-15 · 261215 change list (PDF) + PASS / FAIL / CANNOT VERIFY colours
+
+Source: `Desktop\261215_changes\261215_SpecSynth changes.pdf` (3 pages) and the chat answers of 2026-12-15.
+
+Colours (one look per status everywhere)
+- New `SpecSynthTheme.StatusLook(kind)` / `StatusLookFor(colour)` (TeamPanes.cs): text, fill and edge of a status, the same as
+  the status badge (`CreateStatusPill` now uses it). `Tile` (pane): a PASS / FAIL / CANNOT VERIFY tile takes the badge's text,
+  fill and edge (was: CANNOT VERIFY = see-through beige fill, dark text). Neutral tiles unchanged.
+- "Against Project requirements" line: the CANNOT VERIFY badge colours (was solid beige, white text).
+- 1 · Project headline boxes: CANNOT VERIFY badge fill / edge for neutral boxes; PASS / FAIL boxes keep their own status colours.
+- Compare: "Your wall" box edge and fill follow the wall's own result (was always red).
+
+Fix a wall
+- Finish walls: a wall counts as a finish wall only if it is at most 100 mm and at most half as thick as the wall it sits on
+  (LayeredWallFinder `FinishOf`). Villa62: WS_Ext_Con_150 is no longer "layer 6" of WS_Ext_Con_260.
+- Graphs: the red "your wall" line (wall without U) now says "your wall 220 mm" (the line was right; it had no number).
+- Optimised: only options that PASS are listed ("… THAT PASS"); the graph still shows every dot.
+- Compare (tab and side-by-side window, shared `CardCells`):
+  - a Similar wall is compared as YOUR wall + that catalogue wall's thickest insulation layer, in the optimiser's place
+    (exterior side, between the finish wall and the core; or in place of your insulation layer). U = EN ISO 6946 only when
+    every layer has λ, else CANNOT VERIFY. Fine-tune takes that layer (`simins:` choice); with no insulation layer found the
+    whole catalogue wall is used as before.
+  - drawing with numbers in circles (no "◂ layer 1 / layer N ▸", no thickness above it), numbered layer list as in ① Your wall
+    (1..n, exterior first, the new layer highlighted).
+  - checks as one line: [PASS] 340 mm  < max 350; "CATALOGUE TOTAL THICKNESS" for a whole catalogue wall; no source lines.
+  - "WHY WE RECOMMEND IT" folds (closed by default). Generic options: one line "This is a generic material …".
+- Tabs: every tab 11 pt bold, lower; step tabs and stage tabs have blue lines and run into a blue box; ‹ › round icons at the
+  top of every tab (① ‹ = wall lists; ④ › = 3 · Results; 1 · Project and 3 · Results too).
+- Header: "Material Importer" pill + SynthIA icon (opens the importer with SynthIA's chat ready, `MaterialImporterWindow.OpenWithSynthIA`)
+  left of Background Light / Dark; the live badge says LIVE / OFFLINE / CHECKING… in the Light / Dark pill shape.
+- ④ Create (new `CreateStep`; the old one is `CreateStepBefore1215`, used by the classic view / `NewCreateStep = false`):
+  final check only (no thickness slider, no "Create wall type in Revit"); two selectable options "Change the walls in the model"
+  / "Or: change the walls in an updated copy" with fold-out details; "Change the wall" below them. One Revit confirmation, then
+  `RunChangeWalls` (Events/…Stages.cs): new type + swap of the placed walls of the fixed type in ONE transaction (model: Ctrl+Z
+  undoes; copy: Save As first, then the same in the copy, Save). Then the project is read again, the 3D view recoloured, and
+  3 · Results opens. `RunCreateType` shares `UniqueTypeName` / `LayerSummary` / `BuildNewType` (same result as before).
+  CLAUDE.md: exception 3 added (user decision).
+- 3 · Results: BEFORE | NOW in two columns of boxes; no "Now = / Before =" notes, no "Read the project again", no "Predicted U"
+  note; new wall types drawn (section + numbered layers); one "Schedule" button (Thermal schedule and JSON stay on the ribbon).
+- Schedule (new `…Schedule.cs` in Events and UI/Workflow): read-only Revit read of every placed wall type → Excel in
+  `Documents\SpecSynth\Wall schedules\<model>_Wall_Schedule_<date>.xlsx`, one table per function like the reference
+  (TYPE, TYPE IMAGE = section picture, ASSEMBLY DESCRIPTION exterior→interior, U-VALUE, CHECK in status colours, FIRE RATING,
+  ASSEMBLY DEPTH, COMMENTS), then opened.
+- Ribbon: "SpecSynth.AI Assistant" first (was "AI Spec Assistant" in the AI panel); Compliance Mode and Performance Dashboard
+  moved into Developer Tools (pane links now use `Developer%DeveloperTools`, id format not verified in Revit). Light look: icons
+  on a light-blue gradient tile, blue lines.
+- Checked: build 0 errors; line endings unchanged per file. NOT tested in Revit (Change the wall in model / copy, Schedule
+  Excel and pictures, ribbon ids, finish-wall rule on Villa62, light ribbon icons).
+- Installed 2026-12-15 15:22 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+## 2026-12-15 (later) · Light title bars, CANNOT VERIFY tiles, fixed option tabs
+
+- Light look: `SpecSynthTheme.Brandbar` no longer draws the black strip; dark text + light accent, like the assistant header.
+  Applies to every window using it (Material Importer, Requirements, Compliance mode, Inspection, Thermal performance,
+  Optimisation). Old strip: `BlackBrandbarInLight = true`. Dark look unchanged.
+- `Tile`: a box whose value reads CANNOT VERIFY uses the CANNOT VERIFY badge look (text, fill, edge) even when the caller gave
+  no colour (Mean U · exterior, Embodied carbon were dark text).
+- ② Options in the pane: Similar walls · Optimised · Compare tabs sit in the fixed strip under the step tabs, so they stay
+  visible while scrolling (`OptionTabs`, `_optTabsSticky`). The separate Fix window keeps them in the page.
+- Checked: build 0 errors; line endings unchanged. Not tested in Revit.
+- Compare: when a Similar wall is compared as your wall + its insulation and that U cannot be calculated (a layer of your wall
+  has no λ), the card shows the catalogue wall's own U (the value on its dot) as "U-VALUE · CATALOGUE WALL ITSELF", checked
+  against the limit, with one line saying your wall + its insulation is CANNOT VERIFY. Before: CANNOT VERIFY only.
+- Installed 2026-12-15 16:07 with `install.ps1` (0 errors). Not yet tested in Revit.
+- Change the wall: Revit stopped with "Can't keep elements joined" (46 errors, Villa62, walls 220 → 320 mm). The transaction now
+  has a failures preprocessor (`SwapFailures`, Events/…Stages.cs): warnings hidden; errors with a resolution get Revit's own
+  default resolution (Unjoin Elements) unless it would delete elements; other errors still show Revit's dialog. The done message
+  says how many joins were unjoined. Still one transaction (Ctrl+Z undoes all). Build 0 errors. Not tested in Revit.
+- Installed 2026-12-15 16:14 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+## 2026-12-16 · Safe-side U in the project check, values in 3 · Results
+
+User: "I selected the wall from optimized wall with passing u-value. But the model still shows 'CANNOT VERIFY' wall color.
+Change it to green as selected wall is now changed with passing walls. In the results, it should show values for before and now."
+
+Cause: ② Fix a wall shows a safe-side U (layers without λ counted as R = 0, `OptimiseBaseline.ConservativeUValue`), while the
+project check (`ReadFacts`) gave no U at all when any layer had no λ (here the finish-wall layers IPNT-001 and "Unassigned
+Material"). So the new wall passed in ② but showed CANNOT VERIFY in the model, and the Results tiles had no numbers.
+
+- `ModelWallFacts.UValueUpperBound` (new): filled in `ReadFacts` only when the exact U can't be calculated and at least one
+  layer has a λ. Rsi 0.13 + Σ d/λ (layers with λ only) + Rse 0.04, rounded UP to 0.001. The exact U is unchanged.
+- `QueryCheckRules.Check`, max U: exact U as before. Without it, safe-side U ≤ limit → PASS (the real U is the same or lower);
+  safe-side U above the limit → CANNOT VERIFY (as before). Model value "≤ x W/m²K", evidence says how it was calculated.
+  This is shared by the 3D colours, 1 · Project's check-by-area bar, ② and the Schedule, so they all agree.
+- 3 · Results: Before / Now "Mean U" use `ProjectInsightsCalc.AreaWeightedUSafeSide` (new; `AreaWeightedU` unchanged for its
+  other callers) and show "≤ x" with "safe side" in the foot when a safe-side U was used.
+- 1 · Project type cards and the Schedule's U column show "≤ x (safe side)" instead of CANNOT VERIFY when only the safe-side U exists.
+- Checked: build 0 errors; line endings and BOMs unchanged (no `\r\r`). No test project. Not tested in Revit.
+- Installed 2026-12-16 00:48 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+## 2026-12-16 · ④ Create: change only the walls selected in Revit
+
+User (green walls = all 63 walls of WS_Ext_Con_150, not only the walls they meant): "Yes, add that option".
+
+- ④ Create › Change the walls: new "WHICH WALLS" switch: "All walls of this type" (default, unchanged behaviour) or
+  "Only walls selected in Revit" (`_changeWhich`, FixDialog.cs). Works with both "in the model" and "in an updated copy".
+- Revit side (`RunChangeWalls`, Events/…Stages.cs): the selection is read before Save As (ids stay the same in the copy). Only
+  selected walls of the fixed type change; a selected finish wall counts for its core wall (`LayeredWallIndex.CoreOf`); walls of
+  other types are left out and counted. No selection / nothing matching → message, nothing changed. The confirm dialog and the
+  done message say how many of the type's walls change and that the others keep their type.
+- `RequestChangeWalls(spec, inCopy, done)` kept (= all walls); new overload with `onlySelected`.
+- CLAUDE.md exception 3 got a line for this.
+- Checked: build 0 errors; line endings unchanged. Not tested in Revit.
+- Installed 2026-12-16 01:08 with `install.ps1` (0 errors). Not yet tested in Revit.
+- Fix (user: "change button does not work", message "No wall is selected in Revit"): with "Only walls selected in Revit" the
+  pane now has a step button "Use the walls selected in Revit" (reads Revit's selection with `RequestReadSelection`, shows the
+  count). Change the wall stays disabled until walls were taken, and sends those ids (`RequestChangeWalls(…, ids, …)`); the
+  handler still keeps only walls of the fixed type (finish walls → their core). Build 0 errors. Not tested in Revit.
+- Installed 2026-12-16 01:16 with `install.ps1` (0 errors). Not yet tested in Revit.
+- Changed again (user: "under fix a wall, we have already selected walls that needs to be changed … the selecting 'which walls'
+  item is not necessary"): the WHICH WALLS switch and "Use the walls selected in Revit" button are removed. "Fix this wall" on a
+  Fix-first row (type + facing, e.g. "faces W · 19 walls") passes that row's wall ids (`FixType(t, ids, label)` →
+  `_pendingFixIds` → `UseWall` sets `_fixWallIds`). ④ Create's option texts say how many walls change and that the other walls
+  of the type keep their type; Change the wall sends those ids (handler unchanged: keeps only walls of the fixed type). A wall
+  opened from the whole-type list or picked in a view = all walls of the type, as before. Build 0 errors. Not tested in Revit.
+- Installed 2026-12-16 01:26 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+## 2026-12-16 · 3 · Results: Before / Now cards
+
+User: "it is difficult to compare Before and Now. enlarge the text, and divide each one so that visually it is more clear which
+row is before and which row is for now"; "omit BEFORE->NOW"; "Remove 'IF YOU SWAP PASSES U' and 'IF YOU SWAP MEAN U'";
+"write U-value, not only 'U'".
+
+- `RenderResultsStage`: the two-column tile stack is replaced by one card per measure (`CompareCard`, Stages.cs): title
+  ("AREA THAT PASSES THE U-VALUE RULE", "MEAN U-VALUE · EXTERIOR WALLS"), then a BEFORE box ← → NOW box, value 28 px, labels
+  12.5 px, foot 11 px. A missing value reads CANNOT VERIFY in the badge look; NOW gets the PASS look when it is better.
+- Removed: the "BEFORE → NOW" heading and the two "IF YOU SWAP" tiles (`Projected` is kept, now unused).
+- Build 0 errors; line endings unchanged. Not tested in Revit.
+- Installed 2026-12-16 01:41 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+## 2026-12-16 · Finish walls stay with their wall after "Change the wall"
+
+User (Villa62 copy, changed walls only partly teal, rest beige): "revit model still have issue of the color. change the whole
+composition of walls shown in 'your new wall'".
+
+Cause: the new type is thicker, so the core wall grows into the thin finish walls on its faces (the finish walls are not moved:
+SpecSynth only changes the type). `LayeredWallIndex.Touch` needed the faces on the same plane (±15 mm), so these finish walls
+were no longer part of the core wall: read and coloured as walls of their own (CANNOT VERIFY, beige), hiding the teal core.
+
+- `LayeredWallIndex.Overlapping` (new, Services/LayeredWallFinder.cs): two parallel walls (or two on the same circle) whose
+  thicknesses overlap by more than 15 mm, and that overlap along the wall as in `Touch`, count as touching. Only used when
+  `Touch` finds nothing; the finish-wall rules (≤ 100 mm, ≤ half the core) are unchanged. So the whole composition (finish walls +
+  new core) is read, checked and coloured as one wall again, as drawn in "Your new wall".
+- Not changed: the finish walls still overlap the thicker core in the Revit geometry (moving walls is a model edit SpecSynth
+  does not make). Build 0 errors. Not tested in Revit.
+- 3 · Results, mean U-value card (user: "for the result for the u-value, can you show less than the requirement of 0.3?"): the
+  title adds "REQUIREMENT ≤ 0.3 W/m²K" (the exterior max-U limit of the chosen rules; all walls: only when exterior and interior
+  limits are the same), and each box's foot starts with "below / above the requirement of 0.3 W/m²K" (safe side above: "may be
+  lower"). NOW is teal when it is at or below the requirement. Build 0 errors. Not tested in Revit.
+
+## 2026-12-16 · "0.247 < 0.3" instead of "PASS · max 0.3"; Results text size
+
+User: "Text is bit too large. keep the same text size as shown in Fine-tune, create tab." and "Fine-tune, create tab, show
+U-value New 0.247 is less than symbol 0.3 instead of saying 'PASS max 0.3', same for other tabs. Wall should be listed
+similarly; 340mm less than symbol 350mm."
+
+- `VsLimit(value, limit, fmt)` (new, SpecSynthWorkflowPane.cs): "0.247 < 0.3", "340 < 350", "0.3 = 0.3" (sign from the value
+  as shown). The box colour (teal / red / beige) still gives PASS / FAIL / CANNOT VERIFY.
+- Used in: ③ Fine-tune / ④ Create tiles "U-VALUE NEW" ("0.247 < 0.3 W/m²K · now …") and "WALL" ("340 < 350 mm · now 220");
+  ① Your wall "U-VALUE NOW" and "THICKNESS" (was "PASS/FAIL · your max …"); embodied carbon tiles (was "PASS/FAIL · max 510";
+  CANNOT VERIFY unchanged); catalogue-wall detail tiles `LimitText` (was "PASS · limit ≤ x"); 3 · Results mean U-value foot
+  (was "below the requirement of 0.3 W/m²K").
+- 3 · Results `CompareCard`: Tile's text sizes (label Tiny, value 20 px, unit 11, foot 9.5, title 11), was 12.5 / 28 / 13 / 11 / 13.
+- Build 0 errors; line endings unchanged. Not tested in Revit.
+- Installed 2026-12-16 01:54 with `install.ps1` (0 errors): finish-wall overlap, requirement on the U-value card, "0.247 < 0.3" texts, Results text size. Not yet tested in Revit.
+
+## 2026-12-16 · 3D colours follow the U-value rule (after "Change the wall")
+
+User (Villa62 copy after "Change the walls in an updated copy"): changed walls (U ≤ 0.248 < 0.3, Results NOW 15 % passes) stayed
+beige in the 3D view; then "i intentionally selected failing wall but it does not show red" (U ≤ 0.449).
+
+Cause (two parts, both reading as designed, not a failed swap):
+- The 3D colours used ALL chosen rules per wall type (`CheckType(...).Overall`: U-value, thickness, fire, sound/TLD, mass). Revit
+  gives no fire / sound / mass values for these walls, so any such rule is CANNOT VERIFY and the whole wall turned beige, even when
+  its U-value passes. 3 · Results and the 1 · Project U bar count only the U-value rule, so the two disagreed.
+- U ≤ 0.449: only the URSA layer has a λ; the other layers count as R = 0, so 0.449 is the worst case. The real U may be below
+  0.3, so the honest result is CANNOT VERIFY (beige), not FAIL. User: "Keep CANNOT VERIFY". Unchanged.
+
+Change (user: "Yes, U-value only"):
+- `ColourStatus(facts, req)` (new, SpecSynthWorkflowPane.Groups.cs): where a max-U rule applies to the type's Function, the status
+  of that rule alone (same `QueryCheckRules.Check` with the U limits as 3 · Results `Snapshot`); where none applies (e.g. interior
+  walls), all rules as before.
+- Used for: Show3D colours (Groups.cs), "Show in model" on Fix-first rows and wall-type rows (colour of the shown walls), and the
+  1 · Project "CHECK BY AREA" bar that chooses the 3D walls (title now "CHECK BY AREA · U-VALUE RULE"; was "· ALL RULES", 2026-12-14),
+  so the bar's areas and the coloured walls still agree.
+- Not changed: the per-type rule list (✓ / ✕ / ? per rule), row badges, which rows 2 · Fix a wall lists (still all rules), and the
+  safe-side U rule. Build 0 errors; line endings kept (Groups.cs LF, Stages.cs CRLF). Not tested in Revit.
+- Installed 2026-12-16 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+## 2026-12-16 · Safe-side U above the limit = FAIL (red)
+
+User (Villa62 copy, wall changed on purpose to URSA PUREONE 40 mm, U ≤ 0.743): "i change the wall with failing value to check if the
+wall changes to red. but it does not change to red color. please fix". (This reverses the earlier answer "Keep CANNOT VERIFY" in
+the section above.)
+
+- `QueryCheckRules.UpperBound` (Services/QueryModelCheck.cs): safe-side U (layers without λ counted as R = 0) above the max-U limit
+  → FAIL (was CANNOT VERIFY): the wall is not shown to meet the limit. Evidence adds: "FAIL on the safe side … The real U may be
+  lower; give every layer a λ for the exact check." ≤ limit → PASS as before; no λ at all → CANNOT VERIFY as before.
+- Effects: such walls are red in the 3D view and in every list that uses the check (wall-type rows, Fix-first rows, schedule).
+  Fix-first row text for them: "U ≤ 0.743 > 0.3 W/m²K (safe side: …; the real value may be lower)" (was "FAIL on a rule other
+  than U"). They rank after rows with an exact U (no W/K excess is computed from a safe-side U).
+- 3 · Results mean U-value card: NOW above the requirement gets the FAIL (red) look (was neutral).
+- Build 0 errors; line endings / BOM kept (QueryModelCheck.cs LF + BOM, Groups.cs LF, Stages.cs CRLF). Not tested in Revit.
+- Installed 2026-12-16 with `install.ps1` (0 errors). Not yet tested in Revit.
+
+- 2026-12-16: the "N MORE CATALOGUE SYSTEMS · CANNOT VERIFY" card (Tiger EX) is hidden in Fix a wall (user request). Switch: `ShowUnplacedCatalogueCard` in `SpecSynthWorkflowPane.FixDialog.cs`. The data in `data\Yoshino` and the backend `function.unplaced` block are unchanged.

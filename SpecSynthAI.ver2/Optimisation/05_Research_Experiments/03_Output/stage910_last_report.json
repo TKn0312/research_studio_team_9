@@ -5,11 +5,11 @@
   "requested_population": 40,
   "generations": 60,
   "seed": 42,
-  "decision_space_combinations": 68,
-  "feasible_decision_space_combinations": 68,
+  "decision_space_combinations": 60,
+  "feasible_decision_space_combinations": 60,
   "final_population_unique": 40,
-  "nsga_pareto_unique_solutions": 34,
-  "exhaustive_reference_pareto_solutions": 34,
+  "nsga_pareto_unique_solutions": 30,
+  "exhaustive_reference_pareto_solutions": 30,
   "nsga_front_coverage_of_exhaustive_reference": 1.0,
   "nsga_front_matches_exhaustive_reference": true,
   "returned_pareto_source": "exhaustive_reference_verified",
@@ -17,7 +17,7 @@
     "u_value_W_m2K": 0.625,
     "carbon_kgCO2e_m2": 0.375
   },
-  "constraint": "fixed Revit layers (30.000 mm) + candidate insulation <= 350 mm",
+  "constraint": "fixed Revit layers (220.000 mm) + candidate insulation <= 400 mm",
   "selected_objectives": [
     "minimise_u_value",
     "minimise_carbon"
@@ -32,20 +32,26 @@
     "cost_eur_m2"
   ],
   "thermal_evaluator": "exact_layer_resistance_calculation",
-  "baseline_assembly_id": "1265900",
-  "baseline_assembly_name": "WF_Int_IPPL-001_30",
-  "optimised_layer": "+ New insulation layer",
+  "baseline_assembly_id": "1194119",
+  "baseline_assembly_name": "WS_Ext_Con_150 \u00b7 URSA PUREONE Pure Floc KD (blown glass wool) 40 mm",
+  "optimised_layer": "SpecSynth \u00b7 URSA PUREONE Pure Floc KD (blown glass wool) \u00b7 \u03bb 0.034",
   "replaceable_layer_order": 3,
-  "fixed_layer_thickness_mm": 30.0,
+  "fixed_layer_thickness_mm": 219.99999999999997,
   "requested_max_insulation_thickness_mm": 200,
-  "effective_max_insulation_thickness_mm": 200,
+  "effective_max_insulation_thickness_mm": 180,
   "fixed_revit_layers": [
-    "IPPL-001",
-    "Unassigned Material - Layer 2"
+    "IPNT-001 \u00b7 finish wall WF_Int_IPNT-001_30",
+    "Unassigned Material - Layer 2 \u00b7 finish wall WF_Int_IPNT-001_30",
+    "Concrete",
+    "Unassigned Material - Layer 2 \u00b7 finish wall BS_IWDB-001_100",
+    "IWDB-001 \u00b7 finish wall BS_IWDB-001_100"
   ],
   "excluded_layers_r_zero": [
-    "IPPL-001",
-    "Unassigned Material - Layer 2"
+    "IPNT-001 \u00b7 finish wall WF_Int_IPNT-001_30",
+    "Unassigned Material - Layer 2 \u00b7 finish wall WF_Int_IPNT-001_30",
+    "Concrete",
+    "Unassigned Material - Layer 2 \u00b7 finish wall BS_IWDB-001_100",
+    "IWDB-001 \u00b7 finish wall BS_IWDB-001_100"
   ],
   "candidate_material_catalogue_status": "synthetic_illustrative",
   "carbon_cost_data_status": "synthetic_illustrative",

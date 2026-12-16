@@ -213,6 +213,11 @@ namespace SpecSynthAI.UI.Workflow
             {
                 Point p = ToScreen(nx2, _y0);
                 dc.DrawLine(new Pen(SpecSynthTheme.Red, 2) { DashStyle = new DashStyle(new double[] { 2, 2 }, 0) }, new Point(p.X, Top), new Point(p.X, ActualHeight - Bottom));
+                // 2026-12-15 (user: "220mm thickness but in the graph 'your wall' dashed line shows differently"): the line has
+                // no tick of its own, so its thickness is written on it (right of the line, left if no room)
+                string sw = "your wall " + Fmt(nx2) + " mm";
+                double wx = p.X + 5 + Measure(sw) < ActualWidth - Right ? p.X + 5 : Math.Max(Left + 2, p.X - 5 - Measure(sw));
+                Label(dc, sw, wx, ActualHeight - Bottom - 18, SpecSynthTheme.Red);
             }
 
             // the wall as it is now

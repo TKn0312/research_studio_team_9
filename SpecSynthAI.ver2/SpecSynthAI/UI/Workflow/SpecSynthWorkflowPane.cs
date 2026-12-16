@@ -75,6 +75,12 @@ namespace SpecSynthAI.UI.Workflow
 
             var header = SpecSynthTheme.CreateBrandHeader("ASSISTANT", "From a design question to an evidence-based wall", _live);
             header.Padding = new Thickness(14, 11, 14, 11);
+            // 2026-12-15 (user sketch: "same shape box" as Light / Dark): rounded 8, padding 10 × 3, at least 52 wide
+            ((Border)_live.Parent).CornerRadius = new CornerRadius(8);
+            ((Border)_live.Parent).Padding = new Thickness(10, 3, 10, 3);
+            ((Border)_live.Parent).MinWidth = 52;
+            _live.HorizontalAlignment = HorizontalAlignment.Center;
+            _live.FontFamily = SpecSynthTheme.Sans;
             ((Border)_live.Parent).Cursor = Cursors.Hand;
             ((Border)_live.Parent).ToolTip = "AI backend status. Click to check again (starts the backend when it is offline).";
             ((Border)_live.Parent).MouseLeftButtonUp += async (_, _) => await LiveBadgeClickAsync();
@@ -84,8 +90,20 @@ namespace SpecSynthAI.UI.Workflow
             // Background: LIGHT / DARK switch below the title bar, right edge in line with the status pill's text
             // (header padding 14 + pill border 1 + pill padding 8).
             var themeSwitch = SpecSynthTheme.CreateThemeSwitch(23);
-            DockPanel.SetDock(themeSwitch, Dock.Top);
-            root.Children.Add(themeSwitch);
+            // 2026-12-15 (user: "Place 'Material Importer' inside the SpecSynth.AI assistant … left top corner above 'Project
+            // requirement/building code', and should align with 'Background' button" + "SynthIA … could appear as an icon and
+            // when user click it it could open a chat"): left of the Light / Dark row, the same pill shape; both open the
+            // Material Importer (the ribbon command), the icon with SynthIA's chat ready.
+            var topRow = new Grid();
+            var tools = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(14, 6, 0, 0) };
+            tools.Children.Add(PillButton("Material Importer", "Open the Material Importer (product library, import materials into Revit).", () => RunRibbonTool("Project", "MaterialImporter")));
+            var synthia = SynthIAIcon();
+            synthia.Margin = new Thickness(6, 0, 0, 0);
+            tools.Children.Add(synthia);
+            topRow.Children.Add(tools);
+            topRow.Children.Add(themeSwitch);
+            DockPanel.SetDock(topRow, Dock.Top);
+            root.Children.Add(topRow);
 
             BuildStepper();
             DockPanel.SetDock(_stepper, Dock.Top);
@@ -317,7 +335,8 @@ namespace SpecSynthAI.UI.Workflow
         /// <summary>Size of the pane and the Fix window (1.0 = the size before 2026-12-09).</summary>
         internal const double UiScale = 1.1;
 
-        private static readonly Brush LiveGreen = ((Func<Brush>)(() => { var b = new SolidColorBrush(Color.FromRgb(0x1F, 0xA3, 0x6B)); b.Freeze(); return b; }))();
+        // 2026-12-14 (user: "change the green hatch color for 'live' to blue"): brand blue (was green #1FA36B); name kept
+        private static Brush LiveGreen => SpecSynthTheme.Blue;
 
         /// <summary>
         /// Status badge look (2026-12-09): the whole badge is filled, green when live and red when offline,
@@ -325,7 +344,7 @@ namespace SpecSynthAI.UI.Workflow
         /// </summary>
         private void SetLiveBadge(string text, bool? live)
         {
-            _live.Text = text;
+            _live.Text = text.ToUpperInvariant();   // 2026-12-15 (user sketch: "change to capital"): ● LIVE / ○ OFFLINE / ● CHECKING…
             Border? pill = _live.Parent as Border;
             if (live is bool on)
             {
@@ -933,13 +952,14 @@ namespace SpecSynthAI.UI.Workflow
                 foreach (AssemblyLayer l in d.Layers)
                 {
                     var row = new Grid { Margin = new Thickness(0, 2, 0, 2) };
-                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(20) });
-                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(18) });
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(26) });   // number circle (2026-12-14)
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0) });    // the old number column, now in the circle
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                     row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                     row.Children.Add(LayerVisuals.Swatch(l));
                     var idx = LayerVisuals.Tiny(l.Index.ToString(CultureInfo.InvariantCulture));
                     idx.VerticalAlignment = VerticalAlignment.Center;
+                    idx.Visibility = Visibility.Collapsed;
                     Grid.SetColumn(idx, 1);
                     row.Children.Add(idx);
                     var mat = new TextBlock
@@ -1122,8 +1142,20 @@ namespace SpecSynthAI.UI.Workflow
             double? lim = Limit(field);
             if (lim == null) return "no limit in your question";
             if (value == null) return "CANNOT VERIFY: no value";
-            bool ok = higherIsBetter ? value >= lim - 1e-9 : value <= lim + 1e-9;
-            return $"{(ok ? "PASS" : "FAIL")} · limit {(higherIsBetter ? "≥" : "≤")} {lim.Value.ToString("0.###", CultureInfo.InvariantCulture)}";
+            return VsLimit(value.Value, lim.Value, "0.###") + (higherIsBetter ? " · limit is a minimum" : "");   // 2026-12-16, was "PASS · limit ≤ x"
+        }
+
+        /// <summary>
+        /// 2026-12-16 (user: "show U-value New 0.247 is less than symbol 0.3 instead of saying 'PASS max 0.3', same for other tabs.
+        /// Wall should be listed similarly; 340mm less than symbol 350mm"): "0.247 < 0.3", "340 < 350", "0.3 = 0.3". The sign
+        /// compares the value as shown (rounded with <paramref name="fmt"/>) with the limit. The box colour still says PASS / FAIL.
+        /// </summary>
+        private static string VsLimit(double value, double limit, string fmt)
+        {
+            string vs = value.ToString(fmt, CultureInfo.InvariantCulture);
+            double shown = double.Parse(vs, CultureInfo.InvariantCulture);
+            string op = Math.Abs(shown - limit) < 1e-9 ? "=" : shown < limit ? "<" : ">";
+            return $"{vs} {op} {limit.ToString("0.###", CultureInfo.InvariantCulture)}";
         }
 
         private static string UType(string status)
@@ -1176,20 +1208,36 @@ namespace SpecSynthAI.UI.Workflow
             // 2026-12-12 (user: "match the U-value now box color with 'Cannot verify' grey"): colour = SpecSynthTheme.CannotVerify
             // gives a #B8A898 box (light fill, #B8A898 edge) with normal dark text; no caller passed it before
             bool cv = colour == SpecSynthTheme.CannotVerify;
+            // 2026-12-14 (user: "Say 'CANNOT VERIFY' instead of ?. Do not repeat 'CANNOT VERIFY' twice in the same box"):
+            // a missing value reads CANNOT VERIFY, and the foot then gives only the reason.
+            // Later the same day (user: "Should say CANNOT VERIFY for Mean U exterior too. all the items with 'CANNOT VERIFY'
+            // should say so in the box"): also a "–" / empty value whose foot starts with CANNOT VERIFY (then no unit).
+            bool unknown = value == "?" || ((value == "–" || value == "") && foot.TrimStart().StartsWith("CANNOT VERIFY", StringComparison.Ordinal));
+            if (unknown)
+            {
+                value = "CANNOT VERIFY";
+                unit = "";
+                foot = System.Text.RegularExpressions.Regex.Replace(foot, @"^\s*CANNOT VERIFY\s*[:·]?\s*", "");
+                if (foot.Length > 0) foot = char.ToUpperInvariant(foot[0]) + foot[1..];
+            }
+            // 2026-12-15 (user: PASS / CANNOT VERIFY / FAIL text and fill consistent throughout, matching the status badge):
+            // a status tile takes the badge's text colour, fill and edge (SpecSynthTheme.StatusLook). Was: CANNOT VERIFY a
+            // see-through #B8A898 fill with dark text.
+            // 2026-12-15 (user: "change the black color of the 'CANNOT VERIFY' to be consistent with others"): a tile whose
+            // value reads CANNOT VERIFY takes the CANNOT VERIFY badge look too, also when the caller gave no colour.
+            var look = SpecSynthTheme.StatusLookFor(colour) ?? (unknown || value == "CANNOT VERIFY" ? SpecSynthTheme.StatusLook("CANNOT VERIFY") : null);
             var sp = new StackPanel();
-            sp.Children.Add(LayerVisuals.Tiny(label, SpecSynthTheme.Muted));
+            sp.Children.Add(LayerVisuals.Tiny(label, look?.Text ?? SpecSynthTheme.Muted));
             var v = new TextBlock { Margin = new Thickness(0, 3, 0, 2) };
-            v.Inlines.Add(new Run(value) { FontFamily = SpecSynthTheme.Display, FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = cv ? SpecSynthTheme.Ink : colour ?? SpecSynthTheme.Ink });
-            if (unit != "") v.Inlines.Add(new Run(" " + unit) { FontSize = 11, Foreground = SpecSynthTheme.Muted });
+            v.Inlines.Add(new Run(value) { FontFamily = SpecSynthTheme.Display, FontSize = unknown ? 15 : 20, FontWeight = FontWeights.SemiBold, Foreground = look?.Text ?? colour ?? SpecSynthTheme.Ink });
+            if (unit != "") v.Inlines.Add(new Run(" " + unit) { FontSize = 11, Foreground = look?.Text ?? SpecSynthTheme.Muted });
             sp.Children.Add(v);
-            sp.Children.Add(new TextBlock { Text = foot, FontSize = 9.5, Foreground = cv ? SpecSynthTheme.Muted : colour ?? SpecSynthTheme.TextEyebrow, TextWrapping = TextWrapping.Wrap });
+            sp.Children.Add(new TextBlock { Text = foot, FontSize = 9.5, Foreground = look?.Text ?? colour ?? SpecSynthTheme.TextEyebrow, TextWrapping = TextWrapping.Wrap });
             return new Border
             {
                 Child = sp, CornerRadius = new CornerRadius(10), Padding = new Thickness(10, 8, 10, 8), Margin = new Thickness(0, 0, 6, 6),
-                Background = colour == SpecSynthTheme.Teal ? SpecSynthTheme.PassBg : colour == SpecSynthTheme.Red ? SpecSynthTheme.FailBg
-                           : cv ? new SolidColorBrush(Color.FromArgb(0x55, 0xB8, 0xA8, 0x98)) : SpecSynthTheme.Raised,
-                BorderBrush = colour == SpecSynthTheme.Teal ? SpecSynthTheme.PassBorder : colour == SpecSynthTheme.Red ? SpecSynthTheme.FailBorder
-                            : cv ? SpecSynthTheme.CannotVerify : SpecSynthTheme.Line,
+                Background = look?.Fill ?? SpecSynthTheme.Raised,
+                BorderBrush = look?.Edge ?? SpecSynthTheme.Line,
                 BorderThickness = new Thickness(1)
             };
         }
