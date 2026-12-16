@@ -90,6 +90,28 @@ Tab **SpecSynth AI.ver2** in Revit:
 | Export | Thermal Schedule · Project Walls |
 | AI | AI Spec Assistant · Companion (website or inside Revit) |
 
+## Result on the test model (final presentation, 16 Dec 2026)
+
+Shown in the final 6-minute presentation: deck, narration, evidence and the demo clips are in
+[`docs/presentation/final_2026-12-16/`](docs/presentation/final_2026-12-16/).
+
+<p align="center">
+  <img src="docs/presentation/final_2026-12-16/slides/03_check.png" alt="Villa62 test model after the check: failing walls in red; 74 % of wall area cannot verify, 213 m² fails, 0 walls pass" width="70%">
+</p>
+
+Revit 2027.4 + SpecSynth ver2 on the test model Villa62 (238 walls, 834 m² of wall area), project limit U ≤ 0.3 W/m²K:
+
+| Step | Result |
+|---|---|
+| **Check** | PASS 0 m² · FAIL 213 m² (26 %) · CANNOT VERIFY 613 m² (74 %, a layer has no λ in Revit) |
+| **Fix first** | WS_Ext_Con_150, west face, 22 walls, 172.9 m²: U ≤ 0.743 W/m²K → FAIL |
+| **Optimise** | Recommended real product URSA PUREONE 34 glass wool (λ 0.034 W/(m·K), EPD S-P-08686); fine-tuned to 160 mm → U 0.205 W/m²K PASS, wall 380 mm ≤ 400 mm PASS. Embodied carbon CANNOT VERIFY (other layers have no EPD) |
+| **Commit** | New wall type created; the 22 walls changed in an updated copy of the model (original `.rvt` unchanged) |
+| **Read again** | Wall area that passes the U-value rule 0 % → 22 %; mean U of the exterior walls ≤ 0.743 → ≤ 0.206 W/m²K |
+
+U-values are 1-D layer calculations (no thermal bridges, no moisture); layers without λ count as 0 resistance
+("≤", safe side). These are results on our own test model, not a benchmark.
+
 ## How SpecSynth.AI works
 
 ```mermaid
@@ -193,7 +215,7 @@ One git repository, one root: no repository inside it, and no submodules.
 | [`SpecSynthAI_Backend/`](SpecSynthAI_Backend/) | the Python AI backend: RAG API, v3 catalogue query, clustering and the Streamlit Companion website (deployed by `install.ps1`) |
 | [`data/`](data/) | shared datasets read by ver2: `CTE_Dataset/` (Spanish building code) and `Yoshino/` (wall-section drawings) |
 | [`tools/`](tools/) | `validate_repo.ps1`, a read-only PASS / WARNING / FAIL check to run before every PR |
-| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR) and the images used in this README |
+| [`docs/`](docs/) | `GIT_WORKFLOW.md` (clone, branch, commit, PR), the images used in this README, and the presentations in `presentation/` (final 6-min deck: [`final_2026-12-16/`](docs/presentation/final_2026-12-16/)) |
 | [`AGENTS.md`](AGENTS.md) | map of the repository and the rules for changing it |
 | [`requirements.txt`](requirements.txt) | Python packages (points to `SpecSynthAI_Backend/requirements.txt`) |
 
@@ -223,7 +245,9 @@ backups were removed in the December 2026 cleanup. They are still in the git his
 -   Embodied carbon (EPD A1-A3) appears only for materials imported with the Material Importer.
 -   Not tested yet: the interior-wall CTE limit in Revit (the test model has no interior walls). The AI parts have no
     accuracy benchmark yet.
--   SpecSynth does not draw or change model geometry. Wall types it creates are applied by the designer in Revit.
+-   SpecSynth does not draw or change model geometry. "Create wall type" changes no placed wall. "Change the wall"
+    swaps only the walls of the chosen wall type to the new type, after one confirmation: in the open model (undo
+    with Ctrl+Z) or in a Save As copy, so the original `.rvt` stays unchanged. Not for workshared or cloud models.
 -   Excel-to-Revit updates are not implemented.
 
 ## Roadmap
